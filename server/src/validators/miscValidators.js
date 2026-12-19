@@ -33,8 +33,8 @@ const settingsBody = z
       )
       .max(10),
     examDefaults: z.object({
-      englishQuestions: z.coerce.number().int().min(1).max(100),
-      otherQuestions: z.coerce.number().int().min(1).max(100),
+      englishQuestions: z.coerce.number().int().min(1).max(100).optional(), // no longer used: exams follow the JAMB format (60 / 40)
+      otherQuestions: z.coerce.number().int().min(1).max(100).optional(),
       durationMinutes: z.coerce.number().int().min(5).max(360),
       releaseDelayMinutes: z.coerce.number().int().min(0).max(60 * 24 * 60),
     }),

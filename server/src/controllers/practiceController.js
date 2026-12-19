@@ -9,7 +9,8 @@ const asyncHandler = require('../utils/asyncHandler');
 const { getPagination, pageResult } = require('../utils/pagination');
 const { getStudentSubjectIds, getStudentSubjects } = require('../services/combinationService');
 const { buildQuestionsForStudent, orderedSubjects, gradeItems, answerPatchUpdate } = require('../services/examService');
-const { SAVE_GRACE_MS } = require('../utils/constants');
+const { SAVE_GRACE_MS, JAMB, jambQuestionCount } = require('../utils/constants');
+const Subject = require('../models/Subject');
 const { idOf } = require('../utils/time');
 
 const oid = (v) => new mongoose.Types.ObjectId(idOf(v));
@@ -59,7 +60,7 @@ exports.meta = asyncHandler(async (req, res) => {
 });
 
 exports.start = asyncHandler(async (req, res) => {
-  const { mode, subjectId, subjectIds, topicId, year, count, durationMinutes } = req.body;
+  const { mode, subjectId, subjectIds, topicId, year, count } = req.body;
   const student = req.user;
   await assertNotInLiveExam(student._id);
 
@@ -78,16 +79,21 @@ exports.start = asyncHandler(async (req, res) => {
   } else {
     subjects = [...new Set(subjectIds.map(String))];
     await assertOwnSubjects(student._id, subjects);
+    // A mock exam follows the JAMB format: 60 Use of English questions, 40 for each other subject
+    const docs = await Subject.find({ _id: { $in: subjects } }).select('name code isCompulsory').lean();
+    const byId = new Map(docs.map((d) => [String(d._id), d]));
+    subjects.sort((a, b) => Number(Boolean(byId.get(b)?.isCompulsory)) - Number(Boolean(byId.get(a)?.isCompulsory)));
     for (const sid of subjects) {
       // eslint-disable-next-line no-await-in-loop
-      const picked = await sample({ ...PRACTICE_MATCH, subject: oid(sid) }, count);
+      const picked = await sample({ ...PRACTICE_MATCH, subject: oid(sid) }, jambQuestionCount(byId.get(sid)));
       items.push(...picked);
     }
     if (!items.length) throw ApiError.notFound('There are no practice questions for these subjects yet.');
   }
 
   const now = new Date();
-  const minutes = mode === 'mock' ? durationMinutes || Math.max(10, Math.round(items.length * 0.75)) : undefined;
+  // JAMB timing: 2 hours for 180 questions, i.e. 40 seconds a question
+  const minutes = mode === 'mock' ? Math.max(5, Math.ceil((items.length * JAMB.SECONDS_PER_QUESTION) / 60)) : undefined;
   const attempt = await PracticeAttempt.create({
     student: student._id,
     mode,

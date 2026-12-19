@@ -63,13 +63,15 @@ function cleanBody(body) {
 }
 
 exports.list = asyncHandler(async (req, res) => {
-  const { subject, topic, status, difficulty, year, q, mine } = req.query;
+  const { subject, topic, status, difficulty, year, q, mine, pool } = req.query;
   const and = [];
   if (subject) and.push({ subject });
   if (topic) and.push({ topic });
   if (status) and.push({ status });
   if (difficulty) and.push({ difficulty });
   if (year) and.push({ year });
+  if (pool === 'exam') and.push({ examOnly: true });
+  if (pool === 'practice') and.push({ examOnly: { $ne: true } });
   const rx = searchRegex(q);
   if (rx) and.push({ text: rx });
   if (mine === 'true') and.push({ createdBy: req.user._id });
@@ -242,8 +244,8 @@ const TEMPLATE_HEADERS = ['subject', 'topic', 'year', 'difficulty', 'question', 
 
 exports.importTemplate = asyncHandler(async (req, res) => {
   const rows = [
-    ['Mathematics', 'Algebra', '2019', 'easy', 'Solve for x: 2x + 3 = 11', '3', '4', '5', '7', 'B', '2x = 8, so x = 4.', 'no'],
-    ['Physics', 'Mechanics', '2021', 'medium', 'The SI unit of force is the', 'joule', 'watt', 'newton', 'pascal', 'C', 'Force is measured in newtons (N).', 'no'],
+    ['Mathematics', 'Algebra', '2019', 'easy', 'Solve for x: 2x + 3 = 11', '3', '4', '5', '7', 'B', '2x = 8, so x = 4.', ''],
+    ['Physics', 'Mechanics', '2021', 'medium', 'The SI unit of force is the', 'joule', 'watt', 'newton', 'pascal', 'C', 'Force is measured in newtons (N).', ''],
   ];
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
   res.setHeader('Content-Disposition', 'attachment; filename="question-import-template.csv"');
@@ -263,6 +265,10 @@ exports.importQuestions = asyncHandler(async (req, res) => {
   const topicMap = new Map(topics.map((t) => [topicKey(t.subject, t.name), t._id]));
 
   const isAdmin = req.user.role === ROLES.ADMIN;
+  // The whole file is for live exams unless the uploader chose practice; an exam_only column (yes/no) overrides per row
+  const fileIsExam = String(req.body?.pool || 'exam') !== 'practice';
+  const YES = ['yes', 'true', '1', 'y'];
+  const NO = ['no', 'false', '0', 'n'];
   const failed = [];
   const docs = [];
   let topicsCreated = 0;
@@ -308,7 +314,12 @@ exports.importQuestions = asyncHandler(async (req, res) => {
       explanation: cleanRich(row.explanation),
       year,
       difficulty,
-      examOnly: ['yes', 'true', '1', 'y'].includes(String(row.exam_only || '').trim().toLowerCase()),
+      examOnly: (() => {
+        const v = String(row.exam_only || '').trim().toLowerCase();
+        if (YES.includes(v)) return true;
+        if (NO.includes(v)) return false;
+        return fileIsExam;
+      })(),
       status: isAdmin ? 'approved' : 'pending',
       createdBy: req.user._id,
       approvedBy: isAdmin ? req.user._id : undefined,

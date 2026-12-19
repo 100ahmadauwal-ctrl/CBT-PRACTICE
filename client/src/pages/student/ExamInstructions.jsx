@@ -14,6 +14,7 @@ const RULES = [
   'Your answers are saved automatically every few seconds. If the computer goes off or the network fails, log in again and continue. The timer keeps running.',
   'When the time is up, your answers are submitted automatically.',
   'Do not leave the exam screen or open other tabs. Each time you do, it is recorded and the exam officer can see it.',
+  'Use of English has 60 questions and every other subject has 40. Each subject is marked out of 100, so four subjects give a total out of 400.',
   'You can write this exam only once.',
 ];
 

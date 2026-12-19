@@ -90,8 +90,6 @@ export default function Settings() {
       if (!(Number(p.days) >= 1 && Number(p.days) <= 730)) local[`plans.${i}.days`] = '1 to 730 days.';
     });
     const d = form.examDefaults;
-    if (!(d.englishQuestions >= 1 && d.englishQuestions <= 100)) local['examDefaults.englishQuestions'] = '1 to 100.';
-    if (!(d.otherQuestions >= 1 && d.otherQuestions <= 100)) local['examDefaults.otherQuestions'] = '1 to 100.';
     if (!(d.durationMinutes >= 5 && d.durationMinutes <= 360)) local['examDefaults.durationMinutes'] = '5 to 360 minutes.';
     if (!(d.releaseDelayMinutes >= 0)) local['examDefaults.releaseDelayMinutes'] = 'Enter 0 or more minutes.';
     setErrors(local);
@@ -110,8 +108,6 @@ export default function Settings() {
         requireSubscription: form.requireSubscription,
         plans: form.plans.map((p) => ({ code: p.code, name: p.name.trim(), amountKobo: Math.round(Number(p.naira) * 100), days: Number(p.days) })),
         examDefaults: {
-          englishQuestions: Number(d.englishQuestions),
-          otherQuestions: Number(d.otherQuestions),
           durationMinutes: Number(d.durationMinutes),
           releaseDelayMinutes: Number(d.releaseDelayMinutes),
         },
@@ -151,14 +147,11 @@ export default function Settings() {
         </div>
       </Panel>
 
-      <Panel title="Exam defaults" description="Starting values when you create a new exam. You can change them for each exam.">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Field label="Use of English questions" error={errors['examDefaults.englishQuestions']} required>
-            <Input type="number" min={1} max={100} value={form.examDefaults.englishQuestions} onChange={(e) => setDefault('englishQuestions', Number(e.target.value))} />
-          </Field>
-          <Field label="Questions per other subject" error={errors['examDefaults.otherQuestions']} required>
-            <Input type="number" min={1} max={100} value={form.examDefaults.otherQuestions} onChange={(e) => setDefault('otherQuestions', Number(e.target.value))} />
-          </Field>
+      <Panel
+        title="Exam defaults"
+        description="Starting values when you create a new exam. Question numbers follow the JAMB format and cannot be changed: 60 Use of English questions and 40 for each other subject, each subject scored out of 100."
+      >
+        <div className="grid sm:grid-cols-2 gap-4">
           <Field label="Length (minutes)" error={errors['examDefaults.durationMinutes']} required>
             <Input type="number" min={5} max={360} value={form.examDefaults.durationMinutes} onChange={(e) => setDefault('durationMinutes', Number(e.target.value))} />
           </Field>

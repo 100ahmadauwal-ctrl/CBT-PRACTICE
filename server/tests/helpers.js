@@ -43,8 +43,11 @@ async function login(regNumber, password = PASSWORD) {
 
 const OPTIONS = { A: 'first', B: 'second', C: 'third', D: 'fourth' };
 
-/** Five subjects (English compulsory), one class, `perSubject` approved questions each (answer always B). */
-async function seedAcademics({ perSubject = 5 } = {}) {
+/**
+ * Five subjects (English compulsory), one class, `perSubject` approved practice questions each (answer always B).
+ * With `examPool`, also a JAMB-sized exam pool per subject (60 English, 40 others), kept out of practice.
+ */
+async function seedAcademics({ perSubject = 5, examPool = false } = {}) {
   const [eng, mth, phy, chm, bio] = await Subject.create([
     { name: 'Use of English', code: 'ENG', isCompulsory: true },
     { name: 'Mathematics', code: 'MTH' },
@@ -69,6 +72,19 @@ async function seedAcademics({ perSubject = 5 } = {}) {
         year: 2020,
       }))
     );
+    if (examPool) {
+      // eslint-disable-next-line no-await-in-loop
+      await Question.insertMany(
+        Array.from({ length: s.isCompulsory ? 60 : 40 }, (_, i) => ({
+          subject: s._id,
+          text: `${s.code} exam question ${i + 1}`,
+          options: OPTIONS,
+          correctAnswer: 'B',
+          status: 'approved',
+          examOnly: true,
+        }))
+      );
+    }
   }
   return { subjects, cls, topic };
 }

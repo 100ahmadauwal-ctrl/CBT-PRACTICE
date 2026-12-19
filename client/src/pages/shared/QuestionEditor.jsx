@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ImagePlus, Trash2 } from 'lucide-react';
 import { api, errorMessage, fieldErrors } from '../../lib/api';
 import { useAuth } from '../../store/auth';
-import { PageHeader, Panel, Field, Select, Input, Button, Checkbox, Alert, SkeletonLines, ErrorState, Modal } from '../../components/ui';
+import { PageHeader, Panel, Field, Select, Input, Button, Checkbox, RadioGroup, Alert, SkeletonLines, ErrorState, Modal } from '../../components/ui';
 import { RichTextEditor } from '../../components/RichTextEditor';
 import { MathText } from '../../components/MathText';
 import { toast } from '../../store/ui';
@@ -16,7 +16,8 @@ const EMPTY = {
   topic: '',
   year: '',
   difficulty: 'medium',
-  examOnly: false,
+  // Questions added here are for live exams unless marked for practice
+  examOnly: true,
   text: '',
   options: { A: '', B: '', C: '', D: '' },
   correctAnswer: '',
@@ -268,12 +269,16 @@ export default function QuestionEditor() {
               </Select>
             </Field>
           </div>
-          <Checkbox
+          <RadioGroup
             className="mt-4"
-            label="Use in exams only"
-            description="Keep this question out of practice and mock exams, so students see it for the first time in a school exam."
-            checked={form.examOnly}
-            onChange={(e) => set('examOnly', e.target.checked)}
+            name="pool"
+            legend="Where is this question used?"
+            value={form.examOnly ? 'exam' : 'practice'}
+            onChange={(v) => set('examOnly', v === 'exam')}
+            options={[
+              { value: 'exam', label: 'Live exams', description: 'Used only in exams set by the school. Students never see it in practice or mock exams.' },
+              { value: 'practice', label: 'Practice', description: 'Added to the study bank for practice and mock exams. Never used in live exams.' },
+            ]}
           />
         </Panel>
 

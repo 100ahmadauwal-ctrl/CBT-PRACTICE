@@ -5,7 +5,7 @@ const Subject = require('../models/Subject');
 const ExamAttempt = require('../models/ExamAttempt');
 const ApiError = require('../utils/ApiError');
 const { shuffle } = require('../utils/shuffle');
-const { OPTION_KEYS } = require('../utils/constants');
+const { OPTION_KEYS, jambQuestionCount } = require('../utils/constants');
 const { idOf } = require('../utils/time');
 
 const toObjectId = (v) => new mongoose.Types.ObjectId(idOf(v));
@@ -36,42 +36,58 @@ function subjectsForStudent(exam, studentSubjectIds) {
   return exam.subjects.filter((s) => allowed.has(idOf(s.subject)));
 }
 
-/** Approved question counts per subject id, e.g. { "<id>": 52 }. */
+/**
+ * Live exams draw only from exam questions (added by staff or the admin for exams).
+ * The practice bank (examOnly false) is kept for practice and mock exams.
+ */
+const EXAM_POOL = { status: 'approved', examOnly: true };
+
+/** Approved exam-question counts per subject id, e.g. { "<id>": 52 }. */
 async function approvedCounts(subjectIds) {
-  const match = { status: 'approved' };
+  const match = { ...EXAM_POOL };
   if (subjectIds) match.subject = { $in: subjectIds.map(toObjectId) };
   const rows = await Question.aggregate([{ $match: match }, { $group: { _id: '$subject', count: { $sum: 1 } } }]);
   return Object.fromEntries(rows.map((r) => [String(r._id), r.count]));
 }
 
+/** Sets every subject to the JAMB question count: 60 for Use of English, 40 for the others. */
+async function applyJambCounts(exam) {
+  const subjects = await Subject.find({ _id: { $in: exam.subjects.map((s) => idOf(s.subject)) } }).select('name code isCompulsory').lean();
+  const byId = new Map(subjects.map((s) => [String(s._id), s]));
+  exam.subjects.forEach((cfg) => {
+    cfg.questionCount = jambQuestionCount(byId.get(idOf(cfg.subject)));
+  });
+  return byId;
+}
+
 /**
- * Fixes each subject's question set before the exam goes live.
- * Manual: keeps only picked questions that are still approved and belong to the subject.
- * Random: draws `questionCount` approved questions from the bank.
+ * Fixes each subject's question set before the exam goes live, in the JAMB format.
+ * Manual: the picked questions must be approved exam questions of the subject, exactly 60 or 40 of them.
+ * Random: draws 60 or 40 approved exam questions from the exam pool.
  */
 async function prepareQuestionSets(exam) {
-  const subjects = await Subject.find({ _id: { $in: exam.subjects.map((s) => idOf(s.subject)) } }).select('name').lean();
-  const names = Object.fromEntries(subjects.map((s) => [String(s._id), s.name]));
+  const byId = await applyJambCounts(exam);
   const problems = [];
 
   for (const cfg of exam.subjects) {
     const sid = idOf(cfg.subject);
-    const name = names[sid] || 'A subject';
+    const name = byId.get(sid)?.name || 'A subject';
     if (exam.questionSource === 'manual') {
-      const valid = await Question.find({ _id: { $in: cfg.questions || [] }, subject: sid, status: 'approved' }).select('_id').lean();
+      const valid = await Question.find({ _id: { $in: cfg.questions || [] }, subject: sid, ...EXAM_POOL }).select('_id').lean();
       const validSet = new Set(valid.map((v) => String(v._id)));
-      cfg.questions = (cfg.questions || []).filter((q) => validSet.has(idOf(q)));
-      cfg.questionCount = cfg.questions.length;
-      if (!cfg.questions.length) problems.push(`${name}: no approved questions have been picked.`);
+      cfg.questions = [...new Set((cfg.questions || []).map(idOf))].filter((q) => validSet.has(q));
+      if (cfg.questions.length !== cfg.questionCount) {
+        problems.push(`${name} needs exactly ${cfg.questionCount} approved exam questions, but ${cfg.questions.length} are picked.`);
+      }
     } else {
       const sampled = await Question.aggregate([
-        { $match: { subject: toObjectId(sid), status: 'approved' } },
+        { $match: { subject: toObjectId(sid), ...EXAM_POOL } },
         { $sample: { size: cfg.questionCount } },
         { $project: { _id: 1 } },
       ]);
       const unique = [...new Map(sampled.map((d) => [String(d._id), d._id])).values()];
       if (unique.length < cfg.questionCount) {
-        problems.push(`${name} has only ${unique.length} approved questions, but the exam needs ${cfg.questionCount}.`);
+        problems.push(`${name} has only ${unique.length} approved exam questions, but the exam needs ${cfg.questionCount}. Add more exam questions to the question bank first.`);
       }
       cfg.questions = unique;
     }
@@ -237,7 +253,9 @@ module.exports = {
   examPhase,
   isTargeted,
   subjectsForStudent,
+  EXAM_POOL,
   approvedCounts,
+  applyJambCounts,
   prepareQuestionSets,
   buildQuestionOrder,
   newSessionId,

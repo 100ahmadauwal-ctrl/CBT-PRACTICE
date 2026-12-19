@@ -8,8 +8,8 @@ beforeAll(startDb);
 afterAll(stopDb);
 beforeEach(clearDb);
 
-async function setup({ releaseMode = 'manual', start = -5 * MIN, end = 120 * MIN, allowReview = true } = {}) {
-  const ctx = await seedAcademics({ perSubject: 5 });
+async function setup({ releaseMode = 'manual', start = MIN, end = 120 * MIN, allowReview = true } = {}) {
+  const ctx = await seedAcademics({ perSubject: 5, examPool: true });
   const { subjects, cls } = ctx;
   await createUser({ name: 'Admin', regNumber: 'ADMIN', role: 'admin' });
   const admin = await login('ADMIN');
@@ -29,6 +29,8 @@ async function setup({ releaseMode = 'manual', start = -5 * MIN, end = 120 * MIN
     publish: true,
   });
   if (res.status !== 201) throw new Error(JSON.stringify(res.body));
+  // Published for one minute from now; open it now so students can start (unless the test wants it upcoming)
+  if (start <= MIN) await Exam.updateOne({ _id: res.body._id }, { $set: { startAt: new Date(now - MIN) } });
   return { ...ctx, admin, student, peer, exam: res.body };
 }
 
@@ -52,7 +54,8 @@ describe('Set exams', () => {
 
     const notEnough = await admin.post('/api/exams').send({ ...base, endAt: new Date(Date.now() + 200 * MIN).toISOString() });
     expect(notEnough.status).toBe(400);
-    expect(notEnough.body.message).toMatch(/only 2 approved questions/);
+    // Practice questions are never used: the exam pool for English is empty
+    expect(notEnough.body.message).toMatch(/only 0 approved exam questions, but the exam needs 60/);
   });
 
   test('student sees only their own subjects and never the correct answers', async () => {
@@ -66,7 +69,9 @@ describe('Set exams', () => {
 
     const start = await agent.post(`/api/student/exams/${exam._id}/start`);
     expect(start.status).toBe(200);
-    expect(start.body.questions).toHaveLength(12);
+    // JAMB format: 60 Use of English + 40 for each of the other three subjects, all from the exam pool
+    expect(start.body.questions).toHaveLength(180);
+    expect(start.body.questions.every((q) => /exam question/.test(q.text))).toBe(true);
     expect(start.body.subjects.map((s) => s.code)).not.toContain('BIO');
     const raw = JSON.stringify(start.body);
     expect(raw).not.toMatch(/correctAnswer/);
@@ -74,7 +79,7 @@ describe('Set exams', () => {
     expect(new Date(start.body.expiresAt).getTime()).toBeGreaterThan(Date.now() + 29 * MIN);
 
     const attempt = await ExamAttempt.findOne({ student: student._id });
-    expect(attempt.questionOrder).toHaveLength(12);
+    expect(attempt.questionOrder).toHaveLength(180);
   });
 
   test('autosave, resume with remaining time, one active session, submit once', async () => {
@@ -91,7 +96,7 @@ describe('Set exams', () => {
     const resumed = await agent.post(`/api/student/exams/${exam._id}/start`);
     expect(resumed.body.attemptId).toBe(attemptId);
     expect(resumed.body.expiresAt).toBe(first.body.expiresAt);
-    expect(Object.keys(resumed.body.answers)).toHaveLength(12);
+    expect(Object.keys(resumed.body.answers)).toHaveLength(180);
     expect(resumed.body.flagged).toEqual([questions[0]._id]);
     expect(resumed.body.sessionId).not.toBe(sessionId);
 
@@ -114,6 +119,47 @@ describe('Set exams', () => {
     const saved = await ExamAttempt.findById(attemptId);
     expect(saved.score).toBe(400);
     expect(saved.violationCount).toBe(1);
+  });
+
+  test('an exam cannot be published with an opening time that has passed', async () => {
+    const { subjects, cls } = await seedAcademics({ perSubject: 1, examPool: true });
+    await createUser({ name: 'Admin', regNumber: 'ADMIN', role: 'admin' });
+    const admin = await login('ADMIN');
+    const res = await admin.post('/api/exams').send({
+      title: 'Late',
+      subjects: [{ subject: String(subjects.eng._id), questionCount: 60 }],
+      durationMinutes: 120,
+      startAt: new Date(Date.now() - 60 * MIN).toISOString(),
+      endAt: new Date(Date.now() + 200 * MIN).toISOString(),
+      targets: { classes: [String(cls._id)] },
+      publish: true,
+    });
+    expect(res.status).toBe(400);
+    expect(res.body.code).toBe('START_IN_PAST');
+  });
+
+  test('counts follow JAMB and picked questions must be exam questions', async () => {
+    const { subjects, cls } = await seedAcademics({ perSubject: 5, examPool: true });
+    await createUser({ name: 'Admin', regNumber: 'ADMIN', role: 'admin' });
+    const admin = await login('ADMIN');
+    const practiceIds = (await models.Question.find({ subject: subjects.phy._id, examOnly: false }).select('_id')).map((q) => String(q._id));
+    const examIds = (await models.Question.find({ subject: subjects.phy._id, examOnly: true }).select('_id')).map((q) => String(q._id));
+    const base = {
+      title: 'Picked',
+      questionSource: 'manual',
+      durationMinutes: 120,
+      startAt: new Date(Date.now() + MIN).toISOString(),
+      endAt: new Date(Date.now() + 200 * MIN).toISOString(),
+      targets: { classes: [String(cls._id)] },
+      publish: true,
+    };
+    const withPractice = await admin.post('/api/exams').send({ ...base, subjects: [{ subject: String(subjects.phy._id), questionCount: 5, questions: practiceIds }] });
+    expect(withPractice.status).toBe(400);
+    expect(withPractice.body.message).toMatch(/needs exactly 40 approved exam questions, but 0 are picked/);
+
+    const ok = await admin.post('/api/exams').send({ ...base, subjects: [{ subject: String(subjects.phy._id), questionCount: 5, questions: examIds }] });
+    expect(ok.status).toBe(201);
+    expect(ok.body.subjects[0].questionCount).toBe(40);
   });
 
   test('cannot start before the window opens', async () => {
@@ -159,7 +205,7 @@ describe('Set exams', () => {
     expect(detail.status).toBe(404); // cannot read another student's result
 
     const mine = await s1.get(`/api/student/results/${shown.body.items[0].attemptId}`);
-    expect(mine.body.review).toHaveLength(12);
+    expect(mine.body.review).toHaveLength(180);
     expect(mine.body.review[0].correctAnswer).toBe('B');
 
     await admin.post(`/api/exams/${exam._id}/unrelease`).send({});

@@ -9,10 +9,10 @@ const { getPagination, pageResult, searchRegex } = require('../utils/pagination'
 const { audit } = require('../services/auditService');
 const { notifyUsers } = require('../services/notifyService');
 const { getSettings } = require('../services/settingsService');
-const { examPhase, prepareQuestionSets, submitAttempt, toPlainAnswers } = require('../services/examService');
+const { examPhase, applyJambCounts, prepareQuestionSets, submitAttempt, toPlainAnswers } = require('../services/examService');
 const { isReleasedFor, computePositions, releaseResults, unreleaseResults } = require('../services/resultService');
 const { resultsWorkbook, resultsPdf, resultSlipPdf } = require('../services/exportService');
-const { ROLES } = require('../utils/constants');
+const { ROLES, START_GRACE_MS } = require('../utils/constants');
 const { idOf, formatDateTime } = require('../utils/time');
 
 const EXAM_POPULATE = [
@@ -73,6 +73,19 @@ async function assertSubjectsExist(subjects) {
   const ids = subjects.map((s) => s.subject);
   const count = await Subject.countDocuments({ _id: { $in: ids } });
   if (count !== ids.length) throw ApiError.badRequest('One of the chosen subjects does not exist.');
+}
+
+/**
+ * Students can start an exam only from its opening time. Publishing an exam whose opening time
+ * has already passed would let them start at once, so the opening time must be now or later.
+ */
+function assertOpensLater(exam, now = new Date()) {
+  if (new Date(exam.startAt).getTime() < now.getTime() - START_GRACE_MS) {
+    throw ApiError.badRequest(
+      `The opening time (${formatDateTime(exam.startAt)}) has already passed, so students could start straight away. Choose the time the exam should really start.`,
+      { code: 'START_IN_PAST', details: [{ path: 'startAt', message: 'This time has already passed. Choose when students may start.' }] }
+    );
+  }
 }
 
 async function notifyNewExam(exam) {
@@ -136,8 +149,10 @@ exports.create = asyncHandler(async (req, res) => {
 
   const exam = new Exam({ ...data, createdBy: req.user._id, status: 'draft' });
   exam.computeReleaseAt();
+  await applyJambCounts(exam);
   if (publish) {
     if (exam.endAt <= new Date()) throw ApiError.badRequest('The end time is already in the past. Choose a later end time.');
+    assertOpensLater(exam);
     await prepareQuestionSets(exam);
     exam.status = 'published';
   }
@@ -171,9 +186,13 @@ exports.update = asyncHandler(async (req, res) => {
   } else {
     await assertSubjectsExist(data.subjects);
     if (data.questionSource === 'random') data.subjects.forEach((s) => { s.questions = []; });
+    const wasDraft = exam.status === 'draft';
+    const oldStart = exam.startAt.getTime();
     Object.assign(exam, data);
+    await applyJambCounts(exam);
     if (publish || exam.status === 'published') {
       if (exam.endAt <= new Date()) throw ApiError.badRequest('The end time is already in the past. Choose a later end time.');
+      if (wasDraft || exam.startAt.getTime() !== oldStart) assertOpensLater(exam);
       await prepareQuestionSets(exam);
       exam.status = 'published';
     }
@@ -188,6 +207,7 @@ exports.publish = asyncHandler(async (req, res) => {
   const exam = await loadExam(req.params.id);
   if (exam.status === 'published') throw ApiError.badRequest('This exam is already published.');
   if (exam.endAt <= new Date()) throw ApiError.badRequest('The end time is already in the past. Edit the schedule first.');
+  assertOpensLater(exam);
   await prepareQuestionSets(exam);
   exam.status = 'published';
   exam.computeReleaseAt();

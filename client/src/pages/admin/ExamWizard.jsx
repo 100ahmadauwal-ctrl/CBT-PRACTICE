@@ -24,6 +24,11 @@ const DELAYS = [
   [10080, 'One week after it ends'],
 ];
 
+// JAMB UTME format: 60 Use of English questions, 40 for every other subject; each subject scored out of 100
+const jambCount = (s) => (s && (s.isCompulsory || s.code === 'ENG') ? 60 : 40);
+// The opening time may be this far in the past when publishing (clock differences)
+const START_GRACE_MS = 5 * 60000;
+
 function nextHour(offsetHours = 24) {
   const d = new Date(Date.now() + offsetHours * 3600000);
   d.setMinutes(0, 0, 0);
@@ -75,7 +80,7 @@ function formFromExam(exam) {
 
 /* ------------------------------- Validation ------------------------------- */
 
-function validateStep(step, form, subjectList) {
+function validateStep(step, form, subjectList, { checkStart = true } = {}) {
   const e = {};
   if (step === 0) {
     if (form.title.trim().length < 3) e.title = 'Enter a title, e.g. "Second Term Mock UTME".';
@@ -84,11 +89,12 @@ function validateStep(step, form, subjectList) {
     chosen.forEach(([id, cfg]) => {
       const s = subjectList.find((x) => x._id === id);
       const name = s?.name || 'A subject';
+      const need = jambCount(s);
+      const available = s?.questions.exam ?? 0;
       if (form.questionSource === 'random') {
-        if (!(cfg.questionCount >= 1 && cfg.questionCount <= 100)) e[`count.${id}`] = 'Enter a number from 1 to 100.';
-        else if (s && cfg.questionCount > s.questions.approved) e[`count.${id}`] = `${name} has only ${s.questions.approved} approved questions.`;
-      } else if (!cfg.questions.length) {
-        e[`count.${id}`] = 'Pick at least one question.';
+        if (s && available < need) e[`count.${id}`] = `${name} has ${available} exam question${available === 1 ? '' : 's'}. Add at least ${need} first.`;
+      } else if (cfg.questions.length !== need) {
+        e[`count.${id}`] = `Pick exactly ${need} questions (${cfg.questions.length} picked).`;
       }
     });
   }
@@ -97,6 +103,9 @@ function validateStep(step, form, subjectList) {
     const end = new Date(form.endAt);
     if (!form.startAt || Number.isNaN(start.getTime())) e.startAt = 'Choose when the exam opens.';
     if (!form.endAt || Number.isNaN(end.getTime())) e.endAt = 'Choose when the exam closes.';
+    if (!e.startAt && checkStart && start.getTime() < Date.now() - START_GRACE_MS) {
+      e.startAt = 'This time has already passed, so students could start straight away. Choose when the exam should really start.';
+    }
     if (!(form.durationMinutes >= 5 && form.durationMinutes <= 360)) e.durationMinutes = 'Enter a length from 5 to 360 minutes.';
     if (!e.startAt && !e.endAt) {
       if (end <= start) e.endAt = 'The closing time must be after the opening time.';
@@ -111,18 +120,18 @@ function validateStep(step, form, subjectList) {
 
 /* ------------------------------- Question picker ------------------------------- */
 
-function QuestionPicker({ subject, selected, onChange, onClose }) {
+function QuestionPicker({ subject, selected, need, onChange, onClose }) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const q = useDebounce(search);
   const [picked, setPicked] = useState(selected);
   const list = useQuery({
     queryKey: ['questions', 'picker', subject._id, page, q],
-    queryFn: () => api.get(`/questions${qs({ subject: subject._id, status: 'approved', page, q, limit: 20 })}`).then((r) => r.data),
+    queryFn: () => api.get(`/questions${qs({ subject: subject._id, status: 'approved', pool: 'exam', page, q, limit: 20 })}`).then((r) => r.data),
     placeholderData: keepPreviousData,
   });
   useEffect(() => setPage(1), [q]);
-  const toggle = (id) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length >= 100 ? p : [...p, id]));
+  const toggle = (id) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length >= need ? p : [...p, id]));
 
   return (
     <Modal
@@ -130,13 +139,14 @@ function QuestionPicker({ subject, selected, onChange, onClose }) {
       onClose={onClose}
       size="xl"
       title={`Pick ${subject.name} questions`}
-      description={`${plural(picked.length, 'question')} picked (up to 100). Only approved questions are shown.`}
+      description={`${picked.length} of ${need} picked. Only approved exam questions are shown; practice questions are never used in exams.`}
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
             Cancel
           </Button>
           <Button
+            disabled={picked.length !== need}
             onClick={() => {
               onChange(picked);
               onClose();
@@ -149,7 +159,7 @@ function QuestionPicker({ subject, selected, onChange, onClose }) {
     >
       <SearchInput value={search} onChange={setSearch} placeholder="Search question text" className="mb-3" />
       {list.isLoading && <SkeletonLines lines={6} />}
-      {list.data && list.data.items.length === 0 && <p className="text-ink-muted">No approved questions found.</p>}
+      {list.data && list.data.items.length === 0 && <p className="text-ink-muted">No approved exam questions found. Add questions for live exams in the question bank first.</p>}
       <ul className="divide-y divide-line border border-line rounded">
         {list.data?.items.map((item) => (
           <li key={item._id}>
@@ -172,20 +182,18 @@ function QuestionPicker({ subject, selected, onChange, onClose }) {
 
 /* ------------------------------- Steps ------------------------------- */
 
-function StepSubjects({ form, setForm, subjectList, defaults, errors, locked }) {
+function StepSubjects({ form, setForm, subjectList, errors, locked }) {
   const [picking, setPicking] = useState(null);
   const active = subjectList.filter((s) => s.active !== false || form.subjects[s._id]);
-  const defaultCount = (s) => (s.isCompulsory ? defaults?.englishQuestions : defaults?.otherQuestions) || 40;
 
   const toggle = (s) =>
     setForm((f) => {
       const next = { ...f.subjects };
       if (next[s._id]) delete next[s._id];
-      else next[s._id] = { questionCount: Math.min(defaultCount(s), Math.max(1, s.questions.approved)), questions: [] };
+      else next[s._id] = { questionCount: jambCount(s), questions: [] };
       return { ...f, subjects: next };
     });
-  const setCount = (id, v) => setForm((f) => ({ ...f, subjects: { ...f.subjects, [id]: { ...f.subjects[id], questionCount: v } } }));
-  const setPicked = (id, questions) => setForm((f) => ({ ...f, subjects: { ...f.subjects, [id]: { ...f.subjects[id], questions, questionCount: questions.length } } }));
+  const setPicked = (id, questions) => setForm((f) => ({ ...f, subjects: { ...f.subjects, [id]: { ...f.subjects[id], questions } } }));
 
   return (
     <div className="space-y-5">
@@ -208,7 +216,7 @@ function StepSubjects({ form, setForm, subjectList, defaults, errors, locked }) 
           value={form.questionSource}
           onChange={(v) => !locked && setForm((f) => ({ ...f, questionSource: v }))}
           options={[
-            { value: 'random', label: 'Pick at random from the question bank', description: 'One set is drawn when you publish. Every student gets the same questions in a different order.' },
+            { value: 'random', label: 'Pick at random from the exam questions', description: 'One set is drawn when you publish. Every student gets the same questions in a different order.' },
             { value: 'manual', label: 'I will choose the questions', description: 'Pick the exact questions for each subject.' },
           ]}
           className="mb-5"
@@ -222,8 +230,8 @@ function StepSubjects({ form, setForm, subjectList, defaults, errors, locked }) 
           <thead>
             <tr>
               <TH>Subject</TH>
-              <TH>Approved in bank</TH>
-              <TH>{form.questionSource === 'random' ? 'Questions in exam' : 'Questions picked'}</TH>
+              <TH>Exam questions available</TH>
+              <TH>Questions in exam</TH>
             </tr>
           </thead>
           <tbody>
@@ -236,28 +244,16 @@ function StepSubjects({ form, setForm, subjectList, defaults, errors, locked }) 
                     <Checkbox label={s.name} description={s.isCompulsory ? 'Compulsory for every student' : undefined} checked={Boolean(cfg)} onChange={() => toggle(s)} disabled={locked} />
                   </TD>
                   <TD className="tabular-nums">
-                    {s.questions.approved}
-                    {s.questions.approved === 0 && <span className="block text-[0.875rem] text-danger">Add questions first</span>}
+                    {s.questions.exam ?? 0}
+                    {(s.questions.exam ?? 0) < jambCount(s) && <span className="block text-[0.875rem] text-danger">Needs {jambCount(s)}</span>}
                   </TD>
                   <TD>
                     {cfg &&
                       (form.questionSource === 'random' ? (
-                        <div className="w-28">
-                          <Input
-                            type="number"
-                            min={1}
-                            max={100}
-                            inputMode="numeric"
-                            aria-label={`Number of ${s.name} questions`}
-                            value={cfg.questionCount}
-                            invalid={Boolean(err)}
-                            disabled={locked}
-                            onChange={(e) => setCount(s._id, Number(e.target.value))}
-                          />
-                        </div>
+                        <span className="font-semibold tabular-nums">{jambCount(s)}</span>
                       ) : (
                         <Button size="sm" variant="secondary" disabled={locked} onClick={() => setPicking(s)}>
-                          {cfg.questions.length ? `${cfg.questions.length} picked · change` : 'Pick questions'}
+                          {cfg.questions.length ? `${cfg.questions.length} of ${jambCount(s)} picked · change` : `Pick ${jambCount(s)} questions`}
                         </Button>
                       ))}
                     {err && <p className="text-sm text-danger font-medium mt-1">{err}</p>}
@@ -267,10 +263,13 @@ function StepSubjects({ form, setForm, subjectList, defaults, errors, locked }) 
             })}
           </tbody>
         </Table>
-        <p className="text-[0.9375rem] text-ink-muted mt-3">JAMB UTME uses 60 Use of English questions and 40 for each other subject in 2 hours. Shorter tests are fine for class practice.</p>
+        <p className="text-[0.9375rem] text-ink-muted mt-3">
+          Every exam follows the JAMB UTME format: 60 Use of English questions and 40 for each other subject, each subject scored out of 100 (400 for four
+          subjects). Questions come only from the exam questions that staff and the admin add, never from the practice bank.
+        </p>
       </Panel>
       {picking && (
-        <QuestionPicker subject={picking} selected={form.subjects[picking._id]?.questions || []} onChange={(qs2) => setPicked(picking._id, qs2)} onClose={() => setPicking(null)} />
+        <QuestionPicker subject={picking} need={jambCount(picking)} selected={form.subjects[picking._id]?.questions || []} onChange={(qs2) => setPicked(picking._id, qs2)} onClose={() => setPicking(null)} />
       )}
     </div>
   );
@@ -415,11 +414,11 @@ function StepReview({ form, subjectList, classes, problems }) {
   const start = new Date(form.startAt);
   const end = new Date(form.endAt);
   const chosen = subjectList.filter((s) => form.subjects[s._id]);
-  const total = chosen.reduce((n, s) => n + (form.questionSource === 'random' ? form.subjects[s._id].questionCount : form.subjects[s._id].questions.length), 0);
+  const total = chosen.reduce((n, s) => n + (jambCount(s)), 0);
   const release = form.releaseMode === 'auto' ? `Automatically, ${formatDateTime(new Date(end.getTime() + form.releaseDelayMinutes * 60000))}` : 'When you release them';
   const rows = [
     ['Title', form.title],
-    ['Subjects', chosen.map((s) => `${s.name} (${form.questionSource === 'random' ? form.subjects[s._id].questionCount : form.subjects[s._id].questions.length})`).join(', ')],
+    ['Subjects', chosen.map((s) => `${s.name} (${jambCount(s)})`).join(', ')],
     ['Questions', `${total} in all, ${form.questionSource === 'random' ? 'picked at random' : 'chosen by hand'}. Each student answers only their own four subjects.`],
     ['Opens', formatDateTime(start)],
     ['Closes', formatDateTime(end)],
@@ -483,6 +482,8 @@ export default function ExamWizard() {
   const subjectList = useMemo(() => subjects.data || [], [subjects.data]);
   const locked = editing && exam.data?.attemptCount > 0;
   const published = editing && exam.data?.status === 'published';
+  // The opening time must be in the future, unless the exam is already published and its opening time is unchanged
+  const checkStart = Boolean(form) && !locked && !(published && exam.data && new Date(form.startAt).getTime() === new Date(exam.data.startAt).setSeconds(0, 0));
 
   if ((editing && exam.isError) || settings.isError || subjects.isError) {
     const err = exam.error || settings.error || subjects.error;
@@ -491,7 +492,7 @@ export default function ExamWizard() {
   if (!form || subjects.isLoading || classes.isLoading) return <SkeletonLines lines={10} />;
 
   const next = () => {
-    const e = validateStep(step, form, subjectList);
+    const e = validateStep(step, form, subjectList, { checkStart });
     setErrors(e);
     if (Object.keys(e).length) {
       toast.error('Please fix the highlighted items before you continue.');
@@ -503,7 +504,7 @@ export default function ExamWizard() {
 
   const submit = async (publish) => {
     for (let s = 0; s < 2; s += 1) {
-      const e = validateStep(s, form, subjectList);
+      const e = validateStep(s, form, subjectList, { checkStart });
       if (Object.keys(e).length) {
         setErrors(e);
         setStep(s);
@@ -521,7 +522,7 @@ export default function ExamWizard() {
         .sort(([a], [b]) => order.indexOf(a) - order.indexOf(b))
         .map(([subject, cfg]) => ({
           subject,
-          questionCount: form.questionSource === 'random' ? cfg.questionCount : cfg.questions.length,
+          questionCount: jambCount(subjectList.find((s) => s._id === subject)),
           questions: form.questionSource === 'manual' ? cfg.questions : [],
         })),
       durationMinutes: form.durationMinutes,
@@ -546,6 +547,11 @@ export default function ExamWizard() {
     } catch (err) {
       const res = err.response?.data;
       if (res?.code === 'NOT_ENOUGH_QUESTIONS') setProblems(res.details || [res.message]);
+      else if (res?.code === 'START_IN_PAST') {
+        setErrors({ startAt: res.message });
+        setStep(1);
+        toast.error(res.message);
+      }
       else {
         const fe = fieldErrors(err);
         if (Object.keys(fe).length) setErrors(fe);
@@ -577,7 +583,7 @@ export default function ExamWizard() {
       )}
       <Steps steps={STEPS} current={step} onSelect={setStep} />
 
-      {step === 0 && <StepSubjects {...stepProps} subjectList={subjectList} defaults={settings.data?.examDefaults} />}
+      {step === 0 && <StepSubjects {...stepProps} subjectList={subjectList} />}
       {step === 1 && <StepSchedule {...stepProps} classes={classes.data || []} />}
       {step === 2 && <StepRules {...stepProps} />}
       {step === 3 && <StepReview form={form} subjectList={subjectList} classes={classes.data || []} problems={problems} />}

@@ -11,7 +11,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const { getPagination, pageResult, searchRegex } = require('../utils/pagination');
 const { audit } = require('../services/auditService');
 const { getStudentSubjectIds, normaliseCombination, setCombination } = require('../services/combinationService');
-const { ROLES } = require('../utils/constants');
+const { ROLES, jambQuestionCount } = require('../utils/constants');
 
 /* ----------------------------- Classes ----------------------------- */
 
@@ -76,21 +76,27 @@ exports.listSubjects = asyncHandler(async (req, res) => {
 
   const ids = subjects.map((s) => s._id);
   const [questionCounts, topicCounts, studentCounts] = await Promise.all([
-    Question.aggregate([{ $match: { subject: { $in: ids } } }, { $group: { _id: { subject: '$subject', status: '$status' }, count: { $sum: 1 } } }]),
+    Question.aggregate([
+      { $match: { subject: { $in: ids } } },
+      { $group: { _id: { subject: '$subject', status: '$status', exam: { $eq: ['$examOnly', true] } }, count: { $sum: 1 } } },
+    ]),
     Topic.aggregate([{ $match: { subject: { $in: ids } } }, { $group: { _id: '$subject', count: { $sum: 1 } } }]),
     StudentSubjectCombination.aggregate([{ $unwind: '$subjects' }, { $match: { subjects: { $in: ids } } }, { $group: { _id: '$subjects', count: { $sum: 1 } } }]),
   ]);
   const qc = {};
   questionCounts.forEach((r) => {
     const k = String(r._id.subject);
-    qc[k] = qc[k] || { approved: 0, pending: 0, rejected: 0 };
-    qc[k][r._id.status] = r.count;
+    qc[k] = qc[k] || { approved: 0, pending: 0, rejected: 0, exam: 0, practice: 0 };
+    qc[k][r._id.status] += r.count;
+    // Approved questions split by pool: exam questions for live exams, the rest for practice
+    if (r._id.status === 'approved') qc[k][r._id.exam ? 'exam' : 'practice'] += r.count;
   });
   const tc = new Map(topicCounts.map((r) => [String(r._id), r.count]));
   const sc = new Map(studentCounts.map((r) => [String(r._id), r.count]));
   const items = subjects.map((s) => ({
     ...s,
-    questions: qc[String(s._id)] || { approved: 0, pending: 0, rejected: 0 },
+    questions: qc[String(s._id)] || { approved: 0, pending: 0, rejected: 0, exam: 0, practice: 0 },
+    examQuestionCount: jambQuestionCount(s),
     topicCount: tc.get(String(s._id)) || 0,
     studentCount: sc.get(String(s._id)) || 0,
   }));

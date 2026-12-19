@@ -21,7 +21,8 @@ const questionBody = z.object({
   explanation: z.string().trim().max(5000).optional().default(''),
   year,
   difficulty: z.enum(DIFFICULTIES).default('medium'),
-  examOnly: z.boolean().optional().default(false),
+  // true: kept for live exams only. Questions added by staff or the admin are exam questions unless marked for practice.
+  examOnly: z.boolean().optional().default(true),
   image: z.object({ url: z.string().max(500), publicId: z.string().max(300) }).nullable().optional(),
 });
 
@@ -32,6 +33,7 @@ const listQuestions = listQuery.extend({
   difficulty: z.enum(DIFFICULTIES).optional(),
   year: year,
   mine: z.enum(['true', 'false']).optional(),
+  pool: z.enum(['exam', 'practice']).optional(),
 });
 
 const rejectQuestion = z.object({ reason: z.string().trim().max(500).optional().default('') });

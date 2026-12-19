@@ -12,7 +12,7 @@ describe('Authentication', () => {
 
   test('logs in with reg number and sets httpOnly cookies', async () => {
     await createUser({ name: 'Ada', regNumber: 'CBT/001', role: 'student' });
-    const res = await request(app).post('/api/auth/login').send({ identifier: 'hmc/001', password: PASSWORD });
+    const res = await request(app).post('/api/auth/login').send({ identifier: 'cbt/001', password: PASSWORD });
     expect(res.status).toBe(200);
     expect(res.body.user.regNumber).toBe('CBT/001');
     expect(res.body.user.passwordHash).toBeUndefined();

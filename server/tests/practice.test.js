@@ -6,8 +6,8 @@ beforeAll(startDb);
 afterAll(stopDb);
 beforeEach(clearDb);
 
-async function setup() {
-  const ctx = await seedAcademics({ perSubject: 6 });
+async function setup({ perSubject = 6 } = {}) {
+  const ctx = await seedAcademics({ perSubject });
   const { subjects, cls } = ctx;
   await createStudent({ cls, regNumber: 'S1', subjects: [subjects.eng, subjects.mth, subjects.phy, subjects.chm] });
   const agent = await login('S1');
@@ -58,7 +58,7 @@ describe('Practice and mock mode', () => {
   });
 
   test('mock exam is graded on the server with per-subject scores', async () => {
-    const { agent, subjects } = await setup();
+    const { agent, subjects } = await setup({ perSubject: 70 });
     const start = await agent.post('/api/practice').send({
       mode: 'mock',
       subjectIds: [subjects.eng, subjects.mth].map((s) => String(s._id)),
@@ -66,7 +66,9 @@ describe('Practice and mock mode', () => {
       durationMinutes: 10,
     });
     expect(start.status).toBe(201);
-    expect(start.body.questions).toHaveLength(10);
+    // JAMB format whatever the browser asks for: 60 Use of English + 40 Mathematics, 40 seconds a question
+    expect(start.body.questions).toHaveLength(100);
+    expect(start.body.durationMinutes).toBe(67);
     const answers = Object.fromEntries(start.body.questions.map((q) => [q._id, q.subject === String(subjects.eng._id) ? 'B' : 'A']));
     const save = await agent.put(`/api/practice/${start.body._id}/answers`).send({ answers });
     expect(save.status).toBe(200);

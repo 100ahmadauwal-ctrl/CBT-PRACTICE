@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Download, FileSpreadsheet } from 'lucide-react';
 import { api, errorMessage, downloadFile } from '../../lib/api';
 import { useAuth } from '../../store/auth';
-import { PageHeader, Panel, Button, ButtonLink, Alert, Table, TH, TD } from '../../components/ui';
+import { PageHeader, Panel, Button, ButtonLink, Alert, Table, TH, TD, RadioGroup } from '../../components/ui';
 import { toast } from '../../store/ui';
 import { plural } from '../../lib/format';
 
@@ -16,7 +16,7 @@ const COLUMNS = [
   ['option_a … option_d', 'The four options', true],
   ['answer', 'A, B, C or D', true],
   ['explanation', 'Short working shown after answering', false],
-  ['exam_only', 'yes to keep it out of practice', false],
+  ['exam_only', 'Leave empty to use the choice in step 2. Write yes for a live-exam question or no for a practice question.', false],
 ];
 
 export default function QuestionImport() {
@@ -29,6 +29,7 @@ export default function QuestionImport() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [report, setReport] = useState(null);
+  const [pool, setPool] = useState('exam');
 
   const choose = (f) => {
     setReport(null);
@@ -51,6 +52,7 @@ export default function QuestionImport() {
     setError('');
     try {
       const body = new FormData();
+      body.append('pool', pool); // text fields go before the file so the server reads them
       body.append('file', file);
       const { data } = await api.post('/questions/import', body, { timeout: 120000 });
       setReport(data);
@@ -115,6 +117,17 @@ export default function QuestionImport() {
       </Panel>
 
       <Panel title="2. Upload your file">
+        <RadioGroup
+          className="mb-4"
+          name="pool"
+          legend="What are these questions for?"
+          value={pool}
+          onChange={setPool}
+          options={[
+            { value: 'exam', label: 'Live exams', description: 'Used only in exams set by the school. Students never see them in practice.' },
+            { value: 'practice', label: 'Practice', description: 'Added to the study bank for practice and mock exams. Never used in live exams.' },
+          ]}
+        />
         <input ref={input} id="question-file" type="file" accept=".csv,.xlsx" className="sr-only" onChange={(e) => choose(e.target.files?.[0])} />
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="secondary" icon={FileSpreadsheet} onClick={() => input.current?.click()}>

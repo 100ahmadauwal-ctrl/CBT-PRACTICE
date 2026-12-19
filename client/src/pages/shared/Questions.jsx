@@ -25,7 +25,7 @@ function QuestionPreview({ question, onClose, actions }) {
     <Modal open onClose={onClose} title="Question" size="lg" footer={actions}>
       <p className="text-[0.9375rem] text-ink-muted mb-3">
         {[question.subject?.name, question.topic?.name, question.year, question.difficulty].filter(Boolean).join(' · ')}
-        {question.examOnly && ' · Exams only'}
+        {question.examOnly ? ' · Live exams' : ' · Practice'}
       </p>
       <MathText html={question.text} className="text-[1.0625rem]" />
       {question.image?.url && <img src={question.image.url} alt="Diagram for this question" className="mt-3 max-h-72 border border-line rounded" />}
@@ -105,7 +105,7 @@ export default function Questions() {
   const base = isAdmin ? '/admin/questions' : '/staff/questions';
   const navigate = useNavigate();
   const qc = useQueryClient();
-  const [state, update] = useTableState({ status: isAdmin ? '' : 'mine', subject: '', topic: '', difficulty: '', year: '' });
+  const [state, update] = useTableState({ status: isAdmin ? '' : 'mine', pool: '', subject: '', topic: '', difficulty: '', year: '' });
   const [search, setSearch] = useSearchBox(state.q, update);
   const [selected, setSelected] = useState([]);
   const [viewing, setViewing] = useState(null);
@@ -123,7 +123,7 @@ export default function Questions() {
 
   // Staff tabs: "mine" (all my questions), my questions by status, or the approved bank for their subjects
   const params = useMemo(() => {
-    const p = { page: state.page, q: state.q, subject: state.subject, topic: state.topic, difficulty: state.difficulty, year: state.year };
+    const p = { page: state.page, q: state.q, pool: state.pool, subject: state.subject, topic: state.topic, difficulty: state.difficulty, year: state.year };
     if (isAdmin) return { ...p, status: state.status };
     if (state.status === 'bank') return { ...p, status: 'approved' };
     return { ...p, mine: 'true', status: state.status === 'mine' ? '' : state.status };
@@ -226,11 +226,11 @@ export default function Questions() {
           <span className="block font-medium text-brand-text underline decoration-line-strong underline-offset-2">{plainText(r.text, 110) || '(image question)'}</span>
           <span className="block text-[0.875rem] text-ink-muted">
             {[r.subject?.name, r.topic?.name, r.year].filter(Boolean).join(' · ')}
-            {r.examOnly && ' · Exams only'}
           </span>
         </button>
       ),
     },
+    { key: 'pool', header: 'Used for', render: (r) => (r.examOnly ? <Badge tone="brand">Live exams</Badge> : <Badge>Practice</Badge>) },
     { key: 'answer', header: 'Answer', className: 'font-semibold', render: (r) => r.correctAnswer },
     { key: 'difficulty', header: 'Level', className: 'capitalize' },
     { key: 'status', header: 'Status', render: (r) => <Badge tone={STATUS_BADGE[r.status].tone}>{STATUS_BADGE[r.status].label}</Badge> },
@@ -256,7 +256,7 @@ export default function Questions() {
     },
   ];
 
-  const hasFilters = state.q || state.subject || state.topic || state.difficulty || state.year;
+  const hasFilters = state.q || state.pool || state.subject || state.topic || state.difficulty || state.year;
 
   return (
     <div>
@@ -294,6 +294,13 @@ export default function Questions() {
             ))}
           </Select>
         </Field>
+        <Field label="Used for" filter className="sm:w-44">
+          <Select value={state.pool} onChange={(e) => update({ pool: e.target.value })}>
+            <option value="">Exams and practice</option>
+            <option value="exam">Live exams</option>
+            <option value="practice">Practice</option>
+          </Select>
+        </Field>
         <Field label="Topic" filter className="sm:w-52">
           <Select value={state.topic} onChange={(e) => update({ topic: e.target.value })} disabled={!state.subject}>
             <option value="">{state.subject ? 'All topics' : 'Choose a subject first'}</option>
@@ -316,7 +323,7 @@ export default function Questions() {
           <Input inputMode="numeric" value={state.year} onChange={(e) => update({ year: e.target.value.replace(/\D/g, '').slice(0, 4) })} placeholder="e.g. 2019" />
         </Field>
         {hasFilters && (
-          <Button variant="ghost" onClick={() => { setSearch(''); update({ q: '', subject: '', topic: '', difficulty: '', year: '' }); }}>
+          <Button variant="ghost" onClick={() => { setSearch(''); update({ q: '', pool: '', subject: '', topic: '', difficulty: '', year: '' }); }}>
             Clear filters
           </Button>
         )}

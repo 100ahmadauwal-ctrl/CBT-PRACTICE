@@ -2,17 +2,17 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api, errorCode, errorMessage } from '../../lib/api';
-import { PageHeader, Button, Field, Select, Checkbox, Alert, ErrorState, SkeletonLines, Panel } from '../../components/ui';
+import { PageHeader, Button, Checkbox, Alert, ErrorState, SkeletonLines, Panel } from '../../components/ui';
 import { formatDuration } from '../../lib/format';
 
-// JAMB allows 2 hours for 180 questions: 40 seconds per question
+// JAMB format: 60 Use of English questions, 40 for each other subject; 2 hours for 180 questions (40 seconds each)
 const SECONDS_PER_QUESTION = 40;
+const jambCount = (s) => (s.isCompulsory || s.code === 'ENG' ? 60 : 40);
 
 export default function Mock() {
   const navigate = useNavigate();
   const meta = useQuery({ queryKey: ['practice', 'meta'], queryFn: () => api.get('/practice/meta').then((r) => r.data) });
   const [selected, setSelected] = useState([]);
-  const [count, setCount] = useState('20');
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
 
@@ -23,7 +23,8 @@ export default function Mock() {
   if (meta.isLoading) return <SkeletonLines lines={6} />;
   if (meta.isError) return <ErrorState message={errorMessage(meta.error)} onRetry={meta.refetch} />;
   const subjects = meta.data.subjects;
-  const total = selected.length * Number(count);
+  // A subject with a small bank gives all it has
+  const total = subjects.filter((s) => selected.includes(s._id)).reduce((n, s) => n + Math.min(jambCount(s), s.questionCount), 0);
   const minutes = Math.max(5, Math.ceil((total * SECONDS_PER_QUESTION) / 60));
 
   const start = async (e) => {
@@ -35,7 +36,7 @@ export default function Mock() {
     setBusy(true);
     setError(null);
     try {
-      const { data } = await api.post('/practice', { mode: 'mock', subjectIds: selected, count: Number(count), durationMinutes: minutes });
+      const { data } = await api.post('/practice', { mode: 'mock', subjectIds: selected });
       try {
         await document.documentElement.requestFullscreen?.();
       } catch (err) {
@@ -68,22 +69,18 @@ export default function Mock() {
                 key={s._id}
                 checked={selected.includes(s._id)}
                 onChange={(e) => setSelected((list) => (e.target.checked ? [...list, s._id] : list.filter((x) => x !== s._id)))}
-                label={s.name}
-                description={`${s.questionCount} questions in the bank`}
+                label={`${s.name}: ${jambCount(s)} questions`}
+                description={`${s.questionCount} practice questions in the bank`}
               />
             ))}
           </div>
         </Panel>
         <Panel title="Length">
-          <Field label="Questions per subject" required className="max-w-xs">
-            <Select value={count} onChange={(e) => setCount(e.target.value)}>
-              <option value="10">10 (short practice)</option>
-              <option value="20">20</option>
-              <option value="40">40 (JAMB length for most subjects)</option>
-              <option value="60">60 (JAMB length for Use of English)</option>
-            </Select>
-          </Field>
-          <p className="mt-4">
+          <p>
+            Like the real exam: 60 Use of English questions and 40 for each other subject. Each subject is scored out of 100, so four subjects give a
+            score out of 400.
+          </p>
+          <p className="mt-3">
             <strong>{total}</strong> questions in total. Time allowed: <strong>{formatDuration(minutes)}</strong>.
           </p>
         </Panel>
