@@ -121,12 +121,14 @@ router.post('/exams/:id/release', ADMIN, validate({ params: idParam, body: ev.re
 router.post('/exams/:id/unrelease', ADMIN, validate({ params: idParam, body: ev.releaseBody }), exams.unrelease);
 router.get('/exams/:id/attempts/:attemptId/slip', STAFF_OR_ADMIN, validate({ params: ev.attemptParams }), exams.resultSlip);
 router.delete('/exams/:id/attempts/:attemptId', ADMIN, validate({ params: ev.attemptParams }), exams.resetAttempt);
+router.post('/exams/:id/attempts/:attemptId/submit', ADMIN, validate({ params: ev.attemptParams }), exams.forceSubmit);
+router.get('/exams/:id/attempts/:attemptId/events', ADMIN, validate({ params: ev.attemptParams }), exams.attemptEvents);
 
 /* Student: set exams and results */
 router.get('/student/dashboard', STUDENT, student.dashboard);
 router.get('/student/exams', STUDENT, student.listExams);
 router.get('/student/exams/:id', STUDENT, validate({ params: idParam }), student.getExam);
-router.post('/student/exams/:id/start', STUDENT, validate({ params: idParam }), student.startExam);
+router.post('/student/exams/:id/start', STUDENT, validate({ params: idParam, body: sv.examStart }), student.startExam);
 router.put('/student/attempts/:attemptId/answers', STUDENT, validate({ params: attemptParam, body: sv.saveAnswers }), student.saveAnswers);
 // POST alias so the browser can send a final save with navigator.sendBeacon when the page closes
 router.post('/student/attempts/:attemptId/answers', STUDENT, validate({ params: attemptParam, body: sv.saveAnswers }), student.saveAnswers);

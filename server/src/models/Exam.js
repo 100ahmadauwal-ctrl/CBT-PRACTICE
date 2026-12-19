@@ -38,6 +38,13 @@ const examSchema = new mongoose.Schema(
     // Set once the scheduled job has released results, so an un-release is not undone by the job
     autoReleasedAt: Date,
     allowReview: { type: Boolean, default: false },
+    // Malpractice rules
+    // After this many warnings (leaving the screen, copying, printing...) the script is submitted. 0 = never.
+    maxViolations: { type: Number, min: 0, max: 50, default: 5 },
+    // The questions stay hidden unless the browser is in full screen (where the device supports it)
+    requireFullscreen: { type: Boolean, default: true },
+    // Optional code read out by the invigilator at the venue; needed to start or resume the exam
+    accessCode: { type: String, trim: true, uppercase: true, maxlength: 20, default: '', select: false },
     closedAt: Date,
     createdBy: { type: ObjectId, ref: 'User' },
   },

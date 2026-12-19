@@ -126,7 +126,8 @@ exports.list = asyncHandler(async (req, res) => {
 });
 
 exports.get = asyncHandler(async (req, res) => {
-  let q = Exam.findById(req.params.id);
+  // The access code is shown to the admin and the staff who supervise the exam, never to students
+  let q = Exam.findById(req.params.id).select('+accessCode');
   EXAM_POPULATE.forEach((pp) => { q = q.populate(pp); });
   const exam = await q.lean();
   if (!exam) throw ApiError.notFound('This exam was not found.');
@@ -182,6 +183,10 @@ exports.update = asyncHandler(async (req, res) => {
       releaseMode: data.releaseMode,
       releaseDelayMinutes: data.releaseDelayMinutes,
       allowReview: data.allowReview,
+      // Malpractice rules can still be tightened or relaxed while students write
+      maxViolations: data.maxViolations,
+      requireFullscreen: data.requireFullscreen,
+      accessCode: data.accessCode,
     });
   } else {
     await assertSubjectsExist(data.subjects);
@@ -262,7 +267,7 @@ exports.monitor = asyncHandler(async (req, res) => {
   const [students, attempts] = await Promise.all([
     User.find(eligibleFilter(exam)).select('name regNumber class status').populate('class', 'name').lean(),
     ExamAttempt.find({ exam: exam._id })
-      .select('student status startedAt lastSavedAt submittedAt expiresAt violationCount answers questionOrder.question submitType score events')
+      .select('student status startedAt lastSavedAt submittedAt expiresAt violationCount deviceChanges answers questionOrder.question submitType score events')
       .populate('student', 'name regNumber class')
       .lean(),
   ]);
@@ -293,6 +298,7 @@ exports.monitor = asyncHandler(async (req, res) => {
       totalQuestions: attempt ? attempt.questionOrder.length : 0,
       timeLeftSeconds: attempt && attempt.status === 'in_progress' ? Math.max(0, Math.round((new Date(attempt.expiresAt).getTime() - now) / 1000)) : null,
       violations: attempt?.violationCount || 0,
+      deviceChanges: attempt?.deviceChanges || 0,
       lastEvents: (attempt?.events || []).slice(-3),
     };
   });
@@ -493,6 +499,33 @@ exports.release = asyncHandler(async (req, res) => {
 exports.unrelease = asyncHandler(async (req, res) => {
   const exam = await unreleaseResults(req.params.id, { classId: req.body.classId, req });
   res.json({ message: 'Results have been hidden from students again.', released: exam.released, releasedClasses: exam.releasedClasses });
+});
+
+/** The full malpractice log of one candidate. */
+exports.attemptEvents = asyncHandler(async (req, res) => {
+  const attempt = await ExamAttempt.findOne({ _id: req.params.attemptId, exam: req.params.id })
+    .select('student events violationCount deviceChanges ip userAgent startedAt submitType status')
+    .populate('student', 'name regNumber')
+    .lean();
+  if (!attempt) throw ApiError.notFound('This attempt was not found.');
+  res.json(attempt);
+});
+
+/** Submits one candidate's script now, e.g. when the invigilator catches malpractice. */
+exports.forceSubmit = asyncHandler(async (req, res) => {
+  const attempt = await ExamAttempt.findOne({ _id: req.params.attemptId, exam: req.params.id }).populate('student', 'name regNumber');
+  if (!attempt) throw ApiError.notFound('This attempt was not found.');
+  if (attempt.status === 'submitted') throw ApiError.badRequest('This script has already been submitted.');
+  const exam = await loadExam(req.params.id);
+  await ExamAttempt.updateOne({ _id: attempt._id }, { $push: { events: { type: 'submitted_by_officer', at: new Date(), detail: req.user.name } } });
+  const done = await submitAttempt(attempt._id, { type: 'admin' });
+  await audit(req, {
+    action: 'exam.attempt_submit',
+    entity: 'Exam',
+    entityId: exam._id,
+    summary: `Submitted the script of ${attempt.student?.name || 'a student'} (${attempt.student?.regNumber || ''}) in "${exam.title}"`,
+  });
+  res.json({ submitted: true, score: done.score });
 });
 
 exports.resetAttempt = asyncHandler(async (req, res) => {

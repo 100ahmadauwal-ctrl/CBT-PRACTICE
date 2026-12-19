@@ -5,7 +5,7 @@ import { Pencil, BarChart3 } from 'lucide-react';
 import { api, qs, errorMessage } from '../../lib/api';
 import {
   PageHeader, Button, ButtonLink, Panel, Figures, DataTable, Pagination, Tabs, Toolbar, SearchInput, Badge, Alert,
-  ConfirmDialog, ErrorState, SkeletonLines, EmptyState,
+  ConfirmDialog, ErrorState, SkeletonLines, EmptyState, Modal,
 } from '../../components/ui';
 import { useTableState, useSearchBox } from '../../hooks/useCommon';
 import { formatDateTime, formatDuration, formatClock, timeAgo, plural } from '../../lib/format';
@@ -20,16 +20,61 @@ const STATUS = {
 
 const EVENT_LABELS = {
   tab_hidden: 'Left the exam tab',
-  window_blur: 'Switched window',
+  window_blur: 'Switched to another window or app',
   fullscreen_exit: 'Left full screen',
   copy_attempt: 'Tried to copy',
+  paste_attempt: 'Tried to paste',
+  print_attempt: 'Tried to print',
+  screenshot_key: 'Pressed the screenshot key',
+  devtools: 'Tried to open developer tools',
+  device_change: 'Continued on another device or browser',
+  network_change: 'Continued from another network',
+  submitted_for_malpractice: 'Submitted automatically for malpractice',
+  submitted_by_officer: 'Submitted by the exam officer',
 };
+
+/** Full malpractice log of one candidate. */
+function EventLog({ examId, row, onClose }) {
+  const q = useQuery({
+    queryKey: ['exam-events', examId, row.attemptId],
+    queryFn: () => api.get(`/exams/${examId}/attempts/${row.attemptId}/events`).then((r) => r.data),
+  });
+  return (
+    <Modal open onClose={onClose} title={`Warnings: ${row.name}`} description={`${row.regNumber} · ${plural(row.violations, 'warning')}${row.deviceChanges ? ` · ${plural(row.deviceChanges, 'device change')}` : ''}`}>
+      {q.isLoading && <SkeletonLines lines={4} />}
+      {q.data && (
+        <>
+          {q.data.events.length === 0 ? (
+            <p className="text-ink-muted">Nothing recorded.</p>
+          ) : (
+            <ol className="divide-y divide-line border border-line rounded">
+              {[...q.data.events].reverse().map((e, i) => (
+                <li key={i} className="px-3 py-2">
+                  <span className="font-semibold">{EVENT_LABELS[e.type] || e.type}</span>
+                  <span className="block text-[0.875rem] text-ink-muted">
+                    {formatDateTime(e.at)}
+                    {e.detail ? ` · ${e.detail}` : ''}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+          <p className="mt-3 text-[0.875rem] text-ink-muted break-all">
+            Last device: {q.data.userAgent || 'unknown'} · IP {q.data.ip || 'unknown'}
+          </p>
+        </>
+      )}
+    </Modal>
+  );
+}
 
 function Monitor({ examId, live }) {
   const qc = useQueryClient();
   const [state, update] = useTableState({ status: '' });
   const [search, setSearch] = useSearchBox(state.q, update);
   const [retake, setRetake] = useState(null);
+  const [forcing, setForcing] = useState(null);
+  const [viewing, setViewing] = useState(null);
   const q = useQuery({
     queryKey: ['exam-monitor', examId, state],
     queryFn: () => api.get(`/exams/${examId}/monitor${qs({ page: state.page, q: state.q, status: state.status })}`).then((r) => r.data),
@@ -43,6 +88,17 @@ function Monitor({ examId, live }) {
       toast.success(`${retake.name} can start the exam again.`);
       qc.invalidateQueries({ queryKey: ['exam-monitor', examId] });
       qc.invalidateQueries({ queryKey: ['exam', examId] });
+    } catch (err) {
+      toast.error(errorMessage(err));
+      throw err;
+    }
+  };
+
+  const runForce = async () => {
+    try {
+      await api.post(`/exams/${examId}/attempts/${forcing.attemptId}/submit`);
+      toast.success(`${forcing.name}'s exam has been submitted.`);
+      qc.invalidateQueries({ queryKey: ['exam-monitor', examId] });
     } catch (err) {
       toast.error(errorMessage(err));
       throw err;
@@ -107,7 +163,8 @@ function Monitor({ examId, live }) {
               <>
                 <Badge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</Badge>
                 {r.submitType === 'auto' && <span className="block text-[0.875rem] text-ink-muted">Time ran out</span>}
-                {r.submitType === 'admin' && <span className="block text-[0.875rem] text-ink-muted">Closed by admin</span>}
+                {r.submitType === 'admin' && <span className="block text-[0.875rem] text-ink-muted">Submitted by the exam officer</span>}
+                {r.submitType === 'malpractice' && <span className="block text-[0.875rem] text-danger font-semibold">Submitted for malpractice</span>}
               </>
             ),
           },
@@ -137,11 +194,12 @@ function Monitor({ examId, live }) {
             key: 'violations',
             header: 'Warnings',
             render: (r) =>
-              r.violations ? (
-                <span title={r.lastEvents.map((e) => `${EVENT_LABELS[e.type] || e.type} at ${formatDateTime(e.at)}`).join('\n')}>
-                  <Badge tone="warning">{r.violations}</Badge>
-                  <span className="block text-[0.875rem] text-ink-muted">{EVENT_LABELS[r.lastEvents.at(-1)?.type] || ''}</span>
-                </span>
+              r.violations || r.deviceChanges ? (
+                <button type="button" className="text-left" onClick={() => setViewing(r)}>
+                  <Badge tone={r.violations ? 'warning' : 'info'}>{r.violations}</Badge>
+                  {r.deviceChanges > 0 && <span className="block text-[0.875rem] text-danger font-semibold">Changed device {r.deviceChanges}×</span>}
+                  <span className="block text-[0.875rem] text-brand-text underline">See all</span>
+                </button>
               ) : (
                 <span className="text-ink-muted">None</span>
               ),
@@ -151,14 +209,32 @@ function Monitor({ examId, live }) {
             header: <span className="sr-only">Actions</span>,
             render: (r) =>
               r.attemptId ? (
-                <button type="button" className="font-semibold text-danger underline whitespace-nowrap" onClick={() => setRetake(r)}>
-                  Allow retake
-                </button>
+                <span className="flex flex-col items-start gap-1">
+                  {r.status === 'writing' && (
+                    <button type="button" className="font-semibold text-danger underline whitespace-nowrap" onClick={() => setForcing(r)}>
+                      Submit now
+                    </button>
+                  )}
+                  <button type="button" className="font-semibold text-ink-muted underline whitespace-nowrap" onClick={() => setRetake(r)}>
+                    Allow retake
+                  </button>
+                </span>
               ) : null,
           },
         ]}
       />
       {q.data && <Pagination {...q.data} onChange={(page) => update({ page })} />}
+      {viewing && <EventLog examId={examId} row={viewing} onClose={() => setViewing(null)} />}
+      <ConfirmDialog
+        open={Boolean(forcing)}
+        onClose={() => setForcing(null)}
+        onConfirm={runForce}
+        title={`Submit ${forcing?.name}'s exam now?`}
+        confirmLabel="Submit now"
+        danger
+      >
+        <p>Use this when a candidate is caught in malpractice. Their exam ends at once and is marked with the answers saved so far. This is recorded in the audit log.</p>
+      </ConfirmDialog>
       <ConfirmDialog
         open={Boolean(retake)}
         onClose={() => setRetake(null)}
@@ -234,6 +310,14 @@ export default function ExamDetail() {
         : 'Released by an administrator',
     ],
     ['Answer review', exam.allowReview ? 'Allowed after release' : 'Not allowed'],
+    [
+      'Malpractice',
+      [
+        (exam.maxViolations ?? 5) > 0 ? `Submitted automatically after ${exam.maxViolations ?? 5} warnings` : 'Warnings recorded only',
+        exam.requireFullscreen ?? true ? 'full screen required' : 'full screen not required',
+      ].join('; '),
+    ],
+    ['Access code', exam.accessCode ? <span className="font-mono text-lg tracking-widest">{exam.accessCode}</span> : 'None. Students can start from anywhere.'],
     ['Created by', `${exam.createdBy?.name || '—'} on ${formatDateTime(exam.createdAt)}`],
   ];
 

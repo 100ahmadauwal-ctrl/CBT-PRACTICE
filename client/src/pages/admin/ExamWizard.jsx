@@ -54,6 +54,9 @@ function blankForm(defaults) {
     releaseMode: 'auto',
     releaseDelayMinutes: defaults?.releaseDelayMinutes ?? 60,
     allowReview: true,
+    maxViolations: 5,
+    requireFullscreen: true,
+    accessCode: '',
   };
 }
 
@@ -75,6 +78,9 @@ function formFromExam(exam) {
     releaseMode: exam.releaseMode,
     releaseDelayMinutes: exam.releaseDelayMinutes,
     allowReview: exam.allowReview,
+    maxViolations: exam.maxViolations ?? 5,
+    requireFullscreen: exam.requireFullscreen ?? true,
+    accessCode: exam.accessCode || '',
   };
 }
 
@@ -375,6 +381,63 @@ function StepRules({ form, setForm, locked }) {
           <Checkbox label="Shuffle the options A to D" description="The correct letter changes from student to student." checked={form.shuffleOptions} onChange={(e) => set('shuffleOptions', e.target.checked)} disabled={locked} />
         </div>
       </Panel>
+      <Panel
+        title="Malpractice rules"
+        description="Every exam already hides the questions when a student leaves the screen, blocks copying, pasting, printing, screenshots and developer tools, records each attempt as a warning, and marks the screen with the student's name."
+      >
+        <div className="space-y-4">
+          <Field label="Submit the exam automatically after" hint="Leaving the screen, copying, printing and similar actions each count as one warning." required className="sm:w-80">
+            <Select value={form.maxViolations} onChange={(e) => set('maxViolations', Number(e.target.value))}>
+              {[3, 5, 10].map((n) => (
+                <option key={n} value={n}>
+                  {n} warnings
+                </option>
+              ))}
+              {![0, 3, 5, 10].includes(form.maxViolations) && <option value={form.maxViolations}>{form.maxViolations} warnings</option>}
+              <option value={0}>Never (only record warnings)</option>
+            </Select>
+          </Field>
+          <Checkbox
+            label="Require full screen"
+            description="The questions stay hidden unless the browser is in full screen. Phones that cannot go full screen (such as iPhones) are not blocked."
+            checked={form.requireFullscreen}
+            onChange={(e) => set('requireFullscreen', e.target.checked)}
+          />
+          <div>
+            <Field
+              label="Access code (optional)"
+              hint="For exams written at a venue. The invigilator reads the code out at the start; without it the exam cannot be started or resumed elsewhere."
+              className="sm:w-80"
+            >
+              <Input
+                value={form.accessCode}
+                onChange={(e) => set('accessCode', e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20))}
+                placeholder="No code"
+                autoComplete="off"
+              />
+            </Field>
+            <div className="flex flex-wrap gap-2 mt-2">
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => {
+                  // No 0/O or 1/I so the code is easy to read out
+                  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                  const pick = crypto.getRandomValues(new Uint32Array(6));
+                  set('accessCode', Array.from(pick, (n) => chars[n % chars.length]).join(''));
+                }}
+              >
+                Make a code
+              </Button>
+              {form.accessCode && (
+                <Button size="sm" variant="ghost" onClick={() => set('accessCode', '')}>
+                  Remove code
+                </Button>
+              )}
+            </div>
+          </div>
+        </div>
+      </Panel>
       <Panel title="Results">
         <RadioGroup
           name="releaseMode"
@@ -428,6 +491,11 @@ function StepReview({ form, subjectList, classes, problems }) {
     ['Shuffling', [form.shuffleQuestions && 'questions', form.shuffleOptions && 'options'].filter(Boolean).join(' and ') || 'Off'],
     ['Results', release],
     ['Answer review', form.allowReview ? 'Allowed after release' : 'Not allowed'],
+    ['Malpractice', [
+      form.maxViolations > 0 ? `Submitted automatically after ${form.maxViolations} warnings` : 'Warnings recorded, never submitted automatically',
+      form.requireFullscreen ? 'full screen required' : 'full screen not required',
+      form.accessCode ? `access code ${form.accessCode.toUpperCase()}` : 'no access code',
+    ].join('; ')],
   ];
   return (
     <Panel title="Check the details">
@@ -535,6 +603,9 @@ export default function ExamWizard() {
       releaseMode: form.releaseMode,
       releaseDelayMinutes: form.releaseDelayMinutes,
       allowReview: form.allowReview,
+      maxViolations: form.maxViolations,
+      requireFullscreen: form.requireFullscreen,
+      accessCode: form.accessCode.trim().toUpperCase(),
       publish,
     };
     try {

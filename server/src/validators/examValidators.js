@@ -27,6 +27,15 @@ const examBody = z
     releaseMode: z.enum(['auto', 'manual']).default('auto'),
     releaseDelayMinutes: z.coerce.number().int().min(0).max(60 * 24 * 60).default(60),
     allowReview: z.boolean().default(false),
+    maxViolations: z.coerce.number().int().min(0).max(50).default(5),
+    requireFullscreen: z.boolean().default(true),
+    accessCode: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z0-9]{0,20}$/, 'The access code can only use letters and numbers (up to 20).')
+      .optional()
+      .default(''),
     publish: z.boolean().default(false),
   })
   .superRefine((d, ctx) => {

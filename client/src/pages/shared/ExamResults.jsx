@@ -136,6 +136,7 @@ export default function ExamResults() {
         <div className="flex flex-wrap gap-1">
           {!r.released && <Badge>Not released</Badge>}
           {r.submitType === 'auto' && <Badge tone="info">Time ran out</Badge>}
+          {r.submitType === 'malpractice' && <Badge tone="danger">Submitted for malpractice</Badge>}
           {r.violations > 0 && <Badge tone="warning">{plural(r.violations, 'warning')}</Badge>}
         </div>
       ),

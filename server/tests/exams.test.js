@@ -8,7 +8,7 @@ beforeAll(startDb);
 afterAll(stopDb);
 beforeEach(clearDb);
 
-async function setup({ releaseMode = 'manual', start = MIN, end = 120 * MIN, allowReview = true } = {}) {
+async function setup({ releaseMode = 'manual', start = MIN, end = 120 * MIN, allowReview = true, rules = {} } = {}) {
   const ctx = await seedAcademics({ perSubject: 5, examPool: true });
   const { subjects, cls } = ctx;
   await createUser({ name: 'Admin', regNumber: 'ADMIN', role: 'admin' });
@@ -26,6 +26,7 @@ async function setup({ releaseMode = 'manual', start = MIN, end = 120 * MIN, all
     releaseMode,
     releaseDelayMinutes: 60,
     allowReview,
+    ...rules,
     publish: true,
   });
   if (res.status !== 201) throw new Error(JSON.stringify(res.body));
@@ -160,6 +161,52 @@ describe('Set exams', () => {
     const ok = await admin.post('/api/exams').send({ ...base, subjects: [{ subject: String(subjects.phy._id), questionCount: 5, questions: examIds }] });
     expect(ok.status).toBe(201);
     expect(ok.body.subjects[0].questionCount).toBe(40);
+  });
+
+  test('repeated malpractice warnings submit the script automatically', async () => {
+    const { exam, admin } = await setup({ rules: { maxViolations: 3 } });
+    const agent = await login('S1');
+    const st = await agent.post(`/api/student/exams/${exam._id}/start`);
+    expect(st.body.rules).toMatchObject({ maxViolations: 3, requireFullscreen: true, needsAccessCode: false });
+    const send = (type) => agent.post(`/api/student/attempts/${st.body.attemptId}/events`).send({ sessionId: st.body.sessionId, type });
+    expect((await send('tab_hidden')).body).toMatchObject({ violations: 1, submitted: false });
+    expect((await send('copy_attempt')).body).toMatchObject({ violations: 2, submitted: false });
+    expect((await send('print_attempt')).body).toMatchObject({ violations: 3, submitted: true });
+    const attempt = await ExamAttempt.findById(st.body.attemptId);
+    expect(attempt.status).toBe('submitted');
+    expect(attempt.submitType).toBe('malpractice');
+    const log = await admin.get(`/api/exams/${exam._id}/attempts/${st.body.attemptId}/events`);
+    expect(log.body.events.map((e) => e.type)).toEqual(['tab_hidden', 'copy_attempt', 'print_attempt', 'submitted_for_malpractice']);
+  });
+
+  test('an access code from the invigilator is needed to start and resume, and is never shown to students', async () => {
+    const { exam, admin } = await setup({ rules: { accessCode: 'hall7' } });
+    const agent = await login('S1');
+    const info = await agent.get(`/api/student/exams/${exam._id}`);
+    expect(info.body.rules.needsAccessCode).toBe(true);
+    expect(JSON.stringify(info.body)).not.toMatch(/HALL7/);
+    expect((await agent.post(`/api/student/exams/${exam._id}/start`).send({})).body.code).toBe('ACCESS_CODE');
+    expect((await agent.post(`/api/student/exams/${exam._id}/start`).send({ accessCode: 'WRONG' })).status).toBe(403);
+    const ok = await agent.post(`/api/student/exams/${exam._id}/start`).send({ accessCode: 'hall7' });
+    expect(ok.status).toBe(200);
+    expect(JSON.stringify(ok.body)).not.toMatch(/HALL7/);
+    expect((await admin.get(`/api/exams/${exam._id}`)).body.accessCode).toBe('HALL7');
+  });
+
+  test('resuming on another device is recorded and the officer can submit a script', async () => {
+    const { exam, admin } = await setup();
+    const agent = await login('S1');
+    const st = await agent.post(`/api/student/exams/${exam._id}/start`).set('User-Agent', 'Laptop browser');
+    await agent.post(`/api/student/exams/${exam._id}/start`).set('User-Agent', 'Phone browser');
+    const mon = await admin.get(`/api/exams/${exam._id}/monitor`);
+    expect(mon.body.items.find((i) => i.regNumber === 'S1').deviceChanges).toBe(1);
+
+    const forced = await admin.post(`/api/exams/${exam._id}/attempts/${st.body.attemptId}/submit`);
+    expect(forced.status).toBe(200);
+    const attempt = await ExamAttempt.findById(st.body.attemptId);
+    expect(attempt.status).toBe('submitted');
+    expect(attempt.submitType).toBe('admin');
+    expect((await admin.post(`/api/exams/${exam._id}/attempts/${st.body.attemptId}/submit`)).status).toBe(400);
   });
 
   test('cannot start before the window opens', async () => {

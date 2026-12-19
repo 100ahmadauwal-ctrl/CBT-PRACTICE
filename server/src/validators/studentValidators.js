@@ -17,6 +17,8 @@ const examEvent = z.object({
   detail: z.string().trim().max(200).optional(),
 });
 
+const examStart = z.object({ accessCode: z.string().trim().max(40).optional() });
+
 const optionalInt = (min, max) =>
   z.preprocess((v) => (v === '' || v === null ? undefined : v), z.coerce.number().int().min(min).max(max).optional());
 
@@ -56,4 +58,4 @@ const historyQuery = z
   })
   .passthrough();
 
-module.exports = { saveAnswers, examEvent, practiceStart, practiceAnswer, mockSave, historyQuery };
+module.exports = { saveAnswers, examEvent, examStart, practiceStart, practiceAnswer, mockSave, historyQuery };

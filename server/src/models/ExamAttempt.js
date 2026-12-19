@@ -26,7 +26,8 @@ const attemptSchema = new mongoose.Schema(
     submittedAt: Date,
     lastSavedAt: Date,
     status: { type: String, enum: ['in_progress', 'submitted'], default: 'in_progress' },
-    submitType: { type: String, enum: ['manual', 'auto', 'admin'] },
+    // manual: by the student; auto: time ran out; admin: closed or submitted by the exam officer; malpractice: too many warnings
+    submitType: { type: String, enum: ['manual', 'auto', 'admin', 'malpractice'] },
     timeLeftSeconds: Number,
     score: { type: Number, default: 0 },
     subjectScores: [
@@ -42,6 +43,8 @@ const attemptSchema = new mongoose.Schema(
     sessionId: { type: String, select: false },
     events: [{ _id: false, type: { type: String }, at: Date, detail: String }],
     violationCount: { type: Number, default: 0 },
+    // Times the exam was resumed from a different browser/device or network (recorded, not counted as warnings)
+    deviceChanges: { type: Number, default: 0 },
     ip: String,
     userAgent: String,
   },

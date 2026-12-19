@@ -71,6 +71,13 @@ function SaveStatus({ status, lastSavedAt }) {
  * numbered grid, timer always visible, calculator, flag for review and keyboard shortcuts.
  * State (answers, flags) lives in the parent so it can be saved to the server.
  */
+/** A faint, tiled name + registration number over the question, so photos of the screen identify the candidate. */
+function watermarkStyle(text) {
+  const safe = String(text).replace(/[<>&"]/g, '');
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='320' height='160'><text x='10' y='90' transform='rotate(-20 160 80)' font-family='sans-serif' font-size='16' fill='rgba(128,128,128,0.16)'>${safe}</text></svg>`;
+  return { backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(svg)}")` };
+}
+
 export function CbtInterface({
   schoolName,
   title,
@@ -89,6 +96,7 @@ export function CbtInterface({
   saveStatus,
   lastSavedAt,
   banner,
+  watermark,
 }) {
   const [index, setIndex] = useState(0);
   const [showCalc, setShowCalc] = useState(false);
@@ -214,7 +222,8 @@ export function CbtInterface({
 
       <main className="flex-1 max-w-content w-full mx-auto px-3 sm:px-5 py-4 grid gap-4 lg:grid-cols-[1fr_320px]">
         {/* Question */}
-        <section aria-labelledby="question-heading" className="bg-surface border border-line rounded">
+        <section aria-labelledby="question-heading" className="relative bg-surface border border-line rounded">
+          {watermark && <div aria-hidden className="pointer-events-none absolute inset-0 z-10" style={watermarkStyle(watermark)} />}
           <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-3 border-b border-line">
             <h2 id="question-heading" className="text-base">
               {subject?.name}: Question {numberInSubject} of {subjectIndexes.length}

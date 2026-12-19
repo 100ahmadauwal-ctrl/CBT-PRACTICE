@@ -13,7 +13,7 @@ const {
 } = require('../services/examService');
 const { releaseInfo, isReleasedFor, computePositions } = require('../services/resultService');
 const { slipForAttempt } = require('./examController');
-const { SAVE_GRACE_MS } = require('../utils/constants');
+const { SAVE_GRACE_MS, DEFAULT_MAX_VIOLATIONS } = require('../utils/constants');
 const { idOf, formatDateTime } = require('../utils/time');
 
 function targetFilter(student) {
@@ -22,10 +22,19 @@ function targetFilter(student) {
   return { status: 'published', $or: or };
 }
 
-async function loadTargetedExam(student, examId) {
-  const exam = await Exam.findOne({ _id: examId, ...targetFilter(student) });
+async function loadTargetedExam(student, examId, { withCode = false } = {}) {
+  const exam = await Exam.findOne({ _id: examId, ...targetFilter(student) }).select(withCode ? '+accessCode' : '');
   if (!exam) throw ApiError.notFound('This exam was not found, or it is not meant for you.');
   return exam;
+}
+
+/** Malpractice rules of an exam, with defaults for exams created before the rules existed. */
+function rulesOf(exam) {
+  return {
+    maxViolations: exam.maxViolations ?? DEFAULT_MAX_VIOLATIONS,
+    requireFullscreen: exam.requireFullscreen ?? true,
+    needsAccessCode: Boolean(exam.accessCode),
+  };
 }
 
 function examCard(exam, attempt, studentSubjectIds, classId) {
@@ -46,6 +55,8 @@ function examCard(exam, attempt, studentSubjectIds, classId) {
     totalQuestions: mine.reduce((sum, s) => sum + s.questionCount, 0),
     attemptId: attempt?._id,
     canStart: phase === 'live' && state !== 'submitted' && mine.length > 0,
+    // Malpractice rules the student is told about before starting (the code itself is never sent)
+    rules: rulesOf(exam),
     result: attempt && attempt.status === 'submitted' ? releaseInfo(exam, classId) : null,
   };
 }
@@ -114,7 +125,7 @@ exports.listExams = asyncHandler(async (req, res) => {
 });
 
 exports.getExam = asyncHandler(async (req, res) => {
-  const exam = await loadTargetedExam(req.user, req.params.id);
+  const exam = await loadTargetedExam(req.user, req.params.id, { withCode: true });
   await exam.populate('subjects.subject', 'name code');
   const [subjectIds, attempt] = await Promise.all([
     getStudentSubjectIds(req.user._id),
@@ -130,7 +141,7 @@ exports.getExam = asyncHandler(async (req, res) => {
  */
 exports.startExam = asyncHandler(async (req, res) => {
   const student = req.user;
-  const exam = await loadTargetedExam(student, req.params.id);
+  const exam = await loadTargetedExam(student, req.params.id, { withCode: true });
   const now = new Date();
   const phase = examPhase(exam, now);
 
@@ -138,6 +149,15 @@ exports.startExam = asyncHandler(async (req, res) => {
   if (attempt && attempt.status === 'submitted') {
     throw ApiError.conflict('You have already submitted this exam. You can only write it once.', { code: 'ALREADY_SUBMITTED' });
   }
+  // Venue code from the invigilator: needed to start and to resume, so the exam cannot be written from elsewhere
+  if (exam.accessCode) {
+    const given = String(req.body?.accessCode || '').trim().toUpperCase();
+    if (given !== exam.accessCode) {
+      throw ApiError.forbidden(given ? 'That access code is not correct. Ask the invigilator for the code.' : 'Enter the access code given by the invigilator.', { code: 'ACCESS_CODE' });
+    }
+  }
+  const ua = String(req.headers['user-agent'] || '').slice(0, 300);
+  const resuming = Boolean(attempt);
   if (attempt && now.getTime() >= attempt.expiresAt.getTime()) {
     await submitAttempt(attempt._id, { type: 'auto', now });
     throw ApiError.gone('Your time for this exam is over, so your answers have been submitted.', { code: 'TIME_UP' });
@@ -173,8 +193,20 @@ exports.startExam = asyncHandler(async (req, res) => {
   }
 
   const sessionId = newSessionId();
-  await ExamAttempt.updateOne({ _id: attempt._id }, { $set: { sessionId } });
-  res.json(await buildAttemptPayload(attempt, exam, { sessionId }));
+  const update = { $set: { sessionId } };
+  if (resuming && attempt.userAgent && attempt.userAgent !== ua) {
+    // Resumed on another device or browser: recorded for the exam officer (not counted as a warning)
+    update.$set.userAgent = ua;
+    update.$set.ip = req.ip;
+    update.$inc = { deviceChanges: 1 };
+    update.$push = { events: { $each: [{ type: 'device_change', at: now, detail: `IP ${req.ip}; ${ua.slice(0, 150)}` }], $slice: -200 } };
+  } else if (resuming && attempt.ip && attempt.ip !== req.ip) {
+    update.$set.ip = req.ip;
+    update.$push = { events: { $each: [{ type: 'network_change', at: now, detail: `IP ${attempt.ip} → ${req.ip}` }], $slice: -200 } };
+  }
+  await ExamAttempt.updateOne({ _id: attempt._id }, update);
+  const payload = await buildAttemptPayload(attempt, exam, { sessionId });
+  res.json({ ...payload, rules: rulesOf(exam), violations: attempt.violationCount || 0 });
 });
 
 async function loadOwnAttempt(req) {
@@ -216,18 +248,35 @@ exports.saveAnswers = asyncHandler(async (req, res) => {
   res.json({ savedAt: now.toISOString(), serverNow: now.toISOString(), expiresAt: attempt.expiresAt });
 });
 
+/**
+ * Records a malpractice warning (leaving the screen, copying, printing...). When the exam's
+ * limit is reached the script is submitted at once with the answers saved so far.
+ */
 exports.logEvent = asyncHandler(async (req, res) => {
   const attempt = await loadOwnAttempt(req);
-  if (attempt.status !== 'in_progress') return res.json({ ok: true });
+  if (attempt.status !== 'in_progress') return res.json({ ok: true, submitted: true });
   assertSession(attempt, req.body.sessionId);
-  await ExamAttempt.updateOne(
-    { _id: attempt._id },
+  const now = new Date();
+  const updated = await ExamAttempt.findOneAndUpdate(
+    { _id: attempt._id, status: 'in_progress' },
     {
-      $push: { events: { $each: [{ type: req.body.type, at: new Date(), detail: req.body.detail }], $slice: -200 } },
+      $push: { events: { $each: [{ type: req.body.type, at: now, detail: req.body.detail }], $slice: -200 } },
       $inc: { violationCount: 1 },
-    }
+    },
+    { new: true, projection: { violationCount: 1 } }
   );
-  return res.json({ ok: true, violations: attempt.violationCount + 1 });
+  if (!updated) return res.json({ ok: true, submitted: true });
+  const exam = await Exam.findById(attempt.exam).select('maxViolations').lean();
+  const max = exam?.maxViolations ?? DEFAULT_MAX_VIOLATIONS;
+  if (max > 0 && updated.violationCount >= max) {
+    await ExamAttempt.updateOne(
+      { _id: attempt._id },
+      { $push: { events: { type: 'submitted_for_malpractice', at: now, detail: `${updated.violationCount} warnings` } } }
+    );
+    await submitAttempt(attempt._id, { type: 'malpractice', now });
+    return res.json({ ok: true, violations: updated.violationCount, maxViolations: max, submitted: true });
+  }
+  return res.json({ ok: true, violations: updated.violationCount, maxViolations: max, submitted: false });
 });
 
 exports.submitExam = asyncHandler(async (req, res) => {

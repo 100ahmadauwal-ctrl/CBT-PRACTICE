@@ -6,10 +6,46 @@ import { useAuth } from '../../store/auth';
 import { toast } from '../../store/ui';
 import { useOnline, useSchool } from '../../hooks/useCommon';
 import { CbtInterface } from '../../components/CbtInterface';
-import { Button, Modal, Alert } from '../../components/ui';
+import { Button, Alert } from '../../components/ui';
 import { FullPageLoader } from '../../routes/guards';
 
 const SAVE_EVERY_MS = 8000;
+// The same kind of warning within this time counts once (e.g. a window switch also hides the tab)
+const EVENT_GAP_MS = 2000;
+
+const fullscreenSupported = () => Boolean(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+const codeKey = (examId) => `cbt:code:${examId}`;
+
+const SHIELD_TEXT = {
+  start: { title: 'Your exam is ready', body: 'The questions open in full screen. Stay in full screen until you submit.', button: 'Start in full screen' },
+  fullscreen: { title: 'You left full screen', body: 'The questions are hidden until you return to full screen.', button: 'Return to full screen' },
+  away: { title: 'You left the exam screen', body: 'Stay on the exam screen until you submit. Switching to other apps, tabs or windows is not allowed.', button: 'Return to my exam' },
+  action: { title: 'That is not allowed during the exam', body: 'Copying, pasting, printing, screenshots and developer tools are blocked during the exam.', button: 'Return to my exam' },
+};
+
+/** Covers the whole exam (so nothing can be read or captured) until the student returns. */
+function Shield({ reason, violations, maxViolations, onReturn }) {
+  const t = SHIELD_TEXT[reason];
+  return (
+    <div role="alertdialog" aria-modal="true" aria-labelledby="shield-title" className="fixed inset-0 z-[80] bg-page flex items-center justify-center p-5">
+      <div className="max-w-md w-full bg-surface border border-line rounded p-6 space-y-4 text-center">
+        <h2 id="shield-title" className="text-xl">{t.title}</h2>
+        <p>{t.body}</p>
+        {reason !== 'start' && violations > 0 && (
+          <p className={violations >= maxViolations - 1 && maxViolations > 0 ? 'font-semibold text-danger' : 'font-semibold text-warning'}>
+            {maxViolations > 0
+              ? `Warning ${violations} of ${maxViolations}. At ${maxViolations} warnings your exam is submitted automatically.`
+              : `Warning ${violations}. Every warning is recorded and the exam officer can see it.`}
+          </p>
+        )}
+        <p className="text-[0.875rem] text-ink-muted">Your answers are saved and the timer keeps running.</p>
+        <Button size="lg" block data-autofocus onClick={onReturn}>
+          {t.button}
+        </Button>
+      </div>
+    </div>
+  );
+}
 
 async function leaveFullscreen() {
   try {
@@ -38,7 +74,9 @@ export default function ExamRoom() {
   const [flagged, setFlagged] = useState([]);
   const [saveStatus, setSaveStatus] = useState('idle');
   const [lastSavedAt, setLastSavedAt] = useState(null);
-  const [warning, setWarning] = useState(null);
+  const [shield, setShield] = useState(null); // null | start | fullscreen | away | action
+  const [violations, setViolations] = useState(0);
+  const lastEvent = useRef({});
   const [submitting, setSubmitting] = useState(false);
 
   const started = useRef(false);
@@ -81,7 +119,7 @@ export default function ExamRoom() {
     if (started.current) return;
     started.current = true;
     api
-      .post(`/student/exams/${examId}/start`)
+      .post(`/student/exams/${examId}/start`, { accessCode: sessionStorage.getItem(codeKey(examId)) || undefined })
       .then(({ data }) => {
         const offset = new Date(data.serverNow).getTime() - Date.now();
         let merged = { ...data.answers };
@@ -107,12 +145,20 @@ export default function ExamRoom() {
         setSession({ ...data, offset });
         setAnswers(merged);
         setFlagged(flags);
+        setViolations(data.violations || 0);
+        if (data.rules?.requireFullscreen && fullscreenSupported() && !document.fullscreenElement) setShield('start');
         setPhase('ready');
       })
       .catch((err) => {
         const code = errorCode(err);
         if (code === 'ALREADY_SUBMITTED' || code === 'TIME_UP') {
           goSubmitted(null);
+          return;
+        }
+        if (code === 'ACCESS_CODE') {
+          sessionStorage.removeItem(codeKey(examId));
+          leaveFullscreen();
+          navigate(`/student/exams/${examId}`, { replace: true, state: { codeError: errorMessage(err) } });
           return;
         }
         setError(errorMessage(err, 'The exam could not be opened.'));
@@ -178,27 +224,93 @@ export default function ExamRoom() {
     if (online && phase === 'ready') save();
   }, [online, phase, save]);
 
-  // Anti-cheating: record leaving the tab or full screen, and warn the student
+  // Malpractice protection: hide the questions when the student leaves, block copying, printing,
+  // screenshots and developer tools, and report each event. The server submits the script at the limit.
   useEffect(() => {
     if (phase !== 'ready') return undefined;
-    const logEvent = (type) => {
+    const rules = sessionRef.current?.rules || {};
+    const needFullscreen = rules.requireFullscreen && fullscreenSupported();
+    document.body.classList.add('exam-protected');
+
+    const logEvent = (type, reason) => {
       const s = sessionRef.current;
       if (!s || finished.current) return;
-      api.post(`/student/attempts/${s.attemptId}/events`, { sessionId: s.sessionId, type }).catch(() => {});
+      if (reason) setShield((cur) => (cur === 'start' ? cur : reason));
+      const now = Date.now();
+      if (now - (lastEvent.current[type] || 0) < EVENT_GAP_MS) return;
+      lastEvent.current[type] = now;
+      api
+        .post(`/student/attempts/${s.attemptId}/events`, { sessionId: s.sessionId, type })
+        .then(({ data }) => {
+          if (data.violations) setViolations(data.violations);
+          if (data.submitted && !finished.current) {
+            toast.error('Your exam has been submitted because of repeated malpractice warnings.');
+            goSubmitted(null);
+          }
+        })
+        .catch(() => {});
     };
+
+    let blurTimer;
     const onVisibility = () => {
       if (document.visibilityState === 'hidden' && !finished.current) {
+        clearTimeout(blurTimer);
         save({ beacon: true });
-        logEvent('tab_hidden');
-        setWarning('tab');
+        logEvent('tab_hidden', 'away');
       }
     };
+    // Switching to another window or app without hiding the tab (e.g. split screen, a second window)
+    const onBlur = () => {
+      clearTimeout(blurTimer);
+      blurTimer = setTimeout(() => {
+        if (document.visibilityState === 'visible' && !document.hasFocus() && !finished.current) logEvent('window_blur', 'away');
+      }, 800);
+    };
+    const onFocus = () => clearTimeout(blurTimer);
     const onFullscreen = () => {
-      if (!document.fullscreenElement && !finished.current) {
-        logEvent('fullscreen_exit');
-        setWarning('fullscreen');
+      if (finished.current) return;
+      if (!document.fullscreenElement) {
+        logEvent('fullscreen_exit', needFullscreen ? 'fullscreen' : 'away');
+      } else {
+        setShield((cur) => (cur === 'fullscreen' || cur === 'start' ? null : cur));
       }
     };
+    const block = (e) => e.preventDefault();
+    const onCopy = (e) => {
+      e.preventDefault();
+      logEvent('copy_attempt', 'action');
+    };
+    const onPaste = (e) => {
+      e.preventDefault();
+      logEvent('paste_attempt', 'action');
+    };
+    const onKeyDown = (e) => {
+      const k = e.key.toLowerCase();
+      const mod = e.ctrlKey || e.metaKey;
+      const devtools = e.key === 'F12' || (mod && (e.shiftKey || e.altKey) && ['i', 'j', 'c'].includes(k)) || (mod && k === 'u');
+      if (devtools) {
+        e.preventDefault();
+        logEvent('devtools', 'action');
+      } else if (mod && (k === 'c' || k === 'x')) {
+        e.preventDefault();
+        logEvent('copy_attempt', 'action');
+      } else if (mod && k === 'v') {
+        e.preventDefault();
+        logEvent('paste_attempt', 'action');
+      } else if (mod && k === 'p') {
+        e.preventDefault();
+        logEvent('print_attempt', 'action');
+      } else if (mod && ['a', 's', 'f', 'g'].includes(k)) {
+        e.preventDefault(); // select all, save page, find: blocked without a warning
+      }
+    };
+    const onKeyUp = (e) => {
+      if (e.key === 'PrintScreen') {
+        navigator.clipboard?.writeText('').catch(() => {});
+        logEvent('screenshot_key', 'action');
+      }
+    };
+    const onBeforePrint = () => logEvent('print_attempt', 'action');
     const onPageHide = () => save({ beacon: true });
     const onBeforeUnload = (e) => {
       if (!finished.current && dirty.current.size) {
@@ -206,17 +318,43 @@ export default function ExamRoom() {
         e.returnValue = '';
       }
     };
-    document.addEventListener('visibilitychange', onVisibility);
-    document.addEventListener('fullscreenchange', onFullscreen);
-    window.addEventListener('pagehide', onPageHide);
-    window.addEventListener('beforeunload', onBeforeUnload);
+    const listeners = [
+      [document, 'visibilitychange', onVisibility],
+      [document, 'fullscreenchange', onFullscreen],
+      [document, 'copy', onCopy],
+      [document, 'cut', onCopy],
+      [document, 'paste', onPaste],
+      [document, 'contextmenu', block],
+      [document, 'dragstart', block],
+      [document, 'selectstart', block],
+      [document, 'keydown', onKeyDown, true],
+      [document, 'keyup', onKeyUp, true],
+      [window, 'blur', onBlur],
+      [window, 'focus', onFocus],
+      [window, 'beforeprint', onBeforePrint],
+      [window, 'pagehide', onPageHide],
+      [window, 'beforeunload', onBeforeUnload],
+    ];
+    listeners.forEach(([target, type, fn, capture]) => target.addEventListener(type, fn, Boolean(capture)));
     return () => {
-      document.removeEventListener('visibilitychange', onVisibility);
-      document.removeEventListener('fullscreenchange', onFullscreen);
-      window.removeEventListener('pagehide', onPageHide);
-      window.removeEventListener('beforeunload', onBeforeUnload);
+      clearTimeout(blurTimer);
+      document.body.classList.remove('exam-protected');
+      listeners.forEach(([target, type, fn, capture]) => target.removeEventListener(type, fn, Boolean(capture)));
     };
-  }, [phase, save]);
+  }, [phase, save, goSubmitted]);
+
+  const returnToExam = useCallback(async () => {
+    const rules = sessionRef.current?.rules || {};
+    if (rules.requireFullscreen && fullscreenSupported() && !document.fullscreenElement) {
+      try {
+        await document.documentElement.requestFullscreen();
+      } catch (e) {
+        toast.error('Full screen could not be opened. Please try again.');
+        return;
+      }
+    }
+    setShield(null);
+  }, []);
 
   const onAnswer = useCallback(
     (qid, key) => {
@@ -313,6 +451,7 @@ export default function ExamRoom() {
         schoolName={school?.schoolName}
         title={session.title}
         candidate={user}
+        watermark={`${user?.name || ''} · ${user?.regNumber || ''}`}
         subjects={session.subjects}
         questions={session.questions}
         answers={answers}
@@ -334,32 +473,7 @@ export default function ExamRoom() {
           )
         }
       />
-      <Modal
-        open={Boolean(warning)}
-        onClose={() => setWarning(null)}
-        title={warning === 'fullscreen' ? 'You left full screen' : 'You left the exam screen'}
-        footer={
-          <Button
-            data-autofocus
-            onClick={async () => {
-              if (warning === 'fullscreen') {
-                try {
-                  await document.documentElement.requestFullscreen?.();
-                } catch (e) {
-                  /* not supported */
-                }
-              }
-              setWarning(null);
-            }}
-          >
-            Return to my exam
-          </Button>
-        }
-      >
-        <p>
-          Please stay on the exam screen until you submit. Leaving it has been recorded, and the exam officer can see how many times it happened.
-        </p>
-      </Modal>
+      {shield && <Shield reason={shield} violations={violations} maxViolations={session.rules?.maxViolations ?? 0} onReturn={returnToExam} />}
     </>
   );
 }

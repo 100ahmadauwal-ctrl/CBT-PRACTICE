@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api, errorMessage } from '../../lib/api';
-import { PageHeader, Button, ButtonLink, Checkbox, Alert, ErrorState, SkeletonLines, Panel } from '../../components/ui';
+import { PageHeader, Button, ButtonLink, Checkbox, Alert, ErrorState, SkeletonLines, Panel, Field, Input } from '../../components/ui';
 import { formatDateTime, formatDuration, formatClock } from '../../lib/format';
 import { useNow } from '../../hooks/useCommon';
 import { ExamStateBadge } from './examHelpers';
@@ -13,15 +13,33 @@ const RULES = [
   'Use "Flag for review" for questions you want to come back to. Flagged numbers turn amber in the question grid.',
   'Your answers are saved automatically every few seconds. If the computer goes off or the network fails, log in again and continue. The timer keeps running.',
   'When the time is up, your answers are submitted automatically.',
-  'Do not leave the exam screen or open other tabs. Each time you do, it is recorded and the exam officer can see it.',
   'Use of English has 60 questions and every other subject has 40. Each subject is marked out of 100, so four subjects give a total out of 400.',
   'You can write this exam only once.',
 ];
+
+/** Malpractice rules for this exam, in plain words. */
+function malpracticeRules(rules = {}) {
+  const list = [
+    rules.requireFullscreen !== false
+      ? 'The exam runs in full screen. The questions are hidden whenever you leave full screen.'
+      : null,
+    'Do not leave the exam screen, switch to other apps, tabs or windows, or use split screen. The questions are hidden while you are away.',
+    'Copying, pasting, printing, screenshots and developer tools are blocked. Each attempt is recorded.',
+    rules.maxViolations > 0
+      ? `Each of these counts as a warning. After ${rules.maxViolations} warnings your exam is submitted automatically with the answers you have given.`
+      : 'Each of these counts as a warning, and the exam officer can see every warning.',
+    'Your name and registration number appear faintly on the question screen. If you open the exam on another device, it is recorded.',
+  ];
+  return list.filter(Boolean);
+}
 
 export default function ExamInstructions() {
   const { examId } = useParams();
   const navigate = useNavigate();
   const [agreed, setAgreed] = useState(false);
+  const location = useLocation();
+  const [code, setCode] = useState('');
+  const [codeError, setCodeError] = useState(location.state?.codeError || '');
   const q = useQuery({ queryKey: ['student', 'exam', examId], queryFn: () => api.get(`/student/exams/${examId}`).then((r) => r.data) });
   const now = useNow(1000);
 
@@ -36,6 +54,13 @@ export default function ExamInstructions() {
   const exam = q.data;
 
   const start = async () => {
+    if (exam.rules?.needsAccessCode) {
+      if (!code.trim()) {
+        setCodeError('Enter the access code given by the invigilator.');
+        return;
+      }
+      sessionStorage.setItem(`cbt:code:${exam._id}`, code.trim().toUpperCase());
+    }
     // Full screen must be requested from a click
     try {
       if (document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen();
@@ -100,6 +125,12 @@ export default function ExamInstructions() {
             <li key={r}>{r}</li>
           ))}
         </ol>
+        <h3 className="text-base mt-5 mb-2">Malpractice</h3>
+        <ul className="list-disc pl-5 space-y-2">
+          {malpracticeRules(exam.rules).map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
       </Panel>
 
       {exam.state === 'submitted' ? (
@@ -128,6 +159,21 @@ export default function ExamInstructions() {
             <p>You have already started this exam. Your answers are saved. Continue where you stopped; your time is still running.</p>
           ) : (
             <Checkbox checked={agreed} onChange={(e) => setAgreed(e.target.checked)} label="I have read the instructions and I am ready to start." />
+          )}
+          {exam.rules?.needsAccessCode && (
+            <Field label="Access code" hint="The invigilator will give you this code at the exam venue." error={codeError} required className="max-w-xs">
+              <Input
+                value={code}
+                onChange={(e) => {
+                  setCode(e.target.value.toUpperCase());
+                  setCodeError('');
+                }}
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                maxLength={20}
+              />
+            </Field>
           )}
           <div className="flex flex-wrap gap-2">
             <Button size="lg" onClick={start} disabled={exam.state !== 'in_progress' && !agreed}>
