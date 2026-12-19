@@ -116,6 +116,8 @@ exports.dashboard = asyncHandler(async (req, res) => {
     results,
     announcements,
     subjects,
+    // Countdowns run on the server clock, not the phone's (which may be wrong)
+    serverNow: new Date().toISOString(),
   });
 });
 

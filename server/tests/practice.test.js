@@ -71,6 +71,26 @@ describe('Practice and mock mode', () => {
     expect(perSubject(subjects.phy._id)).toBe(40);
   });
 
+  test('timed practice runs at JAMB pace and is marked when the time runs out', async () => {
+    const { agent, subjects } = await setup({ perSubject: 70 });
+    const res = await agent.post('/api/practice').send({ mode: 'practice', subjectIds: [subjects.eng, subjects.phy].map((s) => String(s._id)), jamb: true, timed: true });
+    expect(res.status).toBe(201);
+    expect(res.body.durationMinutes).toBe(67); // 100 questions x 40 seconds
+    const [first, second] = res.body.questions;
+    expect((await agent.post(`/api/practice/${res.body._id}/answer`).send({ questionId: first._id, answer: 'B' })).body.correct).toBe(true);
+
+    await models.PracticeAttempt.updateOne({ _id: res.body._id }, { $set: { expiresAt: new Date(Date.now() - 60000) } });
+    const late = await agent.post(`/api/practice/${res.body._id}/answer`).send({ questionId: second._id, answer: 'B' });
+    expect(late.status).toBe(410);
+    expect(late.body.code).toBe('TIME_UP');
+    const after = await agent.get(`/api/practice/${res.body._id}`);
+    expect(after.body.status).toBe('submitted');
+
+    // Untimed practice has no clock
+    const free = await agent.post('/api/practice').send({ mode: 'practice', subjectId: String(subjects.phy._id), count: 10 });
+    expect(free.body.expiresAt).toBeUndefined();
+  });
+
   test('exam-only questions never appear in practice', async () => {
     const { agent, subjects } = await setup();
     await Question.updateMany({ subject: subjects.phy._id }, { $set: { examOnly: true } });

@@ -18,14 +18,14 @@ async function autoSubmitExpiredAttempts(now = new Date()) {
   return expired.length;
 }
 
-/** Marks mock exams that were abandoned after their time ran out. */
+/** Marks mock exams and timed practice sessions that were abandoned after their time ran out. */
 async function finishExpiredMocks(now = new Date()) {
   // Required lazily to avoid a circular import with the controller
-  const { finishMock } = require('../controllers/practiceController');
-  const expired = await PracticeAttempt.find({ mode: 'mock', status: 'in_progress', expiresAt: { $lte: new Date(now.getTime() - SAVE_GRACE_MS) } }).limit(200);
+  const { finishMock, finishPractice } = require('../controllers/practiceController');
+  const expired = await PracticeAttempt.find({ status: 'in_progress', expiresAt: { $lte: new Date(now.getTime() - SAVE_GRACE_MS) } }).limit(200);
   for (const a of expired) {
     // eslint-disable-next-line no-await-in-loop
-    await finishMock(a);
+    await (a.mode === 'mock' ? finishMock(a) : finishPractice(a));
   }
   return expired.length;
 }

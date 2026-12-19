@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Navigate, useLocation, useNavigate, useParams, Link } from 'react-router-dom';
+import { Navigate, useNavigate, useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api, errorCode, errorMessage } from '../../lib/api';
 import { useAuth } from '../../store/auth';
@@ -11,14 +11,13 @@ import { FullPageLoader } from '../../routes/guards';
 
 export default function MockRoom() {
   const { id } = useParams();
-  const { state } = useLocation();
   const navigate = useNavigate();
   const user = useAuth((s) => s.user);
   const { data: school } = useSchool();
   const q = useQuery({
     queryKey: ['practice', id],
     queryFn: () => api.get(`/practice/${id}`).then((r) => r.data),
-    initialData: state && state._id === id ? state : undefined,
+    // Always load the saved session: after a refresh the page must show the answers already given
     staleTime: Infinity,
     refetchOnMount: 'always',
   });

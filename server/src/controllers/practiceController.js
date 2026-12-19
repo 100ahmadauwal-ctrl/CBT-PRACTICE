@@ -60,7 +60,7 @@ exports.meta = asyncHandler(async (req, res) => {
 });
 
 exports.start = asyncHandler(async (req, res) => {
-  const { mode, subjectId, subjectIds, topicId, year, count, jamb } = req.body;
+  const { mode, subjectId, subjectIds, topicId, year, count, jamb, timed } = req.body;
   const student = req.user;
   await assertNotInLiveExam(student._id);
 
@@ -71,8 +71,10 @@ exports.start = asyncHandler(async (req, res) => {
     subjects = [...new Set((subjectIds && subjectIds.length ? subjectIds : [subjectId]).map(String))];
     await assertOwnSubjects(student._id, subjects);
     const single = subjects.length === 1;
-    const docs = jamb ? await Subject.find({ _id: { $in: subjects } }).select('code isCompulsory').lean() : [];
+    const docs = await Subject.find({ _id: { $in: subjects } }).select('code isCompulsory').lean();
     const subjectById = new Map(docs.map((d) => [String(d._id), d]));
+    // As in JAMB: Use of English (the compulsory subject) comes first
+    subjects.sort((a, b) => Number(Boolean(subjectById.get(b)?.isCompulsory)) - Number(Boolean(subjectById.get(a)?.isCompulsory)));
     for (const sid of subjects) {
       const match = { ...PRACTICE_MATCH, subject: oid(sid) };
       if (single && topicId) match.topic = oid(topicId);
@@ -104,7 +106,7 @@ exports.start = asyncHandler(async (req, res) => {
 
   const now = new Date();
   // JAMB timing: 2 hours for 180 questions, i.e. 40 seconds a question
-  const minutes = mode === 'mock' ? Math.max(5, Math.ceil((items.length * JAMB.SECONDS_PER_QUESTION) / 60)) : undefined;
+  const minutes = mode === 'mock' || timed ? Math.max(5, Math.ceil((items.length * JAMB.SECONDS_PER_QUESTION) / 60)) : undefined;
   const attempt = await PracticeAttempt.create({
     student: student._id,
     mode,
@@ -159,10 +161,26 @@ async function loadOwn(req) {
   return attempt;
 }
 
+/** True when a timed session's clock (plus the network grace) has run out. */
+const timeIsUp = (attempt) => Boolean(attempt.expiresAt) && Date.now() > attempt.expiresAt.getTime() + SAVE_GRACE_MS;
+
+/** Ends a practice session: unanswered questions count as wrong. */
+async function finishPractice(attempt) {
+  if (attempt.status === 'submitted') return attempt;
+  attempt.status = 'submitted';
+  attempt.submittedAt = new Date();
+  attempt.score = attempt.total ? Math.round((attempt.correctCount / attempt.total) * 100) : 0;
+  attempt.maxScore = 100;
+  await attempt.save();
+  return attempt;
+}
+exports.finishPractice = finishPractice;
+
 exports.get = asyncHandler(async (req, res) => {
   const attempt = await loadOwn(req);
-  if (attempt.mode === 'mock' && attempt.status === 'in_progress' && Date.now() > attempt.expiresAt.getTime() + SAVE_GRACE_MS) {
-    await finishMock(attempt);
+  if (attempt.status === 'in_progress' && timeIsUp(attempt)) {
+    if (attempt.mode === 'mock') await finishMock(attempt);
+    else await finishPractice(attempt);
   }
   res.json(await payload(attempt));
 });
@@ -170,6 +188,11 @@ exports.get = asyncHandler(async (req, res) => {
 exports.answer = asyncHandler(async (req, res) => {
   const attempt = await loadOwn(req);
   if (attempt.mode !== 'practice') throw ApiError.badRequest('Answers in a mock exam are checked when you submit.');
+  if (attempt.status !== 'in_progress') throw ApiError.gone('This practice session has ended.', { code: 'ALREADY_SUBMITTED' });
+  if (timeIsUp(attempt)) {
+    await finishPractice(attempt);
+    throw ApiError.gone('Time is up. Your practice has been marked.', { code: 'TIME_UP' });
+  }
   const item = attempt.questions.find((q) => String(q.question) === req.body.questionId);
   if (!item) throw ApiError.badRequest('This question is not part of your practice session.');
   const full = await Question.findById(item.question).select('+correctAnswer +explanation').lean();
@@ -243,11 +266,7 @@ exports.submit = asyncHandler(async (req, res) => {
       if (Date.now() <= attempt.expiresAt.getTime() + SAVE_GRACE_MS) applyMockAnswers(attempt, req.body?.answers || {});
       await finishMock(attempt);
     } else {
-      attempt.status = 'submitted';
-      attempt.submittedAt = new Date();
-      attempt.score = attempt.total ? Math.round((attempt.correctCount / attempt.total) * 100) : 0;
-      attempt.maxScore = 100;
-      await attempt.save();
+      await finishPractice(attempt);
     }
   }
   res.json(await review(attempt));

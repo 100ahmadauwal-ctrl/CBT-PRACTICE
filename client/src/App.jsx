@@ -33,6 +33,7 @@ const Practice = lazy(() => import('./pages/student/Practice'));
 const PracticeSession = lazy(() => import('./pages/student/PracticeSession'));
 const Mock = lazy(() => import('./pages/student/Mock'));
 const MockRoom = lazy(() => import('./pages/student/MockRoom'));
+const PracticeRoom = lazy(() => import('./pages/student/PracticeRoom'));
 const MockResult = lazy(() => import('./pages/student/MockResult'));
 const Analytics = lazy(() => import('./pages/student/Analytics'));
 const Bookmarks = lazy(() => import('./pages/student/Bookmarks'));
@@ -93,6 +94,7 @@ export default function App() {
           <Route element={<RequireAuth roles={['student']} />}>
             <Route path="/exam/:examId" element={<ExamRoom />} />
             <Route path="/mock/:id" element={<MockRoom />} />
+            <Route path="/practice/:id" element={<PracticeRoom />} />
           </Route>
 
           <Route element={<RequireAuth />}>

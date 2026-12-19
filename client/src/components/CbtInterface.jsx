@@ -9,10 +9,11 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 
 /** Remaining seconds according to the server clock. */
 export function useCountdown(expiresAt, offsetMs, onTimeUp) {
-  const [left, setLeft] = useState(() => Math.max(0, (new Date(expiresAt) - (Date.now() + offsetMs)) / 1000));
+  const [left, setLeft] = useState(() => (expiresAt ? Math.max(0, (new Date(expiresAt) - (Date.now() + offsetMs)) / 1000) : 0));
   const fired = useRef(false);
   useEffect(() => {
     fired.current = false;
+    if (!expiresAt) return undefined;
     const tick = () => {
       const s = Math.max(0, (new Date(expiresAt) - (Date.now() + offsetMs)) / 1000);
       setLeft(s);
@@ -29,20 +30,34 @@ export function useCountdown(expiresAt, offsetMs, onTimeUp) {
   return left;
 }
 
-function Timer({ seconds }) {
-  const warn = seconds <= 300;
-  const critical = seconds <= 60;
+/** Seconds since a start time, on the server clock. */
+function useElapsed(startedAt, offsetMs, enabled) {
+  const calc = () => Math.max(0, (Date.now() + offsetMs - new Date(startedAt).getTime()) / 1000);
+  const [used, setUsed] = useState(() => (enabled && startedAt ? calc() : 0));
+  useEffect(() => {
+    if (!enabled || !startedAt) return undefined;
+    const t = setInterval(() => setUsed(calc()), 1000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [startedAt, offsetMs, enabled]);
+  return used;
+}
+
+function Timer({ seconds, countUp = false }) {
+  const warn = !countUp && seconds <= 300;
+  const critical = !countUp && seconds <= 60;
+  const label = countUp ? 'Time used' : 'Time left';
   return (
     <div
       role="timer"
       aria-live={critical ? 'assertive' : 'off'}
-      aria-label={`Time left ${formatClock(seconds)}`}
+      aria-label={`${label} ${formatClock(seconds)}`}
       className={cn(
         'rounded border-2 px-2.5 py-1 sm:px-3 sm:py-1.5 text-center min-w-[96px] sm:min-w-[120px]',
         critical ? 'border-danger bg-danger-soft text-danger' : warn ? 'border-warning bg-warning-soft text-warning' : 'border-line-strong bg-surface'
       )}
     >
-      <span className="block text-[0.75rem] font-semibold uppercase tracking-wide opacity-80">Time left</span>
+      <span className="block text-[0.75rem] font-semibold uppercase tracking-wide opacity-80">{label}</span>
       <span className="block text-xl sm:text-2xl font-bold tabular-nums leading-tight">{formatClock(seconds)}</span>
     </div>
   );
@@ -98,12 +113,22 @@ export function CbtInterface({
   banner,
   watermark,
   headerExtra,
+  // Practice: each answer is marked at once. feedback = { [questionId]: { correct, correctAnswer, explanation } }
+  mode = 'exam',
+  feedback,
+  checking,
+  startedAt,
+  initialIndex = 0,
+  questionTools,
+  asideExtra,
 }) {
-  const [index, setIndex] = useState(0);
+  const practice = mode === 'practice';
+  const [index, setIndex] = useState(initialIndex);
   const [showCalc, setShowCalc] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const questionRef = useRef(null);
   const secondsLeft = useCountdown(expiresAt, offsetMs, onTimeUp);
+  const secondsUsed = useElapsed(startedAt, offsetMs, !expiresAt);
 
   const bySubject = useMemo(() => {
     const map = {};
@@ -141,6 +166,8 @@ export function CbtInterface({
     [subjects, bySubject, answers, questions, flaggedSet]
   );
   const totalAnswered = stats.reduce((a, s) => a + s.answered, 0);
+  const totalCorrect = practice ? Object.values(feedback || {}).filter((f) => f.correct).length : 0;
+  const isLocked = (qid) => practice && (Boolean(feedback?.[qid]) || checking === qid);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -149,6 +176,7 @@ export function CbtInterface({
       if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) return;
       const key = e.key.toUpperCase();
       if (LETTERS.includes(key) && current) {
+        if (isLocked(current._id)) return;
         const opt = current.options[LETTERS.indexOf(key)];
         if (opt) {
           e.preventDefault();
@@ -170,10 +198,14 @@ export function CbtInterface({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [confirmOpen, current, index, go, onAnswer, onToggleFlag]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [confirmOpen, current, index, go, onAnswer, onToggleFlag, feedback, checking]);
 
   if (!current) return null;
   const chosen = answers[current._id];
+  const fb = practice ? feedback?.[current._id] : null;
+  const locked = isLocked(current._id);
+  const finishWord = practice ? 'Finish' : 'Submit';
   const isFlagged = flaggedSet.has(current._id);
 
   return (
@@ -190,7 +222,7 @@ export function CbtInterface({
             <p className="text-ink-muted">{candidate?.regNumber}</p>
           </div>
           {headerExtra}
-          <Timer seconds={secondsLeft} />
+          {expiresAt ? <Timer seconds={secondsLeft} /> : <Timer seconds={secondsUsed} countUp />}
         </div>
         {/* Subject tabs */}
         <div className="max-w-content mx-auto px-3 sm:px-5">
@@ -230,11 +262,14 @@ export function CbtInterface({
             <h2 id="question-heading" className="text-base">
               {subject?.name}: Question {numberInSubject} of {subjectIndexes.length}
             </h2>
-            {isFlagged && (
-              <span className="inline-flex items-center gap-1 text-warning font-semibold text-[0.9375rem]">
-                <Flag className="h-4 w-4" aria-hidden /> Flagged
-              </span>
-            )}
+            <div className="flex items-center gap-2">
+              {isFlagged && (
+                <span className="inline-flex items-center gap-1 text-warning font-semibold text-[0.9375rem]">
+                  <Flag className="h-4 w-4" aria-hidden /> Flagged
+                </span>
+              )}
+              {questionTools?.(current)}
+            </div>
           </div>
           <div ref={questionRef} tabIndex={-1} className="px-4 sm:px-6 py-5 focus:outline-none select-none" onCopy={(e) => e.preventDefault()}>
             <MathText html={current.text} className="text-[1.125rem] leading-relaxed" />
@@ -246,12 +281,21 @@ export function CbtInterface({
               <div className="space-y-2.5">
                 {current.options.map((opt, i) => {
                   const selected = chosen === opt.key;
+                  const isRight = fb && opt.key === fb.correctAnswer;
+                  const isWrongPick = fb && selected && !fb.correct;
                   return (
                     <label
                       key={opt.key}
                       className={cn(
-                        'flex items-start gap-3 rounded border-2 px-3 py-3 cursor-pointer',
-                        selected ? 'border-brand bg-brand-soft' : 'border-line hover:border-line-strong hover:bg-subtle/60'
+                        'flex items-start gap-3 rounded border-2 px-3 py-3',
+                        locked ? 'cursor-default' : 'cursor-pointer',
+                        isRight
+                          ? 'border-success bg-success-soft'
+                          : isWrongPick
+                            ? 'border-danger bg-danger-soft'
+                            : selected
+                              ? 'border-brand bg-brand-soft'
+                              : cn('border-line', !locked && 'hover:border-line-strong hover:bg-subtle/60')
                       )}
                     >
                       <input
@@ -259,6 +303,7 @@ export function CbtInterface({
                         name={`q-${current._id}`}
                         value={opt.key}
                         checked={selected}
+                        disabled={locked}
                         onChange={() => onAnswer(current._id, opt.key)}
                         className="sr-only"
                       />
@@ -266,18 +311,37 @@ export function CbtInterface({
                         aria-hidden
                         className={cn(
                           'shrink-0 inline-flex items-center justify-center h-8 w-8 rounded border font-bold',
-                          selected ? 'bg-brand text-white border-brand' : 'bg-surface border-line-strong'
+                          isRight
+                            ? 'bg-success text-white border-success'
+                            : isWrongPick
+                              ? 'bg-danger text-white border-danger'
+                              : selected
+                                ? 'bg-brand text-white border-brand'
+                                : 'bg-surface border-line-strong'
                         )}
                       >
                         {LETTERS[i]}
                       </span>
                       <span className="sr-only">Option {LETTERS[i]}: </span>
-                      <MathText html={opt.text} className="pt-0.5 text-[1.0625rem]" as="span" />
+                      <MathText html={opt.text} className="pt-0.5 text-[1.0625rem] flex-1" as="span" />
+                      {isRight && <span className="shrink-0 text-success font-semibold text-[0.875rem]">Correct answer</span>}
+                      {isWrongPick && <span className="shrink-0 text-danger font-semibold text-[0.875rem]">Your answer</span>}
                     </label>
                   );
                 })}
               </div>
             </fieldset>
+            {practice && checking === current._id && <p className="mt-4 text-ink-muted" role="status">Checking your answer…</p>}
+            {fb && (
+              <div role="status" className={cn('mt-5 rounded border px-4 py-3', fb.correct ? 'border-success/40 bg-success-soft' : 'border-danger/40 bg-danger-soft')}>
+                <p className={cn('font-semibold', fb.correct ? 'text-success' : 'text-danger')}>
+                  {fb.correct
+                    ? 'Correct. Well done.'
+                    : `Not quite. The correct answer is ${LETTERS[current.options.findIndex((o) => o.key === fb.correctAnswer)] || fb.correctAnswer}.`}
+                </p>
+                {fb.explanation && <MathText html={fb.explanation} className="mt-1" />}
+              </div>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-3 border-t border-line bg-subtle/40">
             <Button variant="secondary" icon={ChevronLeft} onClick={() => go(index - 1)} disabled={index === 0}>
@@ -290,7 +354,7 @@ export function CbtInterface({
                 <span className="hidden sm:inline">{isFlagged ? 'Remove flag' : 'Flag for review'}</span>
               </Button>
             )}
-            {chosen && (
+            {chosen && !locked && !practice && (
               <button type="button" className="text-[0.9375rem] text-ink-muted underline px-1.5 sm:px-2 min-h-[44px]" onClick={() => onAnswer(current._id, null)}>
                 Clear<span className="hidden sm:inline"> answer</span>
               </button>
@@ -302,8 +366,8 @@ export function CbtInterface({
               </Button>
             ) : (
               <Button onClick={() => setConfirmOpen(true)}>
-                <span className="sm:hidden">Submit</span>
-                <span className="hidden sm:inline">Finish and submit</span>
+                <span className="sm:hidden">{finishWord}</span>
+                <span className="hidden sm:inline">{practice ? 'Finish practice' : 'Finish and submit'}</span>
               </Button>
             )}
           </div>
@@ -321,16 +385,25 @@ export function CbtInterface({
                 const answered = Boolean(answers[q._id]);
                 const flag = flaggedSet.has(q._id);
                 const isCurrent = qi === index;
+                const mark = practice ? feedback?.[q._id] : null;
                 return (
                   <button
                     key={q._id}
                     type="button"
                     onClick={() => go(qi)}
-                    aria-label={`Question ${n + 1}${answered ? ', answered' : ', not answered'}${flag ? ', flagged' : ''}`}
+                    aria-label={`Question ${n + 1}${mark ? (mark.correct ? ', correct' : ', wrong') : answered ? ', answered' : ', not answered'}${flag ? ', flagged' : ''}`}
                     aria-current={isCurrent ? 'true' : undefined}
                     className={cn(
                       'h-10 rounded border text-[0.9375rem] font-semibold tabular-nums',
-                      flag ? 'bg-warning-soft border-warning text-warning' : answered ? 'bg-brand text-white border-brand' : 'bg-surface border-line-strong',
+                      mark
+                        ? mark.correct
+                          ? 'bg-success text-white border-success'
+                          : 'bg-danger text-white border-danger'
+                        : flag
+                          ? 'bg-warning-soft border-warning text-warning'
+                          : answered
+                            ? 'bg-brand text-white border-brand'
+                            : 'bg-surface border-line-strong',
                       isCurrent && 'ring-2 ring-offset-2 ring-ink ring-offset-surface'
                     )}
                   >
@@ -340,7 +413,14 @@ export function CbtInterface({
               })}
             </div>
             <ul className="mt-4 space-y-1.5 text-[0.875rem] text-ink-muted">
-              <li className="flex items-center gap-2"><span className="h-4 w-4 rounded bg-brand inline-block" /> Answered</li>
+              {practice ? (
+                <>
+                  <li className="flex items-center gap-2"><span className="h-4 w-4 rounded bg-success inline-block" /> Correct</li>
+                  <li className="flex items-center gap-2"><span className="h-4 w-4 rounded bg-danger inline-block" /> Wrong</li>
+                </>
+              ) : (
+                <li className="flex items-center gap-2"><span className="h-4 w-4 rounded bg-brand inline-block" /> Answered</li>
+              )}
               <li className="flex items-center gap-2"><span className="h-4 w-4 rounded border border-line-strong bg-surface inline-block" /> Not answered</li>
               <li className="flex items-center gap-2"><span className="h-4 w-4 rounded border border-warning bg-warning-soft inline-block" /> Flagged for review</li>
             </ul>
@@ -349,6 +429,12 @@ export function CbtInterface({
           <section className="bg-surface border border-line rounded p-4 space-y-3">
             <p className="text-[0.9375rem]">
               You have answered <strong>{totalAnswered}</strong> of <strong>{questions.length}</strong> questions.
+              {practice && totalAnswered > 0 && (
+                <>
+                  {' '}
+                  <strong className="text-success">{totalCorrect}</strong> correct ({Math.round((totalCorrect / totalAnswered) * 100)}%).
+                </>
+              )}
             </p>
             <div className="text-[0.875rem]">
               <SaveStatus status={saveStatus} lastSavedAt={lastSavedAt} />
@@ -357,10 +443,11 @@ export function CbtInterface({
               {showCalc ? 'Hide calculator' : 'Calculator'}
             </Button>
             <Button block size="lg" onClick={() => setConfirmOpen(true)} loading={submitting}>
-              Submit exam
+              {practice ? 'Finish practice' : 'Submit exam'}
             </Button>
+            {asideExtra}
             <p className="hidden sm:block text-[0.8125rem] text-ink-muted leading-snug">
-              Keys: A–D choose an answer · N next · P previous · F flag · S submit
+              Keys: A–D choose an answer · N next · P previous · F flag · S {practice ? 'finish' : 'submit'}
             </p>
           </section>
         </aside>
@@ -375,8 +462,12 @@ export function CbtInterface({
       <Modal
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
-        title="Submit your exam?"
-        description="You cannot change your answers after you submit."
+        title={practice ? 'Finish this practice?' : 'Submit your exam?'}
+        description={
+          practice
+            ? 'You will see your score and every question with its correct answer and explanation.'
+            : 'You cannot change your answers after you submit.'
+        }
         footer={
           <>
             <Button variant="secondary" onClick={() => setConfirmOpen(false)} data-autofocus>
@@ -389,7 +480,7 @@ export function CbtInterface({
                 setConfirmOpen(false);
               }}
             >
-              Yes, submit now
+              {practice ? 'Yes, finish now' : 'Yes, submit now'}
             </Button>
           </>
         }
@@ -416,8 +507,14 @@ export function CbtInterface({
         </table>
         {totalAnswered < questions.length && (
           <p className="mt-3 text-[0.9375rem]">
-            You still have <strong>{questions.length - totalAnswered}</strong> unanswered question(s) and{' '}
-            <strong>{formatClock(secondsLeft)}</strong> left.
+            You still have <strong>{questions.length - totalAnswered}</strong> unanswered question(s)
+            {expiresAt ? (
+              <>
+                {' '}
+                and <strong>{formatClock(secondsLeft)}</strong> left
+              </>
+            ) : null}
+            .
           </p>
         )}
       </Modal>

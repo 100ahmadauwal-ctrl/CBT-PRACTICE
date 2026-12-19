@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api, errorCode, errorMessage } from '../../lib/api';
 import { PageHeader, Button, Field, Select, Checkbox, Alert, ErrorState, SkeletonLines, Panel, EmptyState } from '../../components/ui';
+import { formatDuration } from '../../lib/format';
 
 // JAMB length: 60 Use of English questions, 40 for every other subject
 const jambCount = (s) => (s.isCompulsory || s.code === 'ENG' ? 60 : 40);
@@ -12,7 +13,7 @@ export default function Practice() {
   const navigate = useNavigate();
   const meta = useQuery({ queryKey: ['practice', 'meta'], queryFn: () => api.get('/practice/meta').then((r) => r.data) });
   const [selected, setSelected] = useState(params.get('subject') ? [params.get('subject')] : []);
-  const [form, setForm] = useState({ topicId: params.get('topic') || '', year: '', count: 'jamb' });
+  const [form, setForm] = useState({ topicId: params.get('topic') || '', year: '', count: 'jamb', timed: false });
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
 
@@ -57,8 +58,9 @@ export default function Practice() {
         topicId: (single && form.topicId) || undefined,
         year: (single && form.year) || undefined,
         ...(form.count === 'jamb' ? { jamb: true } : { count: Number(form.count) }),
+        timed: form.timed,
       });
-      navigate(`/student/practice/${data._id}`, { state: data });
+      navigate(`/practice/${data._id}`, { state: data });
     } catch (err) {
       setError({ message: errorMessage(err), code: errorCode(err) });
     } finally {
@@ -70,7 +72,7 @@ export default function Practice() {
     <div className="max-w-3xl">
       <PageHeader
         title="Practice questions"
-        description="Answer one question at a time. You will see straight away if you are right, with an explanation."
+        description="Practise on the same screen as the real JAMB CBT exam. Each answer is marked straight away, with an explanation."
       />
       {error && (
         <Alert
@@ -131,11 +133,21 @@ export default function Practice() {
                 ))}
               </Select>
             </Field>
+            <Field label="Timer" required>
+              <Select value={form.timed ? 'timed' : 'free'} onChange={(e) => setForm({ ...form, timed: e.target.value === 'timed' })}>
+                <option value="free">No time limit</option>
+                <option value="timed">JAMB time ({formatDuration(Math.max(5, Math.ceil((total * 40) / 60)))})</option>
+              </Select>
+            </Field>
           </div>
           <p className="mt-3 text-[0.9375rem] text-ink-muted">
             {chosen.length > 1
               ? `${chosen.length} subjects, up to ${total} questions in all. To practise one topic or year, choose a single subject.`
               : `Up to ${total} questions. If there are fewer than that, you will get all that are available.`}
+          </p>
+          <p className="mt-2 text-[0.9375rem] text-ink-muted">
+            Practice uses the same screen as the real exam: subject tabs, the question grid, the calculator and the keyboard keys. Each answer is marked at once
+            with its explanation.{form.timed ? ' With JAMB time, your practice is marked automatically when the time runs out.' : ''}
           </p>
         </Panel>
         <Button type="submit" size="lg" loading={busy} disabled={!chosen.length}>
