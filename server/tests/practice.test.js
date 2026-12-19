@@ -1,0 +1,101 @@
+const { startDb, stopDb, clearDb, createUser, login, seedAcademics, createStudent, models } = require('./helpers');
+
+const { Question, Setting } = models;
+
+beforeAll(startDb);
+afterAll(stopDb);
+beforeEach(clearDb);
+
+async function setup() {
+  const ctx = await seedAcademics({ perSubject: 6 });
+  const { subjects, cls } = ctx;
+  await createStudent({ cls, regNumber: 'S1', subjects: [subjects.eng, subjects.mth, subjects.phy, subjects.chm] });
+  const agent = await login('S1');
+  return { ...ctx, agent };
+}
+
+describe('Practice and mock mode', () => {
+  test('subjects and topics are limited to the student combination on the server', async () => {
+    const { agent, subjects } = await setup();
+    const list = await agent.get('/api/subjects');
+    expect(list.body.items.map((s) => s.code).sort()).toEqual(['CHM', 'ENG', 'MTH', 'PHY']);
+
+    const topics = await agent.get(`/api/topics?subject=${subjects.bio._id}`);
+    expect(topics.status).toBe(403);
+
+    const res = await agent.post('/api/practice').send({ mode: 'practice', subjectId: String(subjects.bio._id) });
+    expect(res.status).toBe(403);
+  });
+
+  test('practice gives instant answers and explanations, but questions come without answers', async () => {
+    const { agent, subjects, topic } = await setup();
+    const start = await agent.post('/api/practice').send({ mode: 'practice', subjectId: String(subjects.mth._id), topicId: String(topic._id), count: 5 });
+    expect(start.status).toBe(201);
+    expect(start.body.questions).toHaveLength(5);
+    expect(JSON.stringify(start.body.questions)).not.toMatch(/correctAnswer/);
+
+    const q = start.body.questions[0];
+    const ans = await agent.post(`/api/practice/${start.body._id}/answer`).send({ questionId: q._id, answer: 'B' });
+    expect(ans.status).toBe(200);
+    expect(ans.body.correct).toBe(true);
+    expect(ans.body.explanation).toMatch(/Because B/);
+
+    // The first answer counts; it cannot be changed after seeing the solution
+    const change = await agent.post(`/api/practice/${start.body._id}/answer`).send({ questionId: q._id, answer: 'C' });
+    expect(change.body.answer).toBe('B');
+
+    const bookmark = await agent.post('/api/bookmarks').send({ questionId: q._id });
+    expect(bookmark.status).toBe(201);
+    const bookmarks = await agent.get('/api/bookmarks');
+    expect(bookmarks.body.items).toHaveLength(1);
+  });
+
+  test('exam-only questions never appear in practice', async () => {
+    const { agent, subjects } = await setup();
+    await Question.updateMany({ subject: subjects.phy._id }, { $set: { examOnly: true } });
+    const res = await agent.post('/api/practice').send({ mode: 'practice', subjectId: String(subjects.phy._id) });
+    expect(res.status).toBe(404);
+  });
+
+  test('mock exam is graded on the server with per-subject scores', async () => {
+    const { agent, subjects } = await setup();
+    const start = await agent.post('/api/practice').send({
+      mode: 'mock',
+      subjectIds: [subjects.eng, subjects.mth].map((s) => String(s._id)),
+      count: 5,
+      durationMinutes: 10,
+    });
+    expect(start.status).toBe(201);
+    expect(start.body.questions).toHaveLength(10);
+    const answers = Object.fromEntries(start.body.questions.map((q) => [q._id, q.subject === String(subjects.eng._id) ? 'B' : 'A']));
+    const save = await agent.put(`/api/practice/${start.body._id}/answers`).send({ answers });
+    expect(save.status).toBe(200);
+    const submit = await agent.post(`/api/practice/${start.body._id}/submit`).send({});
+    expect(submit.status).toBe(200);
+    expect(submit.body.score).toBe(100);
+    expect(submit.body.maxScore).toBe(200);
+    expect(submit.body.questions[0].correctAnswer).toBe('B');
+
+    const analytics = await agent.get('/api/analytics/me');
+    expect(analytics.status).toBe(200);
+    expect(analytics.body.totals.mockExams).toBe(1);
+  });
+
+  test('a subscription can be required for practice and unlocked with a code', async () => {
+    const { agent, subjects } = await setup();
+    await Setting.create({ key: 'global', requireSubscription: true });
+    const blocked = await agent.post('/api/practice').send({ mode: 'practice', subjectId: String(subjects.mth._id) });
+    expect(blocked.status).toBe(402);
+
+    await createUser({ name: 'Admin', regNumber: 'ADMIN', role: 'admin' });
+    const admin = await login('ADMIN');
+    const codes = await admin.post('/api/subscriptions/codes').send({ count: 1, plan: 'Term', days: 30 });
+    const redeem = await agent.post('/api/subscriptions/redeem').send({ code: codes.body.codes[0] });
+    expect(redeem.status).toBe(200);
+    const reuse = await agent.post('/api/subscriptions/redeem').send({ code: codes.body.codes[0] });
+    expect(reuse.status).toBe(400);
+
+    const ok = await agent.post('/api/practice').send({ mode: 'practice', subjectId: String(subjects.mth._id) });
+    expect(ok.status).toBe(201);
+  });
+});

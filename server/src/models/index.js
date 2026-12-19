@@ -1,0 +1,18 @@
+module.exports = {
+  User: require('./User'),
+  Class: require('./Class'),
+  Subject: require('./Subject'),
+  Topic: require('./Topic'),
+  StudentSubjectCombination: require('./StudentSubjectCombination'),
+  Question: require('./Question'),
+  Exam: require('./Exam'),
+  ExamAttempt: require('./ExamAttempt'),
+  PracticeAttempt: require('./PracticeAttempt'),
+  Announcement: require('./Announcement'),
+  Notification: require('./Notification'),
+  Bookmark: require('./Bookmark'),
+  Subscription: require('./Subscription'),
+  ActivationCode: require('./ActivationCode'),
+  AuditLog: require('./AuditLog'),
+  Setting: require('./Setting'),
+};

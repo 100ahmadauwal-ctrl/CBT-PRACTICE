@@ -1,0 +1,209 @@
+const { startDb, stopDb, clearDb, createUser, login, seedAcademics, createStudent, models } = require('./helpers');
+const { runExamJobs } = require('../src/jobs/examJobs');
+
+const { Exam, ExamAttempt, Notification } = models;
+const MIN = 60000;
+
+beforeAll(startDb);
+afterAll(stopDb);
+beforeEach(clearDb);
+
+async function setup({ releaseMode = 'manual', start = -5 * MIN, end = 120 * MIN, allowReview = true } = {}) {
+  const ctx = await seedAcademics({ perSubject: 5 });
+  const { subjects, cls } = ctx;
+  await createUser({ name: 'Admin', regNumber: 'ADMIN', role: 'admin' });
+  const admin = await login('ADMIN');
+  const student = await createStudent({ cls, regNumber: 'S1', subjects: [subjects.eng, subjects.mth, subjects.phy, subjects.chm] });
+  const peer = await createStudent({ cls, regNumber: 'S2', subjects: [subjects.eng, subjects.mth, subjects.phy, subjects.chm] });
+  const now = Date.now();
+  const res = await admin.post('/api/exams').send({
+    title: 'Mock 1',
+    subjects: Object.values(subjects).map((s) => ({ subject: String(s._id), questionCount: 3 })),
+    durationMinutes: 30,
+    startAt: new Date(now + start).toISOString(),
+    endAt: new Date(now + end).toISOString(),
+    targets: { classes: [String(cls._id)], students: [] },
+    releaseMode,
+    releaseDelayMinutes: 60,
+    allowReview,
+    publish: true,
+  });
+  if (res.status !== 201) throw new Error(JSON.stringify(res.body));
+  return { ...ctx, admin, student, peer, exam: res.body };
+}
+
+describe('Set exams', () => {
+  test('validates the exam window and needs enough questions in the bank', async () => {
+    const { subjects, cls } = await seedAcademics({ perSubject: 2 });
+    await createUser({ name: 'Admin', regNumber: 'ADMIN', role: 'admin' });
+    const admin = await login('ADMIN');
+    const base = {
+      title: 'Mock',
+      subjects: [{ subject: String(subjects.eng._id), questionCount: 40 }],
+      durationMinutes: 120,
+      startAt: new Date(Date.now() + MIN).toISOString(),
+      endAt: new Date(Date.now() + 30 * MIN).toISOString(),
+      targets: { classes: [String(cls._id)] },
+      publish: true,
+    };
+    const shortWindow = await admin.post('/api/exams').send(base);
+    expect(shortWindow.status).toBe(400);
+    expect(shortWindow.body.message).toMatch(/at least as long/);
+
+    const notEnough = await admin.post('/api/exams').send({ ...base, endAt: new Date(Date.now() + 200 * MIN).toISOString() });
+    expect(notEnough.status).toBe(400);
+    expect(notEnough.body.message).toMatch(/only 2 approved questions/);
+  });
+
+  test('student sees only their own subjects and never the correct answers', async () => {
+    const { student, exam } = await setup();
+    const agent = await login('S1');
+
+    const list = await agent.get('/api/student/exams');
+    expect(list.status).toBe(200);
+    expect(list.body.items[0].subjects.map((s) => s.code).sort()).toEqual(['CHM', 'ENG', 'MTH', 'PHY']);
+    expect(list.body.items[0].phase).toBe('live');
+
+    const start = await agent.post(`/api/student/exams/${exam._id}/start`);
+    expect(start.status).toBe(200);
+    expect(start.body.questions).toHaveLength(12);
+    expect(start.body.subjects.map((s) => s.code)).not.toContain('BIO');
+    const raw = JSON.stringify(start.body);
+    expect(raw).not.toMatch(/correctAnswer/);
+    expect(raw).not.toMatch(/Because B is right/);
+    expect(new Date(start.body.expiresAt).getTime()).toBeGreaterThan(Date.now() + 29 * MIN);
+
+    const attempt = await ExamAttempt.findOne({ student: student._id });
+    expect(attempt.questionOrder).toHaveLength(12);
+  });
+
+  test('autosave, resume with remaining time, one active session, submit once', async () => {
+    const { exam } = await setup();
+    const agent = await login('S1');
+    const first = await agent.post(`/api/student/exams/${exam._id}/start`);
+    const { attemptId, sessionId, questions } = first.body;
+
+    const answers = Object.fromEntries(questions.map((q) => [q._id, 'B']));
+    const save = await agent.put(`/api/student/attempts/${attemptId}/answers`).send({ sessionId, answers, flagged: [questions[0]._id] });
+    expect(save.status).toBe(200);
+
+    // Resume (e.g. after refresh): same deadline, answers restored, new session id
+    const resumed = await agent.post(`/api/student/exams/${exam._id}/start`);
+    expect(resumed.body.attemptId).toBe(attemptId);
+    expect(resumed.body.expiresAt).toBe(first.body.expiresAt);
+    expect(Object.keys(resumed.body.answers)).toHaveLength(12);
+    expect(resumed.body.flagged).toEqual([questions[0]._id]);
+    expect(resumed.body.sessionId).not.toBe(sessionId);
+
+    // The old tab can no longer save
+    const stale = await agent.put(`/api/student/attempts/${attemptId}/answers`).send({ sessionId, answers: {} });
+    expect(stale.status).toBe(409);
+    expect(stale.body.code).toBe('SESSION_REPLACED');
+
+    const event = await agent.post(`/api/student/attempts/${attemptId}/events`).send({ sessionId: resumed.body.sessionId, type: 'tab_hidden' });
+    expect(event.status).toBe(200);
+
+    const submit = await agent.post(`/api/student/attempts/${attemptId}/submit`).send({ sessionId: resumed.body.sessionId, answers: {} });
+    expect(submit.status).toBe(200);
+    expect(submit.body.release.released).toBe(false);
+    expect(submit.body.release.message).toMatch(/awaiting release/);
+
+    const again = await agent.post(`/api/student/exams/${exam._id}/start`);
+    expect(again.status).toBe(409);
+
+    const saved = await ExamAttempt.findById(attemptId);
+    expect(saved.score).toBe(400);
+    expect(saved.violationCount).toBe(1);
+  });
+
+  test('cannot start before the window opens', async () => {
+    const { exam } = await setup({ start: 60 * MIN, end: 240 * MIN });
+    const agent = await login('S1');
+    const res = await agent.post(`/api/student/exams/${exam._id}/start`);
+    expect(res.status).toBe(403);
+    expect(res.body.code).toBe('NOT_OPEN');
+  });
+
+  test('results stay hidden until manual release, then show score and position', async () => {
+    const { exam, admin } = await setup();
+    const s1 = await login('S1');
+    const s2 = await login('S2');
+    for (const [agent, answer] of [[s1, 'B'], [s2, 'A']]) {
+      // eslint-disable-next-line no-await-in-loop
+      const st = await agent.post(`/api/student/exams/${exam._id}/start`);
+      const answers = Object.fromEntries(st.body.questions.map((q) => [q._id, answer]));
+      // eslint-disable-next-line no-await-in-loop
+      await agent.post(`/api/student/attempts/${st.body.attemptId}/submit`).send({ sessionId: st.body.sessionId, answers });
+    }
+
+    const hidden = await s1.get('/api/student/results');
+    expect(hidden.body.items[0].score).toBeNull();
+    expect(hidden.body.items[0].release.released).toBe(false);
+
+    // Admin can preview before release
+    const preview = await admin.get(`/api/exams/${exam._id}/results`);
+    expect(preview.body.items[0].score).toBe(400);
+
+    // Release is only allowed after the exam ends
+    expect((await admin.post(`/api/exams/${exam._id}/release`).send({})).status).toBe(400);
+    expect((await admin.post(`/api/exams/${exam._id}/close`)).status).toBe(200);
+    const release = await admin.post(`/api/exams/${exam._id}/release`).send({});
+    expect(release.status).toBe(200);
+    expect(await Notification.countDocuments({ type: 'result' })).toBe(2);
+
+    const shown = await s1.get('/api/student/results');
+    expect(shown.body.items[0].score).toBe(400);
+    expect(shown.body.items[0].position).toEqual({ position: 1, outOf: 2 });
+
+    const detail = await s2.get(`/api/student/results/${shown.body.items[0].attemptId}`);
+    expect(detail.status).toBe(404); // cannot read another student's result
+
+    const mine = await s1.get(`/api/student/results/${shown.body.items[0].attemptId}`);
+    expect(mine.body.review).toHaveLength(12);
+    expect(mine.body.review[0].correctAnswer).toBe('B');
+
+    await admin.post(`/api/exams/${exam._id}/unrelease`).send({});
+    const back = await s1.get('/api/student/results');
+    expect(back.body.items[0].score).toBeNull();
+  });
+
+  test('background job auto-submits expired scripts and auto-releases results', async () => {
+    const { exam } = await setup({ releaseMode: 'auto' });
+    const agent = await login('S1');
+    const st = await agent.post(`/api/student/exams/${exam._id}/start`);
+    await agent.put(`/api/student/attempts/${st.body.attemptId}/answers`).send({ sessionId: st.body.sessionId, answers: { [st.body.questions[0]._id]: 'B' } });
+
+    // Pretend the student's time ran out and the exam window closed long ago
+    await ExamAttempt.updateOne({ _id: st.body.attemptId }, { $set: { expiresAt: new Date(Date.now() - 10 * MIN) } });
+    await Exam.updateOne({ _id: exam._id }, { $set: { endAt: new Date(Date.now() - 5 * MIN), releaseAt: new Date(Date.now() - MIN) } });
+
+    const result = await runExamJobs();
+    expect(result.submitted).toBe(1);
+    expect(result.released).toBe(1);
+
+    const attempt = await ExamAttempt.findById(st.body.attemptId);
+    expect(attempt.status).toBe('submitted');
+    expect(attempt.submitType).toBe('auto');
+    const res = await agent.get('/api/student/results');
+    expect(res.body.items[0].release.released).toBe(true);
+  });
+
+  test('monitor shows who is writing and who has submitted', async () => {
+    const { exam, admin } = await setup();
+    const agent = await login('S1');
+    await agent.post(`/api/student/exams/${exam._id}/start`);
+    const res = await admin.get(`/api/exams/${exam._id}/monitor`);
+    expect(res.status).toBe(200);
+    expect(res.body.summary).toMatchObject({ eligible: 2, writing: 1, notStarted: 1, submitted: 0 });
+  });
+
+  test('exports results as Excel and PDF', async () => {
+    const { exam, admin } = await setup();
+    const xlsx = await admin.get(`/api/exams/${exam._id}/results/export?format=xlsx`);
+    expect(xlsx.status).toBe(200);
+    expect(xlsx.headers['content-type']).toMatch(/spreadsheetml/);
+    const pdf = await admin.get(`/api/exams/${exam._id}/results/export?format=pdf`);
+    expect(pdf.status).toBe(200);
+    expect(pdf.headers['content-type']).toMatch(/pdf/);
+  });
+});

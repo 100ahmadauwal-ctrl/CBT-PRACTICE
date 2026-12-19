@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens. One brand colour (deep green), warm neutral greys and
+ * three status colours. Values are RGB triplets so Tailwind can apply opacity.
+ */
+@layer base {
+  :root {
+    --brand: 22 94 60;          /* #165E3C */
+    --brand-hover: 15 74 46;    /* #0F4A2E */
+    --brand-soft: 232 242 236;  /* #E8F2EC */
+    --brand-text: 22 94 60;
+
+    --page: 246 246 243;        /* warm paper */
+    --surface: 255 255 255;
+    --subtle: 241 242 238;
+    --line: 220 223 216;
+    --line-strong: 184 189 180;
+    --ink: 28 33 30;
+    --muted: 84 92 86;
+
+    --success: 21 128 61;
+    --success-soft: 230 244 234;
+    --danger: 180 35 24;
+    --danger-soft: 252 235 233;
+    --warning: 161 98 7;
+    --warning-soft: 254 243 199;
+    --info: 30 64 120;
+    --info-soft: 232 238 247;
+
+    --focus: 22 94 60;
+    /* Data marks: a lighter step of the brand green, validated for charts */
+    --chart: 31 138 85;         /* #1F8A55 */
+    color-scheme: light;
+  }
+
+  .dark {
+    --brand: 47 133 90;
+    --brand-hover: 38 112 75;
+    --brand-soft: 27 48 37;
+    --brand-text: 124 201 160;
+
+    --page: 18 21 19;
+    --surface: 26 30 27;
+    --subtle: 34 39 36;
+    --line: 48 54 50;
+    --line-strong: 72 80 74;
+    --ink: 231 234 230;
+    --muted: 166 174 168;
+
+    --success: 92 190 127;
+    --success-soft: 25 50 34;
+    --danger: 240 120 110;
+    --danger-soft: 60 28 26;
+    --warning: 232 178 72;
+    --warning-soft: 58 44 18;
+    --info: 140 170 220;
+    --info-soft: 28 36 52;
+
+    --focus: 124 201 160;
+    --chart: 47 133 90;         /* #2F855A */
+    color-scheme: dark;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-ink font-semibold;
+    line-height: 1.3;
+  }
+
+  a {
+    @apply text-brand-text underline-offset-2;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--focus));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(var(--brand) / 0.2);
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Rendered rich text: questions, options and explanations */
+  .rich-text p { margin: 0 0 0.5rem; }
+  .rich-text p:last-child { margin-bottom: 0; }
+  .rich-text ul { list-style: disc; padding-left: 1.4rem; }
+  .rich-text ol { list-style: decimal; padding-left: 1.4rem; }
+  .rich-text table { margin: 0.5rem 0; }
+  .rich-text td, .rich-text th { border: 1px solid rgb(var(--line)); padding: 0.25rem 0.5rem; }
+  /* Reading passages (comprehension and cloze) */
+  .rich-text blockquote {
+    margin: 0.5rem 0 0.75rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid rgb(var(--line-strong));
+    background: rgb(var(--subtle));
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  .rich-text blockquote p { margin-bottom: 0.6rem; }
+  .rich-text .katex { font-size: 1.05em; }
+  .rich-text .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+
+  .skeleton {
+    background: rgb(var(--subtle));
+    border-radius: 4px;
+    animation: skeleton-pulse 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@media print {
+  body { background: white; color: black; }
+  .no-print { display: none !important; }
+}

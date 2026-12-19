@@ -1,0 +1,142 @@
+const Exam = require('../models/Exam');
+const ExamAttempt = require('../models/ExamAttempt');
+const ApiError = require('../utils/ApiError');
+const { notifyUsers } = require('./notifyService');
+const { audit } = require('./auditService');
+const { formatDateTime, idOf } = require('../utils/time');
+
+function isReleasedFor(exam, classId) {
+  if (exam.released) return true;
+  if (!classId) return false;
+  return (exam.releasedClasses || []).some((c) => idOf(c) === idOf(classId));
+}
+
+/** What a student sees about their result before and after release. */
+function releaseInfo(exam, classId) {
+  if (isReleasedFor(exam, classId)) {
+    return { released: true, releaseAt: exam.releasedAt || null, message: 'Your result has been released.' };
+  }
+  if (exam.releaseMode === 'auto' && exam.releaseAt && !exam.autoReleasedAt) {
+    return {
+      released: false,
+      releaseAt: exam.releaseAt,
+      message: `Results will be available on ${formatDateTime(exam.releaseAt)}.`,
+    };
+  }
+  return {
+    released: false,
+    releaseAt: null,
+    message: 'Your result is awaiting release by the school. You will get a notification when it is ready.',
+  };
+}
+
+/**
+ * Class positions for every submitted attempt of an exam.
+ * Ties share a position (1, 2, 2, 4).
+ * @returns {Map<string, {position: number, outOf: number}>}
+ */
+async function computePositions(examId) {
+  const attempts = await ExamAttempt.find({ exam: examId, status: 'submitted' }).select('class score').lean();
+  const groups = new Map();
+  attempts.forEach((a) => {
+    const key = a.class ? String(a.class) : 'none';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(a);
+  });
+  const positions = new Map();
+  groups.forEach((list) => {
+    list.sort((a, b) => b.score - a.score);
+    let rank = 0;
+    let prev = null;
+    list.forEach((a, i) => {
+      if (a.score !== prev) {
+        rank = i + 1;
+        prev = a.score;
+      }
+      positions.set(String(a._id), { position: rank, outOf: list.length });
+    });
+  });
+  return positions;
+}
+
+async function notifyReleased(exam, classId) {
+  const filter = { exam: exam._id, status: 'submitted' };
+  if (classId) filter.class = classId;
+  const attempts = await ExamAttempt.find(filter).select('student').lean();
+  await notifyUsers(
+    attempts.map((a) => a.student),
+    {
+      type: 'result',
+      title: `Result released: ${exam.title}`,
+      message: `Your result for "${exam.title}" is now available. Open Results to see your scores.`,
+      link: '/student/results',
+    },
+    { email: true }
+  );
+  return attempts.length;
+}
+
+/**
+ * Releases results for the whole exam, or for one class.
+ * Uses atomic updates so the scheduled job and an admin click cannot notify twice.
+ */
+async function releaseResults(examId, { classId, req, auto = false } = {}) {
+  const now = new Date();
+  let exam;
+  if (classId) {
+    exam = await Exam.findOneAndUpdate(
+      { _id: examId, released: false, releasedClasses: { $ne: classId } },
+      { $addToSet: { releasedClasses: classId } },
+      { new: true }
+    );
+  } else {
+    const set = { released: true, releasedAt: now };
+    if (auto) set.autoReleasedAt = now;
+    exam = await Exam.findOneAndUpdate({ _id: examId, released: false }, { $set: set }, { new: true });
+  }
+  if (!exam) return { changed: false, notified: 0 };
+
+  const notified = await notifyReleased(exam, classId);
+  await audit(req, {
+    action: 'exam.release',
+    entity: 'Exam',
+    entityId: exam._id,
+    summary: `${auto ? 'Automatically released' : 'Released'} results for "${exam.title}"${classId ? ' (one class)' : ''}`,
+    meta: { classId: classId ? String(classId) : undefined, auto },
+  });
+  return { changed: true, notified, exam };
+}
+
+async function unreleaseResults(examId, { classId, req } = {}) {
+  const exam = await Exam.findById(examId);
+  if (!exam) throw ApiError.notFound('Exam not found.');
+
+  if (classId) {
+    if (exam.released) {
+      // Convert the whole-exam release into per-class releases without this class
+      const classes = await ExamAttempt.distinct('class', { exam: exam._id, status: 'submitted' });
+      exam.released = false;
+      exam.releasedClasses = classes.filter((c) => c && idOf(c) !== idOf(classId));
+    } else {
+      exam.releasedClasses = (exam.releasedClasses || []).filter((c) => idOf(c) !== idOf(classId));
+    }
+  } else {
+    exam.released = false;
+    exam.releasedAt = undefined;
+    exam.releasedClasses = [];
+  }
+  // Once an admin takes results back, the scheduled job must not release them again
+  if (exam.releaseMode === 'auto' && !exam.autoReleasedAt) exam.autoReleasedAt = new Date();
+  await exam.save();
+
+  await audit(req, {
+    action: 'exam.unrelease',
+    entity: 'Exam',
+    entityId: exam._id,
+    summary: `Withdrew results for "${exam.title}"${classId ? ' (one class)' : ''}`,
+    meta: { classId: classId ? String(classId) : undefined },
+  });
+  return exam;
+}
+
+module.exports = { isReleasedFor, releaseInfo, computePositions, releaseResults, unreleaseResults };

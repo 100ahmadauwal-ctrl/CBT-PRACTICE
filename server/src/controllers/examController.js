@@ -1,0 +1,490 @@
+const Exam = require('../models/Exam');
+const ExamAttempt = require('../models/ExamAttempt');
+const Subject = require('../models/Subject');
+const User = require('../models/User');
+const Class = require('../models/Class');
+const ApiError = require('../utils/ApiError');
+const asyncHandler = require('../utils/asyncHandler');
+const { getPagination, pageResult, searchRegex } = require('../utils/pagination');
+const { audit } = require('../services/auditService');
+const { notifyUsers } = require('../services/notifyService');
+const { getSettings } = require('../services/settingsService');
+const { examPhase, prepareQuestionSets, submitAttempt, toPlainAnswers } = require('../services/examService');
+const { isReleasedFor, computePositions, releaseResults, unreleaseResults } = require('../services/resultService');
+const { resultsWorkbook, resultsPdf, resultSlipPdf } = require('../services/exportService');
+const { ROLES } = require('../utils/constants');
+const { idOf, formatDateTime } = require('../utils/time');
+
+const EXAM_POPULATE = [
+  { path: 'subjects.subject', select: 'name code isCompulsory' },
+  { path: 'targets.classes', select: 'name' },
+  { path: 'targets.students', select: 'name regNumber' },
+  { path: 'releasedClasses', select: 'name' },
+  { path: 'createdBy', select: 'name' },
+];
+
+function phaseFilter(phase, now = new Date()) {
+  switch (phase) {
+    case 'draft': return { status: 'draft' };
+    case 'upcoming': return { status: 'published', startAt: { $gt: now } };
+    case 'live': return { status: 'published', startAt: { $lte: now }, endAt: { $gt: now } };
+    case 'ended': return { status: 'published', endAt: { $lte: now } };
+    default: return {};
+  }
+}
+
+function resultStatus(exam) {
+  if (exam.status === 'draft') return 'Not published';
+  if (exam.released) return 'Released';
+  if (exam.releasedClasses?.length) return 'Partly released';
+  if (exam.releaseMode === 'auto' && exam.releaseAt && !exam.autoReleasedAt) return `Releases ${formatDateTime(exam.releaseAt)}`;
+  return 'Awaiting release';
+}
+
+function decorate(exam, extra = {}) {
+  return {
+    ...exam,
+    phase: examPhase(exam),
+    resultStatus: resultStatus(exam),
+    totalQuestions: exam.subjects.reduce((s, x) => s + (x.questionCount || 0), 0),
+    ...extra,
+  };
+}
+
+function eligibleFilter(exam) {
+  return {
+    role: ROLES.STUDENT,
+    $or: [{ class: { $in: exam.targets.classes.map(idOf) } }, { _id: { $in: exam.targets.students.map(idOf) } }],
+  };
+}
+
+async function loadExam(id) {
+  const exam = await Exam.findById(id);
+  if (!exam) throw ApiError.notFound('This exam was not found. It may have been deleted.');
+  return exam;
+}
+
+/** Staff only see exams written by their classes. */
+function staffExamFilter(user) {
+  return { status: 'published', 'targets.classes': { $in: user.staffClasses || [] } };
+}
+
+async function assertSubjectsExist(subjects) {
+  const ids = subjects.map((s) => s.subject);
+  const count = await Subject.countDocuments({ _id: { $in: ids } });
+  if (count !== ids.length) throw ApiError.badRequest('One of the chosen subjects does not exist.');
+}
+
+async function notifyNewExam(exam) {
+  const students = await User.find({ ...eligibleFilter(exam), status: 'active' }).select('_id').lean();
+  await notifyUsers(students.map((s) => s._id), {
+    type: 'exam',
+    title: `New exam: ${exam.title}`,
+    message: `Opens ${formatDateTime(exam.startAt)} and closes ${formatDateTime(exam.endAt)}. Duration: ${exam.durationMinutes} minutes.`,
+    link: `/student/exams/${exam._id}`,
+  });
+}
+
+exports.list = asyncHandler(async (req, res) => {
+  const filter = { ...phaseFilter(req.query.phase) };
+  if (req.user.role === ROLES.STAFF) Object.assign(filter, staffExamFilter(req.user), req.query.phase === 'draft' ? { _id: null } : {});
+  const rx = searchRegex(req.query.q);
+  if (rx) filter.title = rx;
+  const p = getPagination(req.query);
+  const [items, total] = await Promise.all([
+    Exam.find(filter).sort({ startAt: -1 }).skip(p.skip).limit(p.limit)
+      .select('-subjects.questions')
+      .populate('subjects.subject', 'name code')
+      .populate('targets.classes', 'name')
+      .lean(),
+    Exam.countDocuments(filter),
+  ]);
+  const counts = await ExamAttempt.aggregate([
+    { $match: { exam: { $in: items.map((e) => e._id) } } },
+    { $group: { _id: { exam: '$exam', status: '$status' }, count: { $sum: 1 } } },
+  ]);
+  const byExam = {};
+  counts.forEach((c) => {
+    const k = String(c._id.exam);
+    byExam[k] = byExam[k] || { submitted: 0, in_progress: 0 };
+    byExam[k][c._id.status] = c.count;
+  });
+  res.json(pageResult(items.map((e) => decorate(e, { attempts: byExam[String(e._id)] || { submitted: 0, in_progress: 0 } })), total, p));
+});
+
+exports.get = asyncHandler(async (req, res) => {
+  let q = Exam.findById(req.params.id);
+  EXAM_POPULATE.forEach((pp) => { q = q.populate(pp); });
+  const exam = await q.lean();
+  if (!exam) throw ApiError.notFound('This exam was not found.');
+  if (req.user.role === ROLES.STAFF) {
+    const mine = (req.user.staffClasses || []).map(String);
+    if (exam.status !== 'published' || !exam.targets.classes.some((c) => mine.includes(idOf(c)))) throw ApiError.notFound('This exam was not found.');
+    exam.subjects.forEach((s) => { delete s.questions; });
+  }
+  const [attemptCount, eligible] = await Promise.all([
+    ExamAttempt.countDocuments({ exam: exam._id }),
+    User.countDocuments(eligibleFilter(exam)),
+  ]);
+  res.json(decorate(exam, { attemptCount, eligibleCount: eligible }));
+});
+
+exports.create = asyncHandler(async (req, res) => {
+  const { publish, ...data } = req.body;
+  await assertSubjectsExist(data.subjects);
+  if (data.questionSource === 'random') data.subjects.forEach((s) => { s.questions = []; });
+
+  const exam = new Exam({ ...data, createdBy: req.user._id, status: 'draft' });
+  exam.computeReleaseAt();
+  if (publish) {
+    if (exam.endAt <= new Date()) throw ApiError.badRequest('The end time is already in the past. Choose a later end time.');
+    await prepareQuestionSets(exam);
+    exam.status = 'published';
+  }
+  await exam.save();
+  await audit(req, { action: 'exam.create', entity: 'Exam', entityId: exam._id, summary: `Created exam "${exam.title}"${publish ? ' and published it' : ' as a draft'}` });
+  if (publish) await notifyNewExam(exam);
+  res.status(201).json(decorate(exam.toObject()));
+});
+
+exports.update = asyncHandler(async (req, res) => {
+  const exam = await loadExam(req.params.id);
+  const { publish, ...data } = req.body;
+  const attempts = await ExamAttempt.countDocuments({ exam: exam._id });
+  let limited = false;
+
+  if (attempts > 0) {
+    // Students have already started: only safe changes are allowed
+    limited = true;
+    if (data.endAt <= new Date() && data.endAt.getTime() !== exam.endAt.getTime()) {
+      throw ApiError.badRequest('The new end time is already in the past.');
+    }
+    if (data.endAt < exam.startAt) throw ApiError.badRequest('The end time must be after the start time.');
+    Object.assign(exam, {
+      title: data.title,
+      instructions: data.instructions,
+      endAt: data.endAt,
+      releaseMode: data.releaseMode,
+      releaseDelayMinutes: data.releaseDelayMinutes,
+      allowReview: data.allowReview,
+    });
+  } else {
+    await assertSubjectsExist(data.subjects);
+    if (data.questionSource === 'random') data.subjects.forEach((s) => { s.questions = []; });
+    Object.assign(exam, data);
+    if (publish || exam.status === 'published') {
+      if (exam.endAt <= new Date()) throw ApiError.badRequest('The end time is already in the past. Choose a later end time.');
+      await prepareQuestionSets(exam);
+      exam.status = 'published';
+    }
+  }
+  if (!exam.autoReleasedAt) exam.computeReleaseAt();
+  await exam.save();
+  await audit(req, { action: 'exam.update', entity: 'Exam', entityId: exam._id, summary: `Edited exam "${exam.title}"` });
+  res.json(decorate(exam.toObject(), { limited }));
+});
+
+exports.publish = asyncHandler(async (req, res) => {
+  const exam = await loadExam(req.params.id);
+  if (exam.status === 'published') throw ApiError.badRequest('This exam is already published.');
+  if (exam.endAt <= new Date()) throw ApiError.badRequest('The end time is already in the past. Edit the schedule first.');
+  await prepareQuestionSets(exam);
+  exam.status = 'published';
+  exam.computeReleaseAt();
+  await exam.save();
+  await audit(req, { action: 'exam.publish', entity: 'Exam', entityId: exam._id, summary: `Published exam "${exam.title}"` });
+  await notifyNewExam(exam);
+  res.json(decorate(exam.toObject()));
+});
+
+exports.unpublish = asyncHandler(async (req, res) => {
+  const exam = await loadExam(req.params.id);
+  if (await ExamAttempt.exists({ exam: exam._id })) {
+    throw ApiError.conflict('Students have already started this exam, so it cannot go back to draft. You can close it instead.');
+  }
+  exam.status = 'draft';
+  await exam.save();
+  await audit(req, { action: 'exam.unpublish', entity: 'Exam', entityId: exam._id, summary: `Moved exam "${exam.title}" back to draft` });
+  res.json(decorate(exam.toObject()));
+});
+
+exports.remove = asyncHandler(async (req, res) => {
+  const exam = await loadExam(req.params.id);
+  if (await ExamAttempt.exists({ exam: exam._id })) {
+    throw ApiError.conflict('Students have written this exam, so it cannot be deleted. Their results would be lost.');
+  }
+  await exam.deleteOne();
+  await audit(req, { action: 'exam.delete', entity: 'Exam', entityId: exam._id, summary: `Deleted exam "${exam.title}"` });
+  res.status(204).end();
+});
+
+exports.close = asyncHandler(async (req, res) => {
+  const exam = await loadExam(req.params.id);
+  if (examPhase(exam) !== 'live') throw ApiError.badRequest('Only a live exam can be closed.');
+  const now = new Date();
+  exam.endAt = now;
+  exam.closedAt = now;
+  if (!exam.autoReleasedAt) exam.computeReleaseAt();
+  await exam.save();
+
+  const open = await ExamAttempt.find({ exam: exam._id, status: 'in_progress' }).select('_id').lean();
+  for (const a of open) {
+    // eslint-disable-next-line no-await-in-loop
+    await submitAttempt(a._id, { type: 'admin', now });
+  }
+  await audit(req, { action: 'exam.close', entity: 'Exam', entityId: exam._id, summary: `Closed exam "${exam.title}" early; ${open.length} script(s) submitted automatically` });
+  res.json({ ...decorate(exam.toObject()), autoSubmitted: open.length });
+});
+
+exports.monitor = asyncHandler(async (req, res) => {
+  const exam = await loadExam(req.params.id);
+  const now = Date.now();
+  const [students, attempts] = await Promise.all([
+    User.find(eligibleFilter(exam)).select('name regNumber class status').populate('class', 'name').lean(),
+    ExamAttempt.find({ exam: exam._id })
+      .select('student status startedAt lastSavedAt submittedAt expiresAt violationCount answers questionOrder.question submitType score events')
+      .populate('student', 'name regNumber class')
+      .lean(),
+  ]);
+  const classNames = new Map((await Class.find().select('name').lean()).map((c) => [String(c._id), c.name]));
+  const byStudent = new Map(attempts.map((a) => [idOf(a.student), a]));
+
+  const rows = students.map((s) => ({ student: s, attempt: byStudent.get(String(s._id)) }));
+  attempts.forEach((a) => {
+    if (a.student && !students.some((s) => String(s._id) === idOf(a.student))) rows.push({ student: a.student, attempt: a });
+  });
+
+  let items = rows.map(({ student, attempt }) => {
+    let status = 'not_started';
+    if (attempt) status = attempt.status === 'submitted' ? 'submitted' : 'writing';
+    return {
+      studentId: student._id,
+      name: student.name,
+      regNumber: student.regNumber,
+      className: student.class?.name || classNames.get(idOf(student.class)) || '',
+      classId: idOf(student.class),
+      status,
+      attemptId: attempt?._id,
+      startedAt: attempt?.startedAt,
+      lastSavedAt: attempt?.lastSavedAt,
+      submittedAt: attempt?.submittedAt,
+      submitType: attempt?.submitType,
+      answered: attempt ? Object.keys(toPlainAnswers(attempt.answers)).length : 0,
+      totalQuestions: attempt ? attempt.questionOrder.length : 0,
+      timeLeftSeconds: attempt && attempt.status === 'in_progress' ? Math.max(0, Math.round((new Date(attempt.expiresAt).getTime() - now) / 1000)) : null,
+      violations: attempt?.violationCount || 0,
+      lastEvents: (attempt?.events || []).slice(-3),
+    };
+  });
+
+  const summary = {
+    eligible: items.length,
+    notStarted: items.filter((i) => i.status === 'not_started').length,
+    writing: items.filter((i) => i.status === 'writing').length,
+    submitted: items.filter((i) => i.status === 'submitted').length,
+    flaggedForViolations: items.filter((i) => i.violations > 0).length,
+  };
+
+  if (req.query.status) items = items.filter((i) => i.status === req.query.status);
+  if (req.query.class) items = items.filter((i) => i.classId === String(req.query.class));
+  const rx = searchRegex(req.query.q);
+  if (rx) items = items.filter((i) => rx.test(i.name) || rx.test(i.regNumber));
+  const order = { writing: 0, not_started: 1, submitted: 2 };
+  items.sort((a, b) => order[a.status] - order[b.status] || a.name.localeCompare(b.name));
+
+  const p = getPagination(req.query, { defaultLimit: 50, maxLimit: 200 });
+  res.json({ ...pageResult(items.slice(p.skip, p.skip + p.limit), items.length, p), summary, phase: examPhase(exam), serverNow: new Date().toISOString() });
+});
+
+/* ----------------------------- Results ----------------------------- */
+
+function resultScope(user) {
+  if (user.role === ROLES.ADMIN) return { classIds: null, releasedOnly: false };
+  return {
+    classIds: (user.staffClasses || []).map(String),
+    releasedOnly: !user.permissions?.viewUnreleasedResults,
+  };
+}
+
+async function buildResultRows(exam, user, { classId, q } = {}) {
+  const scope = resultScope(user);
+  if (scope.classIds && !exam.targets.classes.some((c) => scope.classIds.includes(idOf(c)))) {
+    throw ApiError.notFound('This exam was not found.');
+  }
+  const filter = { exam: exam._id, status: 'submitted' };
+  let allowed = scope.classIds;
+  if (scope.releasedOnly && !exam.released) {
+    const released = (exam.releasedClasses || []).map(idOf);
+    allowed = (allowed || released).filter((c) => released.includes(c));
+  }
+  if (classId) {
+    if (allowed && !allowed.includes(String(classId))) {
+      throw ApiError.forbidden(scope.releasedOnly ? 'Results for this class have not been released yet.' : 'This class is not assigned to you.');
+    }
+    filter.class = classId;
+  } else if (allowed) {
+    filter.class = { $in: allowed };
+  }
+
+  const [attempts, positions, subjects] = await Promise.all([
+    ExamAttempt.find(filter).select('student class subjectScores score submittedAt submitType violationCount').populate('student', 'name regNumber').populate('class', 'name').lean(),
+    computePositions(exam._id),
+    Subject.find({ _id: { $in: exam.subjects.map((s) => idOf(s.subject)) } }).select('name code isCompulsory').sort({ isCompulsory: -1, name: 1 }).lean(),
+  ]);
+
+  let rows = attempts.map((a) => {
+    const pos = positions.get(String(a._id)) || {};
+    return {
+      attemptId: a._id,
+      studentId: a.student?._id,
+      name: a.student?.name || 'Deleted student',
+      regNumber: a.student?.regNumber || '',
+      classId: idOf(a.class),
+      className: a.class?.name || '',
+      scores: Object.fromEntries(a.subjectScores.map((s) => [String(s.subject), s.score])),
+      subjectScores: a.subjectScores,
+      score: a.score,
+      maxScore: a.subjectScores.length * 100,
+      position: pos.position,
+      outOf: pos.outOf,
+      submittedAt: a.submittedAt,
+      submitType: a.submitType,
+      violations: a.violationCount,
+      released: isReleasedFor(exam, a.class),
+    };
+  });
+  const rx = searchRegex(q);
+  if (rx) rows = rows.filter((r) => rx.test(r.name) || rx.test(r.regNumber));
+  rows.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  return { rows, subjects, scope };
+}
+
+function summarise(rows, subjects) {
+  if (!rows.length) return { count: 0, average: 0, highest: 0, lowest: 0, subjects: [] };
+  const scores = rows.map((r) => r.score);
+  return {
+    count: rows.length,
+    average: Math.round(scores.reduce((a, b) => a + b, 0) / rows.length),
+    highest: Math.max(...scores),
+    lowest: Math.min(...scores),
+    subjects: subjects.map((s) => {
+      const vals = rows.map((r) => r.scores[String(s._id)]).filter((v) => typeof v === 'number');
+      return { _id: s._id, name: s.name, average: vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null, candidates: vals.length };
+    }),
+  };
+}
+
+exports.results = asyncHandler(async (req, res) => {
+  const exam = await loadExam(req.params.id);
+  const { rows, subjects, scope } = await buildResultRows(exam, req.user, { classId: req.query.class, q: req.query.q });
+  const p = getPagination(req.query, { defaultLimit: 50, maxLimit: 200 });
+  const classes = await Class.find({ _id: { $in: scope.classIds || exam.targets.classes } }).select('name').sort({ name: 1 }).lean();
+  res.json({
+    ...pageResult(rows.slice(p.skip, p.skip + p.limit), rows.length, p),
+    subjects,
+    summary: summarise(rows, subjects),
+    exam: {
+      _id: exam._id,
+      title: exam.title,
+      phase: examPhase(exam),
+      released: exam.released,
+      releasedClasses: (exam.releasedClasses || []).map(idOf),
+      releaseMode: exam.releaseMode,
+      releaseAt: exam.releaseAt,
+      resultStatus: resultStatus(exam),
+      allowReview: exam.allowReview,
+    },
+    classes,
+    canRelease: req.user.role === ROLES.ADMIN,
+  });
+});
+
+exports.exportResults = asyncHandler(async (req, res) => {
+  const exam = await loadExam(req.params.id);
+  const { rows, subjects } = await buildResultRows(exam, req.user, { classId: req.query.class, q: req.query.q });
+  const settings = await getSettings();
+  const safeTitle = exam.title.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+  await audit(req, { action: 'exam.export', entity: 'Exam', entityId: exam._id, summary: `Exported results for "${exam.title}" as ${req.query.format === 'pdf' ? 'PDF' : 'Excel'}` });
+  if (req.query.format === 'pdf') {
+    const pdf = await resultsPdf({ schoolName: settings.schoolName, exam, subjects, rows });
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${safeTitle}-results.pdf"`);
+    return res.send(pdf);
+  }
+  const buf = await resultsWorkbook({ schoolName: settings.schoolName, exam, subjects, rows });
+  res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  res.setHeader('Content-Disposition', `attachment; filename="${safeTitle}-results.xlsx"`);
+  return res.send(Buffer.from(buf));
+});
+
+/** Builds a result slip PDF for one attempt. Shared with the student controller. */
+async function slipForAttempt(exam, attempt) {
+  const [settings, positions, subjects, student] = await Promise.all([
+    getSettings(),
+    computePositions(exam._id),
+    Subject.find({ _id: { $in: attempt.subjectScores.map((s) => s.subject) } }).select('name').lean(),
+    User.findById(attempt.student).select('name regNumber').lean(),
+  ]);
+  const names = new Map(subjects.map((s) => [String(s._id), s.name]));
+  const cls = attempt.class ? await Class.findById(attempt.class).select('name').lean() : null;
+  const pos = positions.get(String(attempt._id)) || {};
+  return resultSlipPdf({
+    settings,
+    exam,
+    student: student || { name: 'Deleted student', regNumber: '' },
+    className: cls?.name || '',
+    subjectRows: attempt.subjectScores.map((s) => ({ ...s, name: names.get(String(s.subject)) || 'Subject' })),
+    total: attempt.score,
+    maxTotal: attempt.subjectScores.length * 100,
+    position: pos.position,
+    outOf: pos.outOf,
+    submittedAt: attempt.submittedAt,
+  });
+}
+exports.slipForAttempt = slipForAttempt;
+
+exports.resultSlip = asyncHandler(async (req, res) => {
+  const exam = await loadExam(req.params.id);
+  const attempt = await ExamAttempt.findOne({ _id: req.params.attemptId, exam: exam._id, status: 'submitted' }).lean();
+  if (!attempt) throw ApiError.notFound('This result was not found.');
+  const scope = resultScope(req.user);
+  if (scope.classIds && !scope.classIds.includes(idOf(attempt.class))) throw ApiError.forbidden('This student is not in your classes.');
+  if (scope.releasedOnly && !isReleasedFor(exam, attempt.class)) throw ApiError.forbidden('This result has not been released yet.');
+  const pdf = await slipForAttempt(exam, attempt);
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', `inline; filename="result-slip-${attempt._id}.pdf"`);
+  res.send(pdf);
+});
+
+exports.release = asyncHandler(async (req, res) => {
+  const exam = await loadExam(req.params.id);
+  if (exam.status !== 'published') throw ApiError.badRequest('Publish the exam before releasing results.');
+  if (examPhase(exam) !== 'ended') {
+    throw ApiError.badRequest('The exam is still open. Close it or wait until it ends before releasing results.');
+  }
+  const result = await releaseResults(exam._id, { classId: req.body.classId, req });
+  res.json({
+    changed: result.changed,
+    notified: result.notified,
+    message: result.changed ? `Results released. ${result.notified} student(s) have been notified.` : 'These results were already released.',
+  });
+});
+
+exports.unrelease = asyncHandler(async (req, res) => {
+  const exam = await unreleaseResults(req.params.id, { classId: req.body.classId, req });
+  res.json({ message: 'Results have been hidden from students again.', released: exam.released, releasedClasses: exam.releasedClasses });
+});
+
+exports.resetAttempt = asyncHandler(async (req, res) => {
+  const attempt = await ExamAttempt.findOne({ _id: req.params.attemptId, exam: req.params.id }).populate('student', 'name regNumber');
+  if (!attempt) throw ApiError.notFound('This attempt was not found.');
+  const exam = await loadExam(req.params.id);
+  await attempt.deleteOne();
+  await audit(req, {
+    action: 'exam.attempt_reset',
+    entity: 'Exam',
+    entityId: exam._id,
+    summary: `Allowed ${attempt.student?.name || 'a student'} (${attempt.student?.regNumber || ''}) to retake "${exam.title}"; previous score ${attempt.score}`,
+  });
+  res.status(204).end();
+});
