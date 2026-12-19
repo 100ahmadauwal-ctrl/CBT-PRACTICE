@@ -97,6 +97,7 @@ export function CbtInterface({
   lastSavedAt,
   banner,
   watermark,
+  headerExtra,
 }) {
   const [index, setIndex] = useState(0);
   const [showCalc, setShowCalc] = useState(false);
@@ -188,6 +189,7 @@ export function CbtInterface({
             <p className="font-semibold">{candidate?.name}</p>
             <p className="text-ink-muted">{candidate?.regNumber}</p>
           </div>
+          {headerExtra}
           <Timer seconds={secondsLeft} />
         </div>
         {/* Subject tabs */}

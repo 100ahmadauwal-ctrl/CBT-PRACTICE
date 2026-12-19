@@ -2,7 +2,7 @@ const express = require('express');
 const { requireAuth, requireAuthAllowPasswordChange, authorize } = require('../middleware/auth');
 const validate = require('../middleware/validate');
 const { authLimiter } = require('../middleware/rateLimit');
-const { imageUpload, sheetUpload } = require('../middleware/upload');
+const { imageUpload, sheetUpload, captureUpload } = require('../middleware/upload');
 const { requireSubscription } = require('../middleware/subscription');
 const { idParam, z, objectId } = require('../validators/common');
 
@@ -123,6 +123,8 @@ router.get('/exams/:id/attempts/:attemptId/slip', STAFF_OR_ADMIN, validate({ par
 router.delete('/exams/:id/attempts/:attemptId', ADMIN, validate({ params: ev.attemptParams }), exams.resetAttempt);
 router.post('/exams/:id/attempts/:attemptId/submit', ADMIN, validate({ params: ev.attemptParams }), exams.forceSubmit);
 router.get('/exams/:id/attempts/:attemptId/events', ADMIN, validate({ params: ev.attemptParams }), exams.attemptEvents);
+router.get('/exams/:id/attempts/:attemptId/captures', ADMIN, validate({ params: ev.attemptParams }), exams.attemptCaptures);
+router.get('/exams/:id/captures/:captureId', ADMIN, validate({ params: z.object({ id: objectId, captureId: objectId }) }), exams.captureFile);
 
 /* Student: set exams and results */
 router.get('/student/dashboard', STUDENT, student.dashboard);
@@ -132,6 +134,13 @@ router.post('/student/exams/:id/start', STUDENT, validate({ params: idParam, bod
 router.put('/student/attempts/:attemptId/answers', STUDENT, validate({ params: attemptParam, body: sv.saveAnswers }), student.saveAnswers);
 // POST alias so the browser can send a final save with navigator.sendBeacon when the page closes
 router.post('/student/attempts/:attemptId/answers', STUDENT, validate({ params: attemptParam, body: sv.saveAnswers }), student.saveAnswers);
+router.post(
+  '/student/attempts/:attemptId/captures',
+  STUDENT,
+  captureUpload.single('file'),
+  validate({ params: attemptParam, body: sv.examCapture }),
+  student.uploadCapture
+);
 router.post('/student/attempts/:attemptId/events', STUDENT, validate({ params: attemptParam, body: sv.examEvent }), student.logEvent);
 router.post('/student/attempts/:attemptId/submit', STUDENT, validate({ params: attemptParam, body: sv.saveAnswers }), student.submitExam);
 router.get('/student/results', STUDENT, student.listResults);

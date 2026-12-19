@@ -1,5 +1,6 @@
 const Exam = require('../models/Exam');
 const ExamAttempt = require('../models/ExamAttempt');
+const ProctorCapture = require('../models/ProctorCapture');
 const Subject = require('../models/Subject');
 const User = require('../models/User');
 const Class = require('../models/Class');
@@ -186,6 +187,8 @@ exports.update = asyncHandler(async (req, res) => {
       // Malpractice rules can still be tightened or relaxed while students write
       maxViolations: data.maxViolations,
       requireFullscreen: data.requireFullscreen,
+      requireCamera: data.requireCamera,
+      monitorNoise: data.monitorNoise,
       accessCode: data.accessCode,
     });
   } else {
@@ -267,11 +270,18 @@ exports.monitor = asyncHandler(async (req, res) => {
   const [students, attempts] = await Promise.all([
     User.find(eligibleFilter(exam)).select('name regNumber class status').populate('class', 'name').lean(),
     ExamAttempt.find({ exam: exam._id })
-      .select('student status startedAt lastSavedAt submittedAt expiresAt violationCount deviceChanges answers questionOrder.question submitType score events')
+      .select('student status startedAt lastSavedAt submittedAt expiresAt violationCount deviceChanges flagCount answers questionOrder.question submitType score events')
       .populate('student', 'name regNumber class')
       .lean(),
   ]);
   const classNames = new Map((await Class.find().select('name').lean()).map((c) => [String(c._id), c.name]));
+  // Newest camera photo of every candidate, for the live camera view
+  const photos = await ProctorCapture.aggregate([
+    { $match: { exam: exam._id, kind: 'photo' } },
+    { $sort: { at: -1 } },
+    { $group: { _id: '$attempt', id: { $first: '$_id' }, at: { $first: '$at' } } },
+  ]);
+  const lastPhoto = new Map(photos.map((p) => [String(p._id), p]));
   const byStudent = new Map(attempts.map((a) => [idOf(a.student), a]));
 
   const rows = students.map((s) => ({ student: s, attempt: byStudent.get(String(s._id)) }));
@@ -299,6 +309,9 @@ exports.monitor = asyncHandler(async (req, res) => {
       timeLeftSeconds: attempt && attempt.status === 'in_progress' ? Math.max(0, Math.round((new Date(attempt.expiresAt).getTime() - now) / 1000)) : null,
       violations: attempt?.violationCount || 0,
       deviceChanges: attempt?.deviceChanges || 0,
+      flags: attempt?.flagCount || 0,
+      lastPhotoId: attempt ? lastPhoto.get(String(attempt._id))?.id : undefined,
+      lastPhotoAt: attempt ? lastPhoto.get(String(attempt._id))?.at : undefined,
       lastEvents: (attempt?.events || []).slice(-3),
     };
   });
@@ -504,11 +517,29 @@ exports.unrelease = asyncHandler(async (req, res) => {
 /** The full malpractice log of one candidate. */
 exports.attemptEvents = asyncHandler(async (req, res) => {
   const attempt = await ExamAttempt.findOne({ _id: req.params.attemptId, exam: req.params.id })
-    .select('student events violationCount deviceChanges ip userAgent startedAt submitType status')
+    .select('student events violationCount deviceChanges flagCount ip userAgent startedAt submitType status')
     .populate('student', 'name regNumber')
     .lean();
   if (!attempt) throw ApiError.notFound('This attempt was not found.');
   res.json(attempt);
+});
+
+/** Camera photos and recordings of one candidate (without the files themselves). */
+exports.attemptCaptures = asyncHandler(async (req, res) => {
+  const items = await ProctorCapture.find({ exam: req.params.id, attempt: req.params.attemptId })
+    .select('kind reason mime size at')
+    .sort({ at: 1 })
+    .limit(500)
+    .lean();
+  res.json({ items });
+});
+
+/** One photo or recording. */
+exports.captureFile = asyncHandler(async (req, res) => {
+  const capture = await ProctorCapture.findOne({ _id: req.params.captureId, exam: req.params.id }).select('+data mime').lean();
+  if (!capture) throw ApiError.notFound('This photo or recording was not found. It may have been deleted after the retention period.');
+  res.set({ 'Content-Type': capture.mime, 'Cache-Control': 'private, max-age=86400', 'Content-Disposition': 'inline' });
+  res.send(Buffer.from(capture.data.buffer || capture.data));
 });
 
 /** Submits one candidate's script now, e.g. when the invigilator catches malpractice. */
@@ -533,6 +564,7 @@ exports.resetAttempt = asyncHandler(async (req, res) => {
   if (!attempt) throw ApiError.notFound('This attempt was not found.');
   const exam = await loadExam(req.params.id);
   await attempt.deleteOne();
+  await ProctorCapture.deleteMany({ attempt: attempt._id });
   await audit(req, {
     action: 'exam.attempt_reset',
     entity: 'Exam',

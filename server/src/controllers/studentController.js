@@ -3,6 +3,7 @@ const ExamAttempt = require('../models/ExamAttempt');
 const Question = require('../models/Question');
 const Subject = require('../models/Subject');
 const Announcement = require('../models/Announcement');
+const ProctorCapture = require('../models/ProctorCapture');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 const { getPagination, pageResult } = require('../utils/pagination');
@@ -13,7 +14,7 @@ const {
 } = require('../services/examService');
 const { releaseInfo, isReleasedFor, computePositions } = require('../services/resultService');
 const { slipForAttempt } = require('./examController');
-const { SAVE_GRACE_MS, DEFAULT_MAX_VIOLATIONS } = require('../utils/constants');
+const { SAVE_GRACE_MS, DEFAULT_MAX_VIOLATIONS, PROCTOR_FLAG_TYPES, MAX_CAPTURES_PER_ATTEMPT } = require('../utils/constants');
 const { idOf, formatDateTime } = require('../utils/time');
 
 function targetFilter(student) {
@@ -33,6 +34,8 @@ function rulesOf(exam) {
   return {
     maxViolations: exam.maxViolations ?? DEFAULT_MAX_VIOLATIONS,
     requireFullscreen: exam.requireFullscreen ?? true,
+    requireCamera: exam.requireCamera ?? true,
+    monitorNoise: exam.monitorNoise ?? true,
     needsAccessCode: Boolean(exam.accessCode),
   };
 }
@@ -257,10 +260,19 @@ exports.logEvent = asyncHandler(async (req, res) => {
   if (attempt.status !== 'in_progress') return res.json({ ok: true, submitted: true });
   assertSession(attempt, req.body.sessionId);
   const now = new Date();
+  const event = { type: req.body.type, at: now, detail: req.body.detail };
+  if (PROCTOR_FLAG_TYPES.includes(req.body.type)) {
+    // Evidence for the officer only: never counts towards the automatic submission
+    await ExamAttempt.updateOne(
+      { _id: attempt._id, status: 'in_progress' },
+      { $push: { events: { $each: [event], $slice: -200 } }, $inc: { flagCount: 1 } }
+    );
+    return res.json({ ok: true, violations: attempt.violationCount, submitted: false, flagged: true });
+  }
   const updated = await ExamAttempt.findOneAndUpdate(
     { _id: attempt._id, status: 'in_progress' },
     {
-      $push: { events: { $each: [{ type: req.body.type, at: now, detail: req.body.detail }], $slice: -200 } },
+      $push: { events: { $each: [event], $slice: -200 } },
       $inc: { violationCount: 1 },
     },
     { new: true, projection: { violationCount: 1 } }
@@ -277,6 +289,29 @@ exports.logEvent = asyncHandler(async (req, res) => {
     return res.json({ ok: true, violations: updated.violationCount, maxViolations: max, submitted: true });
   }
   return res.json({ ok: true, violations: updated.violationCount, maxViolations: max, submitted: false });
+});
+
+/** A camera photo or short noise recording sent by the exam page. */
+exports.uploadCapture = asyncHandler(async (req, res) => {
+  if (!req.file) throw ApiError.badRequest('No photo or recording was sent.');
+  const attempt = await loadOwnAttempt(req);
+  if (attempt.status !== 'in_progress') return res.json({ ok: true, submitted: true });
+  assertSession(attempt, req.body.sessionId);
+  const kind = req.file.mimetype.startsWith('image/') ? 'photo' : 'audio';
+  if (await ProctorCapture.countDocuments({ attempt: attempt._id }) >= MAX_CAPTURES_PER_ATTEMPT) {
+    return res.status(202).json({ ok: true, stored: false });
+  }
+  await ProctorCapture.create({
+    exam: attempt.exam,
+    attempt: attempt._id,
+    student: attempt.student,
+    kind,
+    reason: req.body.reason,
+    mime: req.file.mimetype,
+    size: req.file.size,
+    data: req.file.buffer,
+  });
+  return res.status(201).json({ ok: true, stored: true });
 });
 
 exports.submitExam = asyncHandler(async (req, res) => {

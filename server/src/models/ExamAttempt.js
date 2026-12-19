@@ -43,6 +43,8 @@ const attemptSchema = new mongoose.Schema(
     sessionId: { type: String, select: false },
     events: [{ _id: false, type: { type: String }, at: Date, detail: String }],
     violationCount: { type: Number, default: 0 },
+    // Noise and covered-camera flags (evidence for the officer, not warnings)
+    flagCount: { type: Number, default: 0 },
     // Times the exam was resumed from a different browser/device or network (recorded, not counted as warnings)
     deviceChanges: { type: Number, default: 0 },
     ip: String,

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api, errorMessage } from '../../lib/api';
@@ -6,6 +6,90 @@ import { PageHeader, Button, ButtonLink, Checkbox, Alert, ErrorState, SkeletonLi
 import { formatDateTime, formatDuration, formatClock } from '../../lib/format';
 import { useNow } from '../../hooks/useCommon';
 import { ExamStateBadge } from './examHelpers';
+import { createLevelMeter, currentMedia, mediaErrorMessage, mediaSupported, startMedia, stopMedia } from '../../lib/proctor';
+
+/** Turns on the camera/microphone before the exam, so the timer does not run while the student sorts it out. */
+function DeviceCheck({ video, audio, onReady }) {
+  const [stream, setStream] = useState(() => currentMedia());
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [level, setLevel] = useState(0);
+  const videoRef = useRef(null);
+  const what = video && audio ? 'camera and microphone' : video ? 'camera' : 'microphone';
+
+  useEffect(() => onReady(Boolean(stream)), [stream, onReady]);
+  useEffect(() => {
+    if (!stream) return undefined;
+    if (videoRef.current) {
+      videoRef.current.srcObject = stream;
+      videoRef.current.play().catch(() => {});
+    }
+    const meter = audio ? createLevelMeter(stream) : null;
+    const t = meter && setInterval(() => setLevel(Math.max(0, Math.min(1, (meter.read() + 70) / 50))), 150);
+    const lost = () => setStream(null);
+    stream.getTracks().forEach((tr) => tr.addEventListener('ended', lost));
+    return () => {
+      clearInterval(t);
+      meter?.close();
+      stream.getTracks().forEach((tr) => tr.removeEventListener('ended', lost));
+    };
+  }, [stream, audio]);
+
+  const turnOn = async () => {
+    setBusy(true);
+    setError('');
+    try {
+      setStream(await startMedia({ video, audio }));
+    } catch (e) {
+      setError(mediaErrorMessage(e, { video, audio }));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (!mediaSupported()) {
+    return (
+      <Alert tone="danger" title={`This browser cannot use the ${what}`}>
+        This exam is supervised through the {what}. Open it in an up-to-date Chrome, Edge, Firefox or Safari on a device that has one.
+      </Alert>
+    );
+  }
+  return (
+    <div className="border border-line rounded p-4 space-y-3">
+      <h3 className="text-base">Check your {what}</h3>
+      <p className="text-[0.9375rem]">
+        This exam is supervised through your {what}. Sit facing the screen in a well-lit, quiet place, with your face clearly visible.
+      </p>
+      {stream ? (
+        <div className="flex flex-wrap items-end gap-4">
+          {video ? (
+            <video ref={videoRef} muted playsInline autoPlay aria-label="Your camera" className="w-48 h-36 object-cover rounded border border-line bg-ink -scale-x-100" />
+          ) : (
+            <video ref={videoRef} muted playsInline autoPlay className="hidden" />
+          )}
+          {audio && (
+            <div className="space-y-1">
+              <p className="text-[0.875rem] text-ink-muted">Say something: the bar should move.</p>
+              <div className="h-3 w-48 rounded bg-line overflow-hidden" role="meter" aria-label="Microphone level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level * 100)}>
+                <div className="h-full bg-brand transition-[width] duration-150" style={{ width: `${Math.round(level * 100)}%` }} />
+              </div>
+            </div>
+          )}
+          <p className="w-full font-semibold text-success">
+            Your {what} {video && audio ? 'are' : 'is'} on.
+          </p>
+        </div>
+      ) : (
+        <>
+          {error && <p className="font-semibold text-danger">{error}</p>}
+          <Button variant="secondary" onClick={turnOn} loading={busy}>
+            Turn on {what}
+          </Button>
+        </>
+      )}
+    </div>
+  );
+}
 
 const RULES = [
   'Each subject has its own tab at the top of the screen. You can move between subjects at any time.',
@@ -29,6 +113,15 @@ function malpracticeRules(rules = {}) {
       ? `Each of these counts as a warning. After ${rules.maxViolations} warnings your exam is submitted automatically with the answers you have given.`
       : 'Each of these counts as a warning, and the exam officer can see every warning.',
     'Your name and registration number appear faintly on the question screen. If you open the exam on another device, it is recorded.',
+    rules.requireCamera
+      ? 'Your camera must stay on with your face clearly visible. Photos are taken at random times and whenever you get a warning. Turning the camera off hides the questions and counts as a warning.'
+      : null,
+    rules.monitorNoise
+      ? 'Your microphone must stay on. Talking and noise are detected, and a short recording is kept for the exam officer. Do not talk to anyone or read questions aloud.'
+      : null,
+    rules.requireCamera || rules.monitorNoise
+      ? 'Only the exam officers can see the photos and recordings. They are deleted automatically after 60 days.'
+      : null,
   ];
   return list.filter(Boolean);
 }
@@ -40,6 +133,12 @@ export default function ExamInstructions() {
   const location = useLocation();
   const [code, setCode] = useState('');
   const [codeError, setCodeError] = useState(location.state?.codeError || '');
+  const [mediaReady, setMediaReady] = useState(false);
+  const keepMedia = useRef(false);
+  // Leaving without starting turns the camera off again; the exam page keeps using it
+  useEffect(() => () => {
+    if (!keepMedia.current) stopMedia();
+  }, []);
   const q = useQuery({ queryKey: ['student', 'exam', examId], queryFn: () => api.get(`/student/exams/${examId}`).then((r) => r.data) });
   const now = useNow(1000);
 
@@ -52,6 +151,10 @@ export default function ExamInstructions() {
   if (q.isLoading) return <SkeletonLines lines={8} />;
   if (q.isError) return <ErrorState message={errorMessage(q.error)} onRetry={q.refetch} />;
   const exam = q.data;
+  const video = Boolean(exam.rules?.requireCamera);
+  const audio = Boolean(exam.rules?.monitorNoise);
+  const supervised = video || audio;
+  const canOpen = exam.state !== 'submitted' && exam.state !== 'missed' && exam.phase !== 'ended';
 
   const start = async () => {
     if (exam.rules?.needsAccessCode) {
@@ -61,6 +164,7 @@ export default function ExamInstructions() {
       }
       sessionStorage.setItem(`cbt:code:${exam._id}`, code.trim().toUpperCase());
     }
+    keepMedia.current = true;
     // Full screen must be requested from a click
     try {
       if (document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen();
@@ -133,6 +237,12 @@ export default function ExamInstructions() {
         </ul>
       </Panel>
 
+      {supervised && canOpen && exam.phase === 'upcoming' && (
+        <div className="mb-5">
+          <DeviceCheck video={video} audio={audio} onReady={setMediaReady} />
+        </div>
+      )}
+
       {exam.state === 'submitted' ? (
         <Alert tone="success" title="You have submitted this exam." action={<Link to="/student/results">Go to your results</Link>}>
           {exam.result?.message}
@@ -160,6 +270,7 @@ export default function ExamInstructions() {
           ) : (
             <Checkbox checked={agreed} onChange={(e) => setAgreed(e.target.checked)} label="I have read the instructions and I am ready to start." />
           )}
+          {supervised && <DeviceCheck video={video} audio={audio} onReady={setMediaReady} />}
           {exam.rules?.needsAccessCode && (
             <Field label="Access code" hint="The invigilator will give you this code at the exam venue." error={codeError} required className="max-w-xs">
               <Input
@@ -176,7 +287,7 @@ export default function ExamInstructions() {
             </Field>
           )}
           <div className="flex flex-wrap gap-2">
-            <Button size="lg" onClick={start} disabled={exam.state !== 'in_progress' && !agreed}>
+            <Button size="lg" onClick={start} disabled={(exam.state !== 'in_progress' && !agreed) || (supervised && !mediaReady)}>
               {exam.state === 'in_progress' ? 'Continue exam' : 'Start exam'}
             </Button>
             <ButtonLink to="/student" variant="ghost" size="lg">

@@ -9,8 +9,17 @@ module.exports = {
   // Malpractice events a student's browser reports; each one counts as a warning
   VIOLATION_TYPES: Object.freeze([
     'tab_hidden', 'fullscreen_exit', 'window_blur', 'copy_attempt', 'paste_attempt',
-    'print_attempt', 'screenshot_key', 'devtools',
+    'print_attempt', 'screenshot_key', 'devtools', 'camera_off', 'microphone_off',
   ]),
+  // Recorded for the exam officer with photo/audio evidence, but not counted as warnings
+  // (a noisy hall or a dark room must not submit an honest student's script)
+  PROCTOR_FLAG_TYPES: Object.freeze(['noise', 'camera_covered']),
+  CAPTURE_KINDS: Object.freeze(['photo', 'audio']),
+  CAPTURE_REASONS: Object.freeze(['start', 'random', 'warning', 'noise', 'covered']),
+  CAPTURE_TYPES: Object.freeze(['image/jpeg', 'image/webp', 'audio/webm', 'audio/ogg', 'audio/mp4', 'audio/aac', 'audio/mpeg']),
+  CAPTURE_MAX_BYTES: 400 * 1024,
+  MAX_CAPTURES_PER_ATTEMPT: 400,
+  CAPTURE_RETENTION_DAYS: 60,
   // Default number of warnings after which an exam is submitted automatically (0 = never)
   DEFAULT_MAX_VIOLATIONS: 5,
   MAX_IMPORT_ROWS: 2000,

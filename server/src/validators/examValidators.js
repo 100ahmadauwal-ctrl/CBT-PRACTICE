@@ -29,6 +29,8 @@ const examBody = z
     allowReview: z.boolean().default(false),
     maxViolations: z.coerce.number().int().min(0).max(50).default(5),
     requireFullscreen: z.boolean().default(true),
+    requireCamera: z.boolean().default(true),
+    monitorNoise: z.boolean().default(true),
     accessCode: z
       .string()
       .trim()

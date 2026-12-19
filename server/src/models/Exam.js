@@ -43,6 +43,10 @@ const examSchema = new mongoose.Schema(
     maxViolations: { type: Number, min: 0, max: 50, default: 5 },
     // The questions stay hidden unless the browser is in full screen (where the device supports it)
     requireFullscreen: { type: Boolean, default: true },
+    // Camera photos at random times and at each warning; turning the camera off hides the questions
+    requireCamera: { type: Boolean, default: true },
+    // Listen for talking and noise; short recordings are kept as evidence
+    monitorNoise: { type: Boolean, default: true },
     // Optional code read out by the invigilator at the venue; needed to start or resume the exam
     accessCode: { type: String, trim: true, uppercase: true, maxlength: 20, default: '', select: false },
     closedAt: Date,

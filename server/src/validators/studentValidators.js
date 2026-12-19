@@ -1,5 +1,5 @@
 const { z, objectId, optionalId } = require('./common');
-const { VIOLATION_TYPES } = require('../utils/constants');
+const { VIOLATION_TYPES, PROCTOR_FLAG_TYPES, CAPTURE_REASONS } = require('../utils/constants');
 
 const answersRecord = z
   .record(z.string().regex(/^[a-f\d]{24}$/i), z.union([z.enum(['A', 'B', 'C', 'D']), z.null()]))
@@ -13,8 +13,13 @@ const saveAnswers = z.object({
 
 const examEvent = z.object({
   sessionId: z.string().min(10).max(100),
-  type: z.enum(VIOLATION_TYPES),
+  type: z.enum([...VIOLATION_TYPES, ...PROCTOR_FLAG_TYPES]),
   detail: z.string().trim().max(200).optional(),
+});
+
+const examCapture = z.object({
+  sessionId: z.string().min(10).max(100),
+  reason: z.enum(CAPTURE_REASONS),
 });
 
 const examStart = z.object({ accessCode: z.string().trim().max(40).optional() });
@@ -58,4 +63,4 @@ const historyQuery = z
   })
   .passthrough();
 
-module.exports = { saveAnswers, examEvent, examStart, practiceStart, practiceAnswer, mockSave, historyQuery };
+module.exports = { saveAnswers, examEvent, examCapture, examStart, practiceStart, practiceAnswer, mockSave, historyQuery };

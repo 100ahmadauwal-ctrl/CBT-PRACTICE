@@ -56,6 +56,8 @@ function blankForm(defaults) {
     allowReview: true,
     maxViolations: 5,
     requireFullscreen: true,
+    requireCamera: true,
+    monitorNoise: true,
     accessCode: '',
   };
 }
@@ -80,6 +82,8 @@ function formFromExam(exam) {
     allowReview: exam.allowReview,
     maxViolations: exam.maxViolations ?? 5,
     requireFullscreen: exam.requireFullscreen ?? true,
+    requireCamera: exam.requireCamera ?? true,
+    monitorNoise: exam.monitorNoise ?? true,
     accessCode: exam.accessCode || '',
   };
 }
@@ -403,6 +407,18 @@ function StepRules({ form, setForm, locked }) {
             checked={form.requireFullscreen}
             onChange={(e) => set('requireFullscreen', e.target.checked)}
           />
+          <Checkbox
+            label="Watch through the camera"
+            description="Students must turn on their camera before they start. Photos are taken at the start, at random times and after every warning, and you can see the latest photo of each student while they write. Turning the camera off hides the questions and counts as a warning."
+            checked={form.requireCamera}
+            onChange={(e) => set('requireCamera', e.target.checked)}
+          />
+          <Checkbox
+            label="Listen for talking and noise"
+            description="The microphone must stay on. When talking or noise is heard, it is flagged with a photo and an 8-second recording for you to check. Noise is not counted as a warning, so a noisy hall never submits a script on its own: use Submit now if you confirm malpractice."
+            checked={form.monitorNoise}
+            onChange={(e) => set('monitorNoise', e.target.checked)}
+          />
           <div>
             <Field
               label="Access code (optional)"
@@ -494,6 +510,8 @@ function StepReview({ form, subjectList, classes, problems }) {
     ['Malpractice', [
       form.maxViolations > 0 ? `Submitted automatically after ${form.maxViolations} warnings` : 'Warnings recorded, never submitted automatically',
       form.requireFullscreen ? 'full screen required' : 'full screen not required',
+      form.requireCamera ? 'camera on' : 'no camera',
+      form.monitorNoise ? 'noise monitored' : 'noise not monitored',
       form.accessCode ? `access code ${form.accessCode.toUpperCase()}` : 'no access code',
     ].join('; ')],
   ];
@@ -605,6 +623,8 @@ export default function ExamWizard() {
       allowReview: form.allowReview,
       maxViolations: form.maxViolations,
       requireFullscreen: form.requireFullscreen,
+      requireCamera: form.requireCamera,
+      monitorNoise: form.monitorNoise,
       accessCode: form.accessCode.trim().toUpperCase(),
       publish,
     };

@@ -6,6 +6,8 @@ import { useAuth } from '../../store/auth';
 import { toast } from '../../store/ui';
 import { useOnline, useSchool } from '../../hooks/useCommon';
 import { CbtInterface } from '../../components/CbtInterface';
+import { ExamProctor } from '../../components/ExamProctor';
+import { currentMedia, mediaErrorMessage, mediaSupported, startMedia, stopMedia } from '../../lib/proctor';
 import { Button, Alert } from '../../components/ui';
 import { FullPageLoader } from '../../routes/guards';
 
@@ -15,22 +17,34 @@ const EVENT_GAP_MS = 2000;
 
 const fullscreenSupported = () => Boolean(document.fullscreenEnabled && document.documentElement.requestFullscreen);
 const codeKey = (examId) => `cbt:code:${examId}`;
+// What this exam watches with: { video, audio }
+const mediaWanted = (rules = {}) => ({ video: Boolean(rules.requireCamera), audio: Boolean(rules.monitorNoise) });
+const needsMedia = (rules) => {
+  const w = mediaWanted(rules);
+  return w.video || w.audio;
+};
 
 const SHIELD_TEXT = {
   start: { title: 'Your exam is ready', body: 'The questions open in full screen. Stay in full screen until you submit.', button: 'Start in full screen' },
+  camera: {
+    title: 'Turn on your camera and microphone',
+    body: 'This exam is supervised through your camera and microphone. The questions stay hidden until they are on. Keep your face clearly visible and stay quiet.',
+    button: 'Turn on camera and microphone',
+  },
   fullscreen: { title: 'You left full screen', body: 'The questions are hidden until you return to full screen.', button: 'Return to full screen' },
   away: { title: 'You left the exam screen', body: 'Stay on the exam screen until you submit. Switching to other apps, tabs or windows is not allowed.', button: 'Return to my exam' },
   action: { title: 'That is not allowed during the exam', body: 'Copying, pasting, printing, screenshots and developer tools are blocked during the exam.', button: 'Return to my exam' },
 };
 
 /** Covers the whole exam (so nothing can be read or captured) until the student returns. */
-function Shield({ reason, violations, maxViolations, onReturn }) {
+function Shield({ reason, violations, maxViolations, onReturn, mediaError }) {
   const t = SHIELD_TEXT[reason];
   return (
     <div role="alertdialog" aria-modal="true" aria-labelledby="shield-title" className="fixed inset-0 z-[80] bg-page flex items-center justify-center p-5">
       <div className="max-w-md w-full bg-surface border border-line rounded p-6 space-y-4 text-center">
         <h2 id="shield-title" className="text-xl">{t.title}</h2>
         <p>{t.body}</p>
+        {mediaError && (reason === 'camera' || reason === 'start') && <p className="font-semibold text-danger">{mediaError}</p>}
         {reason !== 'start' && violations > 0 && (
           <p className={violations >= maxViolations - 1 && maxViolations > 0 ? 'font-semibold text-danger' : 'font-semibold text-warning'}>
             {maxViolations > 0
@@ -74,7 +88,10 @@ export default function ExamRoom() {
   const [flagged, setFlagged] = useState([]);
   const [saveStatus, setSaveStatus] = useState('idle');
   const [lastSavedAt, setLastSavedAt] = useState(null);
-  const [shield, setShield] = useState(null); // null | start | fullscreen | away | action
+  const [shield, setShield] = useState(null); // null | start | camera | fullscreen | away | action
+  const [media, setMedia] = useState(null); // camera/microphone stream while supervised
+  const [mediaError, setMediaError] = useState('');
+  const [warningTick, setWarningTick] = useState(0);
   const [violations, setViolations] = useState(0);
   const lastEvent = useRef({});
   const [submitting, setSubmitting] = useState(false);
@@ -108,6 +125,7 @@ export default function ExamRoom() {
       finished.current = true;
       if (sessionRef.current) localStorage.removeItem(storageKey(sessionRef.current.attemptId));
       leaveFullscreen();
+      stopMedia();
       qc.invalidateQueries({ queryKey: ['student'] });
       navigate(`/student/exams/${examId}/submitted`, { replace: true, state: result });
     },
@@ -146,8 +164,24 @@ export default function ExamRoom() {
         setAnswers(merged);
         setFlagged(flags);
         setViolations(data.violations || 0);
-        if (data.rules?.requireFullscreen && fullscreenSupported() && !document.fullscreenElement) setShield('start');
+        const needStart = data.rules?.requireFullscreen && fullscreenSupported() && !document.fullscreenElement;
+        if (needStart) setShield('start');
         setPhase('ready');
+        if (needsMedia(data.rules)) {
+          const want = mediaWanted(data.rules);
+          if (!mediaSupported()) {
+            setMediaError('This browser cannot use the camera or microphone. Open the exam in an up-to-date Chrome, Edge, Firefox or Safari.');
+            if (!needStart) setShield('camera');
+          } else {
+            // Usually already allowed on the instructions page, so this does not ask again
+            startMedia(want)
+              .then(setMedia)
+              .catch((e) => {
+                setMediaError(mediaErrorMessage(e, want));
+                if (!needStart) setShield('camera');
+              });
+          }
+        }
       })
       .catch((err) => {
         const code = errorCode(err);
@@ -224,21 +258,17 @@ export default function ExamRoom() {
     if (online && phase === 'ready') save();
   }, [online, phase, save]);
 
-  // Malpractice protection: hide the questions when the student leaves, block copying, printing,
-  // screenshots and developer tools, and report each event. The server submits the script at the limit.
-  useEffect(() => {
-    if (phase !== 'ready') return undefined;
-    const rules = sessionRef.current?.rules || {};
-    const needFullscreen = rules.requireFullscreen && fullscreenSupported();
-    document.body.classList.add('exam-protected');
-
-    const logEvent = (type, reason) => {
+  // Reports a malpractice event. With a reason the questions are hidden (a warning); without one it
+  // is only a flag for the officer (noise, covered camera). The server submits the script at the limit.
+  const logEvent = useCallback(
+    (type, reason) => {
       const s = sessionRef.current;
       if (!s || finished.current) return;
       if (reason) setShield((cur) => (cur === 'start' ? cur : reason));
       const now = Date.now();
       if (now - (lastEvent.current[type] || 0) < EVENT_GAP_MS) return;
       lastEvent.current[type] = now;
+      if (reason) setWarningTick((n) => n + 1);
       api
         .post(`/student/attempts/${s.attemptId}/events`, { sessionId: s.sessionId, type })
         .then(({ data }) => {
@@ -249,7 +279,44 @@ export default function ExamRoom() {
           }
         })
         .catch(() => {});
-    };
+    },
+    [goSubmitted]
+  );
+
+  // Camera photos and noise recordings for the exam officer
+  const uploadCapture = useCallback((blob, reason) => {
+    const s = sessionRef.current;
+    if (!s || finished.current) return;
+    const form = new FormData();
+    form.append('sessionId', s.sessionId);
+    form.append('reason', reason);
+    form.append('file', blob, blob.type.startsWith('image/') ? 'photo.jpg' : 'sound');
+    api.post(`/student/attempts/${s.attemptId}/captures`, form).catch(() => {});
+  }, []);
+
+  // Camera or microphone switched off, unplugged or taken by another app
+  const onMediaLost = useCallback(
+    (kind) => {
+      if (finished.current) return;
+      stopMedia();
+      setMedia(null);
+      setMediaError(`Your ${kind} was turned off.`);
+      // Leaving the page already counted as a warning; only a switch-off on the exam screen counts again
+      if (document.visibilityState === 'visible') logEvent(kind === 'camera' ? 'camera_off' : 'microphone_off', 'camera');
+      else setShield((cur) => (cur === 'start' ? cur : 'camera'));
+    },
+    [logEvent]
+  );
+
+  useEffect(() => () => stopMedia(), []);
+
+  // Malpractice protection: hide the questions when the student leaves, block copying, printing,
+  // screenshots and developer tools, and report each event.
+  useEffect(() => {
+    if (phase !== 'ready') return undefined;
+    const rules = sessionRef.current?.rules || {};
+    const needFullscreen = rules.requireFullscreen && fullscreenSupported();
+    document.body.classList.add('exam-protected');
 
     let blurTimer;
     const onVisibility = () => {
@@ -257,6 +324,15 @@ export default function ExamRoom() {
         clearTimeout(blurTimer);
         save({ beacon: true });
         logEvent('tab_hidden', 'away');
+      } else if (document.visibilityState === 'visible' && needsMedia(rules) && !currentMedia() && mediaSupported()) {
+        // Phones may stop the camera while the exam is in the background: turn it back on
+        const want = mediaWanted(rules);
+        startMedia(want)
+          .then(setMedia)
+          .catch((e) => {
+            setMediaError(mediaErrorMessage(e, want));
+            setShield((cur) => (cur === 'start' ? cur : 'camera'));
+          });
       }
     };
     // Switching to another window or app without hiding the tab (e.g. split screen, a second window)
@@ -341,15 +417,31 @@ export default function ExamRoom() {
       document.body.classList.remove('exam-protected');
       listeners.forEach(([target, type, fn, capture]) => target.removeEventListener(type, fn, Boolean(capture)));
     };
-  }, [phase, save, goSubmitted]);
+  }, [phase, save, logEvent]);
 
   const returnToExam = useCallback(async () => {
     const rules = sessionRef.current?.rules || {};
+    if (needsMedia(rules) && !currentMedia()) {
+      const want = mediaWanted(rules);
+      if (!mediaSupported()) {
+        toast.error('This browser cannot use the camera or microphone. Open the exam in an up-to-date Chrome, Edge, Firefox or Safari.');
+        return;
+      }
+      try {
+        setMedia(await startMedia(want));
+        setMediaError('');
+      } catch (e) {
+        const msg = mediaErrorMessage(e, want);
+        setMediaError(msg);
+        toast.error(msg);
+        return;
+      }
+    }
     if (rules.requireFullscreen && fullscreenSupported() && !document.fullscreenElement) {
       try {
         await document.documentElement.requestFullscreen();
       } catch (e) {
-        toast.error('Full screen could not be opened. Please try again.');
+        toast.error('Full screen could not be opened. Press the button again.');
         return;
       }
     }
@@ -465,6 +557,20 @@ export default function ExamRoom() {
         submitting={submitting}
         saveStatus={!online ? 'offline' : saveStatus}
         lastSavedAt={lastSavedAt}
+        headerExtra={
+          media && (
+            <ExamProctor
+              stream={media}
+              camera={mediaWanted(session.rules).video}
+              microphone={mediaWanted(session.rules).audio}
+              upload={uploadCapture}
+              report={(type) => logEvent(type)}
+              onLost={onMediaLost}
+              onNotice={(m) => toast.error(m)}
+              warningTick={warningTick}
+            />
+          )
+        }
         banner={
           !online && (
             <div role="status" className="bg-warning-soft border-b border-warning/40 text-center px-4 py-2 font-semibold">
@@ -473,7 +579,7 @@ export default function ExamRoom() {
           )
         }
       />
-      {shield && <Shield reason={shield} violations={violations} maxViolations={session.rules?.maxViolations ?? 0} onReturn={returnToExam} />}
+      {shield && <Shield reason={shield} violations={violations} maxViolations={session.rules?.maxViolations ?? 0} onReturn={returnToExam} mediaError={mediaError} />}
     </>
   );
 }

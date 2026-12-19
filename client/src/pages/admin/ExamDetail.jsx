@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import { Pencil, BarChart3 } from 'lucide-react';
@@ -31,7 +31,58 @@ const EVENT_LABELS = {
   network_change: 'Continued from another network',
   submitted_for_malpractice: 'Submitted automatically for malpractice',
   submitted_by_officer: 'Submitted by the exam officer',
+  camera_off: 'Turned the camera off',
+  microphone_off: 'Turned the microphone off',
+  noise: 'Talking or noise heard (flag)',
+  camera_covered: 'Camera covered or too dark (flag)',
 };
+
+const CAPTURE_REASONS = {
+  start: 'Camera turned on',
+  random: 'Random check',
+  warning: 'After a warning',
+  noise: 'When noise was heard',
+  covered: 'Camera covered or dark',
+};
+// A candidate who is writing should send a photo every few minutes
+const PHOTO_STALE_MS = 5 * 60 * 1000;
+
+/** Loads a photo or recording with the officer's login and gives a local URL for it. */
+function useCaptureUrl(examId, captureId, enabled = true) {
+  const q = useQuery({
+    queryKey: ['exam-capture', examId, captureId],
+    queryFn: () => api.get(`/exams/${examId}/captures/${captureId}`, { responseType: 'blob' }).then((r) => r.data),
+    enabled: Boolean(captureId) && enabled,
+    staleTime: Infinity,
+    gcTime: 10 * 60 * 1000,
+  });
+  const [url, setUrl] = useState(null);
+  useEffect(() => {
+    if (!q.data) return undefined;
+    const u = URL.createObjectURL(q.data);
+    setUrl(u);
+    return () => URL.revokeObjectURL(u);
+  }, [q.data]);
+  return { url, isError: q.isError, isLoading: q.isLoading && Boolean(captureId) && enabled };
+}
+
+function CapturePhoto({ examId, id, className, alt }) {
+  const { url, isError } = useCaptureUrl(examId, id);
+  if (isError) return <div className={`${className} bg-line grid place-items-center text-[0.75rem] text-ink-muted`}>Not available</div>;
+  return url ? <img src={url} alt={alt} className={`${className} object-cover bg-ink`} /> : <div className={`${className} bg-line animate-pulse`} />;
+}
+
+function CaptureAudio({ examId, id }) {
+  const [load, setLoad] = useState(false);
+  const { url, isError, isLoading } = useCaptureUrl(examId, id, load);
+  if (isError) return <span className="text-ink-muted">Recording not available</span>;
+  if (url) return <audio src={url} controls autoPlay className="w-full max-w-xs" />;
+  return (
+    <Button size="sm" variant="secondary" loading={isLoading} onClick={() => setLoad(true)}>
+      Play recording
+    </Button>
+  );
+}
 
 /** Full malpractice log of one candidate. */
 function EventLog({ examId, row, onClose }) {
@@ -39,8 +90,14 @@ function EventLog({ examId, row, onClose }) {
     queryKey: ['exam-events', examId, row.attemptId],
     queryFn: () => api.get(`/exams/${examId}/attempts/${row.attemptId}/events`).then((r) => r.data),
   });
+  const caps = useQuery({
+    queryKey: ['exam-captures', examId, row.attemptId],
+    queryFn: () => api.get(`/exams/${examId}/attempts/${row.attemptId}/captures`).then((r) => r.data.items),
+  });
+  const photos = (caps.data || []).filter((c) => c.kind === 'photo').reverse();
+  const sounds = (caps.data || []).filter((c) => c.kind === 'audio').reverse();
   return (
-    <Modal open onClose={onClose} title={`Warnings: ${row.name}`} description={`${row.regNumber} · ${plural(row.violations, 'warning')}${row.deviceChanges ? ` · ${plural(row.deviceChanges, 'device change')}` : ''}`}>
+    <Modal open size="lg" onClose={onClose} title={`Warnings and evidence: ${row.name}`} description={`${row.regNumber} · ${plural(row.violations, 'warning')}${row.deviceChanges ? ` · ${plural(row.deviceChanges, 'device change')}` : ''}`}>
       {q.isLoading && <SkeletonLines lines={4} />}
       {q.data && (
         <>
@@ -64,11 +121,45 @@ function EventLog({ examId, row, onClose }) {
           </p>
         </>
       )}
+      {caps.data && (
+        <div className="mt-5 space-y-4">
+          {sounds.length > 0 && (
+            <div>
+              <h3 className="text-base mb-2">Noise recordings ({sounds.length})</h3>
+              <ul className="divide-y divide-line border border-line rounded">
+                {sounds.map((c) => (
+                  <li key={c._id} className="px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[0.875rem] text-ink-muted">{formatDateTime(c.at)}</span>
+                    <CaptureAudio examId={examId} id={c._id} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div>
+            <h3 className="text-base mb-2">Camera photos ({photos.length})</h3>
+            {photos.length === 0 ? (
+              <p className="text-ink-muted">No photos were received.</p>
+            ) : (
+              <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {photos.map((c) => (
+                  <li key={c._id}>
+                    <CapturePhoto examId={examId} id={c._id} alt={`${row.name}, ${formatDateTime(c.at)}`} className="w-full aspect-[4/3] rounded border border-line" />
+                    <span className="block text-[0.8125rem] text-ink-muted mt-1">
+                      {formatDateTime(c.at)} · {CAPTURE_REASONS[c.reason] || c.reason}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      )}
     </Modal>
   );
 }
 
-function Monitor({ examId, live }) {
+function Monitor({ examId, live, camera }) {
   const qc = useQueryClient();
   const [state, update] = useTableState({ status: '' });
   const [search, setSearch] = useSearchBox(state.q, update);
@@ -190,15 +281,41 @@ function Monitor({ examId, live }) {
                 '—'
               ),
           },
+          ...(camera
+            ? [
+                {
+                  key: 'camera',
+                  header: 'Camera',
+                  render: (r) => {
+                    if (r.status === 'not_started') return '—';
+                    const stale = r.status === 'writing' && (!r.lastPhotoAt || Date.now() - new Date(r.lastPhotoAt).getTime() > PHOTO_STALE_MS);
+                    return (
+                      <button type="button" className="text-left" onClick={() => setViewing(r)} aria-label={`Photos of ${r.name}`}>
+                        {r.lastPhotoId ? (
+                          <CapturePhoto key={r.lastPhotoId} examId={examId} id={r.lastPhotoId} alt={`Latest photo of ${r.name}`} className="w-20 h-[3.75rem] rounded border border-line" />
+                        ) : null}
+                        {r.lastPhotoAt && <span className="block text-[0.8125rem] text-ink-muted">{timeAgo(r.lastPhotoAt)}</span>}
+                        {stale && <span className="block text-[0.8125rem] text-danger font-semibold">{r.lastPhotoAt ? 'No new photo' : 'No photo yet'}</span>}
+                      </button>
+                    );
+                  },
+                },
+              ]
+            : []),
           {
             key: 'violations',
             header: 'Warnings',
             render: (r) =>
-              r.violations || r.deviceChanges ? (
+              r.violations || r.deviceChanges || r.flags ? (
                 <button type="button" className="text-left" onClick={() => setViewing(r)}>
                   <Badge tone={r.violations ? 'warning' : 'info'}>{r.violations}</Badge>
+                  {r.flags > 0 && <span className="block text-[0.875rem] text-warning font-semibold">{plural(r.flags, 'noise or camera flag')}</span>}
                   {r.deviceChanges > 0 && <span className="block text-[0.875rem] text-danger font-semibold">Changed device {r.deviceChanges}×</span>}
                   <span className="block text-[0.875rem] text-brand-text underline">See all</span>
+                </button>
+              ) : r.attemptId ? (
+                <button type="button" className="text-left text-ink-muted underline" onClick={() => setViewing(r)}>
+                  None
                 </button>
               ) : (
                 <span className="text-ink-muted">None</span>
@@ -315,6 +432,8 @@ export default function ExamDetail() {
       [
         (exam.maxViolations ?? 5) > 0 ? `Submitted automatically after ${exam.maxViolations ?? 5} warnings` : 'Warnings recorded only',
         exam.requireFullscreen ?? true ? 'full screen required' : 'full screen not required',
+        exam.requireCamera ?? true ? 'camera on' : 'no camera',
+        exam.monitorNoise ?? true ? 'noise monitored' : 'noise not monitored',
       ].join('; '),
     ],
     ['Access code', exam.accessCode ? <span className="font-mono text-lg tracking-widest">{exam.accessCode}</span> : 'None. Students can start from anywhere.'],
@@ -395,7 +514,7 @@ export default function ExamDetail() {
         )}
       </Panel>
 
-      {!isDraft && <Monitor examId={id} live={exam.phase === 'live'} />}
+      {!isDraft && <Monitor examId={id} live={exam.phase === 'live'} camera={exam.requireCamera ?? true} />}
 
       <ConfirmDialog open={Boolean(confirm)} onClose={() => setConfirm(null)} onConfirm={run} title={c?.title} confirmLabel={c?.label} danger={c?.danger}>
         <p>{c?.body}</p>

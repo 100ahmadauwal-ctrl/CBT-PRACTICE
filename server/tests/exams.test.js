@@ -209,6 +209,53 @@ describe('Set exams', () => {
     expect((await admin.post(`/api/exams/${exam._id}/attempts/${st.body.attemptId}/submit`)).status).toBe(400);
   });
 
+  test('camera photos and noise recordings are kept as evidence; noise is flagged but never counted as a warning', async () => {
+    const { exam, admin } = await setup({ rules: { maxViolations: 2 } });
+    const agent = await login('S1');
+    const peer = await login('S2');
+    const st = await agent.post(`/api/student/exams/${exam._id}/start`);
+    expect(st.body.rules).toMatchObject({ requireCamera: true, monitorNoise: true });
+    const url = `/api/student/attempts/${st.body.attemptId}`;
+    const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4, 0xff, 0xd9]);
+
+    const photo = await agent.post(`${url}/captures`).field('sessionId', st.body.sessionId).field('reason', 'start').attach('file', jpeg, { filename: 'p.jpg', contentType: 'image/jpeg' });
+    expect(photo.status).toBe(201);
+    const clip = await agent.post(`${url}/captures`).field('sessionId', st.body.sessionId).field('reason', 'noise').attach('file', Buffer.from('abc'), { filename: 'n.webm', contentType: 'audio/webm' });
+    expect(clip.status).toBe(201);
+    const bad = await agent.post(`${url}/captures`).field('sessionId', st.body.sessionId).field('reason', 'start').attach('file', Buffer.from('x'), { filename: 'a.html', contentType: 'text/html' });
+    expect(bad.status).toBe(400);
+    // Another student cannot add evidence to this script
+    const other = await peer.post(`${url}/captures`).field('sessionId', st.body.sessionId).field('reason', 'start').attach('file', jpeg, { filename: 'p.jpg', contentType: 'image/jpeg' });
+    expect(other.status).toBe(404);
+
+    const send = (type) => agent.post(`${url}/events`).send({ sessionId: st.body.sessionId, type });
+    for (let i = 0; i < 4; i += 1) {
+      // eslint-disable-next-line no-await-in-loop
+      expect((await send('noise')).body).toMatchObject({ submitted: false, flagged: true });
+    }
+    expect((await send('camera_covered')).body.submitted).toBe(false);
+    expect((await send('camera_off')).body).toMatchObject({ violations: 1, submitted: false });
+
+    const mon = await admin.get(`/api/exams/${exam._id}/monitor`);
+    const row = mon.body.items.find((i) => i.regNumber === 'S1');
+    expect(row).toMatchObject({ flags: 5, violations: 1 });
+    expect(row.lastPhotoId).toBeTruthy();
+
+    const list = await admin.get(`/api/exams/${exam._id}/attempts/${st.body.attemptId}/captures`);
+    expect(list.body.items.map((c) => [c.kind, c.reason])).toEqual([['photo', 'start'], ['audio', 'noise']]);
+    expect(list.body.items[0].data).toBeUndefined();
+    const file = await admin.get(`/api/exams/${exam._id}/captures/${row.lastPhotoId}`);
+    expect(file.status).toBe(200);
+    expect(file.headers['content-type']).toMatch(/image\/jpeg/);
+    expect(Buffer.compare(file.body, jpeg)).toBe(0);
+    // Students cannot open the evidence
+    expect((await agent.get(`/api/exams/${exam._id}/captures/${row.lastPhotoId}`)).status).toBe(403);
+
+    // Allowing a retake removes the old evidence with the attempt
+    await admin.delete(`/api/exams/${exam._id}/attempts/${st.body.attemptId}`);
+    expect(await models.ProctorCapture.countDocuments()).toBe(0);
+  });
+
   test('cannot start before the window opens', async () => {
     const { exam } = await setup({ start: 60 * MIN, end: 240 * MIN });
     const agent = await login('S1');
