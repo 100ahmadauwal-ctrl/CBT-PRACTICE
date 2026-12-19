@@ -50,6 +50,18 @@ describe('Practice and mock mode', () => {
     expect(bookmarks.body.items).toHaveLength(1);
   });
 
+  test('practice can cover several subjects at once', async () => {
+    const { agent, subjects } = await setup();
+    const ids = [subjects.eng, subjects.phy, subjects.chm].map((s) => String(s._id));
+    const res = await agent.post('/api/practice').send({ mode: 'practice', subjectIds: ids, count: 5 });
+    expect(res.status).toBe(201);
+    expect(res.body.questions).toHaveLength(15);
+    expect(res.body.subjects.map((s) => s.code).sort()).toEqual(['CHM', 'ENG', 'PHY']);
+    // Only subjects in the student's own combination
+    const other = await agent.post('/api/practice').send({ mode: 'practice', subjectIds: [String(subjects.bio._id)], count: 5 });
+    expect(other.status).toBe(403);
+  });
+
   test('exam-only questions never appear in practice', async () => {
     const { agent, subjects } = await setup();
     await Question.updateMany({ subject: subjects.phy._id }, { $set: { examOnly: true } });

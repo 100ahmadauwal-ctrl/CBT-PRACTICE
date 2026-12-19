@@ -31,8 +31,8 @@ const practiceStart = z
     durationMinutes: optionalInt(5, 180),
   })
   .superRefine((d, ctx) => {
-    if (d.mode === 'practice' && !d.subjectId) {
-      ctx.addIssue({ code: 'custom', path: ['subjectId'], message: 'Choose a subject to practise.' });
+    if (d.mode === 'practice' && !d.subjectId && !(d.subjectIds && d.subjectIds.length)) {
+      ctx.addIssue({ code: 'custom', path: ['subjectIds'], message: 'Choose at least one subject to practise.' });
     }
     if (d.mode === 'mock' && !(d.subjectIds && d.subjectIds.length)) {
       ctx.addIssue({ code: 'custom', path: ['subjectIds'], message: 'Choose at least one subject for the mock exam.' });

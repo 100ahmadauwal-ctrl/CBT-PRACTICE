@@ -137,6 +137,7 @@ export default function PracticeSession() {
       <article className="bg-surface border border-line rounded">
         <header className="flex items-center justify-between gap-2 px-4 sm:px-6 py-3 border-b border-line">
           <h2 className="text-base">
+            {subjects.length > 1 && <span className="text-brand-text">{subjects.find((x) => x._id === current.subject)?.name}: </span>}
             Question {index + 1} of {questions.length}
           </h2>
           <button type="button" onClick={onBookmark} aria-pressed={Boolean(bookmarked[current._id])} className="inline-flex items-center gap-1 font-semibold text-brand-text px-2 py-1 rounded hover:bg-subtle">

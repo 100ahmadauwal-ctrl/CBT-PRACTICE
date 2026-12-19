@@ -67,14 +67,23 @@ exports.start = asyncHandler(async (req, res) => {
   let items = [];
   let subjects;
   if (mode === 'practice') {
-    subjects = [subjectId];
+    // One subject (with optional topic and year), or several subjects at once with `count` questions from each
+    subjects = [...new Set((subjectIds && subjectIds.length ? subjectIds : [subjectId]).map(String))];
     await assertOwnSubjects(student._id, subjects);
-    const match = { ...PRACTICE_MATCH, subject: oid(subjectId) };
-    if (topicId) match.topic = oid(topicId);
-    if (year) match.year = year;
-    items = await sample(match, count);
+    const single = subjects.length === 1;
+    for (const sid of subjects) {
+      const match = { ...PRACTICE_MATCH, subject: oid(sid) };
+      if (single && topicId) match.topic = oid(topicId);
+      if (single && year) match.year = year;
+      // eslint-disable-next-line no-await-in-loop
+      items.push(...(await sample(match, count)));
+    }
     if (!items.length) {
-      throw ApiError.notFound('There are no questions for this choice yet. Try another topic or year, or choose "All topics".');
+      throw ApiError.notFound(
+        single
+          ? 'There are no questions for this choice yet. Try another topic or year, or choose "All topics".'
+          : 'There are no practice questions for these subjects yet.'
+      );
     }
   } else {
     subjects = [...new Set(subjectIds.map(String))];
@@ -98,8 +107,8 @@ exports.start = asyncHandler(async (req, res) => {
     student: student._id,
     mode,
     subjects,
-    topic: topicId,
-    year,
+    topic: subjects.length === 1 ? topicId : undefined,
+    year: subjects.length === 1 ? year : undefined,
     questions: items.map((q) => ({ question: q._id, subject: q.subject, topic: q.topic })),
     total: items.length,
     durationMinutes: minutes,

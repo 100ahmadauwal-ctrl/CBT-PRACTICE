@@ -2,19 +2,21 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api, errorCode, errorMessage } from '../../lib/api';
-import { PageHeader, Button, Field, Select, RadioGroup, Alert, ErrorState, SkeletonLines, Panel, EmptyState } from '../../components/ui';
+import { PageHeader, Button, Field, Select, Checkbox, Alert, ErrorState, SkeletonLines, Panel, EmptyState } from '../../components/ui';
 
 export default function Practice() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const meta = useQuery({ queryKey: ['practice', 'meta'], queryFn: () => api.get('/practice/meta').then((r) => r.data) });
-  const [form, setForm] = useState({ subjectId: params.get('subject') || '', topicId: params.get('topic') || '', year: '', count: '20' });
+  const [selected, setSelected] = useState(params.get('subject') ? [params.get('subject')] : []);
+  const [form, setForm] = useState({ topicId: params.get('topic') || '', year: '', count: '20' });
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (meta.data && !form.subjectId && meta.data.subjects[0]) setForm((f) => ({ ...f, subjectId: meta.data.subjects[0]._id }));
-  }, [meta.data, form.subjectId]);
+    if (meta.data && !selected.length && meta.data.subjects[0]) setSelected([meta.data.subjects[0]._id]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [meta.data]);
 
   if (meta.isLoading) return <SkeletonLines lines={6} />;
   if (meta.isError) return <ErrorState message={errorMessage(meta.error)} onRetry={meta.refetch} />;
@@ -27,18 +29,29 @@ export default function Practice() {
       </div>
     );
   }
-  const subject = subjects.find((s) => s._id === form.subjectId) || subjects[0];
+
+  const chosen = subjects.filter((s) => selected.includes(s._id));
+  // Topic and year filters only make sense for one subject
+  const single = chosen.length === 1 ? chosen[0] : null;
+  const toggle = (id, on) => {
+    setSelected((list) => (on ? [...list, id] : list.filter((x) => x !== id)));
+    setForm((f) => ({ ...f, topicId: '', year: '' }));
+  };
 
   const start = async (e) => {
     e.preventDefault();
+    if (!chosen.length) {
+      setError({ message: 'Choose at least one subject.' });
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
       const { data } = await api.post('/practice', {
         mode: 'practice',
-        subjectId: subject._id,
-        topicId: form.topicId || undefined,
-        year: form.year || undefined,
+        subjectIds: chosen.map((s) => s._id),
+        topicId: (single && form.topicId) || undefined,
+        year: (single && form.year) || undefined,
         count: Number(form.count),
       });
       navigate(`/student/practice/${data._id}`, { state: data });
@@ -65,38 +78,46 @@ export default function Practice() {
         </Alert>
       )}
       <form onSubmit={start}>
-        <Panel title="1. Choose a subject" className="mb-5">
-          <RadioGroup
-            name="subject"
-            value={subject._id}
-            onChange={(v) => setForm({ ...form, subjectId: v, topicId: '', year: '' })}
-            options={subjects.map((s) => ({ value: s._id, label: s.name, description: `${s.questionCount} questions available` }))}
-            className="grid gap-2 sm:grid-cols-2 space-y-0"
-          />
+        <Panel title="1. Choose your subjects" description="Pick one subject, or several to practise them together." className="mb-5">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {subjects.map((s) => (
+              <Checkbox
+                key={s._id}
+                checked={selected.includes(s._id)}
+                onChange={(e) => toggle(s._id, e.target.checked)}
+                label={s.name}
+                description={`${s.questionCount} questions available`}
+              />
+            ))}
+          </div>
         </Panel>
         <Panel title="2. Choose what to practise" className="mb-5">
           <div className="grid gap-4 sm:grid-cols-3">
-            <Field label="Topic" required>
-              <Select value={form.topicId} onChange={(e) => setForm({ ...form, topicId: e.target.value })}>
-                <option value="">All topics</option>
-                {subject.topics.map((t) => (
-                  <option key={t._id} value={t._id}>
-                    {t.name} ({t.questionCount})
-                  </option>
-                ))}
-              </Select>
-            </Field>
-            <Field label="Year" required>
-              <Select value={form.year} onChange={(e) => setForm({ ...form, year: e.target.value })}>
-                <option value="">Any year</option>
-                {subject.years.map((y) => (
-                  <option key={y.year} value={y.year}>
-                    {y.year} ({y.questionCount})
-                  </option>
-                ))}
-              </Select>
-            </Field>
-            <Field label="Number of questions" required>
+            {single && (
+              <>
+                <Field label="Topic" required>
+                  <Select value={form.topicId} onChange={(e) => setForm({ ...form, topicId: e.target.value })}>
+                    <option value="">All topics</option>
+                    {single.topics.map((t) => (
+                      <option key={t._id} value={t._id}>
+                        {t.name} ({t.questionCount})
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field label="Year" required>
+                  <Select value={form.year} onChange={(e) => setForm({ ...form, year: e.target.value })}>
+                    <option value="">Any year</option>
+                    {single.years.map((y) => (
+                      <option key={y.year} value={y.year}>
+                        {y.year} ({y.questionCount})
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              </>
+            )}
+            <Field label={chosen.length > 1 ? 'Questions per subject' : 'Number of questions'} required>
               <Select value={form.count} onChange={(e) => setForm({ ...form, count: e.target.value })}>
                 {['10', '20', '30', '40'].map((n) => (
                   <option key={n} value={n}>
@@ -106,9 +127,13 @@ export default function Practice() {
               </Select>
             </Field>
           </div>
-          <p className="mt-3 text-[0.9375rem] text-ink-muted">If there are fewer questions than you asked for, you will get all that are available.</p>
+          <p className="mt-3 text-[0.9375rem] text-ink-muted">
+            {chosen.length > 1
+              ? `${chosen.length} subjects, up to ${chosen.length * Number(form.count)} questions in all. To practise one topic or year, choose a single subject.`
+              : 'If there are fewer questions than you asked for, you will get all that are available.'}
+          </p>
         </Panel>
-        <Button type="submit" size="lg" loading={busy}>
+        <Button type="submit" size="lg" loading={busy} disabled={!chosen.length}>
           Start practice
         </Button>
       </form>
