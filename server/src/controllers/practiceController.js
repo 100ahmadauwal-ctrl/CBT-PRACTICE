@@ -60,7 +60,7 @@ exports.meta = asyncHandler(async (req, res) => {
 });
 
 exports.start = asyncHandler(async (req, res) => {
-  const { mode, subjectId, subjectIds, topicId, year, count } = req.body;
+  const { mode, subjectId, subjectIds, topicId, year, count, jamb } = req.body;
   const student = req.user;
   await assertNotInLiveExam(student._id);
 
@@ -71,12 +71,14 @@ exports.start = asyncHandler(async (req, res) => {
     subjects = [...new Set((subjectIds && subjectIds.length ? subjectIds : [subjectId]).map(String))];
     await assertOwnSubjects(student._id, subjects);
     const single = subjects.length === 1;
+    const docs = jamb ? await Subject.find({ _id: { $in: subjects } }).select('code isCompulsory').lean() : [];
+    const subjectById = new Map(docs.map((d) => [String(d._id), d]));
     for (const sid of subjects) {
       const match = { ...PRACTICE_MATCH, subject: oid(sid) };
       if (single && topicId) match.topic = oid(topicId);
       if (single && year) match.year = year;
       // eslint-disable-next-line no-await-in-loop
-      items.push(...(await sample(match, count)));
+      items.push(...(await sample(match, jamb ? jambQuestionCount(subjectById.get(sid)) : count)));
     }
     if (!items.length) {
       throw ApiError.notFound(

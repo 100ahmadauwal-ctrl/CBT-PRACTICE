@@ -28,6 +28,8 @@ const practiceStart = z
     topicId: optionalId,
     year: optionalInt(1978, 2100),
     count: z.coerce.number().int().min(5, 'Choose at least 5 questions.').max(60, 'Choose at most 60 questions.').default(20),
+    // JAMB length: 60 Use of English questions, 40 for each other subject (overrides count)
+    jamb: z.boolean().optional().default(false),
     durationMinutes: optionalInt(5, 180),
   })
   .superRefine((d, ctx) => {

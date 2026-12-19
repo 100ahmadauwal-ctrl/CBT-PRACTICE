@@ -62,6 +62,15 @@ describe('Practice and mock mode', () => {
     expect(other.status).toBe(403);
   });
 
+  test('JAMB-length practice gives 60 Use of English and 40 for other subjects', async () => {
+    const { agent, subjects } = await setup({ perSubject: 70 });
+    const res = await agent.post('/api/practice').send({ mode: 'practice', subjectIds: [subjects.eng, subjects.phy].map((s) => String(s._id)), jamb: true });
+    expect(res.status).toBe(201);
+    const perSubject = (id) => res.body.questions.filter((q) => q.subject === String(id)).length;
+    expect(perSubject(subjects.eng._id)).toBe(60);
+    expect(perSubject(subjects.phy._id)).toBe(40);
+  });
+
   test('exam-only questions never appear in practice', async () => {
     const { agent, subjects } = await setup();
     await Question.updateMany({ subject: subjects.phy._id }, { $set: { examOnly: true } });

@@ -4,12 +4,15 @@ import { useQuery } from '@tanstack/react-query';
 import { api, errorCode, errorMessage } from '../../lib/api';
 import { PageHeader, Button, Field, Select, Checkbox, Alert, ErrorState, SkeletonLines, Panel, EmptyState } from '../../components/ui';
 
+// JAMB length: 60 Use of English questions, 40 for every other subject
+const jambCount = (s) => (s.isCompulsory || s.code === 'ENG' ? 60 : 40);
+
 export default function Practice() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const meta = useQuery({ queryKey: ['practice', 'meta'], queryFn: () => api.get('/practice/meta').then((r) => r.data) });
   const [selected, setSelected] = useState(params.get('subject') ? [params.get('subject')] : []);
-  const [form, setForm] = useState({ topicId: params.get('topic') || '', year: '', count: '20' });
+  const [form, setForm] = useState({ topicId: params.get('topic') || '', year: '', count: 'jamb' });
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
 
@@ -33,6 +36,7 @@ export default function Practice() {
   const chosen = subjects.filter((s) => selected.includes(s._id));
   // Topic and year filters only make sense for one subject
   const single = chosen.length === 1 ? chosen[0] : null;
+  const total = chosen.reduce((n, s) => n + (form.count === 'jamb' ? jambCount(s) : Number(form.count)), 0);
   const toggle = (id, on) => {
     setSelected((list) => (on ? [...list, id] : list.filter((x) => x !== id)));
     setForm((f) => ({ ...f, topicId: '', year: '' }));
@@ -52,7 +56,7 @@ export default function Practice() {
         subjectIds: chosen.map((s) => s._id),
         topicId: (single && form.topicId) || undefined,
         year: (single && form.year) || undefined,
-        count: Number(form.count),
+        ...(form.count === 'jamb' ? { jamb: true } : { count: Number(form.count) }),
       });
       navigate(`/student/practice/${data._id}`, { state: data });
     } catch (err) {
@@ -119,6 +123,7 @@ export default function Practice() {
             )}
             <Field label={chosen.length > 1 ? 'Questions per subject' : 'Number of questions'} required>
               <Select value={form.count} onChange={(e) => setForm({ ...form, count: e.target.value })}>
+                <option value="jamb">JAMB standard (English 60, others 40)</option>
                 {['10', '20', '30', '40'].map((n) => (
                   <option key={n} value={n}>
                     {n}
@@ -129,8 +134,8 @@ export default function Practice() {
           </div>
           <p className="mt-3 text-[0.9375rem] text-ink-muted">
             {chosen.length > 1
-              ? `${chosen.length} subjects, up to ${chosen.length * Number(form.count)} questions in all. To practise one topic or year, choose a single subject.`
-              : 'If there are fewer questions than you asked for, you will get all that are available.'}
+              ? `${chosen.length} subjects, up to ${total} questions in all. To practise one topic or year, choose a single subject.`
+              : `Up to ${total} questions. If there are fewer than that, you will get all that are available.`}
           </p>
         </Panel>
         <Button type="submit" size="lg" loading={busy} disabled={!chosen.length}>
