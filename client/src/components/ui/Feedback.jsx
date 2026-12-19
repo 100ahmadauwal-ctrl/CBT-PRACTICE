@@ -25,7 +25,7 @@ const BADGE_TONES = {
 
 export function Badge({ tone = 'neutral', children, className }) {
   return (
-    <span className={cn('inline-flex items-center rounded border px-2 py-0.5 text-[13px] font-semibold whitespace-nowrap', BADGE_TONES[tone], className)}>
+    <span className={cn('inline-flex items-center rounded border px-2 py-0.5 text-[0.8125rem] font-semibold whitespace-nowrap', BADGE_TONES[tone], className)}>
       {children}
     </span>
   );
@@ -48,7 +48,7 @@ export function SkeletonLines({ lines = 3 }) {
 export function EmptyState({ title, children, action, className }) {
   return (
     <div className={cn('border border-dashed border-line-strong rounded p-6 sm:p-8 bg-surface', className)}>
-      <p className="font-semibold text-[17px]">{title}</p>
+      <p className="font-semibold text-[1.0625rem]">{title}</p>
       {children && <div className="mt-1 text-ink-muted max-w-prose">{children}</div>}
       {action && <div className="mt-4">{action}</div>}
     </div>

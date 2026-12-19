@@ -30,7 +30,7 @@ export function Field({ label, hint, error, required, filter = false, children, 
   return (
     <div className={cn('space-y-1.5', className)}>
       {label && (
-        <label htmlFor={id} className="block font-semibold text-[15px] text-ink">
+        <label htmlFor={id} className="block font-semibold text-[0.9375rem] text-ink">
           {label}
           {!required && !filter && <span className="font-normal text-ink-muted"> (optional)</span>}
         </label>
@@ -92,7 +92,7 @@ export function Checkbox({ label, description, className, invalid, ...props }) {
 export function RadioGroup({ name, value, onChange, options, legend, className }) {
   return (
     <fieldset className={cn('space-y-2', className)}>
-      {legend && <legend className="font-semibold text-[15px] mb-1.5">{legend}</legend>}
+      {legend && <legend className="font-semibold text-[0.9375rem] mb-1.5">{legend}</legend>}
       {options.map((o) => (
         <label
           key={o.value}

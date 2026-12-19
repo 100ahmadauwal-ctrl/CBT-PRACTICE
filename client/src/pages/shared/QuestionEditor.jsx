@@ -62,7 +62,7 @@ function NewTopic({ subjectId, onCreated }) {
   };
   return (
     <>
-      <button type="button" className="text-[15px] font-semibold text-brand-text underline disabled:opacity-50 disabled:no-underline" disabled={!subjectId} onClick={() => setOpen(true)}>
+      <button type="button" className="text-[0.9375rem] font-semibold text-brand-text underline disabled:opacity-50 disabled:no-underline" disabled={!subjectId} onClick={() => setOpen(true)}>
         Add a new topic
       </button>
       <Modal
@@ -282,7 +282,7 @@ export default function QuestionEditor() {
             <RichTextEditor value={form.text} onChange={(v) => set('text', v)} minHeight={120} label="Question text" />
           </Field>
           <div className="mt-4">
-            <p className="font-semibold text-[15px] mb-1.5">
+            <p className="font-semibold text-[0.9375rem] mb-1.5">
               Diagram or picture <span className="font-normal text-ink-muted">(optional)</span>
             </p>
             {form.image ? (
@@ -298,7 +298,7 @@ export default function QuestionEditor() {
                 <Button variant="secondary" icon={ImagePlus} loading={uploading} onClick={() => fileInput.current?.click()}>
                   Add a picture
                 </Button>
-                <p className="text-[14px] text-ink-muted mt-1">JPG, PNG, WebP or GIF, up to 2 MB. Keep diagrams small so they load quickly on phones.</p>
+                <p className="text-[0.875rem] text-ink-muted mt-1">JPG, PNG, WebP or GIF, up to 2 MB. Keep diagrams small so they load quickly on phones.</p>
               </>
             )}
           </div>
@@ -362,7 +362,7 @@ export default function QuestionEditor() {
       </form>
 
       <Modal open={preview} onClose={() => setPreview(false)} title="How students will see it" size="lg">
-        <MathText html={form.text} className="text-[17px]" />
+        <MathText html={form.text} className="text-[1.0625rem]" />
         {form.image && <img src={form.image.url} alt="Diagram for this question" className="mt-3 max-h-72 border border-line rounded" />}
         <ul className="mt-4 space-y-2">
           {KEYS.map((k) => (

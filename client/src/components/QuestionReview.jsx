@@ -34,7 +34,7 @@ export function ReviewItem({ q, subjectName, onBookmark, label, revision = false
               type="button"
               onClick={() => onBookmark(q)}
               aria-pressed={Boolean(q.bookmarked)}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded text-[15px] font-semibold text-brand-text hover:bg-subtle"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded text-[0.9375rem] font-semibold text-brand-text hover:bg-subtle"
             >
               {q.bookmarked ? <BookmarkCheck className="h-4 w-4" aria-hidden /> : <Bookmark className="h-4 w-4" aria-hidden />}
               {q.bookmarked ? 'Saved' : 'Save'}
@@ -43,7 +43,7 @@ export function ReviewItem({ q, subjectName, onBookmark, label, revision = false
         </div>
       </header>
       <div className="px-4 py-4">
-        <MathText html={q.text} className="text-[17px]" />
+        <MathText html={q.text} className="text-[1.0625rem]" />
         {q.image && <img src={q.image} alt="Diagram for this question" loading="lazy" className="mt-3 max-h-72 border border-line rounded" />}
         <ul className="mt-4 space-y-2">
           {q.options.map((opt, i) => {
@@ -59,15 +59,15 @@ export function ReviewItem({ q, subjectName, onBookmark, label, revision = false
               >
                 <span className="font-bold w-5 shrink-0">{LETTERS[i]}.</span>
                 <MathText html={opt.text} as="span" className="flex-1" />
-                {isCorrect && <span className="text-success font-semibold text-[14px] whitespace-nowrap">Correct answer</span>}
-                {isChosen && !isCorrect && <span className="text-danger font-semibold text-[14px] whitespace-nowrap">Your answer</span>}
+                {isCorrect && <span className="text-success font-semibold text-[0.875rem] whitespace-nowrap">Correct answer</span>}
+                {isChosen && !isCorrect && <span className="text-danger font-semibold text-[0.875rem] whitespace-nowrap">Your answer</span>}
               </li>
             );
           })}
         </ul>
         {q.explanation && (
           <div className="mt-4 border-l-4 border-brand bg-brand-soft/60 px-4 py-3 rounded-r">
-            <p className="font-semibold text-[15px] mb-1">Explanation</p>
+            <p className="font-semibold text-[0.9375rem] mb-1">Explanation</p>
             <MathText html={q.explanation} />
           </div>
         )}
@@ -143,10 +143,10 @@ export function QuestionReview({ questions, subjects = [], onBookmark }) {
 /** Per-subject score table (each subject out of 100, total out of 400 for four subjects). */
 export function ScoreTable({ subjectScores, score, maxScore, position }) {
   return (
-    <div className="overflow-x-auto border border-line rounded bg-surface">
+    <div className="relative overflow-x-auto border border-line rounded bg-surface">
       <table className="w-full text-left">
         <thead>
-          <tr className="bg-subtle text-[14px] text-ink-muted">
+          <tr className="bg-subtle text-[0.875rem] text-ink-muted">
             <th className="px-4 py-2.5 font-semibold">Subject</th>
             <th className="px-4 py-2.5 font-semibold">Correct answers</th>
             <th className="px-4 py-2.5 font-semibold text-right">Score</th>

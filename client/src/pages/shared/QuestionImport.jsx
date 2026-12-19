@@ -102,14 +102,14 @@ export default function QuestionImport() {
           <tbody>
             {COLUMNS.map(([name, help, req]) => (
               <tr key={name}>
-                <TD className="font-mono text-[15px]">{name}</TD>
+                <TD className="font-mono text-[0.9375rem]">{name}</TD>
                 <TD>{help}</TD>
                 <TD>{req ? 'Yes' : 'No'}</TD>
               </tr>
             ))}
           </tbody>
         </Table>
-        <p className="text-[15px] text-ink-muted mt-3">
+        <p className="text-[0.9375rem] text-ink-muted mt-3">
           For maths, write formulas between \( and \), for example <code>\(x^2 - 4 = 0\)</code>. Pictures cannot be uploaded from a file; add them afterwards by editing the question.
         </p>
       </Panel>

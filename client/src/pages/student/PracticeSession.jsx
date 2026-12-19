@@ -145,7 +145,7 @@ export default function PracticeSession() {
           </button>
         </header>
         <div className="px-4 sm:px-6 py-5">
-          <MathText html={current.text} className="text-[18px] leading-relaxed" />
+          <MathText html={current.text} className="text-[1.125rem] leading-relaxed" />
           {current.image && <img src={current.image} alt="Diagram for this question" className="mt-4 max-h-80 border border-line rounded" />}
           <div className="mt-6 space-y-2.5" role="radiogroup" aria-label="Options">
             {current.options.map((opt, i) => {
@@ -166,9 +166,9 @@ export default function PracticeSession() {
                   )}
                 >
                   <span className="shrink-0 inline-flex items-center justify-center h-8 w-8 rounded border border-line-strong bg-surface font-bold">{LETTERS[i]}</span>
-                  <MathText html={opt.text} as="span" className="pt-0.5 text-[17px] flex-1" />
-                  {isRight && <span className="text-success font-semibold text-[14px]">Correct answer</span>}
-                  {isWrongPick && <span className="text-danger font-semibold text-[14px]">Your answer</span>}
+                  <MathText html={opt.text} as="span" className="pt-0.5 text-[1.0625rem] flex-1" />
+                  {isRight && <span className="text-success font-semibold text-[0.875rem]">Correct answer</span>}
+                  {isWrongPick && <span className="text-danger font-semibold text-[0.875rem]">Your answer</span>}
                 </button>
               );
             })}

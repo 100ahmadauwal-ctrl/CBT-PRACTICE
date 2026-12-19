@@ -6,7 +6,7 @@ export function Breadcrumbs({ items }) {
   if (!items?.length) return null;
   return (
     <nav aria-label="Breadcrumb" className="mb-2 no-print">
-      <ol className="flex flex-wrap items-center gap-1 text-[15px] text-ink-muted">
+      <ol className="flex flex-wrap items-center gap-1 text-[0.9375rem] text-ink-muted">
         {items.map((item, i) => (
           <li key={item.label} className="flex items-center gap-1">
             {i > 0 && <ChevronRight aria-hidden className="h-4 w-4" />}
@@ -30,7 +30,7 @@ export function PageHeader({ title, description, actions, breadcrumbs, className
       <Breadcrumbs items={breadcrumbs} />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-2xl sm:text-[28px]">{title}</h1>
+          <h1 className="text-2xl sm:text-[1.75rem]">{title}</h1>
           {description && <p className="mt-1 text-ink-muted max-w-2xl">{description}</p>}
         </div>
         {actions && <div className="flex flex-wrap gap-2 shrink-0 no-print">{actions}</div>}
@@ -47,7 +47,7 @@ export function Panel({ title, description, actions, children, className, bodyCl
         <div className="flex flex-wrap items-start justify-between gap-2 px-4 sm:px-5 pt-4 pb-3 border-b border-line">
           <div>
             {title && <h2 className="text-lg">{title}</h2>}
-            {description && <p className="text-[15px] text-ink-muted">{description}</p>}
+            {description && <p className="text-[0.9375rem] text-ink-muted">{description}</p>}
           </div>
           {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
         </div>
@@ -59,7 +59,7 @@ export function Panel({ title, description, actions, children, className, bodyCl
 
 export function Tabs({ tabs, value, onChange, label = 'Sections', className }) {
   return (
-    <div role="tablist" aria-label={label} className={cn('flex gap-1 border-b border-line overflow-x-auto', className)}>
+    <div role="tablist" aria-label={label} className={cn('relative flex gap-1 border-b border-line overflow-x-auto', className)}>
       {tabs.map((t) => {
         const active = t.value === value;
         return (
@@ -87,7 +87,7 @@ export function Tabs({ tabs, value, onChange, label = 'Sections', className }) {
 export function Steps({ steps, current, onSelect }) {
   return (
     <nav aria-label="Progress" className="mb-6">
-      <p className="text-[15px] text-ink-muted mb-2 sm:hidden">
+      <p className="text-[0.9375rem] text-ink-muted mb-2 sm:hidden">
         Step {current + 1} of {steps.length}: <strong className="text-ink">{steps[current]}</strong>
       </p>
       <ol className="hidden sm:flex border border-line rounded bg-surface overflow-hidden">
@@ -103,7 +103,7 @@ export function Steps({ steps, current, onSelect }) {
                 aria-current={active ? 'step' : undefined}
                 className="w-full text-left px-4 py-3 disabled:cursor-default"
               >
-                <span className={cn('block text-[13px] font-semibold', active ? 'text-brand-text' : 'text-ink-muted')}>
+                <span className={cn('block text-[0.8125rem] font-semibold', active ? 'text-brand-text' : 'text-ink-muted')}>
                   Step {i + 1}
                   {done && ' · done'}
                 </span>
@@ -142,7 +142,7 @@ export function Figures({ items, className }) {
     <dl className={cn('grid grid-cols-2 md:flex border border-line rounded bg-surface', className)}>
       {items.map((it) => (
         <div key={it.label} className="flex-1 px-4 py-3 border-line border-b md:border-b-0 md:border-r last:border-r-0 odd:border-r md:odd:border-r">
-          <dt className="text-[14px] text-ink-muted">{it.label}</dt>
+          <dt className="text-[0.875rem] text-ink-muted">{it.label}</dt>
           <dd className="text-2xl font-semibold tabular-nums mt-0.5">
             {it.to ? (
               <Link to={it.to} className="text-ink no-underline hover:underline">
@@ -152,7 +152,7 @@ export function Figures({ items, className }) {
               it.value
             )}
           </dd>
-          {it.note && <dd className="text-[13px] text-ink-muted">{it.note}</dd>}
+          {it.note && <dd className="text-[0.8125rem] text-ink-muted">{it.note}</dd>}
         </div>
       ))}
     </dl>
@@ -160,5 +160,16 @@ export function Figures({ items, className }) {
 }
 
 export function Toolbar({ children, className }) {
-  return <div className={cn('flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3 mb-4', className)}>{children}</div>;
+  // Phones: search on its own row, filters two to a row. Wider screens: one wrapping row.
+  return (
+    <div
+      className={cn(
+        'grid grid-cols-2 items-end gap-x-2.5 gap-y-3 mb-4 [&>*]:min-w-0 [&>*:first-child]:col-span-2 [&>*:last-child:nth-child(even)]:col-span-2',
+        'sm:flex sm:flex-row sm:flex-wrap sm:gap-3',
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
 }

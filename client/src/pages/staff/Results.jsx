@@ -45,7 +45,7 @@ export default function StaffResults() {
                 <Link to={`/staff/results/${e._id}`} className="font-semibold">
                   {e.title}
                 </Link>
-                <span className="block text-[14px] text-ink-muted">{e.targets.classes.map((c) => c.name).join(', ')}</span>
+                <span className="block text-[0.875rem] text-ink-muted">{e.targets.classes.map((c) => c.name).join(', ')}</span>
               </>
             ),
           },

@@ -64,14 +64,37 @@
     color-scheme: dark;
   }
 
+  /*
+   * Type scale. All text and spacing is in rem, so the root size sets the scale:
+   * 16px on desktop, 15px on tablets, 14px on phones.
+   */
   html {
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
+  }
+  @media (max-width: 1023px) {
+    html { font-size: 15px; }
+  }
+  @media (max-width: 639px) {
+    html { font-size: 14px; }
+  }
+  @media (max-width: 359px) {
+    html { font-size: 13px; }
+  }
+  /* iOS zooms the page when a focused field is under 16px, so fields stay at 16px on touch screens. */
+  @media (max-width: 1023px) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 
   body {
     @apply bg-page text-ink font-sans antialiased;
     line-height: 1.6;
+    /* A stray wide element must never make the whole page scroll sideways on a phone. */
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {

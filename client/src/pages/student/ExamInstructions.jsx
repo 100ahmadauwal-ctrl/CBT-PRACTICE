@@ -55,7 +55,7 @@ export default function ExamInstructions() {
       <Panel title="About this exam" className="mb-5">
         <table className="w-full text-left">
           <thead>
-            <tr className="text-[14px] text-ink-muted">
+            <tr className="text-[0.875rem] text-ink-muted">
               <th className="pb-2 font-semibold">Your subjects</th>
               <th className="pb-2 font-semibold text-right">Questions</th>
             </tr>
@@ -87,7 +87,7 @@ export default function ExamInstructions() {
             <dd>{formatDateTime(exam.endAt)}</dd>
           </div>
         </dl>
-        <p className="mt-3 text-[15px] text-ink-muted">
+        <p className="mt-3 text-[0.9375rem] text-ink-muted">
           If you start late, you only have until the closing time, even if your full time has not run out.
         </p>
       </Panel>

@@ -18,7 +18,7 @@ export function SubjectPicker({ subjects = [], value, onChange, error, legend = 
 
   return (
     <fieldset aria-describedby="subject-picker-status">
-      <legend className="font-semibold text-[15px] mb-1">{legend}</legend>
+      <legend className="font-semibold text-[0.9375rem] mb-1">{legend}</legend>
       <p id="subject-picker-status" className={cn('text-sm mb-2', full ? 'text-success' : 'text-ink-muted')} aria-live="polite">
         {compulsory.length ? `${compulsory.map((s) => s.name).join(', ')} is compulsory. ` : ''}
         {full ? 'Three subjects chosen.' : `Choose ${EXTRA_SUBJECTS - value.length} more.`}
@@ -28,7 +28,7 @@ export function SubjectPicker({ subjects = [], value, onChange, error, legend = 
           <label key={s._id} className="flex items-center gap-3 rounded border border-line bg-subtle px-3 min-h-[44px]">
             <input type="checkbox" checked disabled className="h-5 w-5 accent-[rgb(var(--brand))]" />
             <span className="font-medium">{s.name}</span>
-            <span className="ml-auto text-[13px] text-ink-muted">Compulsory</span>
+            <span className="ml-auto text-[0.8125rem] text-ink-muted">Compulsory</span>
           </label>
         ))}
         {others.map((s) => {
@@ -50,7 +50,7 @@ export function SubjectPicker({ subjects = [], value, onChange, error, legend = 
                 className="h-5 w-5 accent-[rgb(var(--brand))]"
               />
               <span className="font-medium">{s.name}</span>
-              <span className="ml-auto text-[13px] text-ink-muted">{s.code}</span>
+              <span className="ml-auto text-[0.8125rem] text-ink-muted">{s.code}</span>
             </label>
           );
         })}

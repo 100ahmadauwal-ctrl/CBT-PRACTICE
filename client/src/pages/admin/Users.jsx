@@ -148,7 +148,7 @@ function UserForm({ role, initial, onClose, onSaved }) {
               <Field label="Starting password" hint="They will be asked to change it at first login." error={errors.password} required>
                 <Input value={form.password} onChange={(e) => set('password', e.target.value)} autoComplete="off" className="font-mono" />
               </Field>
-              <button type="button" className="mt-1 text-[15px] font-semibold text-brand-text underline" onClick={() => set('password', suggestPassword())}>
+              <button type="button" className="mt-1 text-[0.9375rem] font-semibold text-brand-text underline" onClick={() => set('password', suggestPassword())}>
                 Suggest another password
               </button>
             </div>
@@ -168,7 +168,7 @@ function UserForm({ role, initial, onClose, onSaved }) {
         {role === 'staff' && (
           <>
             <fieldset>
-              <legend className="font-semibold text-[15px] mb-2">Classes they teach</legend>
+              <legend className="font-semibold text-[0.9375rem] mb-2">Classes they teach</legend>
               <div className="grid sm:grid-cols-2 gap-2">
                 {classes.map((c) => (
                   <Checkbox key={c._id} label={c.name} checked={form.staffClasses.includes(c._id)} onChange={() => toggleIn('staffClasses', c._id)} />
@@ -176,7 +176,7 @@ function UserForm({ role, initial, onClose, onSaved }) {
               </div>
             </fieldset>
             <fieldset>
-              <legend className="font-semibold text-[15px] mb-2">Subjects they teach</legend>
+              <legend className="font-semibold text-[0.9375rem] mb-2">Subjects they teach</legend>
               <div className="grid sm:grid-cols-2 gap-2">
                 {subjects.map((s) => (
                   <Checkbox key={s._id} label={s.name} checked={form.staffSubjects.includes(s._id)} onChange={() => toggleIn('staffSubjects', s._id)} />
@@ -350,11 +350,11 @@ export default function Users({ role }) {
       render: (u) => (
         <>
           <span className="font-semibold">{u.name}</span>
-          {u.email && <span className="block text-[14px] text-ink-muted">{u.email}</span>}
+          {u.email && <span className="block text-[0.875rem] text-ink-muted">{u.email}</span>}
         </>
       ),
     },
-    { key: 'regNumber', header: t.idLabel, className: 'font-mono text-[15px] whitespace-nowrap' },
+    { key: 'regNumber', header: t.idLabel, className: 'font-mono text-[0.9375rem] whitespace-nowrap' },
     ...(role === 'student'
       ? [
           { key: 'class', header: 'Class', render: (u) => u.class?.name || <span className="text-ink-muted">—</span> },
@@ -445,7 +445,7 @@ export default function Users({ role }) {
           </Select>
         </Field>
       </Toolbar>
-      {q.data && <p className="text-[15px] text-ink-muted mb-2">{q.data.total} found</p>}
+      {q.data && <p className="text-[0.9375rem] text-ink-muted mb-2">{q.data.total} found</p>}
       <DataTable
         query={q}
         rows={q.data?.items}

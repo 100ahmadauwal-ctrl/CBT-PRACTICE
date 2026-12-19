@@ -96,7 +96,7 @@ function AnnouncementForm({ open, onClose, initial, isAdmin }) {
         )}
         {form.audience === 'classes' && (
           <fieldset>
-            <legend className="font-semibold text-[15px] mb-2">Classes</legend>
+            <legend className="font-semibold text-[0.9375rem] mb-2">Classes</legend>
             {classes.isLoading && <SkeletonLines lines={2} />}
             {classes.data?.length === 0 && <Alert tone="warning">You have no classes assigned. Ask the administrator to assign your classes.</Alert>}
             <div className="grid sm:grid-cols-2 gap-2">
@@ -170,7 +170,7 @@ export default function Announcements({ manage = false }) {
                   {a.pinned && <Pin className="h-4 w-4 text-brand-text" aria-label="Pinned" />}
                   {a.title}
                 </h2>
-                <p className="text-[14px] text-ink-muted">
+                <p className="text-[0.875rem] text-ink-muted">
                   {a.author?.name || 'School office'}
                   {a.author?.role && ` (${ROLE_LABELS[a.author.role]})`} · {formatDateTime(a.createdAt)}
                 </p>

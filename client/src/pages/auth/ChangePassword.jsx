@@ -64,7 +64,7 @@ export default function ChangePassword() {
           Save and continue
         </Button>
       </form>
-      <p className="mt-5 text-[15px]">
+      <p className="mt-5 text-[0.9375rem]">
         Not you?{' '}
         <button type="button" onClick={logout} className="text-brand-text underline font-semibold">
           Log out

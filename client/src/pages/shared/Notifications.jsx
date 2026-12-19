@@ -82,10 +82,10 @@ export default function Notifications() {
                 <p className="flex flex-wrap items-baseline gap-x-2">
                   {!n.read && <span className="sr-only">Unread:</span>}
                   <span className={cn(!n.read && 'font-semibold')}>{n.title}</span>
-                  <span className="text-[14px] text-ink-muted">{TYPE_LABELS[n.type]}</span>
+                  <span className="text-[0.875rem] text-ink-muted">{TYPE_LABELS[n.type]}</span>
                 </p>
                 {n.message && <p className="text-ink-muted mt-0.5">{n.message}</p>}
-                <p className="text-[14px] text-ink-muted mt-1" title={formatDateTime(n.createdAt)}>
+                <p className="text-[0.875rem] text-ink-muted mt-1" title={formatDateTime(n.createdAt)}>
                   {timeAgo(n.createdAt)}
                 </p>
               </>

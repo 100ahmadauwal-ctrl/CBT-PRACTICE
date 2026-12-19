@@ -23,24 +23,24 @@ function QuestionPreview({ question, onClose, actions }) {
   if (!question) return null;
   return (
     <Modal open onClose={onClose} title="Question" size="lg" footer={actions}>
-      <p className="text-[15px] text-ink-muted mb-3">
+      <p className="text-[0.9375rem] text-ink-muted mb-3">
         {[question.subject?.name, question.topic?.name, question.year, question.difficulty].filter(Boolean).join(' · ')}
         {question.examOnly && ' · Exams only'}
       </p>
-      <MathText html={question.text} className="text-[17px]" />
+      <MathText html={question.text} className="text-[1.0625rem]" />
       {question.image?.url && <img src={question.image.url} alt="Diagram for this question" className="mt-3 max-h-72 border border-line rounded" />}
       <ul className="mt-4 space-y-2">
         {['A', 'B', 'C', 'D'].map((k) => (
           <li key={k} className={`flex gap-3 rounded border px-3 py-2 ${k === question.correctAnswer ? 'border-success bg-success-soft' : 'border-line'}`}>
             <span className="font-bold w-5">{k}.</span>
             <MathText html={question.options[k]} as="span" className="flex-1" />
-            {k === question.correctAnswer && <span className="text-success font-semibold text-[14px]">Correct answer</span>}
+            {k === question.correctAnswer && <span className="text-success font-semibold text-[0.875rem]">Correct answer</span>}
           </li>
         ))}
       </ul>
       {question.explanation && (
         <div className="mt-4 border-l-4 border-brand bg-brand-soft/60 px-4 py-3 rounded-r">
-          <p className="font-semibold text-[15px] mb-1">Explanation</p>
+          <p className="font-semibold text-[0.9375rem] mb-1">Explanation</p>
           <MathText html={question.explanation} />
         </div>
       )}
@@ -49,7 +49,7 @@ function QuestionPreview({ question, onClose, actions }) {
           {question.rejectionReason}
         </Alert>
       )}
-      <p className="text-[14px] text-ink-muted mt-4">
+      <p className="text-[0.875rem] text-ink-muted mt-4">
         Added by {question.createdBy?.name || 'unknown'} on {formatDate(question.createdAt)}
         {question.approvedBy && ` · approved by ${question.approvedBy.name}`}
       </p>
@@ -224,7 +224,7 @@ export default function Questions() {
       render: (r) => (
         <button type="button" onClick={() => setViewing(r)} className="text-left">
           <span className="block font-medium text-brand-text underline decoration-line-strong underline-offset-2">{plainText(r.text, 110) || '(image question)'}</span>
-          <span className="block text-[14px] text-ink-muted">
+          <span className="block text-[0.875rem] text-ink-muted">
             {[r.subject?.name, r.topic?.name, r.year].filter(Boolean).join(' · ')}
             {r.examOnly && ' · Exams only'}
           </span>

@@ -69,7 +69,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
               {title}
             </h2>
             {description && (
-              <p id={descId} className="text-ink-muted text-[15px] mt-0.5">
+              <p id={descId} className="text-ink-muted text-[0.9375rem] mt-0.5">
                 {description}
               </p>
             )}
@@ -132,7 +132,7 @@ export function ConfirmDialog({ open, onClose, onConfirm, title, children, confi
         {children}
         {typeToConfirm && (
           <label className="block">
-            <span className="block text-[15px] mb-1">
+            <span className="block text-[0.9375rem] mb-1">
               Type <strong>{typeToConfirm}</strong> to confirm.
             </span>
             <input

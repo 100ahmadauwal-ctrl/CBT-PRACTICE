@@ -39,7 +39,7 @@ function NavItems({ role, onNavigate }) {
   const { data: school } = useSchool();
   return NAV[role].groups.map((group, gi) => (
     <div key={gi} className="mb-4">
-      {group.label && <p className="px-3 mb-1 text-[13px] font-semibold uppercase tracking-wide text-ink-muted">{group.label}</p>}
+      {group.label && <p className="px-3 mb-1 text-[0.8125rem] font-semibold uppercase tracking-wide text-ink-muted">{group.label}</p>}
       <ul className="space-y-0.5">
         {group.items
           .filter((item) => !item.subscriptionOnly || school?.requireSubscription)
@@ -79,7 +79,7 @@ function UserBlock({ user, onLogout }) {
         )}
         <span className="min-w-0">
           <span className="block font-semibold truncate">{user.name}</span>
-          <span className="block text-[13px] text-ink-muted truncate">
+          <span className="block text-[0.8125rem] text-ink-muted truncate">
             {ROLE_LABELS[user.role]} · {user.regNumber}
           </span>
         </span>
@@ -131,7 +131,7 @@ export function AppLayout() {
             </div>
             <div className="hidden lg:block flex-1" />
             {!online && (
-              <span className="inline-flex items-center gap-1.5 text-warning font-semibold text-[14px] mr-2">
+              <span className="inline-flex items-center gap-1.5 text-warning font-semibold text-[0.875rem] mr-2">
                 <WifiOff className="h-4 w-4" aria-hidden /> Offline
               </span>
             )}
@@ -142,7 +142,7 @@ export function AppLayout() {
             >
               <Bell className="h-5 w-5" aria-hidden />
               {unread > 0 && (
-                <span className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded bg-danger text-white text-[11px] font-bold inline-flex items-center justify-center">
+                <span className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded bg-danger text-white text-[0.6875rem] font-bold inline-flex items-center justify-center">
                   {unread > 99 ? '99+' : unread}
                 </span>
               )}
@@ -153,13 +153,13 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main id="main" tabIndex={-1} className="max-w-content mx-auto px-4 sm:px-6 py-6 pb-28 lg:pb-12 focus:outline-none">
+        <main id="main" tabIndex={-1} className="max-w-content mx-auto px-3.5 sm:px-6 py-4 sm:py-6 pb-28 lg:pb-12 focus:outline-none">
           <Outlet />
         </main>
       </div>
 
       {/* Mobile bottom navigation */}
-      <nav aria-label="Main" className="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-surface border-t border-line no-print">
+      <nav aria-label="Main" className="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-surface border-t border-line no-print pb-[env(safe-area-inset-bottom)]">
         <ul className="grid grid-cols-5">
           {bottom.map((item) => (
             <li key={item.to}>
@@ -167,11 +167,11 @@ export function AppLayout() {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  cn('flex flex-col items-center justify-center gap-0.5 h-16 no-underline text-[12px] font-semibold', isActive ? 'text-brand-text' : 'text-ink-muted')
+                  cn('flex flex-col items-center justify-center gap-0.5 h-16 no-underline text-[0.75rem] font-semibold', isActive ? 'text-brand-text' : 'text-ink-muted')
                 }
               >
                 <item.icon aria-hidden className="h-[22px] w-[22px]" />
-                <span className="truncate max-w-[72px]">{item.label.split(' ')[0]}</span>
+                <span className="truncate max-w-full px-1">{item.short || item.label}</span>
               </NavLink>
             </li>
           ))}
@@ -179,7 +179,7 @@ export function AppLayout() {
             <button
               type="button"
               onClick={() => setMoreOpen(true)}
-              className="w-full flex flex-col items-center justify-center gap-0.5 h-16 text-[12px] font-semibold text-ink-muted"
+              className="w-full flex flex-col items-center justify-center gap-0.5 h-16 text-[0.75rem] font-semibold text-ink-muted"
               aria-haspopup="dialog"
             >
               <Menu aria-hidden className="h-[22px] w-[22px]" />

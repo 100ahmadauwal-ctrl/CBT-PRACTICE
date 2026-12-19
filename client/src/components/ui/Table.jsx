@@ -4,8 +4,8 @@ import { errorMessage } from '../../lib/api';
 
 export function Table({ children, className, caption }) {
   return (
-    <div className={cn('overflow-x-auto border border-line rounded bg-surface', className)}>
-      <table className="w-full text-left text-[15px]">
+    <div className={cn('relative overflow-x-auto border border-line rounded bg-surface', className)}>
+      <table className="w-full text-left text-[0.9375rem]">
         {caption && <caption className="sr-only">{caption}</caption>}
         {children}
       </table>
@@ -14,7 +14,7 @@ export function Table({ children, className, caption }) {
 }
 
 export const TH = ({ children, className, ...props }) => (
-  <th scope="col" className={cn('px-3 py-2.5 font-semibold text-[14px] text-ink-muted bg-subtle border-b border-line whitespace-nowrap', className)} {...props}>
+  <th scope="col" className={cn('px-3 py-2.5 font-semibold text-[0.875rem] text-ink-muted bg-subtle border-b border-line whitespace-nowrap', className)} {...props}>
     {children}
   </th>
 );
@@ -82,7 +82,7 @@ export function Pagination({ page, pages, total, limit, onChange, className }) {
   const to = Math.min(total, page * limit);
   return (
     <nav aria-label="Pagination" className={cn('flex flex-wrap items-center justify-between gap-3 pt-3', className)}>
-      <p className="text-[15px] text-ink-muted">
+      <p className="text-[0.9375rem] text-ink-muted">
         Showing {from}–{to} of {total}
       </p>
       {pages > 1 && (
@@ -95,7 +95,7 @@ export function Pagination({ page, pages, total, limit, onChange, className }) {
           >
             Previous
           </button>
-          <span className="px-2 text-[15px]">
+          <span className="px-2 text-[0.9375rem]">
             Page {page} of {pages}
           </span>
           <button

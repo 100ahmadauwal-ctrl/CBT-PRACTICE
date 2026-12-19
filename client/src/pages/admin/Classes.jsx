@@ -103,7 +103,7 @@ export default function Classes() {
             render: (c) => (
               <>
                 <span className="font-semibold">{c.name}</span>
-                {c.description && <span className="block text-[14px] text-ink-muted">{c.description}</span>}
+                {c.description && <span className="block text-[0.875rem] text-ink-muted">{c.description}</span>}
               </>
             ),
           },

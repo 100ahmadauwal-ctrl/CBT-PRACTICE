@@ -19,7 +19,7 @@ export const NAV = {
       {
         label: 'Practice',
         items: [
-          { to: '/student/practice', label: 'Practice questions', icon: BookOpen },
+          { to: '/student/practice', label: 'Practice questions', short: 'Practice', icon: BookOpen },
           { to: '/student/mock', label: 'Mock exam', icon: Timer },
           { to: '/student/analytics', label: 'My progress', icon: LineChart },
           { to: '/student/bookmarks', label: 'Bookmarks', icon: Bookmark },
@@ -45,9 +45,9 @@ export const NAV = {
         label: null,
         items: [
           { to: '/staff', label: 'Home', icon: Home, end: true },
-          { to: '/staff/questions', label: 'My questions', icon: FileQuestion, end: true },
-          { to: '/staff/questions/new', label: 'Add a question', icon: PlusCircle },
-          { to: '/staff/results', label: 'Class results', icon: BarChart3 },
+          { to: '/staff/questions', label: 'My questions', short: 'Questions', icon: FileQuestion, end: true },
+          { to: '/staff/questions/new', label: 'Add a question', short: 'Add new', icon: PlusCircle },
+          { to: '/staff/results', label: 'Class results', short: 'Results', icon: BarChart3 },
           { to: '/staff/announcements', label: 'Announcements', icon: Megaphone },
         ],
       },
@@ -79,8 +79,8 @@ export const NAV = {
       {
         label: 'Exams',
         items: [
-          { to: '/admin/exams', label: 'Exams and results', icon: ClipboardList },
-          { to: '/admin/questions', label: 'Question bank', icon: FileQuestion },
+          { to: '/admin/exams', label: 'Exams and results', short: 'Exams', icon: ClipboardList },
+          { to: '/admin/questions', label: 'Question bank', short: 'Questions', icon: FileQuestion },
           { to: '/admin/subjects', label: 'Subjects and topics', icon: Library },
         ],
       },

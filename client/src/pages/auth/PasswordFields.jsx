@@ -16,7 +16,7 @@ export function PasswordFields({ value, confirm, onChange, onConfirmChange, erro
       <Field label="New password" error={errors.newPassword || errors.password} required>
         <Input type="password" autoComplete="new-password" value={value} onChange={(e) => onChange(e.target.value)} />
       </Field>
-      <ul className="space-y-1 text-[15px]" aria-label="Password rules">
+      <ul className="space-y-1 text-[0.9375rem]" aria-label="Password rules">
         {rules.map((r) => (
           <li key={r.label} className={cn('flex items-center gap-2', r.ok ? 'text-success' : 'text-ink-muted')}>
             {r.ok ? <Check className="h-4 w-4" aria-hidden /> : <X className="h-4 w-4" aria-hidden />}

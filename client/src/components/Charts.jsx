@@ -20,7 +20,7 @@ function ChartTooltip({ active, payload, label, format, labelFormat }) {
   if (!active || !payload?.length) return null;
   const p = payload[0];
   return (
-    <div className="bg-surface border border-line-strong rounded px-3 py-2 text-[14px] shadow-sm">
+    <div className="bg-surface border border-line-strong rounded px-3 py-2 text-[0.875rem] shadow-sm">
       <p className="font-semibold">{labelFormat ? labelFormat(label, p.payload) : label}</p>
       <p className="text-ink-muted">{format ? format(p.value, p.payload) : p.value}</p>
     </div>
@@ -37,10 +37,10 @@ export function ChartFrame({ title, description, table, children, controls, heig
     <figure className={cn('bg-surface border border-line rounded', className)}>
       <figcaption className="flex flex-wrap items-start justify-between gap-2 px-4 sm:px-5 pt-4 pb-2">
         <div>
-          <p className="font-semibold text-[17px]">{title}</p>
-          {description && <p className="text-[14px] text-ink-muted">{description}</p>}
+          <p className="font-semibold text-[1.0625rem]">{title}</p>
+          {description && <p className="text-[0.875rem] text-ink-muted">{description}</p>}
         </div>
-        <button type="button" onClick={() => setAsTable((v) => !v)} className="text-[14px] font-semibold text-brand-text underline">
+        <button type="button" onClick={() => setAsTable((v) => !v)} className="text-[0.875rem] font-semibold text-brand-text underline">
           {asTable ? 'View as chart' : 'View as table'}
         </button>
       </figcaption>
@@ -60,7 +60,7 @@ export function ChartFrame({ title, description, table, children, controls, heig
 
 export function SimpleTable({ columns, rows }) {
   return (
-    <table className="w-full text-[15px]">
+    <table className="w-full text-[0.9375rem]">
       <thead>
         <tr className="text-left text-ink-muted">
           {columns.map((c) => (

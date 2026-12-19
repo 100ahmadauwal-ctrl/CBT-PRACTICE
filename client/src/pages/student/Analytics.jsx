@@ -101,7 +101,7 @@ export default function Analytics() {
                   <tr key={t._id}>
                     <TD>
                       <span className="font-semibold">{t.name}</span>
-                      <span className="block text-[14px] text-ink-muted">{t.subject}</span>
+                      <span className="block text-[0.875rem] text-ink-muted">{t.subject}</span>
                     </TD>
                     <TD className="tabular-nums text-danger font-semibold">{t.accuracy}%</TD>
                     <TD>
@@ -122,7 +122,7 @@ export default function Analytics() {
                 <li key={t._id} className="py-2.5 flex justify-between gap-3">
                   <span>
                     <span className="font-semibold">{t.name}</span>
-                    <span className="block text-[14px] text-ink-muted">{t.subject}</span>
+                    <span className="block text-[0.875rem] text-ink-muted">{t.subject}</span>
                   </span>
                   <span className="tabular-nums font-semibold text-success">{t.accuracy}%</span>
                 </li>

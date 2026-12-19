@@ -44,14 +44,14 @@ function Logo({ settings, onChanged }) {
       {settings.logo?.url ? (
         <img src={settings.logo.url} alt="School logo" className="h-20 w-20 object-contain border border-line rounded bg-white" />
       ) : (
-        <span className="h-20 w-20 border border-dashed border-line-strong rounded inline-flex items-center justify-center text-ink-muted text-[14px] text-center">No logo</span>
+        <span className="h-20 w-20 border border-dashed border-line-strong rounded inline-flex items-center justify-center text-ink-muted text-[0.875rem] text-center">No logo</span>
       )}
       <div>
         <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => upload(e.target.files?.[0])} />
         <Button variant="secondary" icon={ImagePlus} loading={busy} onClick={() => input.current?.click()}>
           {settings.logo?.url ? 'Change logo' : 'Upload logo'}
         </Button>
-        <p className="text-[14px] text-ink-muted mt-1">A square image works best. Shown on the login page, the sidebar and result slips.</p>
+        <p className="text-[0.875rem] text-ink-muted mt-1">A square image works best. Shown on the login page, the sidebar and result slips.</p>
       </div>
     </div>
   );

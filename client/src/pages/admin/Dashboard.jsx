@@ -199,7 +199,7 @@ export default function AdminDashboard() {
                   <Link to={`/admin/exams/${e._id}`} className="font-semibold">
                     {e.title}
                   </Link>
-                  <span className="block text-[15px] text-ink-muted">{windowText(e.startAt, e.endAt)}</span>
+                  <span className="block text-[0.9375rem] text-ink-muted">{windowText(e.startAt, e.endAt)}</span>
                 </li>
               ))}
             </ul>
@@ -213,7 +213,7 @@ export default function AdminDashboard() {
               {d.recentActivity.map((a) => (
                 <li key={a._id} className="py-2.5">
                   <span>{a.summary}</span>
-                  <span className="block text-[14px] text-ink-muted" title={formatDateTime(a.createdAt)}>
+                  <span className="block text-[0.875rem] text-ink-muted" title={formatDateTime(a.createdAt)}>
                     {a.actorName || 'System'} · {timeAgo(a.createdAt)}
                   </span>
                 </li>

@@ -157,7 +157,7 @@ function QuestionPicker({ subject, selected, onChange, onClose }) {
               <input type="checkbox" className="mt-1 h-5 w-5 accent-[rgb(var(--brand))]" checked={picked.includes(item._id)} onChange={() => toggle(item._id)} />
               <span className="min-w-0">
                 <span className="block">{plainText(item.text, 160) || '(image question)'}</span>
-                <span className="block text-[14px] text-ink-muted">
+                <span className="block text-[0.875rem] text-ink-muted">
                   {[item.topic?.name, item.year, item.difficulty].filter(Boolean).join(' · ')} · Answer {item.correctAnswer}
                 </span>
               </span>
@@ -237,7 +237,7 @@ function StepSubjects({ form, setForm, subjectList, defaults, errors, locked }) 
                   </TD>
                   <TD className="tabular-nums">
                     {s.questions.approved}
-                    {s.questions.approved === 0 && <span className="block text-[14px] text-danger">Add questions first</span>}
+                    {s.questions.approved === 0 && <span className="block text-[0.875rem] text-danger">Add questions first</span>}
                   </TD>
                   <TD>
                     {cfg &&
@@ -267,7 +267,7 @@ function StepSubjects({ form, setForm, subjectList, defaults, errors, locked }) 
             })}
           </tbody>
         </Table>
-        <p className="text-[15px] text-ink-muted mt-3">JAMB UTME uses 60 Use of English questions and 40 for each other subject in 2 hours. Shorter tests are fine for class practice.</p>
+        <p className="text-[0.9375rem] text-ink-muted mt-3">JAMB UTME uses 60 Use of English questions and 40 for each other subject in 2 hours. Shorter tests are fine for class practice.</p>
       </Panel>
       {picking && (
         <QuestionPicker subject={picking} selected={form.subjects[picking._id]?.questions || []} onChange={(qs2) => setPicked(picking._id, qs2)} onClose={() => setPicking(null)} />
@@ -347,7 +347,7 @@ function StepSchedule({ form, setForm, classes, errors, locked }) {
           </Alert>
         )}
         <fieldset disabled={locked}>
-          <legend className="font-semibold text-[15px] mb-2">Classes</legend>
+          <legend className="font-semibold text-[0.9375rem] mb-2">Classes</legend>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {classes.map((c) => (
               <Checkbox key={c._id} label={c.name} description={`${c.studentCount} students`} checked={form.classes.includes(c._id)} onChange={() => toggleClass(c._id)} />
@@ -356,8 +356,8 @@ function StepSchedule({ form, setForm, classes, errors, locked }) {
         </fieldset>
         {!locked && (
           <div className="mt-5">
-            <p className="font-semibold text-[15px] mb-2">Individual students (optional)</p>
-            <p className="text-[15px] text-ink-muted mb-2">For students outside the chosen classes, e.g. someone writing a missed exam.</p>
+            <p className="font-semibold text-[0.9375rem] mb-2">Individual students (optional)</p>
+            <p className="text-[0.9375rem] text-ink-muted mb-2">For students outside the chosen classes, e.g. someone writing a missed exam.</p>
             <StudentSearch value={form.students} onChange={(v) => set('students', v)} />
           </div>
         )}
@@ -449,7 +449,7 @@ function StepReview({ form, subjectList, classes, problems }) {
           </div>
         ))}
       </dl>
-      <p className="mt-4 text-[15px] text-ink-muted">
+      <p className="mt-4 text-[0.9375rem] text-ink-muted">
         Publishing makes the exam visible to the students straight away (as "Upcoming" until it opens) and sends them a notification. Saving as a draft keeps it hidden.
       </p>
     </Panel>

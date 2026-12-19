@@ -69,7 +69,7 @@ function StudentCombination({ student, subjects, onClose, onSaved }) {
         {history.data?.map((h) => (
           <li key={h._id} className="py-2">
             <span>{h.summary}</span>
-            <span className="block text-[14px] text-ink-muted" title={formatDateTime(h.createdAt)}>
+            <span className="block text-[0.875rem] text-ink-muted" title={formatDateTime(h.createdAt)}>
               {h.actorName || 'System'} · {timeAgo(h.createdAt)}
             </span>
           </li>
@@ -217,7 +217,7 @@ export default function Combinations() {
             render: (s) => (
               <>
                 <span className="font-semibold">{s.name}</span>
-                <span className="block text-[14px] text-ink-muted font-mono">{s.regNumber}</span>
+                <span className="block text-[0.875rem] text-ink-muted font-mono">{s.regNumber}</span>
               </>
             ),
           },

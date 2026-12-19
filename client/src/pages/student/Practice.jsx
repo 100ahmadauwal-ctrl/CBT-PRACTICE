@@ -106,7 +106,7 @@ export default function Practice() {
               </Select>
             </Field>
           </div>
-          <p className="mt-3 text-[15px] text-ink-muted">If there are fewer questions than you asked for, you will get all that are available.</p>
+          <p className="mt-3 text-[0.9375rem] text-ink-muted">If there are fewer questions than you asked for, you will get all that are available.</p>
         </Panel>
         <Button type="submit" size="lg" loading={busy}>
           Start practice

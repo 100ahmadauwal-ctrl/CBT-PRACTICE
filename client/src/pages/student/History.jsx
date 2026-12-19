@@ -46,7 +46,7 @@ export default function History() {
               <>
                 {a.subjects.map((s) => s.name).join(', ')}
                 {(a.topic || a.year) && (
-                  <span className="block text-[14px] text-ink-muted">{[a.topic?.name, a.year].filter(Boolean).join(' · ')}</span>
+                  <span className="block text-[0.875rem] text-ink-muted">{[a.topic?.name, a.year].filter(Boolean).join(' · ')}</span>
                 )}
               </>
             ),

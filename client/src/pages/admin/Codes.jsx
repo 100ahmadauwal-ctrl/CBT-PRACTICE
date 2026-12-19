@@ -79,7 +79,7 @@ function GenerateCodes({ plans, onClose, onDone }) {
       {result ? (
         <div className="space-y-3">
           <Alert tone="success">{plural(result.created, 'code')} created. Download the list to print or share them. Each code can be used once.</Alert>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 gap-1 font-mono text-[15px] max-h-72 overflow-y-auto border border-line rounded p-3">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 gap-1 font-mono text-[0.9375rem] max-h-72 overflow-y-auto border border-line rounded p-3">
             {result.codes.map((c) => (
               <li key={c}>{c}</li>
             ))}
@@ -144,7 +144,7 @@ function CodesTable({ state, update }) {
         caption="Activation codes"
         empty={<EmptyState title="No codes found.">Generate codes to sell or give to students who cannot pay online.</EmptyState>}
         columns={[
-          { key: 'code', header: 'Code', className: 'font-mono text-[15px] whitespace-nowrap' },
+          { key: 'code', header: 'Code', className: 'font-mono text-[0.9375rem] whitespace-nowrap' },
           { key: 'plan', header: 'Plan', render: (c) => `${c.plan} (${c.days} days)` },
           { key: 'batch', header: 'Batch', render: (c) => c.batch || '—' },
           {
@@ -154,7 +154,7 @@ function CodesTable({ state, update }) {
               c.usedBy ? (
                 <>
                   {c.usedBy.name}
-                  <span className="block text-[14px] text-ink-muted">{formatDateTime(c.usedAt)}</span>
+                  <span className="block text-[0.875rem] text-ink-muted">{formatDateTime(c.usedAt)}</span>
                 </>
               ) : (
                 <Badge tone="success">Available</Badge>

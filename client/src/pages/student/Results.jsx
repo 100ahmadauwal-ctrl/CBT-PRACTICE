@@ -46,7 +46,7 @@ export default function StudentResults() {
               ) : (
                 <span>
                   <Badge tone="warning">Awaiting release</Badge>
-                  {r.release.releaseAt && <span className="block text-[14px] text-ink-muted mt-1">Expected {formatDateTime(r.release.releaseAt)}</span>}
+                  {r.release.releaseAt && <span className="block text-[0.875rem] text-ink-muted mt-1">Expected {formatDateTime(r.release.releaseAt)}</span>}
                 </span>
               ),
           },

@@ -60,13 +60,13 @@ export function RichTextEditor({ value, onChange, id, invalid, minHeight = 96, p
           type="button"
           onMouseDown={(e) => e.preventDefault()}
           onClick={insertMath}
-          className="flex items-center gap-1 px-2 py-1.5 rounded hover:bg-surface text-[14px] font-semibold"
+          className="flex items-center gap-1 px-2 py-1.5 rounded hover:bg-surface text-[0.875rem] font-semibold"
           title="Insert a maths formula"
         >
           <Sigma className="h-4 w-4" aria-hidden /> Formula
         </button>
         {hasMath && (
-          <button type="button" onClick={() => setPreview((p) => !p)} className="ml-auto px-2 py-1.5 text-[14px] font-semibold text-brand-text">
+          <button type="button" onClick={() => setPreview((p) => !p)} className="ml-auto px-2 py-1.5 text-[0.875rem] font-semibold text-brand-text">
             {preview ? 'Hide preview' : 'Preview maths'}
           </button>
         )}
@@ -90,7 +90,7 @@ export function RichTextEditor({ value, onChange, id, invalid, minHeight = 96, p
       />
       {preview && hasMath && (
         <div className="border-t border-line px-3 py-2 bg-subtle/40">
-          <p className="text-[13px] font-semibold text-ink-muted mb-1">How students will see it</p>
+          <p className="text-[0.8125rem] font-semibold text-ink-muted mb-1">How students will see it</p>
           <MathText html={value} />
         </div>
       )}

@@ -108,14 +108,14 @@ export default function UserImport({ role }) {
           <tbody>
             {COLUMNS[role].map(([name, help, req]) => (
               <tr key={name}>
-                <TD className="font-mono text-[15px]">{name}</TD>
+                <TD className="font-mono text-[0.9375rem]">{name}</TD>
                 <TD>{help}</TD>
                 <TD>{req ? 'Yes' : 'No'}</TD>
               </tr>
             ))}
           </tbody>
         </Table>
-        <p className="text-[15px] text-ink-muted mt-3">You can save the template in Excel as .xlsx or keep it as .csv. Up to 2,000 rows per file.</p>
+        <p className="text-[0.9375rem] text-ink-muted mt-3">You can save the template in Excel as .xlsx or keep it as .csv. Up to 2,000 rows per file.</p>
       </Panel>
 
       <Panel title="2. Choose options and upload">
@@ -180,7 +180,7 @@ export default function UserImport({ role }) {
                   <tr key={f.row}>
                     <TD className="tabular-nums">{f.row}</TD>
                     <TD>{f.name || '—'}</TD>
-                    <TD className="font-mono text-[15px]">{f.regNumber || '—'}</TD>
+                    <TD className="font-mono text-[0.9375rem]">{f.regNumber || '—'}</TD>
                     <TD className="text-danger">{f.message}</TD>
                   </tr>
                 ))}

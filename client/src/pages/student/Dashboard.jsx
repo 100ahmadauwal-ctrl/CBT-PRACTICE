@@ -19,10 +19,10 @@ function NextExam({ exam }) {
     <div className="bg-surface border-2 border-brand/50 rounded p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-2 mb-1">
         <ExamStateBadge exam={exam} />
-        <span className="text-ink-muted text-[15px]">{examWindowText(exam)}</span>
+        <span className="text-ink-muted text-[0.9375rem]">{examWindowText(exam)}</span>
       </div>
       <h2 className="text-xl sm:text-2xl">{exam.title}</h2>
-      <dl className="mt-3 grid gap-x-8 gap-y-1 sm:grid-cols-2 text-[16px]">
+      <dl className="mt-3 grid gap-x-8 gap-y-1 sm:grid-cols-2 text-base">
         <div className="flex gap-2">
           <dt className="text-ink-muted">Subjects:</dt>
           <dd>{exam.subjects.map((s) => s.name).join(', ')}</dd>
@@ -56,7 +56,7 @@ export default function StudentDashboard() {
   return (
     <div>
       <header className="mb-6">
-        <h1 className="text-2xl sm:text-[28px]">{user.name}</h1>
+        <h1 className="text-2xl sm:text-[1.75rem]">{user.name}</h1>
         <p className="text-ink-muted">
           {user.class?.name} · {user.regNumber}
         </p>
@@ -92,12 +92,12 @@ export default function StudentDashboard() {
                         <Link to={`/student/results/${r.attemptId}`} className="font-semibold">
                           {r.examTitle}
                         </Link>
-                        <p className="text-[14px] text-ink-muted">{r.released ? `Written ${timeAgo(r.submittedAt)}` : r.message}</p>
+                        <p className="text-[0.875rem] text-ink-muted">{r.released ? `Written ${timeAgo(r.submittedAt)}` : r.message}</p>
                       </div>
                       {r.released ? (
                         <span className="font-bold tabular-nums text-lg">
                           {r.score}
-                          <span className="text-ink-muted text-[15px] font-normal"> / {r.maxScore}</span>
+                          <span className="text-ink-muted text-[0.9375rem] font-normal"> / {r.maxScore}</span>
                         </span>
                       ) : (
                         <Badge tone="warning">Awaiting release</Badge>
@@ -120,7 +120,7 @@ export default function StudentDashboard() {
                         <Link to={`/student/exams/${e._id}`} className="font-semibold">
                           {e.title}
                         </Link>
-                        <p className="text-[14px] text-ink-muted">{examWindowText(e)}</p>
+                        <p className="text-[0.875rem] text-ink-muted">{examWindowText(e)}</p>
                       </li>
                     ))}
                 </ul>
@@ -138,8 +138,8 @@ export default function StudentDashboard() {
                         {a.pinned && <span className="text-brand-text">Pinned: </span>}
                         {a.title}
                       </p>
-                      <p className="text-[15px] line-clamp-2">{a.body}</p>
-                      <p className="text-[13px] text-ink-muted mt-0.5">
+                      <p className="text-[0.9375rem] line-clamp-2">{a.body}</p>
+                      <p className="text-[0.8125rem] text-ink-muted mt-0.5">
                         {a.author?.name} · {timeAgo(a.createdAt)}
                       </p>
                     </li>

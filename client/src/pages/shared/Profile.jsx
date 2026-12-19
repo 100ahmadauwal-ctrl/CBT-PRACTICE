@@ -143,7 +143,7 @@ function AvatarForm({ user, setUser }) {
         <Button variant="secondary" loading={busy} onClick={() => input.current?.click()}>
           {user.avatar?.url ? 'Change photo' : 'Add a photo'}
         </Button>
-        <p className="text-[14px] text-ink-muted mt-1">JPG, PNG or WebP, up to 2 MB.</p>
+        <p className="text-[0.875rem] text-ink-muted mt-1">JPG, PNG or WebP, up to 2 MB.</p>
         {error && (
           <p className="text-sm text-danger font-medium mt-1" role="alert">
             {error}

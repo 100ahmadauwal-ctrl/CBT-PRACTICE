@@ -84,7 +84,7 @@ export default function Login() {
             <button
               type="button"
               onClick={() => setShow((s) => !s)}
-              className="absolute right-1 top-1/2 -translate-y-1/2 px-2 py-1.5 text-[15px] font-semibold text-brand-text inline-flex items-center gap-1"
+              className="absolute right-1 top-1/2 -translate-y-1/2 px-2 py-1.5 text-[0.9375rem] font-semibold text-brand-text inline-flex items-center gap-1"
               aria-pressed={show}
             >
               {show ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
@@ -100,7 +100,7 @@ export default function Login() {
         </p>
       </form>
 
-      <p className="mt-6 text-[15px] text-ink-muted">
+      <p className="mt-6 text-[0.9375rem] text-ink-muted">
         There is no sign-up page. Accounts are created by the school. If you do not have one, please see the exam officer.
       </p>
     </div>

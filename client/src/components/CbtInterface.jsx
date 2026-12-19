@@ -38,12 +38,12 @@ function Timer({ seconds }) {
       aria-live={critical ? 'assertive' : 'off'}
       aria-label={`Time left ${formatClock(seconds)}`}
       className={cn(
-        'rounded border-2 px-3 py-1.5 text-center min-w-[120px]',
+        'rounded border-2 px-2.5 py-1 sm:px-3 sm:py-1.5 text-center min-w-[96px] sm:min-w-[120px]',
         critical ? 'border-danger bg-danger-soft text-danger' : warn ? 'border-warning bg-warning-soft text-warning' : 'border-line-strong bg-surface'
       )}
     >
-      <span className="block text-[12px] font-semibold uppercase tracking-wide opacity-80">Time left</span>
-      <span className="block text-2xl font-bold tabular-nums leading-tight">{formatClock(seconds)}</span>
+      <span className="block text-[0.75rem] font-semibold uppercase tracking-wide opacity-80">Time left</span>
+      <span className="block text-xl sm:text-2xl font-bold tabular-nums leading-tight">{formatClock(seconds)}</span>
     </div>
   );
 }
@@ -173,10 +173,10 @@ export function CbtInterface({
       <header className="bg-surface border-b border-line sticky top-0 z-30">
         <div className="max-w-content mx-auto px-3 sm:px-5 py-2.5 flex items-center gap-3 flex-wrap">
           <div className="min-w-0 flex-1">
-            <p className="text-[14px] text-ink-muted truncate">{schoolName}</p>
+            <p className="text-[0.875rem] text-ink-muted truncate">{schoolName}</p>
             <h1 className="text-lg sm:text-xl truncate">{title}</h1>
           </div>
-          <div className="hidden md:block text-right text-[15px] leading-tight">
+          <div className="hidden md:block text-right text-[0.9375rem] leading-tight">
             <p className="font-semibold">{candidate?.name}</p>
             <p className="text-ink-muted">{candidate?.regNumber}</p>
           </div>
@@ -184,7 +184,7 @@ export function CbtInterface({
         </div>
         {/* Subject tabs */}
         <div className="max-w-content mx-auto px-3 sm:px-5">
-          <div role="tablist" aria-label="Subjects" className="flex gap-1 overflow-x-auto">
+          <div role="tablist" aria-label="Subjects" className="relative flex gap-1 overflow-x-auto">
             {stats.map((s) => {
               const active = s._id === subjectId;
               return (
@@ -195,12 +195,12 @@ export function CbtInterface({
                   aria-selected={active}
                   onClick={() => go(bySubject[s._id][0])}
                   className={cn(
-                    'px-4 py-2 min-h-[44px] border-b-[3px] font-semibold whitespace-nowrap',
+                    'px-3 sm:px-4 py-2 min-h-[44px] border-b-[3px] font-semibold whitespace-nowrap',
                     active ? 'border-brand text-ink' : 'border-transparent text-ink-muted hover:text-ink'
                   )}
                 >
                   {s.name}
-                  <span className="ml-1.5 font-normal text-[14px] text-ink-muted">
+                  <span className="ml-1.5 font-normal text-[0.875rem] text-ink-muted">
                     {s.answered}/{s.total}
                   </span>
                 </button>
@@ -220,13 +220,13 @@ export function CbtInterface({
               {subject?.name}: Question {numberInSubject} of {subjectIndexes.length}
             </h2>
             {isFlagged && (
-              <span className="inline-flex items-center gap-1 text-warning font-semibold text-[15px]">
+              <span className="inline-flex items-center gap-1 text-warning font-semibold text-[0.9375rem]">
                 <Flag className="h-4 w-4" aria-hidden /> Flagged
               </span>
             )}
           </div>
           <div ref={questionRef} tabIndex={-1} className="px-4 sm:px-6 py-5 focus:outline-none select-none" onCopy={(e) => e.preventDefault()}>
-            <MathText html={current.text} className="text-[18px] leading-relaxed" />
+            <MathText html={current.text} className="text-[1.125rem] leading-relaxed" />
             {current.image && (
               <img src={current.image} alt="Diagram for this question" loading="lazy" className="mt-4 max-h-80 max-w-full border border-line rounded" />
             )}
@@ -261,25 +261,27 @@ export function CbtInterface({
                         {LETTERS[i]}
                       </span>
                       <span className="sr-only">Option {LETTERS[i]}: </span>
-                      <MathText html={opt.text} className="pt-0.5 text-[17px]" as="span" />
+                      <MathText html={opt.text} className="pt-0.5 text-[1.0625rem]" as="span" />
                     </label>
                   );
                 })}
               </div>
             </fieldset>
           </div>
-          <div className="flex flex-wrap items-center gap-2 px-4 sm:px-6 py-3 border-t border-line bg-subtle/40">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-3 border-t border-line bg-subtle/40">
             <Button variant="secondary" icon={ChevronLeft} onClick={() => go(index - 1)} disabled={index === 0}>
-              Previous
+              <span className="sm:hidden">Back</span>
+              <span className="hidden sm:inline">Previous</span>
             </Button>
             {onToggleFlag && (
               <Button variant={isFlagged ? 'secondary' : 'ghost'} icon={Flag} onClick={() => onToggleFlag(current._id)} aria-pressed={isFlagged}>
-                {isFlagged ? 'Remove flag' : 'Flag for review'}
+                <span className="sm:hidden">{isFlagged ? 'Unflag' : 'Flag'}</span>
+                <span className="hidden sm:inline">{isFlagged ? 'Remove flag' : 'Flag for review'}</span>
               </Button>
             )}
             {chosen && (
-              <button type="button" className="text-[15px] text-ink-muted underline px-2" onClick={() => onAnswer(current._id, null)}>
-                Clear answer
+              <button type="button" className="text-[0.9375rem] text-ink-muted underline px-1.5 sm:px-2 min-h-[44px]" onClick={() => onAnswer(current._id, null)}>
+                Clear<span className="hidden sm:inline"> answer</span>
               </button>
             )}
             <div className="flex-1" />
@@ -288,7 +290,10 @@ export function CbtInterface({
                 Next <ChevronRight className="h-[18px] w-[18px]" aria-hidden />
               </Button>
             ) : (
-              <Button onClick={() => setConfirmOpen(true)}>Finish and submit</Button>
+              <Button onClick={() => setConfirmOpen(true)}>
+                <span className="sm:hidden">Submit</span>
+                <span className="hidden sm:inline">Finish and submit</span>
+              </Button>
             )}
           </div>
         </section>
@@ -313,7 +318,7 @@ export function CbtInterface({
                     aria-label={`Question ${n + 1}${answered ? ', answered' : ', not answered'}${flag ? ', flagged' : ''}`}
                     aria-current={isCurrent ? 'true' : undefined}
                     className={cn(
-                      'h-10 rounded border text-[15px] font-semibold tabular-nums',
+                      'h-10 rounded border text-[0.9375rem] font-semibold tabular-nums',
                       flag ? 'bg-warning-soft border-warning text-warning' : answered ? 'bg-brand text-white border-brand' : 'bg-surface border-line-strong',
                       isCurrent && 'ring-2 ring-offset-2 ring-ink ring-offset-surface'
                     )}
@@ -323,7 +328,7 @@ export function CbtInterface({
                 );
               })}
             </div>
-            <ul className="mt-4 space-y-1.5 text-[14px] text-ink-muted">
+            <ul className="mt-4 space-y-1.5 text-[0.875rem] text-ink-muted">
               <li className="flex items-center gap-2"><span className="h-4 w-4 rounded bg-brand inline-block" /> Answered</li>
               <li className="flex items-center gap-2"><span className="h-4 w-4 rounded border border-line-strong bg-surface inline-block" /> Not answered</li>
               <li className="flex items-center gap-2"><span className="h-4 w-4 rounded border border-warning bg-warning-soft inline-block" /> Flagged for review</li>
@@ -331,10 +336,10 @@ export function CbtInterface({
           </section>
 
           <section className="bg-surface border border-line rounded p-4 space-y-3">
-            <p className="text-[15px]">
+            <p className="text-[0.9375rem]">
               You have answered <strong>{totalAnswered}</strong> of <strong>{questions.length}</strong> questions.
             </p>
-            <div className="text-[14px]">
+            <div className="text-[0.875rem]">
               <SaveStatus status={saveStatus} lastSavedAt={lastSavedAt} />
             </div>
             <Button variant="secondary" block icon={CalcIcon} onClick={() => setShowCalc((v) => !v)} aria-expanded={showCalc}>
@@ -343,7 +348,7 @@ export function CbtInterface({
             <Button block size="lg" onClick={() => setConfirmOpen(true)} loading={submitting}>
               Submit exam
             </Button>
-            <p className="text-[13px] text-ink-muted leading-snug">
+            <p className="hidden sm:block text-[0.8125rem] text-ink-muted leading-snug">
               Keys: A–D choose an answer · N next · P previous · F flag · S submit
             </p>
           </section>
@@ -378,7 +383,7 @@ export function CbtInterface({
           </>
         }
       >
-        <table className="w-full text-[15px]">
+        <table className="w-full text-[0.9375rem]">
           <thead>
             <tr className="text-left text-ink-muted">
               <th className="py-1.5 font-semibold">Subject</th>
@@ -399,7 +404,7 @@ export function CbtInterface({
           </tbody>
         </table>
         {totalAnswered < questions.length && (
-          <p className="mt-3 text-[15px]">
+          <p className="mt-3 text-[0.9375rem]">
             You still have <strong>{questions.length - totalAnswered}</strong> unanswered question(s) and{' '}
             <strong>{formatClock(secondsLeft)}</strong> left.
           </p>

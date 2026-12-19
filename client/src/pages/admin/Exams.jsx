@@ -65,7 +65,7 @@ export default function AdminExams() {
                 <Link to={`/admin/exams/${e._id}`} className="font-semibold">
                   {e.title}
                 </Link>
-                <span className="block text-[14px] text-ink-muted">
+                <span className="block text-[0.875rem] text-ink-muted">
                   {e.targets.classes.map((c) => c.name).join(', ')}
                   {e.targets.students?.length ? `${e.targets.classes.length ? ' + ' : ''}${e.targets.students.length} named students` : ''}
                 </span>
@@ -79,7 +79,7 @@ export default function AdminExams() {
             render: (e) => (
               <>
                 {formatDuration(e.durationMinutes)}
-                <span className="block text-[14px] text-ink-muted">
+                <span className="block text-[0.875rem] text-ink-muted">
                   {e.subjects.length} subjects, {e.totalQuestions} questions
                 </span>
               </>
@@ -93,7 +93,7 @@ export default function AdminExams() {
             render: (e) => (
               <>
                 {e.attempts.submitted}
-                {e.attempts.in_progress > 0 && <span className="block text-[14px] text-ink-muted">{e.attempts.in_progress} writing</span>}
+                {e.attempts.in_progress > 0 && <span className="block text-[0.875rem] text-ink-muted">{e.attempts.in_progress} writing</span>}
               </>
             ),
           },

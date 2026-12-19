@@ -43,7 +43,7 @@ export default function StaffDashboard() {
               <li key={r._id} className="py-3 flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-semibold">{plainText(r.text, 100)}</p>
-                  <p className="text-[15px] text-ink-muted">
+                  <p className="text-[0.9375rem] text-ink-muted">
                     {r.subject?.name} · {timeAgo(r.updatedAt)}
                     {r.rejectionReason && <> · “{r.rejectionReason}”</>}
                   </p>

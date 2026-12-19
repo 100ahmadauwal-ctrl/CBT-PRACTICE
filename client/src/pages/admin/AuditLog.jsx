@@ -78,12 +78,12 @@ export default function AuditLog() {
             render: (a) => (
               <>
                 {a.actorName || 'System'}
-                {a.actorRole && <span className="block text-[14px] text-ink-muted">{ROLE_LABELS[a.actorRole] || a.actorRole}</span>}
+                {a.actorRole && <span className="block text-[0.875rem] text-ink-muted">{ROLE_LABELS[a.actorRole] || a.actorRole}</span>}
               </>
             ),
           },
           { key: 'summary', header: 'What happened', render: (a) => a.summary },
-          { key: 'action', header: 'Type', className: 'text-[14px] text-ink-muted whitespace-nowrap', render: (a) => actionLabel(a.action) },
+          { key: 'action', header: 'Type', className: 'text-[0.875rem] text-ink-muted whitespace-nowrap', render: (a) => actionLabel(a.action) },
         ]}
       />
       {q.data && <Pagination {...q.data} onChange={(page) => update({ page })} />}

@@ -54,7 +54,7 @@ function Monitor({ examId, live }) {
     <section className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-lg">Candidates</h2>
-        {live && q.data && <p className="text-[14px] text-ink-muted">Updates every 15 seconds · last checked {formatDateTime(q.data.serverNow)}</p>}
+        {live && q.data && <p className="text-[0.875rem] text-ink-muted">Updates every 15 seconds · last checked {formatDateTime(q.data.serverNow)}</p>}
       </div>
       {s && (
         <Figures
@@ -94,7 +94,7 @@ function Monitor({ examId, live }) {
             render: (r) => (
               <>
                 <span className="font-semibold">{r.name}</span>
-                <span className="block text-[14px] text-ink-muted">
+                <span className="block text-[0.875rem] text-ink-muted">
                   {r.regNumber} · {r.className}
                 </span>
               </>
@@ -106,8 +106,8 @@ function Monitor({ examId, live }) {
             render: (r) => (
               <>
                 <Badge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</Badge>
-                {r.submitType === 'auto' && <span className="block text-[14px] text-ink-muted">Time ran out</span>}
-                {r.submitType === 'admin' && <span className="block text-[14px] text-ink-muted">Closed by admin</span>}
+                {r.submitType === 'auto' && <span className="block text-[0.875rem] text-ink-muted">Time ran out</span>}
+                {r.submitType === 'admin' && <span className="block text-[0.875rem] text-ink-muted">Closed by admin</span>}
               </>
             ),
           },
@@ -125,7 +125,7 @@ function Monitor({ examId, live }) {
               r.timeLeftSeconds !== null ? (
                 <>
                   {formatClock(r.timeLeftSeconds)}
-                  {r.lastSavedAt && <span className="block text-[14px] text-ink-muted">saved {timeAgo(r.lastSavedAt)}</span>}
+                  {r.lastSavedAt && <span className="block text-[0.875rem] text-ink-muted">saved {timeAgo(r.lastSavedAt)}</span>}
                 </>
               ) : r.submittedAt ? (
                 <span className="text-ink-muted">{formatDateTime(r.submittedAt)}</span>
@@ -140,7 +140,7 @@ function Monitor({ examId, live }) {
               r.violations ? (
                 <span title={r.lastEvents.map((e) => `${EVENT_LABELS[e.type] || e.type} at ${formatDateTime(e.at)}`).join('\n')}>
                   <Badge tone="warning">{r.violations}</Badge>
-                  <span className="block text-[14px] text-ink-muted">{EVENT_LABELS[r.lastEvents.at(-1)?.type] || ''}</span>
+                  <span className="block text-[0.875rem] text-ink-muted">{EVENT_LABELS[r.lastEvents.at(-1)?.type] || ''}</span>
                 </span>
               ) : (
                 <span className="text-ink-muted">None</span>

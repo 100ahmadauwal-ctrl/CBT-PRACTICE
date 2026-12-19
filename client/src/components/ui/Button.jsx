@@ -12,9 +12,9 @@ const VARIANTS = {
 };
 
 const SIZES = {
-  sm: 'min-h-[36px] px-3 text-[15px] gap-1.5',
+  sm: 'min-h-[36px] px-3 text-[0.9375rem] gap-1.5',
   md: 'min-h-[44px] px-4 text-base gap-2',
-  lg: 'min-h-[52px] px-6 text-[17px] gap-2',
+  lg: 'min-h-[52px] px-6 text-[1.0625rem] gap-2',
 };
 
 export const buttonClass = ({ variant = 'primary', size = 'md', block = false, className } = {}) =>

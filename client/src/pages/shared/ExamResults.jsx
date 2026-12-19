@@ -115,7 +115,7 @@ export default function ExamResults() {
       render: (r) => (
         <>
           <span className="font-semibold">{r.name}</span>
-          <span className="block text-[14px] text-ink-muted">
+          <span className="block text-[0.875rem] text-ink-muted">
             {r.regNumber}
             {!state.class && r.className && ` · ${r.className}`}
           </span>
