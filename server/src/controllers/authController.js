@@ -5,6 +5,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const config = require('../config/env');
 const { setAuthCookies, clearAuthCookies, verifyRefreshToken, REFRESH_COOKIE } = require('../services/tokenService');
 const { getStudentSubjects } = require('../services/combinationService');
+const { classMap, subjectMap } = require('../services/refData');
 const { audit } = require('../services/auditService');
 const { sendMail } = require('../services/mailer');
 const { getSettings } = require('../services/settingsService');
@@ -14,13 +15,28 @@ const SESSION_FIELDS = '+tokenVersion +activeSessionId';
 
 /** The signed-in user, with class and subject combination for students. */
 async function buildMe(user) {
-  const populated = await User.findById(user._id)
-    .populate('class', 'name')
-    .populate('staffClasses', 'name')
-    .populate('staffSubjects', 'name code')
-    .lean();
-  const { passwordHash, tokenVersion, activeSessionId, resetTokenHash, resetTokenExpires, __v, ...safe } = populated;
-  if (populated.role === ROLES.STUDENT) safe.subjects = await getStudentSubjects(populated._id);
+  // Callers pass the full user document they already loaded; class and subject names come
+  // from the in-memory tables, so this usually needs no database read at all
+  const [doc, subjects] = await Promise.all([
+    typeof user.toObject === 'function' ? user.toObject() : User.findById(user._id).lean(),
+    user.role === ROLES.STUDENT ? getStudentSubjects(user._id) : null,
+  ]);
+  const { passwordHash, tokenVersion, activeSessionId, resetTokenHash, resetTokenExpires, __v, ...safe } = doc;
+  const classIds = [doc.class, ...(doc.staffClasses || [])].filter(Boolean);
+  const [classes, subjectTable] = await Promise.all([classMap(classIds), subjectMap(doc.staffSubjects || [])]);
+  const cls = (id) => {
+    const c = classes.get(String(id));
+    return c ? { _id: c._id, name: c.name } : null;
+  };
+  safe.class = doc.class ? cls(doc.class) : doc.class;
+  if (doc.staffClasses) safe.staffClasses = doc.staffClasses.map(cls).filter(Boolean);
+  if (doc.staffSubjects) {
+    safe.staffSubjects = doc.staffSubjects
+      .map((id) => subjectTable.get(String(id)))
+      .filter(Boolean)
+      .map((s) => ({ _id: s._id, name: s.name, code: s.code }));
+  }
+  if (subjects) safe.subjects = subjects;
   return safe;
 }
 
@@ -50,8 +66,11 @@ exports.login = asyncHandler(async (req, res) => {
   await user.save();
 
   setAuthCookies(res, user);
-  await audit(req, { action: 'auth.login', entity: 'User', entityId: user._id, summary: `${user.name} logged in`, actor: user });
-  res.json({ user: await buildMe(user) });
+  const [me] = await Promise.all([
+    buildMe(user),
+    audit(req, { action: 'auth.login', entity: 'User', entityId: user._id, summary: `${user.name} logged in`, actor: user }),
+  ]);
+  res.json({ user: me });
 });
 
 exports.refresh = asyncHandler(async (req, res) => {

@@ -7,6 +7,7 @@ const ApiError = require('../utils/ApiError');
 const { shuffle } = require('../utils/shuffle');
 const { OPTION_KEYS, jambQuestionCount } = require('../utils/constants');
 const { idOf } = require('../utils/time');
+const { getQuestions, subjectMap } = require('./refData');
 
 const toObjectId = (v) => new mongoose.Types.ObjectId(idOf(v));
 
@@ -119,9 +120,8 @@ const newSessionId = () => crypto.randomUUID();
 
 /** Shapes questions for a student: no correct answers, no explanations. */
 async function buildQuestionsForStudent(questionOrder) {
-  const ids = questionOrder.map((q) => q.question);
-  const docs = await Question.find({ _id: { $in: ids } }).select('text options image').lean();
-  const byId = new Map(docs.map((q) => [String(q._id), q]));
+  // From the question cache: when a whole class starts together, the questions are read once
+  const byId = await getQuestions(questionOrder.map((q) => q.question));
   return questionOrder.map((item) => {
     const q = byId.get(idOf(item.question));
     return {
@@ -140,9 +140,11 @@ async function orderedSubjects(questionOrder) {
     const id = idOf(q.subject);
     if (!seen.includes(id)) seen.push(id);
   });
-  const docs = await Subject.find({ _id: { $in: seen } }).select('name code').lean();
-  const byId = new Map(docs.map((s) => [String(s._id), s]));
-  return seen.map((id) => byId.get(id)).filter(Boolean);
+  const byId = await subjectMap(seen);
+  return seen
+    .map((id) => byId.get(id))
+    .filter(Boolean)
+    .map((s) => ({ _id: s._id, name: s.name, code: s.code }));
 }
 
 async function buildAttemptPayload(attempt, exam, { sessionId } = {}) {
@@ -199,9 +201,8 @@ function validFlagged(questionOrder, flagged) {
  * Each subject is scored out of 100 (JAMB style), the total is the sum (400 for four subjects).
  */
 async function gradeItems(items, answers) {
-  const ids = items.map((i) => i.question);
-  const docs = await Question.find({ _id: { $in: ids } }).select('+correctAnswer').lean();
-  const correctById = new Map(docs.map((q) => [String(q._id), q.correctAnswer]));
+  const questions = await getQuestions(items.map((i) => i.question));
+  const correctById = new Map([...questions].map(([id, q]) => [id, q.correctAnswer]));
   const bySubject = new Map();
   const perQuestion = {};
 
@@ -230,9 +231,10 @@ async function gradeItems(items, answers) {
 
 /**
  * Grades and closes an attempt. Safe to call twice: only the first call changes anything.
+ * Takes the attempt id, or the attempt itself when it was just read with its latest answers.
  */
-async function submitAttempt(attemptId, { type = 'manual', now = new Date() } = {}) {
-  const attempt = await ExamAttempt.findById(attemptId);
+async function submitAttempt(attemptOrId, { type = 'manual', now = new Date() } = {}) {
+  const attempt = attemptOrId?.questionOrder ? attemptOrId : await ExamAttempt.findById(attemptOrId);
   if (!attempt) throw ApiError.notFound('This exam attempt was not found.');
   if (attempt.status === 'submitted') return attempt;
 

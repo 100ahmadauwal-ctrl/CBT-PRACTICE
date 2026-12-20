@@ -41,5 +41,7 @@ const practiceAttemptSchema = new mongoose.Schema(
 practiceAttemptSchema.index({ student: 1, createdAt: -1 });
 practiceAttemptSchema.index({ status: 1, mode: 1, expiresAt: 1 });
 practiceAttemptSchema.index({ submittedAt: -1 });
+// A student's finished sessions, newest first (history, analytics)
+practiceAttemptSchema.index({ student: 1, status: 1, submittedAt: -1 });
 
 module.exports = mongoose.model('PracticeAttempt', practiceAttemptSchema);

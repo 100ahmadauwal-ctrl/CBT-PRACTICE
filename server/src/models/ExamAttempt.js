@@ -56,6 +56,8 @@ const attemptSchema = new mongoose.Schema(
 attemptSchema.index({ exam: 1, student: 1 }, { unique: true });
 attemptSchema.index({ status: 1, expiresAt: 1 });
 attemptSchema.index({ exam: 1, status: 1, class: 1, score: -1 });
+// A student's submitted scripts, newest first (dashboard, results, analytics)
+attemptSchema.index({ student: 1, status: 1, submittedAt: -1 });
 
 attemptSchema.virtual('timeLeft').get(function timeLeft() {
   if (this.status === 'submitted') return this.timeLeftSeconds || 0;

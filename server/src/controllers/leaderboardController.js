@@ -1,6 +1,4 @@
 const mongoose = require('mongoose');
-const User = require('../models/User');
-const Class = require('../models/Class');
 const Exam = require('../models/Exam');
 const ExamAttempt = require('../models/ExamAttempt');
 const PracticeAttempt = require('../models/PracticeAttempt');
@@ -9,6 +7,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const { getPagination, pageResult } = require('../utils/pagination');
 const { ROLES } = require('../utils/constants');
 const { idOf } = require('../utils/time');
+const { classMap } = require('../services/refData');
 
 const DAY = 24 * 60 * 60 * 1000;
 const PRACTICE_MIN_ANSWERED = 10;
@@ -73,25 +72,39 @@ function rank(rows, key) {
   return rows;
 }
 
+/** Pipeline stages that put { _id, name, regNumber, class } of the student in `studentDoc`. */
+const withStudent = [
+  { $lookup: { from: 'users', localField: '_id', foreignField: '_id', as: 'studentDoc', pipeline: [{ $project: { name: 1, regNumber: 1, class: 1 } }] } },
+  { $set: { studentDoc: { $first: '$studentDoc' } } },
+];
+
 const percent = (score, max) => (max > 0 ? Math.round((score / max) * 1000) / 10 : 0);
 
+/** { _id, name } of these classes (all classes when ids is not given), by name. From the cached table. */
 async function classOptions(ids) {
-  return Class.find(ids ? { _id: { $in: ids } } : {}).select('name').sort({ name: 1 }).lean();
+  const table = await classMap(ids || []);
+  const list = ids ? ids.map((id) => table.get(String(id))).filter(Boolean) : [...table.values()];
+  return list.map((c) => ({ _id: c._id, name: c.name })).sort((a, b) => a.name.localeCompare(b.name));
 }
 
 /* ----------------------------- Live exams ----------------------------- */
 
 /** Finished exams that have at least one script the user may see, newest first, with the number of scripts. */
-async function examsList(user) {
-  const exams = await finishedExams();
-  const counts = await Promise.all(
-    exams.map((e) => {
-      const f = attemptFilter(e, user);
-      return f ? ExamAttempt.countDocuments(f) : 0;
-    })
-  );
+async function examsList(user, finished) {
+  const exams = finished || (await finishedExams());
+  const filters = exams.map((e) => attemptFilter(e, user)).filter(Boolean);
+  // The scripts of every exam are counted in one query
+  const counts = filters.length
+    ? await ExamAttempt.aggregate([{ $match: { $or: filters } }, { $group: { _id: '$exam', n: { $sum: 1 } } }])
+    : [];
+  const byExam = new Map(counts.map((c) => [String(c._id), c.n]));
   return exams
-    .map((e, i) => ({ _id: e._id, title: e.title, endAt: e.closedAt && e.closedAt < e.endAt ? e.closedAt : e.endAt, candidates: counts[i] }))
+    .map((e) => ({
+      _id: e._id,
+      title: e.title,
+      endAt: e.closedAt && e.closedAt < e.endAt ? e.closedAt : e.endAt,
+      candidates: byExam.get(String(e._id)) || 0,
+    }))
     .filter((e) => e.candidates > 0);
 }
 
@@ -100,17 +113,30 @@ exports.exams = asyncHandler(async (req, res) => {
 });
 
 /** One live exam: every student who sat it, ranked by total score regardless of class. */
-async function examBoard(examId, user, query = {}) {
-  const exam = await Exam.findById(examId).select('title startAt endAt closedAt status released releasedClasses subjects.subject').lean();
+async function examBoard(examOrId, user, query = {}) {
+  // The summary passes the exam it has already read; the exam page passes its id
+  const exam =
+    examOrId && examOrId.title !== undefined
+      ? { status: 'published', ...examOrId }
+      : await Exam.findById(examOrId).select('title startAt endAt closedAt status released releasedClasses subjects.subject').lean();
   if (!exam || exam.status !== 'published') throw ApiError.notFound('This exam was not found.');
   const filter = attemptFilter(exam, user);
   if (!filter) throw ApiError.forbidden('The results of this exam have not been released yet.');
 
-  const attempts = await ExamAttempt.find(filter)
-    .select('student class score subjectScores submittedAt startedAt')
-    .populate('student', 'name regNumber')
-    .populate('class', 'name')
-    .lean();
+  const [raw, classTable] = await Promise.all([
+    ExamAttempt.aggregate([
+      { $match: filter },
+      { $project: { _id: '$student', attemptId: '$_id', class: 1, score: 1, subjectScores: 1, submittedAt: 1, startedAt: 1 } },
+      ...withStudent,
+    ]),
+    classMap(),
+  ]);
+  const attempts = raw.map((a) => ({
+    ...a,
+    _id: a.attemptId,
+    student: a.studentDoc || null,
+    class: a.class ? classTable.get(String(a.class)) || { _id: a.class } : null,
+  }));
 
   const me = String(user._id);
   const rows = attempts
@@ -186,8 +212,8 @@ exports.exam = asyncHandler(async (req, res) => {
  * Every live exam the user may see, combined. Students are ranked by their
  * average percentage over the exams they sat, then by the number of exams.
  */
-async function overallBoard(user, query = {}) {
-  const exams = await finishedExams();
+async function overallBoard(user, query = {}, finished = null) {
+  const exams = finished || (await finishedExams());
   const or = exams.map((e) => attemptFilter(e, user)).filter(Boolean);
   const rowsAgg = or.length
     ? await ExamAttempt.aggregate([
@@ -202,14 +228,16 @@ async function overallBoard(user, query = {}) {
             best: { $max: '$score' },
           },
         },
+        ...withStudent,
       ])
     : [];
 
-  const users = await User.find({ _id: { $in: rowsAgg.map((r) => r._id) } })
-    .select('name regNumber class')
-    .populate('class', 'name')
-    .lean();
-  const byId = new Map(users.map((u) => [String(u._id), u]));
+  const classTable = await classMap();
+  const byId = new Map(
+    rowsAgg
+      .filter((r) => r.studentDoc)
+      .map((r) => [String(r._id), { ...r.studentDoc, class: r.studentDoc.class ? classTable.get(String(r.studentDoc.class)) || { _id: r.studentDoc.class } : null }])
+  );
   const me = String(user._id);
 
   const rows = rowsAgg
@@ -256,20 +284,25 @@ exports.practice = asyncHandler(async (req, res) => {
   const since = new Date(Date.now() - 30 * DAY);
   const match = { status: 'submitted', submittedAt: { $gte: since }, answeredCount: { $gt: 0 } };
   const classId = isStudent ? (scope === 'class' ? idOf(req.user.class) : null) : req.query.class || null;
-  if (classId) {
-    const classmates = await User.find({ role: ROLES.STUDENT, class: classId }).distinct('_id');
-    match.student = { $in: classmates };
-  }
-  const agg = await PracticeAttempt.aggregate([
-    { $match: match },
-    { $group: { _id: '$student', answered: { $sum: '$answeredCount' }, correct: { $sum: '$correctCount' }, sessions: { $sum: 1 } } },
-    { $match: { answered: { $gte: PRACTICE_MIN_ANSWERED } } },
-    { $addFields: { accuracy: { $round: [{ $multiply: [{ $divide: ['$correct', '$answered'] }, 100] }, 0] } } },
-    { $sort: { correct: -1, accuracy: -1 } },
-    { $limit: 500 },
+  // One query: totals per student, joined with the student (and narrowed to the class if asked)
+  const [agg, classTable] = await Promise.all([
+    PracticeAttempt.aggregate([
+      { $match: match },
+      { $group: { _id: '$student', answered: { $sum: '$answeredCount' }, correct: { $sum: '$correctCount' }, sessions: { $sum: 1 } } },
+      { $match: { answered: { $gte: PRACTICE_MIN_ANSWERED } } },
+      ...withStudent,
+      ...(classId ? [{ $match: { 'studentDoc.class': new ObjectId(classId) } }] : []),
+      { $addFields: { accuracy: { $round: [{ $multiply: [{ $divide: ['$correct', '$answered'] }, 100] }, 0] } } },
+      { $sort: { correct: -1, accuracy: -1 } },
+      { $limit: 500 },
+    ]),
+    classMap(),
   ]);
-  const users = await User.find({ _id: { $in: agg.map((r) => r._id) } }).select('name regNumber class').populate('class', 'name').lean();
-  const byId = new Map(users.map((u) => [String(u._id), u]));
+  const byId = new Map(
+    agg
+      .filter((r) => r.studentDoc)
+      .map((r) => [String(r._id), { ...r.studentDoc, class: r.studentDoc.class ? classTable.get(String(r.studentDoc.class)) : null }])
+  );
   const me = String(req.user._id);
   const rows = agg.map((r) => {
     const u = byId.get(String(r._id));
@@ -303,10 +336,13 @@ exports.practice = asyncHandler(async (req, res) => {
 /** Top five of the latest live exam and of the overall table, with the viewer's own places. */
 exports.summary = asyncHandler(async (req, res) => {
   const pick = (data) => ({ top: data.items, me: data.me, total: data.total });
-  const latest = (await examsList(req.user))[0];
+  // The finished exams are read once and shared by both tables, which are built at the same time
+  const finished = await finishedExams();
   const [examData, overallData] = await Promise.all([
-    latest ? examBoard(latest._id, req.user, { limit: 5 }) : null,
-    overallBoard(req.user, { limit: 5 }),
+    examsList(req.user, finished).then(([latest]) =>
+      latest ? examBoard(finished.find((e) => String(e._id) === String(latest._id)), req.user, { limit: 5 }) : null
+    ),
+    overallBoard(req.user, { limit: 5 }, finished),
   ]);
   res.json({
     latestExam: examData ? { ...pick(examData), exam: examData.exam, summary: examData.summary } : null,

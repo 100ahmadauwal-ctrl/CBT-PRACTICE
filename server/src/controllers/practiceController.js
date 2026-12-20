@@ -2,7 +2,6 @@ const mongoose = require('mongoose');
 const PracticeAttempt = require('../models/PracticeAttempt');
 const ExamAttempt = require('../models/ExamAttempt');
 const Question = require('../models/Question');
-const Topic = require('../models/Topic');
 const Bookmark = require('../models/Bookmark');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
@@ -10,8 +9,9 @@ const { getPagination, pageResult } = require('../utils/pagination');
 const { getStudentSubjectIds, getStudentSubjects } = require('../services/combinationService');
 const { buildQuestionsForStudent, orderedSubjects, gradeItems, answerPatchUpdate } = require('../services/examService');
 const { SAVE_GRACE_MS, JAMB, jambQuestionCount } = require('../utils/constants');
-const Subject = require('../models/Subject');
 const { idOf } = require('../utils/time');
+const caches = require('../services/caches');
+const { subjectMap, topicMap, getQuestions, primeQuestions, questionsVersion, QUESTION_PROJECTION } = require('../services/refData');
 
 const oid = (v) => new mongoose.Types.ObjectId(idOf(v));
 const PRACTICE_MATCH = { status: 'approved', examOnly: { $ne: true } };
@@ -30,58 +30,103 @@ async function assertOwnSubjects(studentId, ids) {
 }
 
 async function sample(match, size) {
-  const docs = await Question.aggregate([{ $match: match }, { $sample: { size } }, { $project: { _id: 1, subject: 1, topic: 1 } }]);
+  // The whole question comes back with the draw and goes into the cache, so showing it needs no second read
+  const version = questionsVersion();
+  const docs = await Question.aggregate([{ $match: match }, { $sample: { size } }, { $project: QUESTION_PROJECTION }]);
+  primeQuestions(docs, version);
   return [...new Map(docs.map((d) => [String(d._id), d])).values()];
+}
+
+/**
+ * Practice question counts for each subject: { total, topics: Map topicId -> n, years: Map year -> n }.
+ * Cached per subject; any change to a question or topic clears the cache.
+ */
+async function practiceStats(subjectIds) {
+  const out = new Map();
+  const missing = [];
+  subjectIds.map(String).forEach((id) => {
+    const hit = caches.practiceStats.get(id);
+    if (hit) out.set(id, hit);
+    else missing.push(id);
+  });
+  if (missing.length) {
+    const generation = caches.practiceStats.generation;
+    const [facets] = await Question.aggregate([
+      { $match: { ...PRACTICE_MATCH, subject: { $in: missing.map(oid) } } },
+      {
+        $facet: {
+          total: [{ $group: { _id: '$subject', count: { $sum: 1 } } }],
+          topics: [{ $match: { topic: { $ne: null } } }, { $group: { _id: { subject: '$subject', topic: '$topic' }, count: { $sum: 1 } } }],
+          years: [{ $match: { year: { $ne: null } } }, { $group: { _id: { subject: '$subject', year: '$year' }, count: { $sum: 1 } } }],
+        },
+      },
+    ]);
+    const fresh = new Map(missing.map((id) => [id, { total: 0, topics: new Map(), years: new Map() }]));
+    facets.total.forEach((t) => fresh.has(String(t._id)) && (fresh.get(String(t._id)).total = t.count));
+    facets.topics.forEach((t) => fresh.get(String(t._id.subject))?.topics.set(String(t._id.topic), t.count));
+    facets.years.forEach((y) => fresh.get(String(y._id.subject))?.years.set(y._id.year, y.count));
+    fresh.forEach((stats, id) => {
+      if (generation === caches.practiceStats.generation) caches.practiceStats.set(id, stats);
+      out.set(id, stats);
+    });
+  }
+  return out;
 }
 
 /** Subjects, topics (with question counts) and years the student can practise. */
 exports.meta = asyncHandler(async (req, res) => {
   const subjects = await getStudentSubjects(req.user._id);
-  const ids = subjects.map((s) => s._id);
-  const [topicCounts, years, subjectCounts] = await Promise.all([
-    Question.aggregate([{ $match: { ...PRACTICE_MATCH, subject: { $in: ids }, topic: { $exists: true } } }, { $group: { _id: '$topic', count: { $sum: 1 } } }]),
-    Question.aggregate([{ $match: { ...PRACTICE_MATCH, subject: { $in: ids }, year: { $exists: true } } }, { $group: { _id: { subject: '$subject', year: '$year' }, count: { $sum: 1 } } }]),
-    Question.aggregate([{ $match: { ...PRACTICE_MATCH, subject: { $in: ids } } }, { $group: { _id: '$subject', count: { $sum: 1 } } }]),
-  ]);
-  const topics = await Topic.find({ _id: { $in: topicCounts.map((t) => t._id) } }).select('name subject').sort({ name: 1 }).lean();
-  const tc = new Map(topicCounts.map((t) => [String(t._id), t.count]));
-  const sc = new Map(subjectCounts.map((s) => [String(s._id), s.count]));
+  const [stats, topicTable] = await Promise.all([practiceStats(subjects.map((s) => s._id)), topicMap()]);
   res.json({
-    subjects: subjects.map((s) => ({
-      ...s,
-      questionCount: sc.get(String(s._id)) || 0,
-      topics: topics.filter((t) => String(t.subject) === String(s._id)).map((t) => ({ _id: t._id, name: t.name, questionCount: tc.get(String(t._id)) })),
-      years: years
-        .filter((y) => String(y._id.subject) === String(s._id))
-        .map((y) => ({ year: y._id.year, questionCount: y.count }))
-        .sort((a, b) => b.year - a.year),
-    })),
+    subjects: subjects.map((s) => {
+      const st = stats.get(String(s._id));
+      return {
+        ...s,
+        questionCount: st.total,
+        topics: [...st.topics]
+          .map(([id, n]) => ({ topic: topicTable.get(id), questionCount: n }))
+          .filter((t) => t.topic && String(t.topic.subject) === String(s._id))
+          .sort((a, b) => a.topic.name.localeCompare(b.topic.name))
+          .map((t) => ({ _id: t.topic._id, name: t.topic.name, questionCount: t.questionCount })),
+        years: [...st.years].map(([y, n]) => ({ year: y, questionCount: n })).sort((a, b) => b.year - a.year),
+      };
+    }),
   });
 });
 
 exports.start = asyncHandler(async (req, res) => {
   const { mode, subjectId, subjectIds, topicId, year, count, jamb, timed } = req.body;
   const student = req.user;
-  await assertNotInLiveExam(student._id);
+  const requested = mode === 'practice' ? (subjectIds && subjectIds.length ? subjectIds : [subjectId]) : subjectIds;
+  let subjects = [...new Set(requested.map(String))];
+  // The checks and the subject details are read at the same time
+  const checks = await Promise.allSettled([
+    assertNotInLiveExam(student._id),
+    assertOwnSubjects(student._id, subjects),
+    subjectMap(subjects),
+  ]);
+  const failed = checks.find((c) => c.status === 'rejected');
+  if (failed) throw failed.reason;
+  const subjectById = checks[2].value;
+  // As in JAMB: Use of English (the compulsory subject) comes first
+  subjects.sort((a, b) => Number(Boolean(subjectById.get(b)?.isCompulsory)) - Number(Boolean(subjectById.get(a)?.isCompulsory)));
+  // Every subject's questions are drawn at the same time
+  const sampleAll = (matchFor, sizeFor) =>
+    Promise.all(subjects.map((sid) => sample(matchFor(sid), sizeFor(sid)))).then((lists) => lists.flat());
 
   let items = [];
-  let subjects;
   if (mode === 'practice') {
     // One subject (with optional topic and year), or several subjects at once with `count` questions from each
-    subjects = [...new Set((subjectIds && subjectIds.length ? subjectIds : [subjectId]).map(String))];
-    await assertOwnSubjects(student._id, subjects);
     const single = subjects.length === 1;
-    const docs = await Subject.find({ _id: { $in: subjects } }).select('code isCompulsory').lean();
-    const subjectById = new Map(docs.map((d) => [String(d._id), d]));
-    // As in JAMB: Use of English (the compulsory subject) comes first
-    subjects.sort((a, b) => Number(Boolean(subjectById.get(b)?.isCompulsory)) - Number(Boolean(subjectById.get(a)?.isCompulsory)));
-    for (const sid of subjects) {
-      const match = { ...PRACTICE_MATCH, subject: oid(sid) };
-      if (single && topicId) match.topic = oid(topicId);
-      if (single && year) match.year = year;
-      // eslint-disable-next-line no-await-in-loop
-      items.push(...(await sample(match, jamb ? jambQuestionCount(subjectById.get(sid)) : count)));
-    }
+    items = await sampleAll(
+      (sid) => {
+        const match = { ...PRACTICE_MATCH, subject: oid(sid) };
+        if (single && topicId) match.topic = oid(topicId);
+        if (single && year) match.year = year;
+        return match;
+      },
+      (sid) => (jamb ? jambQuestionCount(subjectById.get(sid)) : count)
+    );
     if (!items.length) {
       throw ApiError.notFound(
         single
@@ -90,17 +135,11 @@ exports.start = asyncHandler(async (req, res) => {
       );
     }
   } else {
-    subjects = [...new Set(subjectIds.map(String))];
-    await assertOwnSubjects(student._id, subjects);
     // A mock exam follows the JAMB format: 60 Use of English questions, 40 for each other subject
-    const docs = await Subject.find({ _id: { $in: subjects } }).select('name code isCompulsory').lean();
-    const byId = new Map(docs.map((d) => [String(d._id), d]));
-    subjects.sort((a, b) => Number(Boolean(byId.get(b)?.isCompulsory)) - Number(Boolean(byId.get(a)?.isCompulsory)));
-    for (const sid of subjects) {
-      // eslint-disable-next-line no-await-in-loop
-      const picked = await sample({ ...PRACTICE_MATCH, subject: oid(sid) }, jambQuestionCount(byId.get(sid)));
-      items.push(...picked);
-    }
+    items = await sampleAll(
+      (sid) => ({ ...PRACTICE_MATCH, subject: oid(sid) }),
+      (sid) => jambQuestionCount(subjectById.get(sid))
+    );
     if (!items.length) throw ApiError.notFound('There are no practice questions for these subjects yet.');
   }
 
@@ -141,8 +180,7 @@ async function payload(attempt) {
   // Practice mode reveals the answer for each question as soon as it is answered
   if (attempt.mode === 'practice' || attempt.status === 'submitted') {
     const answered = attempt.questions.filter((q) => q.answer || attempt.status === 'submitted').map((q) => q.question);
-    const full = await Question.find({ _id: { $in: answered } }).select('+correctAnswer +explanation').lean();
-    const byId = new Map(full.map((q) => [String(q._id), q]));
+    const byId = await getQuestions(answered);
     base.feedback = Object.fromEntries(
       attempt.questions
         .filter((q) => byId.has(String(q.question)))
@@ -195,7 +233,7 @@ exports.answer = asyncHandler(async (req, res) => {
   }
   const item = attempt.questions.find((q) => String(q.question) === req.body.questionId);
   if (!item) throw ApiError.badRequest('This question is not part of your practice session.');
-  const full = await Question.findById(item.question).select('+correctAnswer +explanation').lean();
+  const full = (await getQuestions([item.question])).get(String(item.question));
   if (!full) throw ApiError.notFound('This question is no longer available.');
 
   if (!item.answer) {
@@ -274,12 +312,11 @@ exports.submit = asyncHandler(async (req, res) => {
 
 async function review(attempt) {
   const ids = attempt.questions.map((q) => q.question);
-  const [full, subjects, bookmarks] = await Promise.all([
-    Question.find({ _id: { $in: ids } }).select('text options image +correctAnswer +explanation').lean(),
+  const [byId, subjects, bookmarks] = await Promise.all([
+    getQuestions(ids),
     orderedSubjects(attempt.questions),
     Bookmark.find({ student: attempt.student, question: { $in: ids } }).select('question').lean(),
   ]);
-  const byId = new Map(full.map((q) => [String(q._id), q]));
   const marked = new Set(bookmarks.map((b) => String(b.question)));
   const names = new Map(subjects.map((s) => [String(s._id), s.name]));
   return {

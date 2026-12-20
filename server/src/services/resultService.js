@@ -31,12 +31,11 @@ function releaseInfo(exam, classId) {
 }
 
 /**
- * Class positions for every submitted attempt of an exam.
+ * Class positions from a list of submitted attempts ({ _id, class, score }).
  * Ties share a position (1, 2, 2, 4).
  * @returns {Map<string, {position: number, outOf: number}>}
  */
-async function computePositions(examId) {
-  const attempts = await ExamAttempt.find({ exam: examId, status: 'submitted' }).select('class score').lean();
+function positionsOf(attempts) {
   const groups = new Map();
   attempts.forEach((a) => {
     const key = a.class ? String(a.class) : 'none';
@@ -57,6 +56,27 @@ async function computePositions(examId) {
     });
   });
   return positions;
+}
+
+/** Class positions for every submitted attempt of one exam. */
+async function computePositions(examId) {
+  const attempts = await ExamAttempt.find({ exam: examId, status: 'submitted' }).select('class score').lean();
+  return positionsOf(attempts);
+}
+
+/** computePositions for several exams with one query: Map examId -> positions. */
+async function computePositionsMany(examIds) {
+  const out = new Map(examIds.map((id) => [String(id), new Map()]));
+  if (!examIds.length) return out;
+  const attempts = await ExamAttempt.find({ exam: { $in: examIds }, status: 'submitted' }).select('exam class score').lean();
+  const byExam = new Map();
+  attempts.forEach((a) => {
+    const key = String(a.exam);
+    if (!byExam.has(key)) byExam.set(key, []);
+    byExam.get(key).push(a);
+  });
+  byExam.forEach((list, key) => out.set(key, positionsOf(list)));
+  return out;
 }
 
 async function notifyReleased(exam, classId) {
@@ -139,4 +159,4 @@ async function unreleaseResults(examId, { classId, req } = {}) {
   return exam;
 }
 
-module.exports = { isReleasedFor, releaseInfo, computePositions, releaseResults, unreleaseResults };
+module.exports = { isReleasedFor, releaseInfo, computePositions, computePositionsMany, releaseResults, unreleaseResults };

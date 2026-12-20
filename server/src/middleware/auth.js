@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 const config = require('../config/env');
-const User = require('../models/User');
+const { getAuthUser } = require('../services/refData');
 const ApiError = require('../utils/ApiError');
 const { ROLES } = require('../utils/constants');
 
@@ -12,7 +12,7 @@ function readAccessToken(req) {
 }
 
 /**
- * Verifies the access token and loads the user.
+ * Verifies the access token and loads the user (a shared, read-only document: never modify or save req.user).
  * Students are limited to one active login: a new login elsewhere ends older sessions.
  * Users who still have the default password may only reach the password-change endpoints.
  */
@@ -29,7 +29,8 @@ function authenticate({ allowPendingPasswordChange = false } = {}) {
         throw ApiError.unauthorized('Your session has expired. Please log in again.', { code: 'TOKEN_EXPIRED' });
       }
 
-      const user = await User.findById(payload.sub).select('+tokenVersion +activeSessionId');
+      // Cached for a few seconds; cleared at once when the user changes (new login, password, suspension)
+      const user = await getAuthUser(payload.sub);
       if (!user) throw ApiError.unauthorized('This account no longer exists.', { code: 'SESSION_ENDED' });
       if (user.tokenVersion !== payload.tv) {
         throw ApiError.unauthorized('Your session has ended. Please log in again.', { code: 'SESSION_ENDED' });

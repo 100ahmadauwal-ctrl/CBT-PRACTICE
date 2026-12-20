@@ -10,6 +10,7 @@ import { api } from '../lib/api';
 import { cn, ROLE_LABELS } from '../lib/format';
 import { useOnline, useSchool } from '../hooks/useCommon';
 import { Modal } from '../components/ui';
+import { prefetchPages } from '../lib/prefetch';
 
 function useLogout() {
   const qc = useQueryClient();
@@ -101,6 +102,10 @@ export function AppLayout() {
   const [moreOpen, setMoreOpen] = useState(false);
 
   useEffect(() => setMoreOpen(false), [location.pathname]);
+  // Fetch the other pages' code in the background so opening them is instant
+  useEffect(() => {
+    if (user?.role) prefetchPages(user.role);
+  }, [user?.role]);
   if (!user) return null;
   const items = flatNav(user.role);
   const bottom = NAV[user.role].bottom.map((to) => items.find((i) => i.to === to)).filter(Boolean);

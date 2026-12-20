@@ -1,4 +1,6 @@
 const mongoose = require('mongoose');
+const { watchModel } = require('../services/memoryCache');
+const caches = require('../services/caches');
 
 const classSchema = new mongoose.Schema(
   {
@@ -10,5 +12,8 @@ const classSchema = new mongoose.Schema(
 );
 
 classSchema.index({ name: 1 }, { unique: true, collation: { locale: 'en', strength: 2 } });
+
+// Keep the in-memory caches in step with changes made through this server
+watchModel(classSchema, () => caches.classes.clear());
 
 module.exports = mongoose.model('Class', classSchema);

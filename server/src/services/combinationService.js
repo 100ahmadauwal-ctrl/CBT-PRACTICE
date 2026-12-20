@@ -4,20 +4,24 @@ const StudentSubjectCombination = require('../models/StudentSubjectCombination')
 const ApiError = require('../utils/ApiError');
 const { audit } = require('./auditService');
 const { SUBJECTS_PER_STUDENT } = require('../utils/constants');
+const caches = require('./caches');
+const { subjectsByIds } = require('./refData');
 
-/** Returns the student's subject ids as strings ([] when none assigned). */
+/** Returns the student's subject ids as strings ([] when none assigned). Cached; cleared on any change. */
 async function getStudentSubjectIds(studentId) {
-  const combo = await StudentSubjectCombination.findOne({ student: studentId }).select('subjects').lean();
-  return combo ? combo.subjects.map(String) : [];
+  const ids = await caches.combos.wrap(String(studentId), async () => {
+    const combo = await StudentSubjectCombination.findOne({ student: studentId }).select('subjects').lean();
+    return combo ? combo.subjects.map(String) : [];
+  });
+  return [...ids]; // a copy: callers may change it
 }
 
+/** The student's subjects as { _id, name, code, isCompulsory }: compulsory (English) first, then by name. */
 async function getStudentSubjects(studentId) {
-  const combo = await StudentSubjectCombination.findOne({ student: studentId })
-    .populate('subjects', 'name code isCompulsory')
-    .lean();
-  if (!combo) return [];
-  // Compulsory subject (English) first, then alphabetical
-  return combo.subjects.sort((a, b) => Number(b.isCompulsory) - Number(a.isCompulsory) || a.name.localeCompare(b.name));
+  const ids = await getStudentSubjectIds(studentId);
+  if (!ids.length) return [];
+  const list = await subjectsByIds(ids);
+  return list.sort((a, b) => Number(Boolean(b.isCompulsory)) - Number(Boolean(a.isCompulsory)) || a.name.localeCompare(b.name));
 }
 
 /**

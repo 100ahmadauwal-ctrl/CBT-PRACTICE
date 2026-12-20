@@ -1,4 +1,6 @@
 const mongoose = require('mongoose');
+const { watchModel } = require('../services/memoryCache');
+const caches = require('../services/caches');
 const { SUBJECTS_PER_STUDENT } = require('../utils/constants');
 
 const { ObjectId } = mongoose.Schema.Types;
@@ -19,5 +21,8 @@ const combinationSchema = new mongoose.Schema(
 );
 
 combinationSchema.index({ subjects: 1 });
+
+// The cache is keyed by student, not by this document's id, so any change clears it
+watchModel(combinationSchema, () => caches.combos.clear());
 
 module.exports = mongoose.model('StudentSubjectCombination', combinationSchema);

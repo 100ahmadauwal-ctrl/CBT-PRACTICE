@@ -1,4 +1,6 @@
 const mongoose = require('mongoose');
+const { watchModel } = require('../services/memoryCache');
+const caches = require('../services/caches');
 const bcrypt = require('bcryptjs');
 const config = require('../config/env');
 const { ROLES } = require('../utils/constants');
@@ -63,5 +65,8 @@ userSchema.set('toJSON', {
     return ret;
   },
 });
+
+// Keep the in-memory caches in step with changes made through this server
+watchModel(userSchema, (id) => (id ? caches.users.delete(id) : caches.users.clear()));
 
 module.exports = mongoose.model('User', userSchema);

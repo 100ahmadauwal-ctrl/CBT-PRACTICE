@@ -12,6 +12,7 @@ const { notifyUsers } = require('../services/notifyService');
 const { getSettings } = require('../services/settingsService');
 const { examPhase, applyJambCounts, prepareQuestionSets, submitAttempt, toPlainAnswers } = require('../services/examService');
 const { isReleasedFor, computePositions, releaseResults, unreleaseResults } = require('../services/resultService');
+const { subjectMap, classRef } = require('../services/refData');
 const { resultsWorkbook, resultsPdf, resultSlipPdf } = require('../services/exportService');
 const { ROLES, START_GRACE_MS } = require('../utils/constants');
 const { idOf, formatDateTime } = require('../utils/time');
@@ -458,14 +459,14 @@ exports.exportResults = asyncHandler(async (req, res) => {
 
 /** Builds a result slip PDF for one attempt. Shared with the student controller. */
 async function slipForAttempt(exam, attempt) {
-  const [settings, positions, subjects, student] = await Promise.all([
+  const [settings, positions, subjectTable, student, cls] = await Promise.all([
     getSettings(),
     computePositions(exam._id),
-    Subject.find({ _id: { $in: attempt.subjectScores.map((s) => s.subject) } }).select('name').lean(),
+    subjectMap(attempt.subjectScores.map((s) => s.subject)),
     User.findById(attempt.student).select('name regNumber').lean(),
+    classRef(attempt.class),
   ]);
-  const names = new Map(subjects.map((s) => [String(s._id), s.name]));
-  const cls = attempt.class ? await Class.findById(attempt.class).select('name').lean() : null;
+  const names = new Map([...subjectTable].map(([id, s]) => [id, s.name]));
   const pos = positions.get(String(attempt._id)) || {};
   return resultSlipPdf({
     settings,

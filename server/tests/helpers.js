@@ -4,6 +4,7 @@ const { MongoMemoryServer } = require('mongodb-memory-server');
 const models = require('../src/models');
 const createApp = require('../src/app');
 const { clearSettingsCache } = require('../src/services/settingsService');
+const { clearAllCaches } = require('../src/services/memoryCache');
 
 const { User, Subject, Class, Question, StudentSubjectCombination, Topic } = models;
 const PASSWORD = 'Passw0rd1';
@@ -25,6 +26,7 @@ async function stopDb() {
 async function clearDb() {
   await Promise.all(Object.values(mongoose.connection.collections).map((c) => c.deleteMany({})));
   clearSettingsCache();
+  clearAllCaches(); // the collections were emptied directly, so the model hooks did not run
 }
 
 async function createUser(attrs) {

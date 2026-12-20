@@ -1,4 +1,6 @@
 const mongoose = require('mongoose');
+const { watchModel } = require('../services/memoryCache');
+const caches = require('../services/caches');
 const { OPTION_KEYS, DIFFICULTIES, QUESTION_STATUSES } = require('../utils/constants');
 
 const { ObjectId } = mongoose.Schema.Types;
@@ -36,5 +38,12 @@ questionSchema.index({ subject: 1, status: 1, examOnly: 1 });
 questionSchema.index({ subject: 1, topic: 1, year: 1 });
 questionSchema.index({ createdBy: 1, status: 1 });
 questionSchema.index({ status: 1, createdAt: -1 });
+
+// Keep the in-memory caches in step with changes made through this server
+watchModel(questionSchema, (id) => {
+  if (id) caches.questions.delete(id);
+  else caches.questions.clear();
+  caches.practiceStats.clear();
+});
 
 module.exports = mongoose.model('Question', questionSchema);

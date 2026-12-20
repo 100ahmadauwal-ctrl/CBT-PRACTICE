@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Exam = require('../models/Exam');
 const ExamAttempt = require('../models/ExamAttempt');
 const Question = require('../models/Question');
@@ -12,10 +13,15 @@ const {
   examPhase, isTargeted, subjectsForStudent, buildQuestionOrder, newSessionId,
   buildAttemptPayload, answerPatchUpdate, validFlagged, submitAttempt, toPlainAnswers,
 } = require('../services/examService');
-const { releaseInfo, isReleasedFor, computePositions } = require('../services/resultService');
+const { releaseInfo, isReleasedFor, computePositions, computePositionsMany } = require('../services/resultService');
 const { slipForAttempt } = require('./examController');
 const { SAVE_GRACE_MS, DEFAULT_MAX_VIOLATIONS, PROCTOR_FLAG_TYPES, MAX_CAPTURES_PER_ATTEMPT } = require('../utils/constants');
 const { idOf, formatDateTime } = require('../utils/time');
+const { withSubjectNames, subjectMap, getQuestions } = require('../services/refData');
+
+// The exam fields releaseInfo() needs
+const RELEASE_FIELDS = 'title released releasedClasses releasedAt releaseMode releaseAt autoReleasedAt';
+const RELEASE_PROJECTION = Object.fromEntries(RELEASE_FIELDS.split(' ').map((f) => [f, 1]));
 
 function targetFilter(student) {
   const or = [{ 'targets.students': student._id }];
@@ -65,10 +71,12 @@ function examCard(exam, attempt, studentSubjectIds, classId) {
 }
 
 async function examCards(student, { phase } = {}) {
-  const exams = await Exam.find(targetFilter(student)).sort({ startAt: 1 }).populate('subjects.subject', 'name code').select('-subjects.questions').lean();
-  const [subjectIds, attempts] = await Promise.all([
+  // One round trip: the exams, the student's attempts and subjects are read together
+  // (a student has few attempts, so all of them are read rather than waiting for the exam ids)
+  const [exams, subjectIds, attempts] = await Promise.all([
+    Exam.find(targetFilter(student)).sort({ startAt: 1 }).select('-subjects.questions').lean().then(withSubjectNames),
     getStudentSubjectIds(student._id),
-    ExamAttempt.find({ student: student._id, exam: { $in: exams.map((e) => e._id) } }).select('exam status class').lean(),
+    ExamAttempt.find({ student: student._id }).select('exam status class').lean(),
   ]);
   const byExam = new Map(attempts.map((a) => [String(a.exam), a]));
   let cards = exams.map((e) => {
@@ -81,18 +89,22 @@ async function examCards(student, { phase } = {}) {
 
 exports.dashboard = asyncHandler(async (req, res) => {
   const student = req.user;
-  const cards = await examCards(student);
+  // Everything is read at the same time, and each read joins what it needs on the database
+  const [cards, recentResults, announcements, subjects] = await Promise.all([
+    examCards(student),
+    submittedWithExam(student._id, { limit: 5 }),
+    Announcement.aggregate([
+      { $match: { $or: [{ audience: 'everyone' }, { audience: 'students' }, { audience: 'classes', classes: student.class }] } },
+      { $sort: { pinned: -1, createdAt: -1 } },
+      { $limit: 5 },
+      { $lookup: { from: 'users', localField: 'author', foreignField: '_id', as: 'author', pipeline: [{ $project: { name: 1 } }] } },
+      { $set: { author: { $ifNull: [{ $first: '$author' }, null] } } },
+    ]),
+    getStudentSubjects(student._id),
+  ]);
   const live = cards.filter((c) => c.phase === 'live' && c.state !== 'submitted');
   const upcoming = cards.filter((c) => c.phase === 'upcoming');
   const nextExam = live[0] || upcoming[0] || null;
-
-  const [recentResults, announcements, subjects] = await Promise.all([
-    ExamAttempt.find({ student: student._id, status: 'submitted' }).sort({ submittedAt: -1 }).limit(5).populate('exam').lean(),
-    Announcement.find({
-      $or: [{ audience: 'everyone' }, { audience: 'students' }, { audience: 'classes', classes: student.class }],
-    }).sort({ pinned: -1, createdAt: -1 }).limit(5).populate('author', 'name').lean(),
-    getStudentSubjects(student._id),
-  ]);
 
   const results = recentResults
     .filter((a) => a.exam)
@@ -130,13 +142,14 @@ exports.listExams = asyncHandler(async (req, res) => {
 });
 
 exports.getExam = asyncHandler(async (req, res) => {
-  const exam = await loadTargetedExam(req.user, req.params.id, { withCode: true });
-  await exam.populate('subjects.subject', 'name code');
-  const [subjectIds, attempt] = await Promise.all([
+  const [exam, subjectIds, attempt] = await Promise.all([
+    Exam.findOne({ _id: req.params.id, ...targetFilter(req.user) }).select('+accessCode -subjects.questions').lean(),
     getStudentSubjectIds(req.user._id),
-    ExamAttempt.findOne({ exam: exam._id, student: req.user._id }).select('status class').lean(),
+    ExamAttempt.findOne({ exam: req.params.id, student: req.user._id }).select('status class').lean(),
   ]);
-  const card = examCard(exam.toObject(), attempt, subjectIds, attempt?.class || req.user.class);
+  if (!exam) throw ApiError.notFound('This exam was not found, or it is not meant for you.');
+  await withSubjectNames(exam);
+  const card = examCard(exam, attempt, subjectIds, attempt?.class || req.user.class);
   res.json({ ...card, instructions: exam.instructions, serverNow: new Date().toISOString() });
 });
 
@@ -146,11 +159,15 @@ exports.getExam = asyncHandler(async (req, res) => {
  */
 exports.startExam = asyncHandler(async (req, res) => {
   const student = req.user;
-  const exam = await loadTargetedExam(student, req.params.id, { withCode: true });
+  // The exam and any earlier attempt are read together
+  const [exam, existing] = await Promise.all([
+    loadTargetedExam(student, req.params.id, { withCode: true }),
+    ExamAttempt.findOne({ exam: req.params.id, student: student._id }),
+  ]);
   const now = new Date();
   const phase = examPhase(exam, now);
 
-  let attempt = await ExamAttempt.findOne({ exam: exam._id, student: student._id });
+  let attempt = existing;
   if (attempt && attempt.status === 'submitted') {
     throw ApiError.conflict('You have already submitted this exam. You can only write it once.', { code: 'ALREADY_SUBMITTED' });
   }
@@ -197,6 +214,11 @@ exports.startExam = asyncHandler(async (req, res) => {
     }
   }
 
+  // A brand-new attempt already has a fresh session id, so no second write is needed
+  if (!resuming && attempt.sessionId) {
+    const payload = await buildAttemptPayload(attempt, exam, { sessionId: attempt.sessionId });
+    return res.json({ ...payload, rules: rulesOf(exam), violations: attempt.violationCount || 0 });
+  }
   const sessionId = newSessionId();
   const update = { $set: { sessionId } };
   if (resuming && attempt.userAgent && attempt.userAgent !== ua) {
@@ -209,9 +231,11 @@ exports.startExam = asyncHandler(async (req, res) => {
     update.$set.ip = req.ip;
     update.$push = { events: { $each: [{ type: 'network_change', at: now, detail: `IP ${attempt.ip} → ${req.ip}` }], $slice: -200 } };
   }
-  await ExamAttempt.updateOne({ _id: attempt._id }, update);
-  const payload = await buildAttemptPayload(attempt, exam, { sessionId });
-  res.json({ ...payload, rules: rulesOf(exam), violations: attempt.violationCount || 0 });
+  const [, payload] = await Promise.all([
+    ExamAttempt.updateOne({ _id: attempt._id }, update),
+    buildAttemptPayload(attempt, exam, { sessionId }),
+  ]);
+  return res.json({ ...payload, rules: rulesOf(exam), violations: attempt.violationCount || 0 });
 });
 
 async function loadOwnAttempt(req) {
@@ -271,16 +295,18 @@ exports.logEvent = asyncHandler(async (req, res) => {
     );
     return res.json({ ok: true, violations: attempt.violationCount, submitted: false, flagged: true });
   }
-  const updated = await ExamAttempt.findOneAndUpdate(
-    { _id: attempt._id, status: 'in_progress' },
-    {
-      $push: { events: { $each: [event], $slice: -200 } },
-      $inc: { violationCount: 1 },
-    },
-    { new: true, projection: { violationCount: 1 } }
-  );
+  const [updated, exam] = await Promise.all([
+    ExamAttempt.findOneAndUpdate(
+      { _id: attempt._id, status: 'in_progress' },
+      {
+        $push: { events: { $each: [event], $slice: -200 } },
+        $inc: { violationCount: 1 },
+      },
+      { new: true, projection: { violationCount: 1 } }
+    ),
+    Exam.findById(attempt.exam).select('maxViolations').lean(),
+  ]);
   if (!updated) return res.json({ ok: true, submitted: true });
-  const exam = await Exam.findById(attempt.exam).select('maxViolations').lean();
   const max = exam?.maxViolations ?? DEFAULT_MAX_VIOLATIONS;
   if (max > 0 && updated.violationCount >= max) {
     await ExamAttempt.updateOne(
@@ -318,21 +344,26 @@ exports.uploadCapture = asyncHandler(async (req, res) => {
 
 exports.submitExam = asyncHandler(async (req, res) => {
   const attempt = await loadOwnAttempt(req);
-  const exam = await Exam.findById(attempt.exam);
+  // Started now, read while the answers are saved and marked
+  const examQuery = Exam.findById(attempt.exam).select(RELEASE_FIELDS).lean().exec();
+  examQuery.catch(() => {}); // awaited below; avoids an unhandled rejection if marking fails first
+  let fresh = attempt;
   if (attempt.status === 'in_progress') {
     assertSession(attempt, req.body.sessionId);
     const now = new Date();
+    let latest = attempt;
     if (now.getTime() <= attempt.expiresAt.getTime() + SAVE_GRACE_MS) {
       const { $set, $unset } = answerPatchUpdate(attempt.questionOrder, req.body.answers);
       const flagged = validFlagged(attempt.questionOrder, req.body.flagged);
       if (flagged) $set.flagged = flagged;
       const update = { $set: { ...$set, lastSavedAt: now } };
       if (Object.keys($unset).length) update.$unset = $unset;
-      await ExamAttempt.updateOne({ _id: attempt._id, status: 'in_progress' }, update);
+      // The saved attempt comes back with the update, ready for marking
+      latest = (await ExamAttempt.findOneAndUpdate({ _id: attempt._id, status: 'in_progress' }, update, { new: true })) || attempt._id;
     }
-    await submitAttempt(attempt._id, { type: now.getTime() >= attempt.expiresAt.getTime() ? 'auto' : 'manual', now });
+    fresh = await submitAttempt(latest, { type: now.getTime() >= attempt.expiresAt.getTime() ? 'auto' : 'manual', now });
   }
-  const fresh = await ExamAttempt.findById(attempt._id).lean();
+  const exam = await examQuery;
   res.json({
     submitted: true,
     submittedAt: fresh.submittedAt,
@@ -345,48 +376,65 @@ exports.submitExam = asyncHandler(async (req, res) => {
 
 /* ----------------------------- Results ----------------------------- */
 
+/**
+ * The student's submitted attempts, newest first, each with `exam` holding the fields
+ * releaseInfo() needs (null if the exam was deleted). One round trip.
+ */
+function submittedWithExam(studentId, { skip = 0, limit }) {
+  return ExamAttempt.aggregate([
+    { $match: { student: studentId, status: 'submitted' } },
+    { $sort: { submittedAt: -1 } },
+    { $skip: skip },
+    { $limit: limit },
+    { $project: { exam: 1, class: 1, submittedAt: 1, score: 1, subjectScores: 1 } },
+    { $lookup: { from: 'exams', localField: 'exam', foreignField: '_id', as: 'exam', pipeline: [{ $project: RELEASE_PROJECTION }] } },
+    { $set: { exam: { $first: '$exam' } } },
+  ]);
+}
+
 exports.listResults = asyncHandler(async (req, res) => {
   const filter = { student: req.user._id, status: 'submitted' };
   const p = getPagination(req.query);
-  const [attempts, total] = await Promise.all([
-    ExamAttempt.find(filter).sort({ submittedAt: -1 }).skip(p.skip).limit(p.limit).populate('exam', 'title released releasedClasses releaseMode releaseAt autoReleasedAt releasedAt').lean(),
+  const [attempts, total, subjectNames] = await Promise.all([
+    submittedWithExam(req.user._id, p),
     ExamAttempt.countDocuments(filter),
+    subjectMap(),
   ]);
-  const subjectNames = new Map((await Subject.find().select('name code').lean()).map((s) => [String(s._id), s]));
-  const positionsByExam = new Map();
-  const items = [];
-  for (const a of attempts) {
-    if (!a.exam) continue;
-    const info = releaseInfo(a.exam, a.class);
-    let position = null;
-    if (info.released) {
-      if (!positionsByExam.has(String(a.exam._id))) {
-        // eslint-disable-next-line no-await-in-loop
-        positionsByExam.set(String(a.exam._id), await computePositions(a.exam._id));
-      }
-      position = positionsByExam.get(String(a.exam._id)).get(String(a._id)) || null;
-    }
-    items.push({
-      attemptId: a._id,
-      examId: a.exam._id,
-      examTitle: a.exam.title,
-      submittedAt: a.submittedAt,
-      release: info,
-      score: info.released ? a.score : null,
-      maxScore: a.subjectScores.length * 100,
-      subjectScores: info.released
-        ? a.subjectScores.map((s) => ({ ...s, name: subjectNames.get(String(s.subject))?.name, code: subjectNames.get(String(s.subject))?.code }))
-        : [],
-      position,
-    });
-  }
+  const listed = attempts.filter((a) => a.exam).map((a) => ({ a, info: releaseInfo(a.exam, a.class) }));
+  // Class positions for every released exam on this page, in one query
+  const releasedIds = [...new Set(listed.filter((x) => x.info.released).map((x) => String(x.a.exam._id)))];
+  const positionsByExam = await computePositionsMany(releasedIds);
+  const items = listed.map(({ a, info }) => ({
+    attemptId: a._id,
+    examId: a.exam._id,
+    examTitle: a.exam.title,
+    submittedAt: a.submittedAt,
+    release: info,
+    score: info.released ? a.score : null,
+    maxScore: a.subjectScores.length * 100,
+    subjectScores: info.released
+      ? a.subjectScores.map((s) => ({ ...s, name: subjectNames.get(String(s.subject))?.name, code: subjectNames.get(String(s.subject))?.code }))
+      : [],
+    position: info.released ? positionsByExam.get(String(a.exam._id))?.get(String(a._id)) || null : null,
+  }));
   res.json(pageResult(items, total, p));
 });
 
-exports.getResult = asyncHandler(async (req, res) => {
-  const attempt = await ExamAttempt.findOne({ _id: req.params.attemptId, student: req.user._id, status: 'submitted' }).lean();
+/** The student's submitted attempt with its exam (without the question lists), in one round trip. */
+async function ownAttemptWithExam(req) {
+  const [attempt] = await ExamAttempt.aggregate([
+    { $match: { _id: new mongoose.Types.ObjectId(req.params.attemptId), student: req.user._id, status: 'submitted' } },
+    { $limit: 1 },
+    { $lookup: { from: 'exams', localField: 'exam', foreignField: '_id', as: 'examDoc', pipeline: [{ $project: { 'subjects.questions': 0, accessCode: 0 } }] } },
+  ]);
   if (!attempt) throw ApiError.notFound('This result was not found.');
-  const exam = await Exam.findById(attempt.exam).lean();
+  const exam = attempt.examDoc[0];
+  delete attempt.examDoc;
+  return { attempt, exam };
+}
+
+exports.getResult = asyncHandler(async (req, res) => {
+  const { attempt, exam } = await ownAttemptWithExam(req);
   if (!exam) throw ApiError.notFound('This exam no longer exists.');
   const info = releaseInfo(exam, attempt.class);
   const base = {
@@ -400,11 +448,11 @@ exports.getResult = asyncHandler(async (req, res) => {
   };
   if (!info.released) return res.json(base);
 
-  const [positions, subjects] = await Promise.all([
+  const [positions, names, byId] = await Promise.all([
     computePositions(exam._id),
-    Subject.find({ _id: { $in: attempt.subjectScores.map((s) => s.subject) } }).select('name code').lean(),
+    subjectMap(attempt.subjectScores.map((s) => s.subject)),
+    exam.allowReview ? getQuestions(attempt.questionOrder.map((q) => q.question)) : null,
   ]);
-  const names = new Map(subjects.map((s) => [String(s._id), s]));
   const result = {
     ...base,
     score: attempt.score,
@@ -416,10 +464,6 @@ exports.getResult = asyncHandler(async (req, res) => {
 
   if (exam.allowReview) {
     const answers = toPlainAnswers(attempt.answers);
-    const questions = await Question.find({ _id: { $in: attempt.questionOrder.map((q) => q.question) } })
-      .select('text options image +correctAnswer +explanation')
-      .lean();
-    const byId = new Map(questions.map((q) => [String(q._id), q]));
     result.review = attempt.questionOrder.map((item, i) => {
       const q = byId.get(String(item.question));
       return {
@@ -439,9 +483,7 @@ exports.getResult = asyncHandler(async (req, res) => {
 });
 
 exports.resultSlip = asyncHandler(async (req, res) => {
-  const attempt = await ExamAttempt.findOne({ _id: req.params.attemptId, student: req.user._id, status: 'submitted' }).lean();
-  if (!attempt) throw ApiError.notFound('This result was not found.');
-  const exam = await Exam.findById(attempt.exam).lean();
+  const { attempt, exam } = await ownAttemptWithExam(req);
   if (!exam || !isReleasedFor(exam, attempt.class)) throw ApiError.forbidden('This result has not been released yet.');
   const pdf = await slipForAttempt(exam, attempt);
   res.setHeader('Content-Type', 'application/pdf');

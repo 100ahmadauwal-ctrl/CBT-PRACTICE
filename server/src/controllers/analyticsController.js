@@ -1,8 +1,6 @@
 const mongoose = require('mongoose');
 const User = require('../models/User');
 const Class = require('../models/Class');
-const Subject = require('../models/Subject');
-const Topic = require('../models/Topic');
 const Question = require('../models/Question');
 const Exam = require('../models/Exam');
 const ExamAttempt = require('../models/ExamAttempt');
@@ -10,7 +8,8 @@ const PracticeAttempt = require('../models/PracticeAttempt');
 const StudentSubjectCombination = require('../models/StudentSubjectCombination');
 const AuditLog = require('../models/AuditLog');
 const asyncHandler = require('../utils/asyncHandler');
-const { getStudentSubjectIds } = require('../services/combinationService');
+const { getStudentSubjects } = require('../services/combinationService');
+const { topicMap, subjectMap } = require('../services/refData');
 const { examPhase } = require('../services/examService');
 const { isReleasedFor } = require('../services/resultService');
 const { ROLES } = require('../utils/constants');
@@ -22,11 +21,19 @@ const DAY = 24 * 60 * 60 * 1000;
 
 exports.studentAnalytics = asyncHandler(async (req, res) => {
   const studentId = req.user._id;
-  const subjectIds = (await getStudentSubjectIds(studentId)).map((id) => new mongoose.Types.ObjectId(id));
+  const [subjects, topicTable] = await Promise.all([getStudentSubjects(studentId), topicMap()]);
+  const subjectIds = subjects.map((s) => new mongoose.Types.ObjectId(idOf(s._id)));
 
-  const [attempts, examAttempts, bySubject, byTopic, subjects] = await Promise.all([
+  // Everything below runs at the same time; exam titles are joined in the same query
+  const [attempts, examAttempts, bySubject, byTopic] = await Promise.all([
     PracticeAttempt.find({ student: studentId, status: 'submitted' }).sort({ submittedAt: 1 }).select('mode score maxScore submittedAt total correctCount answeredCount').lean(),
-    ExamAttempt.find({ student: studentId, status: 'submitted' }).sort({ submittedAt: 1 }).select('exam class score subjectScores submittedAt').populate('exam', 'title released releasedClasses').lean(),
+    ExamAttempt.aggregate([
+      { $match: { student: studentId, status: 'submitted' } },
+      { $sort: { submittedAt: 1 } },
+      { $project: { exam: 1, class: 1, score: 1, subjectScores: 1, submittedAt: 1 } },
+      { $lookup: { from: 'exams', localField: 'exam', foreignField: '_id', as: 'exam', pipeline: [{ $project: { title: 1, released: 1, releasedClasses: 1 } }] } },
+      { $set: { exam: { $first: '$exam' } } },
+    ]),
     PracticeAttempt.aggregate([
       { $match: { student: studentId } },
       { $unwind: '$questions' },
@@ -39,7 +46,6 @@ exports.studentAnalytics = asyncHandler(async (req, res) => {
       { $match: { 'questions.answer': { $exists: true, $ne: null }, 'questions.topic': { $exists: true, $ne: null }, 'questions.subject': { $in: subjectIds } } },
       { $group: { _id: '$questions.topic', subject: { $first: '$questions.subject' }, answered: { $sum: 1 }, correct: { $sum: { $cond: ['$questions.correct', 1, 0] } } } },
     ]),
-    Subject.find({ _id: { $in: subjectIds } }).select('name code isCompulsory').sort({ isCompulsory: -1, name: 1 }).lean(),
   ]);
 
   const progress = [
@@ -65,7 +71,7 @@ exports.studentAnalytics = asyncHandler(async (req, res) => {
     };
   });
 
-  const topicNames = new Map((await Topic.find({ _id: { $in: byTopic.map((t) => t._id) } }).select('name').lean()).map((t) => [String(t._id), t.name]));
+  const topicNames = new Map(byTopic.map((t) => [String(t._id), topicTable.get(String(t._id))?.name]));
   const subjectNames = new Map(subjects.map((s) => [String(s._id), s.name]));
   const topics = byTopic
     .filter((t) => t.answered >= 3)
@@ -138,7 +144,7 @@ exports.adminOverview = asyncHandler(async (req, res) => {
     { $match: { exam: { $in: liveExams.map((e) => e._id) } } },
     { $group: { _id: { exam: '$exam', status: '$status' }, count: { $sum: 1 } } },
   ]);
-  const subjectNames = new Map((await Subject.find().select('name').lean()).map((s) => [String(s._id), s.name]));
+  const subjectNames = new Map([...(await subjectMap())].map(([id, s]) => [id, s.name]));
   const qs = { pending: 0, approved: 0, rejected: 0 };
   questionStatus.forEach((r) => { qs[r._id] = r.count; });
 
@@ -199,7 +205,7 @@ exports.staffOverview = asyncHandler(async (req, res) => {
   questionStatus.forEach((r) => { qs[r._id] = r.count; });
 
   // Class averages per subject for recent exams (released results only unless permitted)
-  const subjectNames = new Map((await Subject.find().select('name').lean()).map((s) => [String(s._id), s.name]));
+  const subjectNames = new Map([...(await subjectMap())].map(([id, s]) => [id, s.name]));
   const performance = [];
   for (const exam of exams) {
     const visibleClasses = classes.filter((c) => !releasedOnly || isReleasedFor(exam, c._id)).map((c) => c._id);
