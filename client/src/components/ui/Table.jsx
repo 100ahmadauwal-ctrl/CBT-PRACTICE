@@ -62,7 +62,7 @@ export function DataTable({ columns, rows, rowKey = (r) => r._id, query, empty, 
               <tr
                 key={rowKey(row)}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
-                className={cn('last:[&>td]:border-b-0', onRowClick && 'cursor-pointer hover:bg-subtle', rowClassName?.(row))}
+                className={cn('[&:last-child>td]:border-b-0', onRowClick && 'cursor-pointer hover:bg-subtle', rowClassName?.(row))}
               >
                 {columns.map((c) => (
                   <TD key={c.key} className={c.className}>

@@ -95,46 +95,6 @@ exports.studentAnalytics = asyncHandler(async (req, res) => {
   });
 });
 
-exports.leaderboard = asyncHandler(async (req, res) => {
-  const scope = req.query.scope === 'school' ? 'school' : 'class';
-  const since = new Date(Date.now() - 30 * DAY);
-  const match = { status: 'submitted', submittedAt: { $gte: since }, answeredCount: { $gt: 0 } };
-  if (scope === 'class' && req.user.class) {
-    const classmates = await User.find({ role: ROLES.STUDENT, class: req.user.class }).distinct('_id');
-    match.student = { $in: classmates };
-  }
-  const rows = await PracticeAttempt.aggregate([
-    { $match: match },
-    { $group: { _id: '$student', answered: { $sum: '$answeredCount' }, correct: { $sum: '$correctCount' }, sessions: { $sum: 1 } } },
-    { $match: { answered: { $gte: 10 } } },
-    { $addFields: { accuracy: { $round: [{ $multiply: [{ $divide: ['$correct', '$answered'] }, 100] }, 0] } } },
-    { $sort: { correct: -1, accuracy: -1 } },
-    { $limit: 200 },
-  ]);
-  const users = await User.find({ _id: { $in: rows.map((r) => r._id) } }).select('name class').populate('class', 'name').lean();
-  const byId = new Map(users.map((u) => [String(u._id), u]));
-  let rank = 0;
-  let prev = null;
-  const ranked = rows.map((r, i) => {
-    if (r.correct !== prev) { rank = i + 1; prev = r.correct; }
-    const u = byId.get(String(r._id));
-    const parts = (u?.name || 'Student').split(' ');
-    return {
-      rank,
-      studentId: r._id,
-      // Only first name and surname initial are shown to other students
-      name: parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0]}.` : parts[0],
-      className: u?.class?.name || '',
-      answered: r.answered,
-      correct: r.correct,
-      accuracy: r.accuracy,
-      sessions: r.sessions,
-      isMe: String(r._id) === String(req.user._id),
-    };
-  });
-  res.json({ scope, since, items: ranked.slice(0, 20), me: ranked.find((r) => r.isMe) || null, total: ranked.length });
-});
-
 /* ----------------------------- Admin ----------------------------- */
 
 exports.adminOverview = asyncHandler(async (req, res) => {

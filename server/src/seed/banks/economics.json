@@ -1,0 +1,6026 @@
+{
+ "subject": "ECO",
+ "source": "JAMB UTME Economics past questions 2010-2018",
+ "topics": [
+  {
+   "name": "Economics as a Science",
+   "questions": [
+    {
+     "ref": "2010 Q2",
+     "source": "JAMB 2010 Q2",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Economics is the study of human behaviour as it relates to the</p>",
+     "options": {
+      "A": "efficient allocation of resources",
+      "B": "production of goods",
+      "C": "operation of companies",
+      "D": "generation of income"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q3",
+     "source": "JAMB 2011 Q3",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>One of the limitations of the PPC assumption is that there is</p>",
+     "options": {
+      "A": "no indication of technological development",
+      "B": "no recognition of preferred goods for countries",
+      "C": "technical inefficiency",
+      "D": "abundant resources"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q35",
+     "source": "JAMB 2015 Q35",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The basic economic problem of what to produce in an economy is determined by</p>",
+     "options": {
+      "A": "the availability of labour",
+      "B": "the means of distribution",
+      "C": "the availability of resources",
+      "D": "technological know-how"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q27",
+     "source": "JAMB 2016 Q27",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The problem of what to produce is determined by</p>",
+     "options": {
+      "A": "consumption pattern",
+      "B": "the distribution pattern",
+      "C": "the state of technology",
+      "D": "the volume of production"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q4",
+     "source": "JAMB 2017 Q4",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Scale of preference is referred to as the</p>",
+     "options": {
+      "A": "choices consumers make",
+      "B": "array of consumer's needs",
+      "C": "consumer preference for luxurious goods",
+      "D": "consumer wants in order of priority"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q17",
+     "source": "JAMB 2018 Q17",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The main concern of economists is to</p>",
+     "options": {
+      "A": "control the growth of population",
+      "B": "redistribute income between the rich and the poor",
+      "C": "satisfy all human wants",
+      "D": "allocate scarce resources to satisfy human wants"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q19",
+     "source": "JAMB 2018 Q19",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The study of Economics becomes necessary because of the</p>",
+     "options": {
+      "A": "large population size of the world",
+      "B": "scarcity of resources",
+      "C": "opportunity cost of goods and services",
+      "D": "need to satisfy every desire of man"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q24",
+     "source": "JAMB 2018 Q24",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Human wants are insatiable because wants are</p>",
+     "options": {
+      "A": "limited while means are scarce",
+      "B": "unlimited and means are also unlimited",
+      "C": "limited and means are also limited",
+      "D": "unlimited while means are scarce"
+     },
+     "answer": "D",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Economic Systems",
+   "questions": [
+    {
+     "ref": "2010 Q3",
+     "source": "JAMB 2010 Q3",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The downturn in the prices of shares on stock markets is a highlight of</p>",
+     "options": {
+      "A": "efficient allocation of resources",
+      "B": "the invisible hand",
+      "C": "the regulatory nature of the market",
+      "D": "consumer rationality"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q2",
+     "source": "JAMB 2012 Q2",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A major disadvantage of a socialist economy is that</p>",
+     "options": {
+      "A": "corruption is rampant",
+      "B": "consumer's sovereignty is lost",
+      "C": "income inequality is entrenched",
+      "D": "there is high level of unemployment"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q44",
+     "source": "JAMB 2012 Q44",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A policy aimed at enhancing globalization of the Nigerian economy is</p>",
+     "options": {
+      "A": "indigenization",
+      "B": "deregulation",
+      "C": "commercialization",
+      "D": "privatization"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q2",
+     "source": "JAMB 2013 Q2",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>An economy in which both the public and private sectors contribute to economic growth is a</p>",
+     "options": {
+      "A": "feudal economy",
+      "B": "capitalist economy",
+      "C": "socialist economy",
+      "D": "mixed economy"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q2",
+     "source": "JAMB 2014 Q2",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The choice of how to produce in a command economy is determined by</p>",
+     "options": {
+      "A": "government",
+      "B": "consumer",
+      "C": "industrialists",
+      "D": "labour unions"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q3",
+     "source": "JAMB 2014 Q3",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>In capitalist economies, questions about what to produce are ultimately answered by</p>",
+     "options": {
+      "A": "income level of households",
+      "B": "available technical skills in the economy",
+      "C": "output decisions of firms",
+      "D": "holding decision of households"
+     },
+     "answer": "A",
+     "explanation": "Under capitalism consumers decide what is produced by how they spend their incomes (\"consumer sovereignty\")."
+    },
+    {
+     "ref": "2015 Q10",
+     "source": "JAMB 2015 Q10",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>In a pure capitalist economy, the means and forces of production are owned and controlled by the</p>",
+     "options": {
+      "A": "public and private sectors",
+      "B": "feudal lords",
+      "C": "public sector",
+      "D": "private sector"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q16",
+     "source": "JAMB 2016 Q16",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The choice of how to produce in a command economy is determined by</p>",
+     "options": {
+      "A": "consumers",
+      "B": "government",
+      "C": "industries",
+      "D": "labour unions"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q17",
+     "source": "JAMB 2017 Q17",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Freedom of consumption and production are characteristics of</p>",
+     "options": {
+      "A": "socialism",
+      "B": "feudalism",
+      "C": "capitalism",
+      "D": "communism"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q5",
+     "source": "JAMB 2018 Q5",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>In a capitalist economy, factors of production are owned and controlled by the</p>",
+     "options": {
+      "A": "citizens",
+      "B": "businessmen",
+      "C": "government",
+      "D": "foreigners"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Methods and Tools of Economic Analysis",
+   "questions": [
+    {
+     "ref": "2010 Q4",
+     "source": "JAMB 2010 Q4",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If the mean (Σfx ÷ N) = 6 and N = 6, determine the value of Σfx</p>",
+     "options": {
+      "A": "36",
+      "B": "12",
+      "C": "1",
+      "D": "72"
+     },
+     "answer": "A",
+     "explanation": "The mean is Σfx ÷ N, so Σfx = mean × N = 6 × 6 = 36."
+    },
+    {
+     "ref": "2010 Q5",
+     "source": "JAMB 2010 Q5",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The standard deviation of a set of data is</p>",
+     "options": {
+      "A": "always measured from the mode",
+      "B": "the most representative of averages",
+      "C": "always measured from the median",
+      "D": "a measure of dispersion"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q6",
+     "source": "JAMB 2010 Q6",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The mean is the best measure of central tendency because it</p>",
+     "options": {
+      "A": "is not affected by extreme values in a data",
+      "B": "is a midpoint value in an array of data",
+      "C": "is a balancing point in an observation",
+      "D": "can be calculated from incomplete data"
+     },
+     "answer": "C",
+     "explanation": "The mean is the balancing point: deviations above and below it sum to zero. It IS affected by extreme values."
+    },
+    {
+     "ref": "2010 Q7",
+     "source": "JAMB 2010 Q7",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The most popular sizes of dresses and shoes are determined by the</p>",
+     "options": {
+      "A": "range",
+      "B": "mean",
+      "C": "mode",
+      "D": "median"
+     },
+     "answer": "C",
+     "explanation": "The mode is the most frequent value, so it gives the most popular size."
+    },
+    {
+     "ref": "2011 Q4",
+     "source": "JAMB 2011 Q4",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A major disadvantage of the arithmetic mean is that it is</p>",
+     "options": {
+      "A": "not useful for large data",
+      "B": "not suitable for further statistical analysis",
+      "C": "cumbersome to determine the actual value",
+      "D": "affected by extreme data"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q9",
+     "source": "JAMB 2011 Q9",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The median of an odd-numbered set of scores is the</p>",
+     "options": {
+      "A": "middle value in the set",
+      "B": "highest value in the set",
+      "C": "arithmetic mean of the set",
+      "D": "most frequently occurring score"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q3",
+     "source": "JAMB 2012 Q3",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>\"The privatization of public enterprises will lead to efficient management of resources in the economy.\" This statement can best be described as</p>",
+     "options": {
+      "A": "normative reasoning",
+      "B": "inductive reasoning",
+      "C": "deductive reasoning",
+      "D": "positive reasoning"
+     },
+     "answer": "D",
+     "explanation": "The statement is a testable prediction about what will happen, not a value judgement, so it is positive reasoning."
+    },
+    {
+     "ref": "2012 Q4",
+     "source": "JAMB 2012 Q4",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The sign of the slope of a graph in economic analysis is important because it</p>",
+     "options": {
+      "A": "shows whether a good is normal or inferior",
+      "B": "shows the relationship between variables",
+      "C": "reveals the magnitude of the change between variables",
+      "D": "helps to determine the unit of measurement of variables"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q6",
+     "source": "JAMB 2012 Q6",
+     "year": 2012,
+     "difficulty": "hard",
+     "text": "<p>The pie chart below shows how the oil, agriculture, mining and manufacturing sectors contribute to GDP. If the GDP is ₦60 billion, what is the difference between the contributions of the oil and manufacturing sectors?</p>",
+     "options": {
+      "A": "₦11.7 billion",
+      "B": "₦13.3 billion",
+      "C": "₦21.7 billion",
+      "D": "₦26.6 billion"
+     },
+     "answer": "B",
+     "explanation": "Oil = 160/360 × ₦60bn = ₦26.7bn; manufacturing = 80/360 × ₦60bn = ₦13.3bn; difference = ₦13.3bn.",
+     "image": "/questions/economics/eco-2012-q6.png"
+    },
+    {
+     "ref": "2013 Q3",
+     "source": "JAMB 2013 Q3",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If the standard deviation of a given data is 53, what is the variance?</p>",
+     "options": {
+      "A": "2,082",
+      "B": "2,809",
+      "C": "2,808",
+      "D": "2,209"
+     },
+     "answer": "B",
+     "explanation": "Variance = (standard deviation)² = 53² = 2,809."
+    },
+    {
+     "ref": "2013 Q4",
+     "source": "JAMB 2013 Q4",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Which of the following sets of statistical tools is used for further economic analysis?</p>",
+     "options": {
+      "A": "the median and standard deviation",
+      "B": "the mean and mode",
+      "C": "the mean and standard deviation",
+      "D": "the mode and median"
+     },
+     "answer": "C",
+     "explanation": "The mean and standard deviation use every value and can be handled algebraically, so they are used for further analysis."
+    },
+    {
+     "ref": "2013 Q6",
+     "source": "JAMB 2013 Q6 (also 2016 Q25)",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Find the median of the following set of data: 35, 10, 14, 38, 15, 18, 22, 30 and 28</p>",
+     "options": {
+      "A": "10",
+      "B": "38",
+      "C": "35",
+      "D": "22"
+     },
+     "answer": "D",
+     "explanation": "In order: 10, 14, 15, 18, 22, 28, 30, 35, 38. The middle (5th) value is 22."
+    },
+    {
+     "ref": "2014 Q4",
+     "source": "JAMB 2014 Q4",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The best measure of dispersion to determine the tallest tree in a forest is</p>",
+     "options": {
+      "A": "range",
+      "B": "variance",
+      "C": "standard deviation",
+      "D": "mean deviation"
+     },
+     "answer": "A",
+     "explanation": "The range runs from the smallest to the largest value, so it picks out the extreme (the tallest tree)."
+    },
+    {
+     "ref": "2014 Q5",
+     "source": "JAMB 2014 Q5",
+     "year": 2014,
+     "difficulty": "hard",
+     "text": "<p>The pie chart below shows how the sectors of an economy contribute to national income. What is the percentage contribution of services to the national income?</p>",
+     "options": {
+      "A": "15%",
+      "B": "10%",
+      "C": "54%",
+      "D": "24%"
+     },
+     "answer": "A",
+     "explanation": "Services = 360° − 72° − 126° − 108° = 54°; 54/360 = 15%.",
+     "image": "/questions/economics/eco-2014-q5.png"
+    },
+    {
+     "ref": "2015 Q19",
+     "source": "JAMB 2015 Q19",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The most difficult measure of central tendency to determine in a grouped data is</p>",
+     "options": {
+      "A": "range",
+      "B": "variance",
+      "C": "mean",
+      "D": "mode"
+     },
+     "answer": "D",
+     "explanation": "For grouped data the mode needs an interpolation formula, so it is the hardest of these averages to find. Range and variance are not measures of central tendency."
+    },
+    {
+     "ref": "2015 Q41",
+     "source": "JAMB 2015 Q41",
+     "year": 2015,
+     "difficulty": "hard",
+     "text": "<p>From the bar chart of students' marks below, find the modal score</p>",
+     "options": {
+      "A": "40",
+      "B": "20",
+      "C": "100",
+      "D": "60"
+     },
+     "answer": "D",
+     "explanation": "The tallest bar is at 60.",
+     "image": "/questions/economics/eco-2015-q41.png"
+    },
+    {
+     "ref": "2015 Q45",
+     "source": "JAMB 2015 Q45",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Determine the median of 6, 10, 5, 12, 20, 18, 20 and 4</p>",
+     "options": {
+      "A": "11",
+      "B": "9.67",
+      "C": "12.56",
+      "D": "12"
+     },
+     "answer": "A",
+     "explanation": "In order: 4, 5, 6, 10, 12, 18, 20, 20. Median = (10 + 12) ÷ 2 = 11."
+    },
+    {
+     "ref": "2016 Q6",
+     "source": "JAMB 2016 Q6",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Given: 32, 18, 24, 17, 16, 32, 28, 68, 71 and 15, the mode of the distribution is</p>",
+     "options": {
+      "A": "71",
+      "B": "56",
+      "C": "32",
+      "D": "15"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q8",
+     "source": "JAMB 2016 Q8",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Given: 2, 4, 6, 8, 4 and 6, the absolute mean deviation is</p>",
+     "options": {
+      "A": "6.00",
+      "B": "1.67",
+      "C": "30.00",
+      "D": "0.60"
+     },
+     "answer": "B",
+     "explanation": "Mean = 30 ÷ 6 = 5; absolute deviations 3, 1, 1, 3, 1, 1 sum to 10; 10 ÷ 6 = 1.67."
+    },
+    {
+     "ref": "2016 Q41",
+     "source": "JAMB 2016 Q41",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Given: 32, 18, 24, 17, 16, 32, 28, 68, 71 and 15, what is the range?</p>",
+     "options": {
+      "A": "26",
+      "B": "32",
+      "C": "56",
+      "D": "68"
+     },
+     "answer": "C",
+     "explanation": "Range = 71 − 15 = 56."
+    },
+    {
+     "ref": "2017 Q1",
+     "source": "JAMB 2017 Q1",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>If the arithmetic mean of 2, 3, 5, 8, Z, 10 and 12 is 7, what is the value of Z?</p>",
+     "options": {
+      "A": "8",
+      "B": "9",
+      "C": "10",
+      "D": "7"
+     },
+     "answer": "B",
+     "explanation": "Total = 7 × 7 = 49; the known values add to 40, so Z = 9."
+    },
+    {
+     "ref": "2017 Q12",
+     "source": "JAMB 2017 Q12",
+     "year": 2017,
+     "difficulty": "hard",
+     "text": "<p>The pie chart below shows the shares of the factors of production. The percentage contribution of entrepreneur is</p>",
+     "options": {
+      "A": "2.77%",
+      "B": "33.33%",
+      "C": "27.70%",
+      "D": "3.33%"
+     },
+     "answer": "B",
+     "explanation": "120/360 × 100 = 33.33%.",
+     "image": "/questions/economics/eco-2017-q12.png"
+    },
+    {
+     "ref": "2018 Q22",
+     "source": "JAMB 2018 Q22",
+     "year": 2018,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>X</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>F</td><td>2</td><td>5</td><td>2</td><td>1</td></tr></tbody></table><p>From the table above, the mean of the distribution is</p>",
+     "options": {
+      "A": "2.2",
+      "B": "2.5",
+      "C": "3.2",
+      "D": "4.5"
+     },
+     "answer": "C",
+     "explanation": "Σfx = 4 + 15 + 8 + 5 = 32; Σf = 10; mean = 3.2."
+    },
+    {
+     "ref": "2018 Q23",
+     "source": "JAMB 2018 Q23",
+     "year": 2018,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>X</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>F</td><td>2</td><td>5</td><td>2</td><td>1</td></tr></tbody></table><p>From the table above, what is the median of the distribution?</p>",
+     "options": {
+      "A": "5",
+      "B": "4",
+      "C": "3",
+      "D": "2"
+     },
+     "answer": "C",
+     "explanation": "The 10 values in order are 2, 2, 3, 3, 3, 3, 3, 4, 4, 5; the 5th and 6th are both 3."
+    },
+    {
+     "ref": "2018 Q25",
+     "source": "JAMB 2018 Q25",
+     "year": 2018,
+     "difficulty": "hard",
+     "text": "<p>A country's budget allocation to various sectors of the economy is shown in the pie chart below. If the budget of the country was $7,200.00, how much is allocated to education?</p>",
+     "options": {
+      "A": "$2,400.00",
+      "B": "$2,000.00",
+      "C": "$200.00",
+      "D": "$1,000.00"
+     },
+     "answer": "A",
+     "explanation": "120/360 × $7,200 = $2,400.",
+     "image": "/questions/economics/eco-2018-q25.png"
+    },
+    {
+     "ref": "2018 Q26",
+     "source": "JAMB 2018 Q26",
+     "year": 2018,
+     "difficulty": "hard",
+     "text": "<p>A country's budget allocation to various sectors of the economy is shown in the pie chart below. What is the ratio of expenditure on health to agriculture?</p>",
+     "options": {
+      "A": "2:3",
+      "B": "3:4",
+      "C": "4:3",
+      "D": "5:4"
+     },
+     "answer": "B",
+     "explanation": "60° : 80° = 3 : 4.",
+     "image": "/questions/economics/eco-2018-q26.png"
+    },
+    {
+     "ref": "2018 Q36",
+     "source": "JAMB 2018 Q36",
+     "year": 2018,
+     "difficulty": "hard",
+     "text": "<p>The histogram below shows the scores of students in an examination. If the pass mark was 40, how many students passed the examination?</p>",
+     "options": {
+      "A": "100",
+      "B": "120",
+      "C": "160",
+      "D": "200"
+     },
+     "answer": "C",
+     "explanation": "Scores of 40 and above: 100 + 40 + 20 = 160.",
+     "image": "/questions/economics/eco-2018-q36.png"
+    },
+    {
+     "ref": "2018 Q37",
+     "source": "JAMB 2018 Q37",
+     "year": 2018,
+     "difficulty": "hard",
+     "text": "<p>The histogram below shows the scores of students in an examination. How many students took the examination?</p>",
+     "options": {
+      "A": "280",
+      "B": "240",
+      "C": "200",
+      "D": "80"
+     },
+     "answer": "A",
+     "explanation": "40 + 80 + 100 + 40 + 20 = 280.",
+     "image": "/questions/economics/eco-2018-q37.png"
+    }
+   ]
+  },
+  {
+   "name": "Theory of Demand",
+   "questions": [
+    {
+     "ref": "2010 Q9",
+     "source": "JAMB 2010 Q9",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If the price of a commodity with elastic demand increases, the revenue accruing to the producer will</p>",
+     "options": {
+      "A": "double",
+      "B": "increase",
+      "C": "be constant",
+      "D": "decrease"
+     },
+     "answer": "D",
+     "explanation": "With elastic demand, a price rise cuts quantity by a bigger percentage, so total revenue falls."
+    },
+    {
+     "ref": "2011 Q5",
+     "source": "JAMB 2011 Q5",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Demand patterns are determined by the market on the basis of</p>",
+     "options": {
+      "A": "scale of preference",
+      "B": "consumer sovereignty",
+      "C": "consumer rationality",
+      "D": "price of the commodity"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q7",
+     "source": "JAMB 2011 Q7",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>If the demand for one commodity excludes another, it is said to be</p>",
+     "options": {
+      "A": "complementary demand",
+      "B": "competitive demand",
+      "C": "composite demand",
+      "D": "derived demand"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q8",
+     "source": "JAMB 2011 Q8",
+     "year": 2011,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>Price (₦)</th><th>Quantity (kg)</th></tr></thead><tbody><tr><td>1</td><td>100</td></tr><tr><td>2</td><td>120</td></tr><tr><td>3</td><td>150</td></tr><tr><td>4</td><td>180</td></tr><tr><td>5</td><td>200</td></tr></tbody></table><p>The graph of the schedule above will depict</p>",
+     "options": {
+      "A": "a kinked demand curve",
+      "B": "a normal demand curve",
+      "C": "an abnormal demand curve",
+      "D": "a diminishing marginal utility curve"
+     },
+     "answer": "C",
+     "explanation": "Quantity rises as price rises. Read as a demand schedule, that is an abnormal (upward-sloping) demand curve."
+    },
+    {
+     "ref": "2012 Q7",
+     "source": "JAMB 2012 Q7",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>If the quantity of rice bought decreases from 250 tonnes to 200 tonnes owing to a 2% rise in price, it shows that there is a change in</p>",
+     "options": {
+      "A": "consumers' income",
+      "B": "demand",
+      "C": "consumers' tastes",
+      "D": "quantity demanded"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q8",
+     "source": "JAMB 2012 Q8",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A rise in income will, ceteris paribus, bring about</p>",
+     "options": {
+      "A": "a movement along the demand curve",
+      "B": "a leftward shift of the demand curve",
+      "C": "a rightward shift of the demand curve",
+      "D": "no effect on the demand curve"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q9",
+     "source": "JAMB 2012 Q9",
+     "year": 2012,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>Price (₦)</th><th>Quantity (kg)</th></tr></thead><tbody><tr><td>50</td><td>500</td></tr><tr><td>70</td><td>400</td></tr></tbody></table><p>From the table above, calculate the price elasticity of demand</p>",
+     "options": {
+      "A": "5.0",
+      "B": "2.0",
+      "C": "1.0",
+      "D": "0.5"
+     },
+     "answer": "D",
+     "explanation": "%ΔQ = 100/500 = 20%; %ΔP = 20/50 = 40%; elasticity = 20 ÷ 40 = 0.5."
+    },
+    {
+     "ref": "2012 Q10",
+     "source": "JAMB 2012 Q10",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>If the price of an item increases by 8% while the quantity demanded falls from 1500 units to 1492 units, the demand is said to be</p>",
+     "options": {
+      "A": "perfectly elastic",
+      "B": "inelastic",
+      "C": "elastic",
+      "D": "perfectly inelastic"
+     },
+     "answer": "B",
+     "explanation": "%ΔQ = 8/1500 ≈ 0.53%; 0.53 ÷ 8 ≈ 0.07, which is less than 1."
+    },
+    {
+     "ref": "2013 Q8",
+     "source": "JAMB 2013 Q8",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>An increase in the price of a commodity will result in</p>",
+     "options": {
+      "A": "a decrease in the quantity demanded",
+      "B": "an increase in demand",
+      "C": "an increase in quantity demanded",
+      "D": "a decrease in demand"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q9",
+     "source": "JAMB 2013 Q9",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If the price of a bicycle changes from ₦120 to ₦80 and quantity bought changes from 300 to 500 units, the elasticity of demand for bicycles is</p>",
+     "options": {
+      "A": "66.7",
+      "B": "0.5",
+      "C": "1.5",
+      "D": "2.0"
+     },
+     "answer": "D",
+     "explanation": "%ΔQ = 200/300 = 66.7%; %ΔP = 40/120 = 33.3%; elasticity = 2.0."
+    },
+    {
+     "ref": "2013 Q10",
+     "source": "JAMB 2013 Q10",
+     "year": 2013,
+     "difficulty": "hard",
+     "text": "<p>From the graph below, the price elasticity of demand is</p>",
+     "options": {
+      "A": "unitarily elastic",
+      "B": "perfectly elastic",
+      "C": "perfectly inelastic",
+      "D": "fairly inelastic"
+     },
+     "answer": "C",
+     "explanation": "",
+     "image": "/questions/economics/eco-2013-q10.png"
+    },
+    {
+     "ref": "2014 Q7",
+     "source": "JAMB 2014 Q7",
+     "year": 2014,
+     "difficulty": "hard",
+     "text": "<p>A combination of factors responsible for a shift from D₀D₀ to D₁D₁ in the graph below are</p>",
+     "options": {
+      "A": "consumers' income and change in technology",
+      "B": "price of the commodity and weather conditions",
+      "C": "consumers' taste and change in price",
+      "D": "consumers' income and population size"
+     },
+     "answer": "D",
+     "explanation": "Price and weather do not shift demand.",
+     "image": "/questions/economics/eco-2014-q7.png"
+    },
+    {
+     "ref": "2014 Q9",
+     "source": "JAMB 2014 Q9",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A change in demand for a normal good implies that there is a</p>",
+     "options": {
+      "A": "change in the quantity demanded as price changes",
+      "B": "shift in the demand curve",
+      "C": "movement along a given demand curve",
+      "D": "change in the price elasticity of demand"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q17",
+     "source": "JAMB 2015 Q17",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A fall in the price of ostentatious goods will</p>",
+     "options": {
+      "A": "increase the quantity demanded",
+      "B": "decrease the quantity demanded",
+      "C": "decrease demand",
+      "D": "increase demand"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q39",
+     "source": "JAMB 2015 Q39",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>If a fall in the price of commodity K brought about an increase in the demand for commodity Y, the two commodities are</p>",
+     "options": {
+      "A": "composites",
+      "B": "derived in nature",
+      "C": "substitutes",
+      "D": "complements"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q48",
+     "source": "JAMB 2015 Q48",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>If Qd = 40 − 4P and P = ₦4, what is the quantity demanded?</p>",
+     "options": {
+      "A": "30",
+      "B": "32",
+      "C": "24",
+      "D": "26"
+     },
+     "answer": "C",
+     "explanation": "Qd = 40 − 4(4) = 24."
+    },
+    {
+     "ref": "2016 Q7",
+     "source": "JAMB 2016 Q7",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The major determinant of income elasticity of demand is</p>",
+     "options": {
+      "A": "government policy",
+      "B": "the availability of substitutes",
+      "C": "the price of the good",
+      "D": "the level of consumer's income"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q11",
+     "source": "JAMB 2016 Q11",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The demand curve for a normal good is negatively sloped because</p>",
+     "options": {
+      "A": "price is an incentive to producers",
+      "B": "price is an incentive to consumers",
+      "C": "demand always exceeds supply",
+      "D": "price and quantity move in the same direction"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q23",
+     "source": "JAMB 2016 Q23",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>A major determinant of demand is</p>",
+     "options": {
+      "A": "incentives to workers",
+      "B": "level of technology",
+      "C": "population",
+      "D": "cost of production"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q37",
+     "source": "JAMB 2016 Q37",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The demand for inferior goods is inversely related to change in</p>",
+     "options": {
+      "A": "income",
+      "B": "price",
+      "C": "supply",
+      "D": "taste"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q10",
+     "source": "JAMB 2017 Q10",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>If the demand for palm oil is for the purpose of soap production and cooking, the demand is said to be</p>",
+     "options": {
+      "A": "competitive",
+      "B": "complementary",
+      "C": "composite",
+      "D": "derived"
+     },
+     "answer": "C",
+     "explanation": "One good wanted for several uses is composite demand."
+    },
+    {
+     "ref": "2018 Q20",
+     "source": "JAMB 2018 Q20",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The type of demand that exists between torchlight and battery is</p>",
+     "options": {
+      "A": "competitive demand",
+      "B": "complementary demand",
+      "C": "composite demand",
+      "D": "independent demand"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Theory of Consumer Behaviour",
+   "questions": [
+    {
+     "ref": "2010 Q11",
+     "source": "JAMB 2010 Q11",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Consumer surplus tends to be higher when demand is</p>",
+     "options": {
+      "A": "inelastic",
+      "B": "perfectly elastic",
+      "C": "elastic",
+      "D": "unitarily elastic"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q12",
+     "source": "JAMB 2010 Q12",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>One of the assumptions of ordinal utility theory is that</p>",
+     "options": {
+      "A": "choice is not consistent",
+      "B": "utility can be ranked",
+      "C": "total utility is a function of price",
+      "D": "satisfaction is measurable"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q13",
+     "source": "JAMB 2010 Q13",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The law of diminishing marginal utility explains why</p>",
+     "options": {
+      "A": "the slope of a normal demand curve is negative",
+      "B": "an abnormal demand curve slopes upwards",
+      "C": "the slope of a normal demand curve is positive",
+      "D": "the consumption of inferior goods increases with income"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q14",
+     "source": "JAMB 2010 Q14",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If a consumer plans to spend 120k on four oranges but spent 80k, his consumer surplus is</p>",
+     "options": {
+      "A": "₦1.50",
+      "B": "₦0.40",
+      "C": "₦1.00",
+      "D": "₦2.00"
+     },
+     "answer": "B",
+     "explanation": "Consumer surplus = 120k − 80k = 40k = ₦0.40."
+    },
+    {
+     "ref": "2011 Q6",
+     "source": "JAMB 2011 Q6",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A consumer surplus measures the</p>",
+     "options": {
+      "A": "benefits derived from consuming a cheap commodity",
+      "B": "excess of total expenditure over total utility",
+      "C": "difference between marginal utility and marginal cost",
+      "D": "excess of marginal utility over price"
+     },
+     "answer": "D",
+     "explanation": "Consumer surplus is the excess of the satisfaction (marginal utility) a consumer gets over the price paid."
+    },
+    {
+     "ref": "2011 Q13",
+     "source": "JAMB 2011 Q13 (also 2016 Q44)",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>When a consumer is at equilibrium, the MRSxy is equal to the</p>",
+     "options": {
+      "A": "sum of the two prices",
+      "B": "product of the two prices",
+      "C": "ratio of the two prices",
+      "D": "difference of the two prices"
+     },
+     "answer": "C",
+     "explanation": "At equilibrium MRSxy = Px/Py, the ratio of the two prices."
+    },
+    {
+     "ref": "2011 Q15",
+     "source": "JAMB 2011 Q15",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Ranking is the method used in measuring</p>",
+     "options": {
+      "A": "marginal utility",
+      "B": "ordinal utility",
+      "C": "cardinal utility",
+      "D": "total utility"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q11",
+     "source": "JAMB 2012 Q11",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Comparison of interpersonal utility is impossible because</p>",
+     "options": {
+      "A": "utility is measured in utils",
+      "B": "marginal utility is not observable",
+      "C": "utility is subjectively determined",
+      "D": "individual incomes differ"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q12",
+     "source": "JAMB 2012 Q12",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>When the slope of the total utility curve is declining, the marginal utility of a consumer will be increasing if he</p>",
+     "options": {
+      "A": "stops consuming more of the commodity",
+      "B": "reduces the quantity consumed",
+      "C": "increases the quantity consumed",
+      "D": "consumes more of another commodity"
+     },
+     "answer": "B",
+     "explanation": "Marginal utility rises as he consumes less of the good."
+    },
+    {
+     "ref": "2012 Q13",
+     "source": "JAMB 2012 Q13",
+     "year": 2012,
+     "difficulty": "hard",
+     "text": "<p>In the indifference curve diagram below, the consumer is at equilibrium at point</p>",
+     "options": {
+      "A": "N",
+      "B": "P",
+      "C": "M",
+      "D": "K"
+     },
+     "answer": "D",
+     "explanation": "Equilibrium is where the budget line touches the highest indifference curve, at K.",
+     "image": "/questions/economics/eco-2012-q13.png"
+    },
+    {
+     "ref": "2012 Q14",
+     "source": "JAMB 2012 Q14",
+     "year": 2012,
+     "difficulty": "hard",
+     "text": "<p>In the indifference curve diagram below, to move from point M to K, the consumer has to increase the</p>",
+     "options": {
+      "A": "consumption of X and reduce the consumption of Y",
+      "B": "expenditure on Y",
+      "C": "expenditure on X",
+      "D": "consumption of Y and reduce the consumption of X"
+     },
+     "answer": "D",
+     "explanation": "K lies above and to the left of M: more Y and less X.",
+     "image": "/questions/economics/eco-2012-q14.png"
+    },
+    {
+     "ref": "2013 Q11",
+     "source": "JAMB 2013 Q11",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>One of the assumptions of the cardinalist approach is</p>",
+     "options": {
+      "A": "diminishing marginal rate of substitution",
+      "B": "the consistency and transitivity of choice",
+      "C": "that total utility depends on the quantity of the commodities consumed",
+      "D": "unstable marginal utility of money"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q12",
+     "source": "JAMB 2013 Q12",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Utility is the satisfaction derived from the</p>",
+     "options": {
+      "A": "distribution of goods and services",
+      "B": "use of goods and services",
+      "C": "demand of goods and services",
+      "D": "production of goods and services"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q13",
+     "source": "JAMB 2013 Q13",
+     "year": 2013,
+     "difficulty": "hard",
+     "text": "<p>From the indifference curves below, the consumer will prefer combination</p>",
+     "options": {
+      "A": "F",
+      "B": "S",
+      "C": "M",
+      "D": "K"
+     },
+     "answer": "B",
+     "explanation": "S lies on the highest indifference curve, I3.",
+     "image": "/questions/economics/eco-2013-q13.png"
+    },
+    {
+     "ref": "2014 Q12",
+     "source": "JAMB 2014 Q12",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A rightward shift of the budget line is caused by a</p>",
+     "options": {
+      "A": "fall in consumer income",
+      "B": "change in consumer taste",
+      "C": "fall in the commodity relative price",
+      "D": "rise in the commodity relative price"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q9",
+     "source": "JAMB 2015 Q9",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>In the theory of consumer behaviour, the sum of all marginal utilities is</p>",
+     "options": {
+      "A": "average marginal utility",
+      "B": "the initial marginal utility",
+      "C": "total utility",
+      "D": "diminishing marginal utility"
+     },
+     "answer": "C",
+     "explanation": "Adding up the marginal utilities of every unit gives total utility."
+    },
+    {
+     "ref": "2015 Q25",
+     "source": "JAMB 2015 Q25",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>An indifference map is made up of a set of</p>",
+     "options": {
+      "A": "consumers' total utility",
+      "B": "consumer surplus",
+      "C": "budget lines",
+      "D": "indifference curves"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q36",
+     "source": "JAMB 2016 Q36",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The combination of two commodities that yield the same level of satisfaction is illustrated by</p>",
+     "options": {
+      "A": "a budget line",
+      "B": "an isocost curve",
+      "C": "a production possibility curve",
+      "D": "an indifference curve"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q42",
+     "source": "JAMB 2016 Q42",
+     "year": 2016,
+     "difficulty": "hard",
+     "text": "<p>From the diagram below, the consumer is at equilibrium at point</p>",
+     "options": {
+      "A": "G",
+      "B": "F",
+      "C": "K",
+      "D": "M"
+     },
+     "answer": "D",
+     "explanation": "The budget line touches (is tangent to) the highest curve it can reach, I3, at M. F and G lie on a lower curve.",
+     "image": "/questions/economics/eco-2016-q42.png"
+    },
+    {
+     "ref": "2017 Q35",
+     "source": "JAMB 2017 Q35",
+     "year": 2017,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>Cups of milk taken</th><th>Total utility</th><th>Marginal utility</th></tr></thead><tbody><tr><td>1</td><td>18</td><td>18</td></tr><tr><td>2</td><td>24</td><td>6</td></tr><tr><td>3</td><td>29</td><td>5</td></tr><tr><td>4</td><td>X</td><td>3</td></tr><tr><td>5</td><td>34</td><td>Z</td></tr><tr><td>6</td><td>35</td><td>1</td></tr><tr><td>7</td><td>35</td><td>0</td></tr></tbody></table><p>From the table above, what is the value of X?</p>",
+     "options": {
+      "A": "32",
+      "B": "35",
+      "C": "34",
+      "D": "30"
+     },
+     "answer": "A",
+     "explanation": "X = 29 + 3 = 32."
+    },
+    {
+     "ref": "2017 Q36",
+     "source": "JAMB 2017 Q36",
+     "year": 2017,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>Quantity consumed</th><th>Total utility</th><th>Marginal utility</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>–</td></tr><tr><td>1</td><td>10</td><td>10</td></tr><tr><td>2</td><td>15</td><td>5</td></tr><tr><td>3</td><td>17</td><td>2</td></tr><tr><td>4</td><td>18</td><td>1</td></tr><tr><td>5</td><td>18</td><td>0</td></tr></tbody></table><p>From the table above, it can be inferred that there is</p>",
+     "options": {
+      "A": "diminishing returns to scale",
+      "B": "excess of demand",
+      "C": "diminishing marginal utility",
+      "D": "diminishing marginal productivity"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q38",
+     "source": "JAMB 2018 Q38",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Utility is the satisfaction derived from</p>",
+     "options": {
+      "A": "production",
+      "B": "distribution",
+      "C": "consumption",
+      "D": "demand"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Theory of Supply",
+   "questions": [
+    {
+     "ref": "2010 Q15",
+     "source": "JAMB 2010 Q15",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A set of factors that can shift the supply curve are changes in</p>",
+     "options": {
+      "A": "weather, price and technology",
+      "B": "technology, weather and population",
+      "C": "technology, price and taste",
+      "D": "population, price and taste"
+     },
+     "answer": "B",
+     "explanation": "Own price only causes a movement along the supply curve, so options with \"price\" are out."
+    },
+    {
+     "ref": "2010 Q16",
+     "source": "JAMB 2010 Q16",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If the coefficient of price elasticity of supply is greater than one, the supply is said to be</p>",
+     "options": {
+      "A": "perfectly elastic",
+      "B": "fairly inelastic",
+      "C": "infinitely inelastic",
+      "D": "fairly elastic"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q17",
+     "source": "JAMB 2010 Q17",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If commodity X is a by-product of commodity Y, this implies that both commodities are</p>",
+     "options": {
+      "A": "in competitive supply",
+      "B": "in composite supply",
+      "C": "jointly supplied",
+      "D": "in excess supply"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q23",
+     "source": "JAMB 2010 Q23",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>An industry's supply curve is more likely to be elastic when firms are</p>",
+     "options": {
+      "A": "enjoying free entry and exit",
+      "B": "operating at full capacity",
+      "C": "operating below capacity",
+      "D": "maximizing profits"
+     },
+     "answer": "C",
+     "explanation": "Firms with spare capacity can raise output quickly, so supply is elastic."
+    },
+    {
+     "ref": "2011 Q12",
+     "source": "JAMB 2011 Q12",
+     "year": 2011,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>Price (₦)</th><th>Quantity (bags)</th></tr></thead><tbody><tr><td>1</td><td>60</td></tr><tr><td>2</td><td>120</td></tr></tbody></table><p>From the table above, the price elasticity of supply is</p>",
+     "options": {
+      "A": "4",
+      "B": "25",
+      "C": "1",
+      "D": "2"
+     },
+     "answer": "C",
+     "explanation": "%ΔQ = 100%, %ΔP = 100%, so elasticity = 1."
+    },
+    {
+     "ref": "2011 Q16",
+     "source": "JAMB 2011 Q16",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>If a firm is faced with an elastic supply curve, its revenue will</p>",
+     "options": {
+      "A": "be supplied at a higher price",
+      "B": "double at a higher price",
+      "C": "increase by more than the percentage increase in price",
+      "D": "equal percentage change in price"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q15",
+     "source": "JAMB 2012 Q15",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The supply of cocoa is influenced by</p>",
+     "options": {
+      "A": "seasonal conditions",
+      "B": "the efficacy of fertilizer used",
+      "C": "the demand for beverages",
+      "D": "the availability of close substitutes"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q16",
+     "source": "JAMB 2012 Q16",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>If quantity supplied is constant irrespective of price changes, the supply elasticity is</p>",
+     "options": {
+      "A": "unitary",
+      "B": "infinity",
+      "C": "fairly elastic",
+      "D": "perfectly inelastic"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q14",
+     "source": "JAMB 2013 Q14",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>One of the major factors that brings about changes in supply is</p>",
+     "options": {
+      "A": "market discrimination",
+      "B": "availability of storage facilities",
+      "C": "the cost of storage",
+      "D": "incentives granted to workers"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q15",
+     "source": "JAMB 2013 Q15",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If P = ¼(Qs + 10), what is the quantity supplied at ₦14?</p>",
+     "options": {
+      "A": "14",
+      "B": "60",
+      "C": "46",
+      "D": "32"
+     },
+     "answer": "C",
+     "explanation": "14 × 4 = 56, so Qs = 46."
+    },
+    {
+     "ref": "2013 Q16",
+     "source": "JAMB 2013 Q16",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If the supply of a product is elastic, a small reduction in price will</p>",
+     "options": {
+      "A": "reduce the cost of production",
+      "B": "reduce the quantity supplied",
+      "C": "increase the quantity supplied",
+      "D": "lead to no change in the quantity supplied"
+     },
+     "answer": "B",
+     "explanation": "With elastic supply, quantity supplied responds strongly to price, so a small price cut reduces it."
+    },
+    {
+     "ref": "2013 Q17",
+     "source": "JAMB 2013 Q17",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The supply of beverages by firms in a monopolistic market is an example of</p>",
+     "options": {
+      "A": "derived demand",
+      "B": "competitive supply",
+      "C": "composite supply",
+      "D": "joint demand"
+     },
+     "answer": "C",
+     "explanation": "Many firms supplying close substitutes for the same want is composite supply."
+    },
+    {
+     "ref": "2014 Q13",
+     "source": "JAMB 2014 Q13",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Given the supply function P = ¼(Qs + 10), when P = ₦10, what is Qs?</p>",
+     "options": {
+      "A": "20",
+      "B": "15",
+      "C": "50",
+      "D": "30"
+     },
+     "answer": "D",
+     "explanation": "10 = ¼(Qs + 10), so Qs + 10 = 40 and Qs = 30."
+    },
+    {
+     "ref": "2014 Q14",
+     "source": "JAMB 2014 Q14",
+     "year": 2014,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>Price (₦)</th><th>Quantity supplied</th></tr></thead><tbody><tr><td>8</td><td>20</td></tr><tr><td>10</td><td>24</td></tr></tbody></table><p>From the table above, calculate the price elasticity of supply</p>",
+     "options": {
+      "A": "0.50",
+      "B": "0.80",
+      "C": "2.00",
+      "D": "1.25"
+     },
+     "answer": "B",
+     "explanation": "%ΔQ = 4/20 = 20%; %ΔP = 2/8 = 25%; elasticity = 0.8."
+    },
+    {
+     "ref": "2015 Q30",
+     "source": "JAMB 2015 Q30",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The law of supply states that the</p>",
+     "options": {
+      "A": "higher the price, the higher the quantity supplied",
+      "B": "quantity supplied is always equal to the quantity demanded",
+      "C": "lower the price, the higher the quantity supplied",
+      "D": "higher the price, the lower the quantity supplied"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q44",
+     "source": "JAMB 2015 Q44",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The supply of agricultural products is mainly determined by</p>",
+     "options": {
+      "A": "consumers' taste",
+      "B": "consumers' income",
+      "C": "technology",
+      "D": "consumers"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q50",
+     "source": "JAMB 2015 Q50",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The supply of farm produce is mainly determined by</p>",
+     "options": {
+      "A": "consumers' income",
+      "B": "weather condition",
+      "C": "population",
+      "D": "consumers' taste"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q17",
+     "source": "JAMB 2016 Q17",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The coefficient of price elasticity of supply is</p>",
+     "options": {
+      "A": "% change in supply ÷ % change in price",
+      "B": "% change in quantity supplied ÷ % change in price",
+      "C": "% change in quantity supplied ÷ % change in income",
+      "D": "% change in quantity demanded ÷ % change in income"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q18",
+     "source": "JAMB 2016 Q18",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>A change in supply of a commodity is due to a change in the</p>",
+     "options": {
+      "A": "price of the commodity",
+      "B": "cost of production",
+      "C": "price of substitute",
+      "D": "population growth rate"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q43",
+     "source": "JAMB 2016 Q43",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>If P = ¼(Qs + 30), what is the quantity supplied at ₦18?</p>",
+     "options": {
+      "A": "64.5",
+      "B": "42.0",
+      "C": "2.4",
+      "D": "30.0"
+     },
+     "answer": "B",
+     "explanation": "18 = ¼(Qs + 30), so Qs = 72 − 30 = 42."
+    },
+    {
+     "ref": "2017 Q28",
+     "source": "JAMB 2017 Q28",
+     "year": 2017,
+     "difficulty": "hard",
+     "text": "<p>The graph below represents</p>",
+     "options": {
+      "A": "a decrease in quantity supplied",
+      "B": "an increase in supply",
+      "C": "an increase in quantity supplied",
+      "D": "a decrease in supply"
+     },
+     "answer": "C",
+     "explanation": "",
+     "image": "/questions/economics/eco-2017-q28.png"
+    },
+    {
+     "ref": "2017 Q30",
+     "source": "JAMB 2017 Q30",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>A change in the quantity supplied of a commodity is influenced by</p>",
+     "options": {
+      "A": "the price of substitutes",
+      "B": "the price of the commodity",
+      "C": "consumers' tastes",
+      "D": "technological know-how"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Theory of Price Determination",
+   "questions": [
+    {
+     "ref": "2010 Q10",
+     "source": "JAMB 2010 Q10",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>An excess demand for beans will result from</p>",
+     "options": {
+      "A": "an increase in the price of beans",
+      "B": "a decrease in the price of beans",
+      "C": "an increase in the supply of beans",
+      "D": "a decrease in the supply of beans"
+     },
+     "answer": "B",
+     "explanation": "A lower price raises quantity demanded and lowers quantity supplied, creating excess demand (a shortage)."
+    },
+    {
+     "ref": "2010 Q19",
+     "source": "JAMB 2010 Q19",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>In order to reduce hardship faced by consumers due to high prices, government can introduce</p>",
+     "options": {
+      "A": "maximum prices",
+      "B": "commodity boards",
+      "C": "minimum prices",
+      "D": "price control boards"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q10",
+     "source": "JAMB 2011 Q10",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>If demand increases without a change in supply, equilibrium price and quantity will</p>",
+     "options": {
+      "A": "remain unchanged",
+      "B": "shift inward",
+      "C": "fall",
+      "D": "rise"
+     },
+     "answer": "D",
+     "explanation": "A rise in demand with supply unchanged raises both equilibrium price and quantity."
+    },
+    {
+     "ref": "2011 Q14",
+     "source": "JAMB 2011 Q14",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Minimum price legislation by government will</p>",
+     "options": {
+      "A": "reduce supply",
+      "B": "increase supply",
+      "C": "reduce demand and create surplus",
+      "D": "increase demand and create scarcity"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q18",
+     "source": "JAMB 2012 Q18",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The invisible hand promotes the interests of</p>",
+     "options": {
+      "A": "consumers",
+      "B": "society",
+      "C": "government",
+      "D": "producers"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q19",
+     "source": "JAMB 2012 Q19",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Fixing price above equilibrium will cause</p>",
+     "options": {
+      "A": "demand and supply to remain constant",
+      "B": "an increase in quantity supplied",
+      "C": "an increase in supply",
+      "D": "a decrease in quantity supplied"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q20",
+     "source": "JAMB 2012 Q20",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>An important function of the price system is to</p>",
+     "options": {
+      "A": "ensure that producers' profits remain high",
+      "B": "guarantee full employment of resources",
+      "C": "allocate resources to most productive uses",
+      "D": "protect the economic interests of government"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q7",
+     "source": "JAMB 2013 Q7",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>An increase in demand without a corresponding change in supply will lead to</p>",
+     "options": {
+      "A": "a decrease in equilibrium price and increase in equilibrium quantity",
+      "B": "an increase in equilibrium price and quantity",
+      "C": "a decrease in equilibrium price and quantity",
+      "D": "an increase in equilibrium price and a decrease in equilibrium quantity"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q18",
+     "source": "JAMB 2013 Q18",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If the price of a commodity is fixed below equilibrium, this will lead to</p>",
+     "options": {
+      "A": "excess demand",
+      "B": "a decrease in price",
+      "C": "an increase in price",
+      "D": "excess supply"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q19",
+     "source": "JAMB 2013 Q19",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>One of the criticisms of the price mechanism is that</p>",
+     "options": {
+      "A": "producers are sovereign",
+      "B": "it provides low degree of freedom",
+      "C": "it widens the inequality gap",
+      "D": "consumers are sovereign"
+     },
+     "answer": "C",
+     "explanation": "The price mechanism allocates goods by ability to pay, so it widens inequality."
+    },
+    {
+     "ref": "2013 Q20",
+     "source": "JAMB 2013 Q20",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>In Nigeria, government can reduce the cost of accommodation by fixing rent</p>",
+     "options": {
+      "A": "at the prevailing rate",
+      "B": "at the equilibrium price",
+      "C": "above the equilibrium price",
+      "D": "below the equilibrium price"
+     },
+     "answer": "D",
+     "explanation": "A rent ceiling below the equilibrium rent lowers the cost of accommodation."
+    },
+    {
+     "ref": "2014 Q15",
+     "source": "JAMB 2014 Q15",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>When price is set below equilibrium, this will lead to</p>",
+     "options": {
+      "A": "an increase in the quantity supplied",
+      "B": "a new equilibrium",
+      "C": "a decrease in the quantity supplied",
+      "D": "a fall in price"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q16",
+     "source": "JAMB 2014 Q16",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Price mechanism determines the prices of commodities through</p>",
+     "options": {
+      "A": "auctioning",
+      "B": "market forces",
+      "C": "the sales of treasury bills",
+      "D": "government legislation"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q24",
+     "source": "JAMB 2015 Q24",
+     "year": 2015,
+     "difficulty": "hard",
+     "text": "<p>From the graph below, a shift of the supply curve from S₀S₀ to S₁S₁ will lead to</p>",
+     "options": {
+      "A": "a decrease in price and quantity",
+      "B": "no change in price and quantity",
+      "C": "an increase in price and quantity",
+      "D": "a decrease in price and an increase in quantity"
+     },
+     "answer": "D",
+     "explanation": "The supply curve shifts right, so price falls and quantity rises.",
+     "image": "/questions/economics/eco-2015-q24.png"
+    },
+    {
+     "ref": "2015 Q34",
+     "source": "JAMB 2015 Q34",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>In a free market economy, prices are determined by</p>",
+     "options": {
+      "A": "consumers",
+      "B": "producers",
+      "C": "the central government",
+      "D": "the forces of demand and supply"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q38",
+     "source": "JAMB 2015 Q38",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Government can protect consumers from exploitative prices by introducing</p>",
+     "options": {
+      "A": "minimum price",
+      "B": "price differentiation",
+      "C": "price floor",
+      "D": "maximum price"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q34",
+     "source": "JAMB 2016 Q34",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Given: Qd = 30 − 3P and Qs = 9P − 15, determine the equilibrium price.</p>",
+     "options": {
+      "A": "₦12.00",
+      "B": "₦3.75",
+      "C": "₦2.80",
+      "D": "₦3.00"
+     },
+     "answer": "B",
+     "explanation": "30 − 3P = 9P − 15, so 12P = 45 and P = ₦3.75."
+    },
+    {
+     "ref": "2017 Q3",
+     "source": "JAMB 2017 Q3",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Given that Qd = 15 − 2P and Qs = 5 + 3P, determine the equilibrium price.</p>",
+     "options": {
+      "A": "₦3.00",
+      "B": "₦5.00",
+      "C": "₦2.00",
+      "D": "₦6.00"
+     },
+     "answer": "C",
+     "explanation": "15 − 2P = 5 + 3P, so 5P = 10 and P = ₦2."
+    },
+    {
+     "ref": "2017 Q22",
+     "source": "JAMB 2017 Q22",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Given Qd = 30 − 3P and Qs = 9P − 18, determine the equilibrium quantity.</p>",
+     "options": {
+      "A": "18",
+      "B": "20",
+      "C": "25",
+      "D": "27"
+     },
+     "answer": "A",
+     "explanation": "30 − 3P = 9P − 18 gives P = 4; Q = 30 − 12 = 18."
+    }
+   ]
+  },
+  {
+   "name": "Theory of Production",
+   "questions": [
+    {
+     "ref": "2010 Q20",
+     "source": "JAMB 2010 Q20",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Average product is less than marginal product when</p>",
+     "options": {
+      "A": "there is constant returns to scale",
+      "B": "there is increasing returns to scale",
+      "C": "there is decreasing returns to scale",
+      "D": "diminishing returns set in"
+     },
+     "answer": "B",
+     "explanation": "MP is above AP while AP is rising, i.e. in the stage of increasing returns."
+    },
+    {
+     "ref": "2010 Q21",
+     "source": "JAMB 2010 Q21",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A firm enjoying economies of scale is said to be</p>",
+     "options": {
+      "A": "reducing average cost as production increases",
+      "B": "benefiting from the activities of other firms",
+      "C": "maximizing profits as production increases",
+      "D": "having an upward-sloping average cost curve"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q43",
+     "source": "JAMB 2010 Q43",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The primary motive for an individual engaging in production is to</p>",
+     "options": {
+      "A": "make profit",
+      "B": "satisfy basic human wants",
+      "C": "redistribute wealth",
+      "D": "put inputs into use"
+     },
+     "answer": "A",
+     "explanation": "For an individual producer the main motive is profit. Satisfying wants is the aim of production in general."
+    },
+    {
+     "ref": "2010 Q49",
+     "source": "JAMB 2010 Q49",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The choice of the method of production in an economy is determined by the</p>",
+     "options": {
+      "A": "level of technical know-how",
+      "B": "rate of population growth",
+      "C": "availability of natural resources",
+      "D": "level of income"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q11",
+     "source": "JAMB 2011 Q11",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>In the process of production, total output is at maximum when</p>",
+     "options": {
+      "A": "MP = 0",
+      "B": "MP &gt; 0",
+      "C": "AP = 0",
+      "D": "AP &gt; 0"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q18",
+     "source": "JAMB 2011 Q18",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A firm will experience diseconomies of scale when</p>",
+     "options": {
+      "A": "there are difficulties in coordinating production",
+      "B": "there is shortage in labour supply",
+      "C": "the size of market is small",
+      "D": "there is an increase in the price of raw materials"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q19",
+     "source": "JAMB 2011 Q19",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The law of variable proportions is applicable only</p>",
+     "options": {
+      "A": "in the long-run period",
+      "B": "to large-scale enterprises",
+      "C": "to small-scale enterprises",
+      "D": "in the short-run period"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q20",
+     "source": "JAMB 2011 Q20",
+     "year": 2011,
+     "difficulty": "hard",
+     "text": "<p>From the diagram below, the optimal point of production is</p>",
+     "options": {
+      "A": "R",
+      "B": "T",
+      "C": "U",
+      "D": "S"
+     },
+     "answer": "D",
+     "explanation": "The optimum is where the isocost line touches the highest isoquant, at S.",
+     "image": "/questions/economics/eco-2011-q20.png"
+    },
+    {
+     "ref": "2012 Q21",
+     "source": "JAMB 2012 Q21",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>If all factors are variable in the long run, firms will experience</p>",
+     "options": {
+      "A": "decreasing returns to scale",
+      "B": "increasing returns to scale",
+      "C": "diminishing returns",
+      "D": "economies of scale"
+     },
+     "answer": "D",
+     "explanation": "In the long run all inputs can vary, so the firm faces returns to scale and economies of scale rather than diminishing returns."
+    },
+    {
+     "ref": "2012 Q22",
+     "source": "JAMB 2012 Q22",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The equilibrium point of a firm is attained at the point where the isoquant is</p>",
+     "options": {
+      "A": "greater than the isocost",
+      "B": "less than the isocost",
+      "C": "tangent to the isocost",
+      "D": "greater than the output"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q24",
+     "source": "JAMB 2012 Q24",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>If a firm doubles all inputs in the long run and the total output is less than doubled, this results in</p>",
+     "options": {
+      "A": "diminishing returns",
+      "B": "constant returns to scale",
+      "C": "increasing returns to scale",
+      "D": "decreasing returns to scale"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q21",
+     "source": "JAMB 2013 Q21",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If a refinery achieves a reduction in cost by purchasing and transporting crude oil in large quantities, it enjoys</p>",
+     "options": {
+      "A": "economies of scale",
+      "B": "specialization",
+      "C": "division of labour",
+      "D": "diseconomies of scale"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q22",
+     "source": "JAMB 2013 Q22",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>An isoquant lying above and to the right of another represents</p>",
+     "options": {
+      "A": "a higher output level",
+      "B": "constant returns to scale",
+      "C": "over-capacity utilization",
+      "D": "a lower output level"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q17",
+     "source": "JAMB 2014 Q17",
+     "year": 2014,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>Units of labour</th><th>Total product</th><th>Average product</th><th>Marginal product</th></tr></thead><tbody><tr><td>1</td><td>8</td><td>8</td><td>–</td></tr><tr><td>2</td><td>20</td><td>10</td><td>12</td></tr><tr><td>3</td><td>E</td><td>9</td><td>7</td></tr><tr><td>4</td><td>28</td><td>7</td><td>F</td></tr><tr><td>5</td><td>40</td><td>8</td><td>12</td></tr></tbody></table><p>From the table above, find the values of E and F respectively</p>",
+     "options": {
+      "A": "27 and 1",
+      "B": "68 and 12",
+      "C": "28 and 5",
+      "D": "12 and 19"
+     },
+     "answer": "A",
+     "explanation": "E = AP × L = 9 × 3 = 27; F = 28 − 27 = 1."
+    },
+    {
+     "ref": "2014 Q18",
+     "source": "JAMB 2014 Q18",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>If the production of a large firm is higher than that of a small firm, it is experiencing</p>",
+     "options": {
+      "A": "external economies of scale",
+      "B": "external diseconomies of scale",
+      "C": "internal economies of scale",
+      "D": "internal diseconomies of scale"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q19",
+     "source": "JAMB 2014 Q19",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Division of labour requires that the tasks in a production line be performed</p>",
+     "options": {
+      "A": "by specialists",
+      "B": "in stages",
+      "C": "by all workers",
+      "D": "by unskilled labourers"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q8",
+     "source": "JAMB 2015 Q8",
+     "year": 2015,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>Units of labour</th><th>TP</th><th>AP</th><th>MP</th></tr></thead><tbody><tr><td>1</td><td>6</td><td>6</td><td>–</td></tr><tr><td>2</td><td>14</td><td>7</td><td>8</td></tr><tr><td>3</td><td>K</td><td>9</td><td>13</td></tr><tr><td>4</td><td>40</td><td>10</td><td>F</td></tr></tbody></table><p>From the table above, find the values of K and F respectively</p>",
+     "options": {
+      "A": "13 and 27",
+      "B": "27 and 13",
+      "C": "10 and 27",
+      "D": "27 and 10"
+     },
+     "answer": "B",
+     "explanation": "K = AP × L = 9 × 3 = 27; F = 40 − 27 = 13."
+    },
+    {
+     "ref": "2015 Q14",
+     "source": "JAMB 2015 Q14",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>In the theory of production, a producer is at equilibrium at a point where</p>",
+     "options": {
+      "A": "isocost is above the isoquant curve",
+      "B": "isoquant is below the isocost curve",
+      "C": "isocost is tangent to the marginal revenue",
+      "D": "isoquant is tangent to the isocost curve"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q10",
+     "source": "JAMB 2016 Q10",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>If the output of a firm experiencing economies of scale increases, the average cost would</p>",
+     "options": {
+      "A": "be at minimum",
+      "B": "rise",
+      "C": "be at maximum",
+      "D": "fall"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q26",
+     "source": "JAMB 2016 Q26",
+     "year": 2016,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>Units of capital</th><th>Total output (kg)</th></tr></thead><tbody><tr><td>1</td><td>13</td></tr><tr><td>2</td><td>43</td></tr><tr><td>3</td><td>123</td></tr><tr><td>4</td><td>243</td></tr><tr><td>5</td><td>353</td></tr><tr><td>6</td><td>483</td></tr><tr><td>7</td><td>563</td></tr><tr><td>8</td><td>663</td></tr></tbody></table><p>From the table above, determine the average product of the 5th unit of capital</p>",
+     "options": {
+      "A": "310.5",
+      "B": "176.5",
+      "C": "70.6",
+      "D": "62.0"
+     },
+     "answer": "C",
+     "explanation": "AP = 353 ÷ 5 = 70.6."
+    },
+    {
+     "ref": "2016 Q40",
+     "source": "JAMB 2016 Q40",
+     "year": 2016,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>Units of capital</th><th>Total output (kg)</th></tr></thead><tbody><tr><td>1</td><td>13</td></tr><tr><td>2</td><td>43</td></tr><tr><td>3</td><td>123</td></tr><tr><td>4</td><td>243</td></tr><tr><td>5</td><td>353</td></tr><tr><td>6</td><td>483</td></tr><tr><td>7</td><td>563</td></tr><tr><td>8</td><td>663</td></tr></tbody></table><p>From the table above, the marginal product of the 7th unit of capital is</p>",
+     "options": {
+      "A": "80kg",
+      "B": "100kg",
+      "C": "310kg",
+      "D": "173kg"
+     },
+     "answer": "A",
+     "explanation": "MP = 563 − 483 = 80 kg."
+    },
+    {
+     "ref": "2017 Q21",
+     "source": "JAMB 2017 Q21",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The volume of output in an economy is determined by</p>",
+     "options": {
+      "A": "the foreign exchange rate",
+      "B": "the standard of living of citizens",
+      "C": "population density of a country",
+      "D": "efficiency in the use of factors of production"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q38",
+     "source": "JAMB 2017 Q38",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The cost-saving advantages which a large firm can achieve on its own are called</p>",
+     "options": {
+      "A": "internal economies of scale",
+      "B": "diseconomies of large scale",
+      "C": "external diseconomies of scale",
+      "D": "external economies of scale"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q31",
+     "source": "JAMB 2018 Q31",
+     "year": 2018,
+     "difficulty": "hard",
+     "text": "<p>The diagram below represents a production function. At which of the points does diminishing returns set in?</p>",
+     "options": {
+      "A": "R",
+      "B": "S",
+      "C": "T",
+      "D": "V"
+     },
+     "answer": "B",
+     "explanation": "Diminishing (marginal) returns begin at the point of inflexion, S, where the curve stops getting steeper. T is where total product peaks.",
+     "image": "/questions/economics/eco-2018-q31.png"
+    }
+   ]
+  },
+  {
+   "name": "Theory of Costs and Revenue",
+   "questions": [
+    {
+     "ref": "2010 Q22",
+     "source": "JAMB 2010 Q22",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The rising portion of the long-run average cost curve of a firm is an indication that it is experiencing</p>",
+     "options": {
+      "A": "increasing efficiency",
+      "B": "economies of scale",
+      "C": "diseconomies of scale",
+      "D": "increasing marginal returns"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q23",
+     "source": "JAMB 2011 Q23",
+     "year": 2011,
+     "difficulty": "hard",
+     "text": "<p>From the cost curves below, the average total cost when 20 units are produced is</p>",
+     "options": {
+      "A": "₦20.00",
+      "B": "₦23.00",
+      "C": "₦13.00",
+      "D": "₦15.00"
+     },
+     "answer": "D",
+     "explanation": "Reading the graph, ATC at 20 units is ₦15.",
+     "image": "/questions/economics/eco-2011-q23.png"
+    },
+    {
+     "ref": "2011 Q24",
+     "source": "JAMB 2011 Q24",
+     "year": 2011,
+     "difficulty": "hard",
+     "text": "<p>From the cost curves below, when 20 units of output are produced, TC will be</p>",
+     "options": {
+      "A": "₦360",
+      "B": "₦300",
+      "C": "₦460",
+      "D": "₦400"
+     },
+     "answer": "B",
+     "explanation": "TC = ATC × Q = ₦15 × 20 = ₦300.",
+     "image": "/questions/economics/eco-2011-q24.png"
+    },
+    {
+     "ref": "2012 Q23",
+     "source": "JAMB 2012 Q23",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The long-run average cost curve touches the short-run average cost curves at the</p>",
+     "options": {
+      "A": "minimum points of all short-run average cost curves",
+      "B": "declining points of all short-run average cost curves",
+      "C": "minimum point of only one of the short-run cost curves",
+      "D": "rising points of all short-run average cost curves"
+     },
+     "answer": "C",
+     "explanation": "The LRAC is an envelope: it is tangent to each short-run curve, and touches the minimum point of only one of them (the optimum plant)."
+    },
+    {
+     "ref": "2013 Q23",
+     "source": "JAMB 2013 Q23",
+     "year": 2013,
+     "difficulty": "hard",
+     "text": "<p>From the graph below, R represents</p>",
+     "options": {
+      "A": "marginal cost",
+      "B": "total cost",
+      "C": "variable cost",
+      "D": "fixed cost"
+     },
+     "answer": "B",
+     "explanation": "R starts at the fixed-cost level and rises with output, so it is total cost (M, from the origin, is variable cost).",
+     "image": "/questions/economics/eco-2013-q23.png"
+    },
+    {
+     "ref": "2013 Q25",
+     "source": "JAMB 2013 Q25",
+     "year": 2013,
+     "difficulty": "hard",
+     "text": "<p>From the graph below, the total revenue of the firm is represented by</p>",
+     "options": {
+      "A": "GHEF",
+      "B": "GHJC",
+      "C": "EFJC",
+      "D": "GHOB"
+     },
+     "answer": "D",
+     "explanation": "TR = price × quantity = OH × OB, the area GHOB.",
+     "image": "/questions/economics/eco-2013-q25.png"
+    },
+    {
+     "ref": "2014 Q20",
+     "source": "JAMB 2014 Q20",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Given that FC = ₦500, VC = ₦1,500 and Q = 50 units, find the average cost of the product.</p>",
+     "options": {
+      "A": "₦30",
+      "B": "₦40",
+      "C": "₦10",
+      "D": "₦20"
+     },
+     "answer": "B",
+     "explanation": "AC = (FC + VC) ÷ Q = ₦2,000 ÷ 50 = ₦40."
+    },
+    {
+     "ref": "2014 Q21",
+     "source": "JAMB 2014 Q21",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Rent and administrative expenses are examples of</p>",
+     "options": {
+      "A": "average fixed costs",
+      "B": "average variable costs",
+      "C": "fixed costs",
+      "D": "variable costs"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q41",
+     "source": "JAMB 2014 Q41",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The short-run average variable cost of a firm will rise owing to</p>",
+     "options": {
+      "A": "the expansion of factory space",
+      "B": "the building of new warehouse",
+      "C": "an increase in the cost of labour",
+      "D": "an increase in the salaries of directors"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q49",
+     "source": "JAMB 2015 Q49",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The long-run total cost curve shows the cost of</p>",
+     "options": {
+      "A": "all fixed factors of production",
+      "B": "the average fixed cost",
+      "C": "all factor inputs that are employed",
+      "D": "variable factors of production"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q39",
+     "source": "JAMB 2016 Q39",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>When diminishing returns set in, the total variable cost begins to</p>",
+     "options": {
+      "A": "rise at an increasing rate",
+      "B": "fall at a decreasing rate",
+      "C": "rise at a decreasing rate",
+      "D": "fall at an increasing rate"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q18",
+     "source": "JAMB 2017 Q18",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Cost of raw materials in production is an example of</p>",
+     "options": {
+      "A": "marginal cost",
+      "B": "variable cost",
+      "C": "total cost",
+      "D": "fixed cost"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Market Structures",
+   "questions": [
+    {
+     "ref": "2010 Q18",
+     "source": "JAMB 2010 Q18",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>In perfect competition, price is determined by the</p>",
+     "options": {
+      "A": "government",
+      "B": "sellers",
+      "C": "buyers",
+      "D": "market"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q24",
+     "source": "JAMB 2010 Q24",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>One of the characteristics of monopolistic competition is that</p>",
+     "options": {
+      "A": "there is mobility of factors of production",
+      "B": "no single seller dominates the market",
+      "C": "the firms are price-takers",
+      "D": "consumers have perfect knowledge of price"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q26",
+     "source": "JAMB 2010 Q26",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>An agreement among firms on price and segmentation is termed</p>",
+     "options": {
+      "A": "cartel",
+      "B": "collusion",
+      "C": "haggling",
+      "D": "specialization"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q17",
+     "source": "JAMB 2011 Q17",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The optimal range of output for a perfectly competitive firm is where</p>",
+     "options": {
+      "A": "AC is lowest",
+      "B": "AVC is lowest",
+      "C": "MC is rising",
+      "D": "MC is falling"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q22",
+     "source": "JAMB 2011 Q22",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>One of the characteristics of oligopoly is the availability of</p>",
+     "options": {
+      "A": "few sellers",
+      "B": "few buyers",
+      "C": "many sellers",
+      "D": "a single seller"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q25",
+     "source": "JAMB 2011 Q25",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The profit of a monopolist can be eliminated where price equals</p>",
+     "options": {
+      "A": "AFC",
+      "B": "MC",
+      "C": "AC",
+      "D": "AVC"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q25",
+     "source": "JAMB 2012 Q25",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Patents and copyrights enable monopolists to</p>",
+     "options": {
+      "A": "determine the quality of their products",
+      "B": "determine the scale of their products",
+      "C": "restrict information flow to new firms",
+      "D": "restrict entry of new firms"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q26",
+     "source": "JAMB 2012 Q26",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A discriminatory monopoly is characterized by</p>",
+     "options": {
+      "A": "a common elasticity in different markets",
+      "B": "different elasticities in different markets",
+      "C": "a finite elasticity in all markets",
+      "D": "zero elasticity in all markets"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q24",
+     "source": "JAMB 2013 Q24",
+     "year": 2013,
+     "difficulty": "hard",
+     "text": "<p>From the graph below, the optimum level of output of the firm is</p>",
+     "options": {
+      "A": "BC",
+      "B": "OB",
+      "C": "OS",
+      "D": "BS"
+     },
+     "answer": "B",
+     "explanation": "Profit is maximised where MR = MC (point C), at output OB.",
+     "image": "/questions/economics/eco-2013-q24.png"
+    },
+    {
+     "ref": "2014 Q22",
+     "source": "JAMB 2014 Q22",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A perfect competitor will continue to expand output up to the point where</p>",
+     "options": {
+      "A": "TC &gt; TR",
+      "B": "MR = AR",
+      "C": "MC &lt; MR",
+      "D": "MC &gt; MR"
+     },
+     "answer": "C",
+     "explanation": "A firm keeps expanding while each extra unit adds more to revenue than to cost (MC &lt; MR)."
+    },
+    {
+     "ref": "2014 Q23",
+     "source": "JAMB 2014 Q23",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>One of the characteristics of a monopolist is that he can influence</p>",
+     "options": {
+      "A": "quantity produced by other producers",
+      "B": "prices charged by other producers",
+      "C": "both price and quantity",
+      "D": "price or quantity"
+     },
+     "answer": "D",
+     "explanation": "A monopolist can fix either price or quantity, not both; demand decides the other."
+    },
+    {
+     "ref": "2014 Q24",
+     "source": "JAMB 2014 Q24",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A monopolist can boost up his revenue by</p>",
+     "options": {
+      "A": "adjusting both price and output upward",
+      "B": "reducing total output to match price",
+      "C": "increasing price",
+      "D": "reducing price"
+     },
+     "answer": "B",
+     "explanation": "A monopolist can restrict output to push up the price it charges."
+    },
+    {
+     "ref": "2015 Q31",
+     "source": "JAMB 2015 Q31",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>One of the features of a perfectly competitive firm is</p>",
+     "options": {
+      "A": "restrictions to entry and exit",
+      "B": "price discrimination",
+      "C": "absence of transportation cost",
+      "D": "product differentiation"
+     },
+     "answer": "C",
+     "explanation": "Perfect competition assumes no transport costs, free entry, and no price discrimination."
+    },
+    {
+     "ref": "2015 Q37",
+     "source": "JAMB 2015 Q37",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The short-run equilibrium point of a perfectly competitive firm is attained at a point where</p>",
+     "options": {
+      "A": "it is equal to total cost",
+      "B": "the demand curve is tangential to the marginal cost",
+      "C": "the marginal cost curve is equal to the marginal revenue curve",
+      "D": "the marginal cost is equal to the price of the firm"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q42",
+     "source": "JAMB 2015 Q42",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>When the selling price of a monopolist is below his short-run marginal cost, he is said to be making</p>",
+     "options": {
+      "A": "an economic profit",
+      "B": "losses",
+      "C": "profit",
+      "D": "supernormal profit"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q3",
+     "source": "JAMB 2016 Q3",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The optimum level of output for a pure monopolist occurs where</p>",
+     "options": {
+      "A": "P is highest",
+      "B": "P = AC",
+      "C": "P = MC",
+      "D": "MR = MC"
+     },
+     "answer": "D",
+     "explanation": "Every profit-maximising firm, including a monopolist, produces where MR = MC."
+    },
+    {
+     "ref": "2016 Q20",
+     "source": "JAMB 2016 Q20",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>A market characterized by absence of close substitutes of goods and services is an example of</p>",
+     "options": {
+      "A": "a monopoly",
+      "B": "an oligopoly",
+      "C": "a perfect competition",
+      "D": "a monopolistic competition"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q5",
+     "source": "JAMB 2017 Q5",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>One of the basic assumptions of monopoly is</p>",
+     "options": {
+      "A": "perfect information of the market condition",
+      "B": "the ability to either control price or output",
+      "C": "perfect mobility of factors of production",
+      "D": "large number of buyers and sellers"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q33",
+     "source": "JAMB 2017 Q33",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>One of the arguments against the practice of monopoly is</p>",
+     "options": {
+      "A": "merging of producers",
+      "B": "competition",
+      "C": "exploitation",
+      "D": "non-government ownership"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "National Income",
+   "questions": [
+    {
+     "ref": "2010 Q28",
+     "source": "JAMB 2010 Q28",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A decrease in aggregate spending in an economy will ultimately lead to</p>",
+     "options": {
+      "A": "boom",
+      "B": "inflation",
+      "C": "deflation",
+      "D": "recession"
+     },
+     "answer": "D",
+     "explanation": "Falling aggregate spending lowers output and employment, ending in recession."
+    },
+    {
+     "ref": "2010 Q29",
+     "source": "JAMB 2010 Q29",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If MPC is 0.7 while government expenditure increased by ₦150m, the equilibrium national income is</p>",
+     "options": {
+      "A": "₦214 million",
+      "B": "₦45 million",
+      "C": "₦105 million",
+      "D": "₦500 million"
+     },
+     "answer": "D",
+     "explanation": "Multiplier = 1/(1 − 0.7) = 3.33; 3.33 × ₦150m = ₦500m."
+    },
+    {
+     "ref": "2011 Q28",
+     "source": "JAMB 2011 Q28",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>In national income accounts, an item counted as part of government spending is</p>",
+     "options": {
+      "A": "salaries and wages",
+      "B": "pension",
+      "C": "scholarship",
+      "D": "social welfare"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q29",
+     "source": "JAMB 2011 Q29",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>If aggregate demand is lower than total output in an economy, national income will</p>",
+     "options": {
+      "A": "be constant",
+      "B": "be at equilibrium",
+      "C": "increase",
+      "D": "fall"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q27",
+     "source": "JAMB 2012 Q27",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Net National Product is derived by deducting</p>",
+     "options": {
+      "A": "net exports from GNP",
+      "B": "subsidies from GDP",
+      "C": "taxes from GDP",
+      "D": "depreciation from GNP"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q28",
+     "source": "JAMB 2012 Q28",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The investment expenditure of an economy changes by ₦2 million and the MPC is 0.75. What is the change in income?</p>",
+     "options": {
+      "A": "₦0.5m",
+      "B": "₦1.5m",
+      "C": "₦2.6m",
+      "D": "₦8.0m"
+     },
+     "answer": "D",
+     "explanation": "Multiplier = 1/(1 − 0.75) = 4; ΔY = 4 × ₦2m = ₦8m."
+    },
+    {
+     "ref": "2012 Q29",
+     "source": "JAMB 2012 Q29",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The investment expenditure of an economy changes by ₦2 million and the MPC is 0.75. The multiplier is</p>",
+     "options": {
+      "A": "8",
+      "B": "4",
+      "C": "3",
+      "D": "2"
+     },
+     "answer": "B",
+     "explanation": "Multiplier = 1/(1 − 0.75) = 4."
+    },
+    {
+     "ref": "2013 Q26",
+     "source": "JAMB 2013 Q26",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A measure of national income used as comparison of standard of living among nations is</p>",
+     "options": {
+      "A": "net national product",
+      "B": "gross domestic product",
+      "C": "gross national product",
+      "D": "per capita income"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q25",
+     "source": "JAMB 2014 Q25",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Which of the following can be used to measure the Gross National Product in an open economy?</p>",
+     "options": {
+      "A": "C + I + G + (X + M)",
+      "B": "C + I + G + X",
+      "C": "C + I + G",
+      "D": "C + I + G + (X − M)"
+     },
+     "answer": "D",
+     "explanation": "C + I + G + (X − M) strictly gives GDP; GNP adds net income from abroad."
+    },
+    {
+     "ref": "2014 Q26",
+     "source": "JAMB 2014 Q26",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>If MPC = 2/3 and investment is ₦100 million, the level of national income is</p>",
+     "options": {
+      "A": "₦100 million",
+      "B": "₦10 million",
+      "C": "₦303 million",
+      "D": "₦300 million"
+     },
+     "answer": "D",
+     "explanation": "Multiplier = 1/(1 − ⅔) = 3; 3 × ₦100m = ₦300m."
+    },
+    {
+     "ref": "2014 Q49",
+     "source": "JAMB 2014 Q49",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The major determinant of the total volume of output in an economy is the</p>",
+     "options": {
+      "A": "level of total expenditure",
+      "B": "composition of consumer spending",
+      "C": "number of farmers",
+      "D": "size of the labour force"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q4",
+     "source": "JAMB 2015 Q4",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The marginal propensity to save measures the</p>",
+     "options": {
+      "A": "ratio of change in saving to change in income",
+      "B": "change in supply as a result of a change in consumption",
+      "C": "ratio of change in consumption to a change in the level of income",
+      "D": "average propensity to consume"
+     },
+     "answer": "A",
+     "explanation": "MPS = change in saving ÷ change in income."
+    },
+    {
+     "ref": "2015 Q11",
+     "source": "JAMB 2015 Q11",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A factor earning which is paid out as unemployment benefit is referred to as</p>",
+     "options": {
+      "A": "interest rate",
+      "B": "direct rate",
+      "C": "economic rent",
+      "D": "transfer payment"
+     },
+     "answer": "D",
+     "explanation": "Unemployment benefit is a transfer payment."
+    },
+    {
+     "ref": "2015 Q43",
+     "source": "JAMB 2015 Q43",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The overall economic performance of a country can be assessed through</p>",
+     "options": {
+      "A": "overlooking of its agricultural sector",
+      "B": "employment estimates",
+      "C": "national income estimates",
+      "D": "balance of payment"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q24",
+     "source": "JAMB 2016 Q24",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Which of the following can be used to measure the Gross National Product?</p>",
+     "options": {
+      "A": "C + I + G − F(X + M)",
+      "B": "C + I + G + (X − M)",
+      "C": "C + I + G + X",
+      "D": "C + I + G"
+     },
+     "answer": "B",
+     "explanation": "C + I + G + (X − M) strictly gives GDP; GNP adds net income from abroad."
+    },
+    {
+     "ref": "2017 Q16",
+     "source": "JAMB 2017 Q16",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Which of the following problems is associated with national income measurement?</p>",
+     "options": {
+      "A": "High interest rate",
+      "B": "Inflation and deflation",
+      "C": "Overpopulation",
+      "D": "Population growth"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q29",
+     "source": "JAMB 2017 Q29",
+     "year": 2017,
+     "difficulty": "hard",
+     "text": "<p>From the circular flow diagram below, the arrow marked M indicates</p>",
+     "options": {
+      "A": "payments made for goods and services",
+      "B": "payments made to factors of production",
+      "C": "the flow of capital goods",
+      "D": "the flow of economic rent"
+     },
+     "answer": "A",
+     "explanation": "",
+     "image": "/questions/economics/eco-2017-q29.png"
+    }
+   ]
+  },
+  {
+   "name": "Money and Inflation",
+   "questions": [
+    {
+     "ref": "2010 Q30",
+     "source": "JAMB 2010 Q30",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The function of money which makes division of labour possible is its</p>",
+     "options": {
+      "A": "unit of account",
+      "B": "store of value",
+      "C": "medium of exchange",
+      "D": "standard of deferred payment"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q32",
+     "source": "JAMB 2010 Q32",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The velocity of money is represented as</p>",
+     "options": {
+      "A": "Money supply ÷ Real GDP",
+      "B": "Real GDP ÷ Money supply",
+      "C": "Nominal GDP ÷ Money supply",
+      "D": "Real GDP ÷ Nominal GDP"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q2",
+     "source": "JAMB 2011 Q2",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>An effective way of controlling inflation in a mixed economy is to</p>",
+     "options": {
+      "A": "increase productivity",
+      "B": "reduce income tax",
+      "C": "ration available output",
+      "D": "increase imports"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q21",
+     "source": "JAMB 2011 Q21",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>If real income increases while nominal income remains the same, it can be inferred that</p>",
+     "options": {
+      "A": "unemployment rate has decreased",
+      "B": "general prices have fallen",
+      "C": "employment rate has risen",
+      "D": "general prices have risen"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q27",
+     "source": "JAMB 2011 Q27",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>An increase in the circulation of money without a corresponding increase in output will lead to</p>",
+     "options": {
+      "A": "a rise in income levels",
+      "B": "stagflation",
+      "C": "inflation",
+      "D": "deflation"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q30",
+     "source": "JAMB 2011 Q30",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>During the era of barter, money was generally in the form of</p>",
+     "options": {
+      "A": "notes",
+      "B": "precious metals",
+      "C": "coins",
+      "D": "commodities"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q30",
+     "source": "JAMB 2012 Q30",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The money that commands a higher market value than its face value is called</p>",
+     "options": {
+      "A": "paper money",
+      "B": "standard money",
+      "C": "commodity money",
+      "D": "fiat money"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q31",
+     "source": "JAMB 2012 Q31",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>If a basket of commodities cost ₦120 in the base year and ₦240 in the current year, calculate the price index</p>",
+     "options": {
+      "A": "100",
+      "B": "200",
+      "C": "240",
+      "D": "300"
+     },
+     "answer": "B",
+     "explanation": "Index = 240 ÷ 120 × 100 = 200."
+    },
+    {
+     "ref": "2013 Q27",
+     "source": "JAMB 2013 Q27",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The speculative demand for money is inversely related to the</p>",
+     "options": {
+      "A": "interest rate",
+      "B": "level of income",
+      "C": "exchange rate",
+      "D": "inflation rate"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q28",
+     "source": "JAMB 2013 Q28",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If Mr. K obtains a ₦50,000 loan from a bank for the purpose of providing household needs, the demand for money is said to be</p>",
+     "options": {
+      "A": "transactionary",
+      "B": "speculative",
+      "C": "precautionary and speculative",
+      "D": "transactional and speculative"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q27",
+     "source": "JAMB 2014 Q27 (also 2016 Q9)",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The precautionary demand for money is determined by</p>",
+     "options": {
+      "A": "the rate of interest",
+      "B": "the level of savings",
+      "C": "the level of income",
+      "D": "general price level"
+     },
+     "answer": "C",
+     "explanation": "Precautionary (and transactions) demand for money depends on income."
+    },
+    {
+     "ref": "2014 Q28",
+     "source": "JAMB 2014 Q28 (also 2016 Q21)",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>An inflation that co-exists with high rate of unemployment is</p>",
+     "options": {
+      "A": "hyperinflation",
+      "B": "stagflation",
+      "C": "demand-pull inflation",
+      "D": "cost-push inflation"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q32",
+     "source": "JAMB 2014 Q32",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Wage freeze is a policy measure aimed at</p>",
+     "options": {
+      "A": "encouraging investors",
+      "B": "curbing inflation",
+      "C": "regulating standard of living",
+      "D": "curbing deflation"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q13",
+     "source": "JAMB 2015 Q13",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The demand for money is referred to as the</p>",
+     "options": {
+      "A": "amount of money in fixed deposit",
+      "B": "desire to hold money in intangible assets",
+      "C": "need for money to invest",
+      "D": "desire to hold money in liquid form rather than investing it"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q23",
+     "source": "JAMB 2015 Q23",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Higher income taxes can be used to control</p>",
+     "options": {
+      "A": "demand-pull inflation",
+      "B": "high interest rates",
+      "C": "cost-push inflation",
+      "D": "hyperinflation"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q15",
+     "source": "JAMB 2017 Q15",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The type of inflation that emanates from excess demand over supply is</p>",
+     "options": {
+      "A": "galloping inflation",
+      "B": "cost-push inflation",
+      "C": "demand-pull inflation",
+      "D": "imported inflation"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q27",
+     "source": "JAMB 2017 Q27",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>One of the important qualities that money must possess is</p>",
+     "options": {
+      "A": "heterogeneity",
+      "B": "easy availability",
+      "C": "homogeneity",
+      "D": "flexibility in value"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Financial Institutions",
+   "questions": [
+    {
+     "ref": "2010 Q31",
+     "source": "JAMB 2010 Q31",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>By buying treasury bills, the Central Bank of Nigeria intends to</p>",
+     "options": {
+      "A": "increase money supply in the economy",
+      "B": "reduce the cash reserve ratio for banks",
+      "C": "reduce money supply in the economy",
+      "D": "increase the capital base of commercial banks"
+     },
+     "answer": "A",
+     "explanation": "Buying treasury bills (an open-market purchase) pays money into the system and raises money supply. Selling them would reduce it."
+    },
+    {
+     "ref": "2010 Q33",
+     "source": "JAMB 2010 Q33",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>One of the functions of commercial banks is</p>",
+     "options": {
+      "A": "maintaining stable prices in the economy",
+      "B": "regulating monetary policies",
+      "C": "granting loans to customers",
+      "D": "issuing bank notes and coins"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q26",
+     "source": "JAMB 2011 Q26",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Bank consolidation policy in Nigeria is a measure to increase</p>",
+     "options": {
+      "A": "the capital base of banks",
+      "B": "employment opportunities in banks",
+      "C": "the number of shareholders",
+      "D": "the number of branches"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q32",
+     "source": "JAMB 2012 Q32",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The minimum amount which banks are required to deposit with the central bank is determined by the</p>",
+     "options": {
+      "A": "liquidity ratio",
+      "B": "cash reserve ratio",
+      "C": "minimum lending rate",
+      "D": "aggregate credit ceiling"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q33",
+     "source": "JAMB 2012 Q33",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The major function of the money market is to</p>",
+     "options": {
+      "A": "provide funds for long-term financing",
+      "B": "provide funds for short-term financing",
+      "C": "stabilize the value of the local currency",
+      "D": "stabilize domestic prices"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q43",
+     "source": "JAMB 2012 Q43",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Long-term funds for investment projects are sourced from the</p>",
+     "options": {
+      "A": "money market",
+      "B": "commodity market",
+      "C": "foreign exchange market",
+      "D": "capital market"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q29",
+     "source": "JAMB 2013 Q29",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is used by the Central Bank of Nigeria to control inflation?</p>",
+     "options": {
+      "A": "Tariff on imports",
+      "B": "Tax rate",
+      "C": "Exchange rate",
+      "D": "Discount rate"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q30",
+     "source": "JAMB 2013 Q30",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If CBN reduces money supply, the interest rate will</p>",
+     "options": {
+      "A": "fluctuate",
+      "B": "rise",
+      "C": "fall",
+      "D": "remain unchanged"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q34",
+     "source": "JAMB 2013 Q34",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Life insurance companies contribute to economic development by holding a part of their assets in</p>",
+     "options": {
+      "A": "long-term financial instruments",
+      "B": "money market instruments",
+      "C": "cash and near money",
+      "D": "short-term financial instruments"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q29",
+     "source": "JAMB 2014 Q29",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>One of the challenges facing the banking industry in Nigeria is</p>",
+     "options": {
+      "A": "ensuring technological security",
+      "B": "providing employment",
+      "C": "providing loans for investment",
+      "D": "creating more money"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q30",
+     "source": "JAMB 2014 Q30",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Short-term loans for investment are usually obtained through the</p>",
+     "options": {
+      "A": "stock market",
+      "B": "development banks",
+      "C": "money market",
+      "D": "capital market"
+     },
+     "answer": "C",
+     "explanation": "Short-term funds come from the money market; the capital market provides long-term funds."
+    },
+    {
+     "ref": "2015 Q16",
+     "source": "JAMB 2015 Q16",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>If the cash reserve ratio is 30%, a new deposit of ₦20 million will increase the money supply by</p>",
+     "options": {
+      "A": "₦57.8m",
+      "B": "₦47.9m",
+      "C": "₦69.78m",
+      "D": "₦66.7m"
+     },
+     "answer": "D",
+     "explanation": "Total deposits created = ₦20m ÷ 0.3 = ₦66.7m."
+    },
+    {
+     "ref": "2015 Q26",
+     "source": "JAMB 2015 Q26",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Recapitalization policy will enable commercial banks to</p>",
+     "options": {
+      "A": "employ more qualified workers",
+      "B": "open more branches",
+      "C": "reduce interest rate",
+      "D": "have a very strong capital base"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q2",
+     "source": "JAMB 2016 Q2",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The money market provides business firms with the avenue to</p>",
+     "options": {
+      "A": "purchase goods and services",
+      "B": "purchase capital equipment",
+      "C": "obtain short-term funds",
+      "D": "obtain long-term funds"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q14",
+     "source": "JAMB 2016 Q14",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Life insurance companies contribute to economic development by holding a part of their assets in</p>",
+     "options": {
+      "A": "long-term financial instruments",
+      "B": "equipment",
+      "C": "cash and near money",
+      "D": "money-market instruments"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q48",
+     "source": "JAMB 2016 Q48",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>At full employment level, a contractionary monetary policy will lead to a</p>",
+     "options": {
+      "A": "rise in aggregate supply",
+      "B": "rise in aggregate demand",
+      "C": "rise in level of inflation rate",
+      "D": "fall in the level of inflation"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q32",
+     "source": "JAMB 2017 Q32",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>One of the functions of money deposit banks in economic development is</p>",
+     "options": {
+      "A": "that it is banker to the government",
+      "B": "the provision of credit facilities",
+      "C": "the formulation of monetary policies",
+      "D": "issuing of currency notes"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q4",
+     "source": "JAMB 2018 Q4",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Mortgage banks give loans to investors on a long-term basis to</p>",
+     "options": {
+      "A": "finance agriculture",
+      "B": "establish banks",
+      "C": "acquire machinery",
+      "D": "build houses"
+     },
+     "answer": "D",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Public Finance",
+   "questions": [
+    {
+     "ref": "2010 Q8",
+     "source": "JAMB 2010 Q8",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If the demand for a good is more elastic than its supply, the tax burden is borne</p>",
+     "options": {
+      "A": "equally by consumers and producers",
+      "B": "more by producers",
+      "C": "more by consumers",
+      "D": "more by retailers and producers"
+     },
+     "answer": "B",
+     "explanation": "The side with the less elastic response bears more of a tax. Supply is less elastic here, so producers bear more."
+    },
+    {
+     "ref": "2010 Q27",
+     "source": "JAMB 2010 Q27",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>In national income accounting, tax is determined by the</p>",
+     "options": {
+      "A": "level of income",
+      "B": "level of consumption",
+      "C": "level of investment",
+      "D": "rate of savings"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q33",
+     "source": "JAMB 2011 Q33 (also 2016 Q1)",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A country embarks on deficit financing in order to</p>",
+     "options": {
+      "A": "increase revenue",
+      "B": "reduce aggregate demand",
+      "C": "curb inflation",
+      "D": "stimulate investment"
+     },
+     "answer": "D",
+     "explanation": "Deficit financing injects spending to stimulate investment and growth; it tends to raise, not curb, inflation."
+    },
+    {
+     "ref": "2012 Q34",
+     "source": "JAMB 2012 Q34",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>An ad valorem tax is imposed on</p>",
+     "options": {
+      "A": "special commodities",
+      "B": "exports",
+      "C": "imports",
+      "D": "the value of a commodity"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q35",
+     "source": "JAMB 2012 Q35",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A huge national debt is an indication that the gold reserves of a nation have</p>",
+     "options": {
+      "A": "appreciated",
+      "B": "decreased",
+      "C": "depreciated",
+      "D": "stagnated"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q31",
+     "source": "JAMB 2013 Q31",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>An example of an expansionary fiscal policy action is</p>",
+     "options": {
+      "A": "decrease in the corporate profit tax rates",
+      "B": "decrease in welfare payments",
+      "C": "purchase of government securities",
+      "D": "decrease in the bank rate"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q32",
+     "source": "JAMB 2013 Q32 (also 2016 Q30)",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A tax on land will ultimately fall</p>",
+     "options": {
+      "A": "partly on agents and users",
+      "B": "entirely on users",
+      "C": "entirely on owners",
+      "D": "partly on users and owners"
+     },
+     "answer": "C",
+     "explanation": "The supply of land is fixed (perfectly inelastic), so a land tax falls entirely on owners."
+    },
+    {
+     "ref": "2013 Q46",
+     "source": "JAMB 2013 Q46",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A fiscal policy instrument that can influence the demand pattern in an economy is</p>",
+     "options": {
+      "A": "government spending",
+      "B": "interest rate",
+      "C": "income tax",
+      "D": "tariff"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q7",
+     "source": "JAMB 2015 Q7",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A decrease in government expenditure in an economy will cause the general price level to</p>",
+     "options": {
+      "A": "remain constant",
+      "B": "fluctuate",
+      "C": "fall",
+      "D": "rise"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q18",
+     "source": "JAMB 2015 Q18",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Payment of interest on loans and the repayment of the capital sum at a future date is</p>",
+     "options": {
+      "A": "balance debt",
+      "B": "debt servicing",
+      "C": "debt relief",
+      "D": "debt retaking"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q22",
+     "source": "JAMB 2015 Q22",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A tax burden on a commodity will be shared equally if the demand is</p>",
+     "options": {
+      "A": "fairly elastic",
+      "B": "perfectly inelastic",
+      "C": "fairly inelastic",
+      "D": "unitary elastic"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q25",
+     "source": "JAMB 2017 Q25",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Capital gains tax is an example of</p>",
+     "options": {
+      "A": "value added tax",
+      "B": "purchase tax",
+      "C": "sales tax",
+      "D": "income tax"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q26",
+     "source": "JAMB 2017 Q26",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is NOT a source of government revenue?</p>",
+     "options": {
+      "A": "Taxes, fees, licences and fines",
+      "B": "Interest, dividends, profits and earnings",
+      "C": "Personal income, disposable income and transfer earnings",
+      "D": "Grants, aids and borrowing"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q32",
+     "source": "JAMB 2018 Q32",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Taxes and government expenditures are instruments of</p>",
+     "options": {
+      "A": "monetary policy",
+      "B": "tax policy",
+      "C": "economic policy",
+      "D": "fiscal policy"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q40",
+     "source": "JAMB 2018 Q40",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The major objective of a revenue allocation formula in a country is to</p>",
+     "options": {
+      "A": "share revenue between the public and private sectors",
+      "B": "ensure the financial viability of the country",
+      "C": "share revenue between the different tiers of government",
+      "D": "divert revenue from areas of surplus to areas of need"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Economic Growth and Development",
+   "questions": [
+    {
+     "ref": "2010 Q36",
+     "source": "JAMB 2010 Q36",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>National development plans in Nigeria fail mainly because of</p>",
+     "options": {
+      "A": "overdependence on foreign aid",
+      "B": "inadequate funding of projects",
+      "C": "poor implementation strategies",
+      "D": "shortage of skilled manpower"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q31",
+     "source": "JAMB 2011 Q31",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A country achieves economic development when there is</p>",
+     "options": {
+      "A": "an increase in military expenditure",
+      "B": "an increase in capacity utilization",
+      "C": "a sustained increase in per capita income",
+      "D": "an even distribution of goods and services"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q36",
+     "source": "JAMB 2012 Q36",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Rapid economic development in Nigeria is realizable by</p>",
+     "options": {
+      "A": "continuous dependence on oil",
+      "B": "concentrating more on agriculture",
+      "C": "developing the tourism industry",
+      "D": "diversifying the economy"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q37",
+     "source": "JAMB 2012 Q37",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The primary reason for desiring economic growth is to</p>",
+     "options": {
+      "A": "control inflation",
+      "B": "reduce poverty",
+      "C": "redistribute income",
+      "D": "raise standard of living"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q33",
+     "source": "JAMB 2013 Q33",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>One of the goals of development plans in Nigeria is to</p>",
+     "options": {
+      "A": "increase the profitability of multinational businesses",
+      "B": "improve the country's GDP",
+      "C": "achieve higher standard of living for the citizens",
+      "D": "deregulate the economy"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q33",
+     "source": "JAMB 2014 Q33",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A major obstacle to the development of the Nigerian economy is</p>",
+     "options": {
+      "A": "low capital formation",
+      "B": "rural-urban migration",
+      "C": "over-dependence on oil",
+      "D": "poor developmental policies"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q34",
+     "source": "JAMB 2014 Q34 (also 2016 Q29)",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A major feature of an underdeveloped economy is</p>",
+     "options": {
+      "A": "excess capacity utilization",
+      "B": "low rate of population growth",
+      "C": "low level of standard of living",
+      "D": "low level of unemployment"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q35",
+     "source": "JAMB 2016 Q35",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The problem of economic development in Nigeria is that of</p>",
+     "options": {
+      "A": "poor weather conditions",
+      "B": "overpopulation",
+      "C": "surplus skilled manpower",
+      "D": "inadequate infrastructure"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q13",
+     "source": "JAMB 2017 Q13",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>A sustained increase in per capita income accompanied by an increase in output is</p>",
+     "options": {
+      "A": "economies of scale",
+      "B": "economic efficiency",
+      "C": "economic development",
+      "D": "economic growth"
+     },
+     "answer": "D",
+     "explanation": "A sustained rise in per capita income and output is economic growth; development also needs wider welfare changes."
+    },
+    {
+     "ref": "2018 Q34",
+     "source": "JAMB 2018 Q34",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The Family Support Programme in Nigeria essentially focuses on</p>",
+     "options": {
+      "A": "the generation of employment",
+      "B": "the alleviation of poverty",
+      "C": "agricultural and industrial development",
+      "D": "economic emancipation of women"
+     },
+     "answer": "D",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Agriculture in Nigeria",
+   "questions": [
+    {
+     "ref": "2010 Q37",
+     "source": "JAMB 2010 Q37",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The ultimate aim of agricultural policies in Nigeria is to achieve</p>",
+     "options": {
+      "A": "food sufficiency",
+      "B": "industrialization",
+      "C": "full employment",
+      "D": "industrial capacity utilization"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q38",
+     "source": "JAMB 2010 Q38",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Government can boost agricultural output in Nigeria primarily by</p>",
+     "options": {
+      "A": "embarking on buffer stock programmes",
+      "B": "placing embargo on food importation",
+      "C": "granting subsidies on farm inputs",
+      "D": "placing farmers on monthly income"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q38",
+     "source": "JAMB 2011 Q38",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Agricultural production in Nigeria is constrained by</p>",
+     "options": {
+      "A": "ineffective use of stabilization measures",
+      "B": "inadequate demand",
+      "C": "poor implementation of policies",
+      "D": "balance of payments deficits"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q40",
+     "source": "JAMB 2011 Q40",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Investing heavily in the agricultural sector will lead to</p>",
+     "options": {
+      "A": "sufficient food production",
+      "B": "a vibrant commodity market",
+      "C": "capital inflow",
+      "D": "stable export prices"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q38",
+     "source": "JAMB 2012 Q38",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>An emerging agricultural export crop in Nigeria is</p>",
+     "options": {
+      "A": "cassava",
+      "B": "cotton",
+      "C": "cocoa",
+      "D": "soya beans"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q39",
+     "source": "JAMB 2012 Q39",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A strategy for improving agriculture in Nigeria will involve</p>",
+     "options": {
+      "A": "controlling the prices of agricultural products",
+      "B": "ensuring self-sufficiency in food production",
+      "C": "reducing agricultural exports",
+      "D": "establishing commodity boards"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q35",
+     "source": "JAMB 2013 Q35",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>In order to add value to Nigerian agricultural produce, there is need to</p>",
+     "options": {
+      "A": "cultivate high breed crops",
+      "B": "process them into finished goods",
+      "C": "adopt modern storage methods",
+      "D": "advertise them in European markets"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q36",
+     "source": "JAMB 2013 Q36",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The main reason for low agricultural produce in West Africa is</p>",
+     "options": {
+      "A": "the presence of large-scale agro-allied industries",
+      "B": "high dependency ratio",
+      "C": "over-dependence on agriculture for subsistence",
+      "D": "the use of crude implements in the farming process"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q35",
+     "source": "JAMB 2014 Q35",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>An important role of agriculture in Nigeria's economic development is the</p>",
+     "options": {
+      "A": "processing of raw materials for industries",
+      "B": "regulation of price system",
+      "C": "provision of infrastructure",
+      "D": "provision of employment"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q36",
+     "source": "JAMB 2014 Q36",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>An advantage of large-scale farming over peasant farming is in the area of</p>",
+     "options": {
+      "A": "providing research and massive employment of labour",
+      "B": "redistributing national income to various regions of the country",
+      "C": "encouraging the use of traditional implements",
+      "D": "encouraging urban-rural migration"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q2",
+     "source": "JAMB 2015 Q2",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>One of the major problems of the agricultural sector in Nigeria is</p>",
+     "options": {
+      "A": "low literacy level of farmers",
+      "B": "small size of farms",
+      "C": "pest attack on crops",
+      "D": "inadequate modern farm implements"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q33",
+     "source": "JAMB 2015 Q33",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Training farmers on improved farming techniques is the major activity of</p>",
+     "options": {
+      "A": "intermediate workers",
+      "B": "middlemen",
+      "C": "extension workers",
+      "D": "creditors"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q50",
+     "source": "JAMB 2016 Q50",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>One of the causes of instability in farmers' income is</p>",
+     "options": {
+      "A": "high level of illiteracy",
+      "B": "unfriendly land tenure",
+      "C": "unfavourable weather condition",
+      "D": "poor management of extension services"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q2",
+     "source": "JAMB 2017 Q2",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The most important function of agriculture to the Nigerian economy is</p>",
+     "options": {
+      "A": "the guarantee of food security",
+      "B": "technical skill development",
+      "C": "technological development",
+      "D": "industrial development"
+     },
+     "answer": "A",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Industry and Industrialisation",
+   "questions": [
+    {
+     "ref": "2010 Q39",
+     "source": "JAMB 2010 Q39",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Localization of industries refers to the</p>",
+     "options": {
+      "A": "spread of firms producing different products",
+      "B": "siting of industries near the market",
+      "C": "concentration of firms of an industry",
+      "D": "siting of firms producing different products"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q40",
+     "source": "JAMB 2010 Q40",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>In developing countries, governments influence the location of industries in order to</p>",
+     "options": {
+      "A": "spread development",
+      "B": "redistribute wealth",
+      "C": "encourage entrepreneurs",
+      "D": "encourage industries to earn high profits"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q36",
+     "source": "JAMB 2011 Q36",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The import-substitution strategy of industrialization is to encourage</p>",
+     "options": {
+      "A": "domestic production",
+      "B": "large-scale production",
+      "C": "importation",
+      "D": "exportation"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q41",
+     "source": "JAMB 2011 Q41",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Industrial development in Nigeria can be encouraged through</p>",
+     "options": {
+      "A": "signing WTO treaty",
+      "B": "granting subsidies",
+      "C": "the provision of efficient infrastructure",
+      "D": "direct government participation"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q40",
+     "source": "JAMB 2012 Q40",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A sugar industry is best located near the source of</p>",
+     "options": {
+      "A": "labour",
+      "B": "raw materials",
+      "C": "power",
+      "D": "capital"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q41",
+     "source": "JAMB 2012 Q41",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>An important contribution of small-scale industries to the Nigerian economy is in the area of</p>",
+     "options": {
+      "A": "technological development",
+      "B": "foreign exchange earnings",
+      "C": "raw materials processing",
+      "D": "labour employment"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q37",
+     "source": "JAMB 2013 Q37",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The most important determinant for the location of a brick industry is the availability of</p>",
+     "options": {
+      "A": "market",
+      "B": "power supply",
+      "C": "water",
+      "D": "raw materials"
+     },
+     "answer": "D",
+     "explanation": "Clay, the raw material, is bulky, so brick works are sited near it."
+    },
+    {
+     "ref": "2014 Q37",
+     "source": "JAMB 2014 Q37",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A major disadvantage of localization of industry is</p>",
+     "options": {
+      "A": "the risk of structural unemployment",
+      "B": "over-utilization of installed industrial capacity",
+      "C": "the risk of seasonal unemployment",
+      "D": "under-utilization of installed industrial capacity"
+     },
+     "answer": "A",
+     "explanation": "If the localised industry declines, its workers lose their jobs together: structural unemployment."
+    },
+    {
+     "ref": "2014 Q38",
+     "source": "JAMB 2014 Q38",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>One major factor that determines the location of an industry is</p>",
+     "options": {
+      "A": "tax exemption grant",
+      "B": "its proximity to the market",
+      "C": "the capital base",
+      "D": "the social responsibility of the firm"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q20",
+     "source": "JAMB 2015 Q20",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Localization of industry is mainly determined by</p>",
+     "options": {
+      "A": "diseconomies of scale",
+      "B": "population growth",
+      "C": "division of labour",
+      "D": "access to raw materials"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q47",
+     "source": "JAMB 2015 Q47",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The failure of the Nigerian industrial sector is mainly associated with</p>",
+     "options": {
+      "A": "lack of raw materials",
+      "B": "inadequate market for industrial goods",
+      "C": "underdeveloped infrastructural facilities",
+      "D": "inadequate capital"
+     },
+     "answer": "C",
+     "explanation": "Poor infrastructure (especially power) is the main cause usually given."
+    },
+    {
+     "ref": "2016 Q22",
+     "source": "JAMB 2016 Q22",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The growth and development of small and medium scale enterprises in Nigeria is hampered by</p>",
+     "options": {
+      "A": "poor regulatory framework",
+      "B": "poor access to credit facilities",
+      "C": "poor management",
+      "D": "the small size of the market"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q45",
+     "source": "JAMB 2016 Q45",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>One of the major factors militating against industrialization in Nigeria is</p>",
+     "options": {
+      "A": "low level of foreign investment",
+      "B": "frequent break-down of equipment",
+      "C": "inadequacy of infrastructural facilities",
+      "D": "government participation"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q46",
+     "source": "JAMB 2016 Q46",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>One of the factors that is considered in the location of a cement industry is nearness to</p>",
+     "options": {
+      "A": "market",
+      "B": "raw materials",
+      "C": "infrastructural facilities",
+      "D": "skilled manpower"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q23",
+     "source": "JAMB 2017 Q23",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>In Nigeria, industrial development can be enhanced by</p>",
+     "options": {
+      "A": "ensuring stable prices for manufactured goods",
+      "B": "reducing government expenditure on imported goods",
+      "C": "providing efficient infrastructure",
+      "D": "increasing the rate of interest"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q6",
+     "source": "JAMB 2018 Q6",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The establishment of industries in rural areas will help to reduce</p>",
+     "options": {
+      "A": "urban-rural migration",
+      "B": "rural-urban migration",
+      "C": "rural-rural migration",
+      "D": "urban-urban migration"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q9",
+     "source": "JAMB 2018 Q9",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is an advantage of localisation of industry?</p>",
+     "options": {
+      "A": "Development of subsidiary firms",
+      "B": "Creation of parallel markets",
+      "C": "Development of slums",
+      "D": "Attraction of foreign capital"
+     },
+     "answer": "A",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Natural Resources and the Nigerian Economy",
+   "questions": [
+    {
+     "ref": "2010 Q41",
+     "source": "JAMB 2010 Q41",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A disadvantage of Nigeria's dependence on imported petroleum products is the</p>",
+     "options": {
+      "A": "instability in the demand for the products",
+      "B": "dominance of multinational firms",
+      "C": "instability in the supply of the products",
+      "D": "poor maintenance of the refineries"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q37",
+     "source": "JAMB 2011 Q37",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Upstream oil activities involve the</p>",
+     "options": {
+      "A": "management of pollution",
+      "B": "marketing of refined products",
+      "C": "exploration of crude oil",
+      "D": "refining of crude oil"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q39",
+     "source": "JAMB 2011 Q39",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The main function of NNPC is to</p>",
+     "options": {
+      "A": "oversee the development of the oil sector",
+      "B": "develop the oil producing area",
+      "C": "fix the price of products",
+      "D": "ensure regular supply of products"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q42",
+     "source": "JAMB 2012 Q42",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A change in the pump price of petrol in Nigeria has a direct effect on the</p>",
+     "options": {
+      "A": "prices of consumer goods",
+      "B": "prices of essential goods",
+      "C": "cost of raw materials",
+      "D": "cost of transportation"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q39",
+     "source": "JAMB 2013 Q39",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Government participation in the oil industry was necessitated by the</p>",
+     "options": {
+      "A": "annual increase in production",
+      "B": "formation of OPEC",
+      "C": "high demand for crude oil",
+      "D": "huge investment outlay"
+     },
+     "answer": "B",
+     "explanation": "Nigeria joined OPEC in 1971, and OPEC required members to take part-ownership of oil operations; the NNOC was set up that year."
+    },
+    {
+     "ref": "2013 Q40",
+     "source": "JAMB 2013 Q40 (also 2016 Q31)",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The deregulation of the petroleum sector in Nigeria will bring about</p>",
+     "options": {
+      "A": "efficiency in pricing and distribution of the products",
+      "B": "an end to the importation of fuel",
+      "C": "an end to foreign firms' dominance",
+      "D": "fixing appropriate production quotas"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q39",
+     "source": "JAMB 2014 Q39",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The major contribution of OPEC to the Nigerian economy is the</p>",
+     "options": {
+      "A": "provision of social infrastructures",
+      "B": "granting of subsidies on petroleum products",
+      "C": "stabilization of oil prices",
+      "D": "building of refineries"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q40",
+     "source": "JAMB 2014 Q40",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The loading of crude oil at the terminal is an activity in the</p>",
+     "options": {
+      "A": "downstream sector of the oil industry",
+      "B": "upstream and downstream sector of the oil industry",
+      "C": "upstream sector of the oil industry",
+      "D": "midstream and upstream sectors of the oil industry"
+     },
+     "answer": "C",
+     "explanation": "In Nigeria's oil industry, producing and exporting crude (including loading at terminals) is upstream; refining and marketing products is downstream."
+    },
+    {
+     "ref": "2015 Q29",
+     "source": "JAMB 2015 Q29",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>One of the major activities in the upstream sector of the Nigerian petroleum industry is</p>",
+     "options": {
+      "A": "transportation of finished products",
+      "B": "refining of crude oil",
+      "C": "marketing of refined petrol",
+      "D": "exploration of crude oil"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q36",
+     "source": "JAMB 2015 Q36",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>In Nigeria, a fall in the supply of petrol would generally affect the</p>",
+     "options": {
+      "A": "import of goods and services",
+      "B": "export of goods and services",
+      "C": "general price level in the country",
+      "D": "exchange rate of the naira"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q13",
+     "source": "JAMB 2016 Q13",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The major role of multinational companies in the Nigerian petroleum industry is</p>",
+     "options": {
+      "A": "oil marketing only",
+      "B": "oil marketing and prospecting",
+      "C": "establishment of refineries",
+      "D": "oil prospecting only"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q28",
+     "source": "JAMB 2016 Q28",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The main function of NNPC is to</p>",
+     "options": {
+      "A": "develop the oil producing areas",
+      "B": "oversee the development of the oil sector",
+      "C": "ensure regular supply of products",
+      "D": "fix the prices of petroleum products"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q47",
+     "source": "JAMB 2016 Q47",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>A problem facing the development of the Nigerian petroleum industry is</p>",
+     "options": {
+      "A": "persistent gas flaring",
+      "B": "instability in demand for the products",
+      "C": "dominance of multinationals",
+      "D": "declining oil reserves"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q7",
+     "source": "JAMB 2017 Q7",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The main activity in the upstream oil sector in Nigeria is</p>",
+     "options": {
+      "A": "marketing of petroleum products",
+      "B": "distribution of petroleum products",
+      "C": "extraction of crude oil",
+      "D": "refining of crude oil"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Business Organisations",
+   "questions": [
+    {
+     "ref": "2010 Q42",
+     "source": "JAMB 2010 Q42",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The maximum number of shareholders for a limited liability company is</p>",
+     "options": {
+      "A": "twenty",
+      "B": "five",
+      "C": "seven",
+      "D": "infinite"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q43",
+     "source": "JAMB 2011 Q43",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The transfer of public shareholding corporations to private enterprises is</p>",
+     "options": {
+      "A": "concession",
+      "B": "incorporation",
+      "C": "commercialization",
+      "D": "privatization"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q38",
+     "source": "JAMB 2013 Q38",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>In Nigeria, efficiency in public corporations can be achieved through</p>",
+     "options": {
+      "A": "public offer",
+      "B": "indigenization",
+      "C": "privatization",
+      "D": "nationalization"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q41",
+     "source": "JAMB 2013 Q41",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A distinguishing characteristic of a consumer co-operative society is that the</p>",
+     "options": {
+      "A": "maximum number of shareholders is 20",
+      "B": "members are the owners",
+      "C": "members are the workers",
+      "D": "minimum number of shareholders is 5"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q42",
+     "source": "JAMB 2014 Q42",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Firms embark on vertical integration in order to</p>",
+     "options": {
+      "A": "take over markets formerly controlled by other firms",
+      "B": "prevent other firms from entering the market",
+      "C": "reduce advertisement and management cost",
+      "D": "enjoy economies of large-scale production"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q43",
+     "source": "JAMB 2014 Q43",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The voting power in co-operative societies is vested in</p>",
+     "options": {
+      "A": "management",
+      "B": "members without loan",
+      "C": "shareholders",
+      "D": "members with the highest contribution"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q27",
+     "source": "JAMB 2015 Q27",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The number of persons required to form a private company ranges from</p>",
+     "options": {
+      "A": "ten to twenty",
+      "B": "two to fifty",
+      "C": "two to seven",
+      "D": "seven to ten"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q19",
+     "source": "JAMB 2016 Q19",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>In a limited liability company, the greatest risk is borne by the</p>",
+     "options": {
+      "A": "preference shareholders",
+      "B": "debenture holders",
+      "C": "ordinary shareholders",
+      "D": "board of directors"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q38",
+     "source": "JAMB 2016 Q38",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The minimum number of persons for a partnership is</p>",
+     "options": {
+      "A": "7",
+      "B": "4",
+      "C": "2",
+      "D": "3"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q6",
+     "source": "JAMB 2017 Q6",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The major advantage of a public limited liability company over a private limited liability company is</p>",
+     "options": {
+      "A": "limited liability enjoyed by owners",
+      "B": "separate legal entity",
+      "C": "easy transferability of shares",
+      "D": "perpetual existence"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q11",
+     "source": "JAMB 2018 Q11",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Joint ventures are partnerships involving</p>",
+     "options": {
+      "A": "the poor and the rich",
+      "B": "employers and workers",
+      "C": "government and private investors",
+      "D": "multinationals and individuals"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q12",
+     "source": "JAMB 2018 Q12",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>In which of the following business units are the owners mostly the customers?</p>",
+     "options": {
+      "A": "Co-operatives",
+      "B": "Limited liability companies",
+      "C": "Partnership",
+      "D": "Public corporations"
+     },
+     "answer": "A",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Population",
+   "questions": [
+    {
+     "ref": "2010 Q45",
+     "source": "JAMB 2010 Q45",
+     "year": 2010,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>Year</th><th>Population ('000)</th><th>Working population ('000)</th></tr></thead><tbody><tr><td>2000</td><td>25</td><td>13</td></tr><tr><td>2001</td><td>30</td><td>19</td></tr><tr><td>2002</td><td>40</td><td>32</td></tr><tr><td>2003</td><td>50</td><td>49</td></tr></tbody></table><p>From the table above, what is the percentage of the working population in 2002?</p>",
+     "options": {
+      "A": "50%",
+      "B": "25%",
+      "C": "8%",
+      "D": "80%"
+     },
+     "answer": "D",
+     "explanation": "32 ÷ 40 × 100 = 80%."
+    },
+    {
+     "ref": "2011 Q45",
+     "source": "JAMB 2011 Q45",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>In modern economies, the Malthusian theory of population is ineffective because of</p>",
+     "options": {
+      "A": "birth control measures",
+      "B": "technical progress",
+      "C": "government policies",
+      "D": "natural disasters"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q46",
+     "source": "JAMB 2011 Q46",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Optimum population enables an economy to attain the highest level of</p>",
+     "options": {
+      "A": "industrial development",
+      "B": "income per head",
+      "C": "revenue generation",
+      "D": "economic development"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q45",
+     "source": "JAMB 2012 Q45",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The Malthusian theory was concerned about the relationship between</p>",
+     "options": {
+      "A": "population growth rates of the rich and the poor nations",
+      "B": "population density and national income",
+      "C": "population growth rate and natural resources",
+      "D": "age distribution of population"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q46",
+     "source": "JAMB 2012 Q46",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>In a village of 50 persons, 10 immigrated, 25 died and 5 emigrated in a year. Determine the total population.</p>",
+     "options": {
+      "A": "10",
+      "B": "20",
+      "C": "30",
+      "D": "50"
+     },
+     "answer": "C",
+     "explanation": "50 + 10 − 25 − 5 = 30."
+    },
+    {
+     "ref": "2013 Q44",
+     "source": "JAMB 2013 Q44",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The effect of emigration on a country's population is</p>",
+     "options": {
+      "A": "a decrease in the population",
+      "B": "a decrease in job opportunities",
+      "C": "an increase in population",
+      "D": "an increase in dependency ratio"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q44",
+     "source": "JAMB 2014 Q44",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>An accurate census figure is an important tool for planners in</p>",
+     "options": {
+      "A": "providing employment",
+      "B": "siting industries",
+      "C": "providing social amenities",
+      "D": "allocating resources"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q45",
+     "source": "JAMB 2014 Q45",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>An accurate population census is important in order to</p>",
+     "options": {
+      "A": "produce more food for the growing population",
+      "B": "provide employment opportunities for the people",
+      "C": "estimate a country's per capita income",
+      "D": "fast-track industrial development"
+     },
+     "answer": "C",
+     "explanation": "Per capita income = national income ÷ population, so an accurate count is needed."
+    },
+    {
+     "ref": "2014 Q50",
+     "source": "JAMB 2014 Q50",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The labour force of a country is determined by the</p>",
+     "options": {
+      "A": "age structure of the population",
+      "B": "geographical distribution of the population",
+      "C": "sex distribution of the population",
+      "D": "number of people available for work"
+     },
+     "answer": "A",
+     "explanation": "The age structure decides how many people are of working age. D restates the definition of the labour force."
+    },
+    {
+     "ref": "2015 Q1",
+     "source": "JAMB 2015 Q1",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The major implication of a high dependency ratio on an economy is</p>",
+     "options": {
+      "A": "high capital formation",
+      "B": "vicious cycle of poverty",
+      "C": "low cost of living",
+      "D": "high standard of living"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q6",
+     "source": "JAMB 2015 Q6",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>One of the major problems of census in Nigeria is</p>",
+     "options": {
+      "A": "inadequate skilled personnel",
+      "B": "high dependency ratio",
+      "C": "distortion of census figures",
+      "D": "high cost of conducting census"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q21",
+     "source": "JAMB 2015 Q21",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Geographical distribution of a population is affected by</p>",
+     "options": {
+      "A": "low birth rate",
+      "B": "the availability of skilled manpower",
+      "C": "the availability of agricultural land",
+      "D": "high birth rate"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q4",
+     "source": "JAMB 2016 Q4",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>According to the demographic transition theory, Africa can be said to be at stage</p>",
+     "options": {
+      "A": "2 and 3",
+      "B": "3 only",
+      "C": "2 only",
+      "D": "1 and 3"
+     },
+     "answer": "A",
+     "explanation": "Most African countries are in stage 2 (death rates falling, birth rates still high), with some entering stage 3."
+    },
+    {
+     "ref": "2016 Q49",
+     "source": "JAMB 2016 Q49",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>A country where the available population is unable to guarantee efficient utilization of available resources is experiencing</p>",
+     "options": {
+      "A": "underpopulation",
+      "B": "overpopulation",
+      "C": "high population density",
+      "D": "optimum population"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q8",
+     "source": "JAMB 2017 Q8",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The natural growth of population is calculated as</p>",
+     "options": {
+      "A": "birth rate + death rate",
+      "B": "labour force + dependants",
+      "C": "death rate − birth rate",
+      "D": "birth rate − death rate"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q9",
+     "source": "JAMB 2017 Q9",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The study of the age structure of a population is important because it</p>",
+     "options": {
+      "A": "determines the exchange rate",
+      "B": "provides the government with statistics on the prevailing interest rate",
+      "C": "reveals the cost of living",
+      "D": "provides the government with statistics on the present size of the labour force"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q37",
+     "source": "JAMB 2017 Q37",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>A well-conducted census is important for</p>",
+     "options": {
+      "A": "economic planning",
+      "B": "providing economic opportunities in the rural areas",
+      "C": "distribution of educational materials in the cities",
+      "D": "revenue generation"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q1",
+     "source": "JAMB 2018 Q1",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Occupational distribution of population is mainly influenced by</p>",
+     "options": {
+      "A": "economic factors",
+      "B": "religious factors",
+      "C": "geographical factors",
+      "D": "social factors"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q8",
+     "source": "JAMB 2018 Q8",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The number of people who are qualified to work and who offer themselves for employment is called</p>",
+     "options": {
+      "A": "migrant labour",
+      "B": "working population",
+      "C": "labour turnover",
+      "D": "mobility of labour"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "International Trade",
+   "questions": [
+    {
+     "ref": "2010 Q46",
+     "source": "JAMB 2010 Q46",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>One of the characteristics of a free trade zone is</p>",
+     "options": {
+      "A": "common tariff against non-member countries",
+      "B": "different trade policies of member countries towards non-members",
+      "C": "free factor mobility within the zone",
+      "D": "harmonized trade among member countries"
+     },
+     "answer": "B",
+     "explanation": "In a free trade area, members trade freely but each keeps its own trade policy towards non-members. A common external tariff marks a customs union."
+    },
+    {
+     "ref": "2010 Q47",
+     "source": "JAMB 2010 Q47",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If Nigeria imports vehicles from Japan, the transaction will appear as a</p>",
+     "options": {
+      "A": "debit on Japan's balance of payments",
+      "B": "credit on Japan's balance of payments",
+      "C": "credit on Nigeria's balance of trade",
+      "D": "credit on Nigeria's balance of payments"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q42",
+     "source": "JAMB 2011 Q42",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The record of a country's transactions in international trade is her</p>",
+     "options": {
+      "A": "capital account",
+      "B": "balance of payments",
+      "C": "current account",
+      "D": "balance of trade"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q44",
+     "source": "JAMB 2011 Q44",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A condition in which official and autonomous exchange rates coexist is</p>",
+     "options": {
+      "A": "dual exchange rate system",
+      "B": "managed floating rate system",
+      "C": "market-determined exchange rate system",
+      "D": "multiple exchange rate system"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q49",
+     "source": "JAMB 2011 Q49",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Trade takes place because of</p>",
+     "options": {
+      "A": "marginal utility",
+      "B": "inefficiency in production",
+      "C": "opportunity cost",
+      "D": "comparative advantage"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q47",
+     "source": "JAMB 2012 Q47",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A deficit balance of payments is measured by subtracting the debits from the credits in the</p>",
+     "options": {
+      "A": "current account",
+      "B": "current and capital accounts",
+      "C": "current and escrow accounts",
+      "D": "capital and escrow accounts"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q45",
+     "source": "JAMB 2013 Q45",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A measure for preventing the external value of the naira from falling is for the government to</p>",
+     "options": {
+      "A": "increase its spending with foreign reserves",
+      "B": "sell its own currency",
+      "C": "reduce interest rate",
+      "D": "buy its currency with foreign reserves"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q46",
+     "source": "JAMB 2014 Q46",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A major determinant of a floating exchange rate is</p>",
+     "options": {
+      "A": "the highest denomination of the currency",
+      "B": "an Act of the parliament",
+      "C": "the system of government",
+      "D": "the forces of demand and supply"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q47",
+     "source": "JAMB 2014 Q47",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>If the importation of a commodity is limited to a definite quantity, the trade control measure imposed is</p>",
+     "options": {
+      "A": "excise duties",
+      "B": "import duties",
+      "C": "quotas",
+      "D": "tariff"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q15",
+     "source": "JAMB 2015 Q15",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Balance of trade shows the relationship between the</p>",
+     "options": {
+      "A": "internal and external trade",
+      "B": "total value of visible imports and exports",
+      "C": "deficit and surplus balance of payments",
+      "D": "total value of invisible imports and exports"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q32",
+     "source": "JAMB 2015 Q32",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The basis for international trade is the</p>",
+     "options": {
+      "A": "differences in natural resources endowment",
+      "B": "differences in the population size",
+      "C": "prevailing interest rate on multilateral loans",
+      "D": "economic system in practice"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q33",
+     "source": "JAMB 2016 Q33",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>A nation's net export is negative when her</p>",
+     "options": {
+      "A": "export is adjusted upwards",
+      "B": "external reserves deplete",
+      "C": "depreciation exceeds investments",
+      "D": "imports exceed exports"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q11",
+     "source": "JAMB 2017 Q11",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The institution established to enhance the activities of Nigeria's exports is the</p>",
+     "options": {
+      "A": "Nigerian Export and Import Bank",
+      "B": "Import-substitution strategy",
+      "C": "Nigeria Export Promotion Council",
+      "D": "Bank of Industry"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q19",
+     "source": "JAMB 2017 Q19",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Foreign exchange control in Nigeria is administered by the</p>",
+     "options": {
+      "A": "money deposit banks",
+      "B": "Central Bank of Nigeria",
+      "C": "discount houses",
+      "D": "Securities and Exchange Commission"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q34",
+     "source": "JAMB 2017 Q34",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The main reason why countries engage in international trade is the</p>",
+     "options": {
+      "A": "opportunity to earn high profit in trading",
+      "B": "use of capital-intensive method of production",
+      "C": "difference in their endowment of economic resources",
+      "D": "difference in the population structure"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q39",
+     "source": "JAMB 2017 Q39",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>A country uses the foreign exchange control measure to eliminate balance of payments deficit by</p>",
+     "options": {
+      "A": "limiting her imports to its currency value of exports",
+      "B": "limiting her exports to its currency value of imports",
+      "C": "overvaluing the country's currency",
+      "D": "reducing the nation's domestic price level"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q3",
+     "source": "JAMB 2018 Q3",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The reduction in the value of a country's currency in relation to the value of the currencies of other nations is known as</p>",
+     "options": {
+      "A": "deflation",
+      "B": "inflation",
+      "C": "devaluation",
+      "D": "revaluation"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q7",
+     "source": "JAMB 2018 Q7",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>International trade is an application of the principle of</p>",
+     "options": {
+      "A": "industrial production",
+      "B": "mass production",
+      "C": "regional production",
+      "D": "comparative cost advantage"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q13",
+     "source": "JAMB 2018 Q13",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The formula (index of export prices ÷ index of import prices) × 100 is used to measure the</p>",
+     "options": {
+      "A": "volume of trade between countries",
+      "B": "direction of international trade",
+      "C": "commodity terms of trade",
+      "D": "volume of imports"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q14",
+     "source": "JAMB 2018 Q14",
+     "year": 2018,
+     "difficulty": "hard",
+     "text": "<table><thead><tr><th>Products</th><th>Ghana</th><th>Sierra Leone</th></tr></thead><tbody><tr><td>Coffee</td><td>8 tonnes</td><td>2 tonnes</td></tr><tr><td>Cocoa</td><td>7 tonnes</td><td>9 tonnes</td></tr></tbody></table><p>Using the table above, if specialisation should take place, then</p>",
+     "options": {
+      "A": "Ghana should produce coffee and cocoa",
+      "B": "Ghana would benefit by producing cocoa only",
+      "C": "Sierra Leone should not produce any of the products",
+      "D": "Sierra Leone should produce cocoa and Ghana coffee"
+     },
+     "answer": "D",
+     "explanation": "Ghana has the advantage in coffee (8 vs 2 tonnes) and Sierra Leone in cocoa (9 vs 7 tonnes)."
+    },
+    {
+     "ref": "2018 Q28",
+     "source": "JAMB 2018 Q28",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The principle of comparative cost advantage was propounded by</p>",
+     "options": {
+      "A": "David Ricardo",
+      "B": "Alfred Marshall",
+      "C": "J.S. Mill",
+      "D": "Adam Smith"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q29",
+     "source": "JAMB 2018 Q29",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The rate at which a country's exports are exchanged for her imports is</p>",
+     "options": {
+      "A": "trade balance",
+      "B": "balance of payments",
+      "C": "terms of trade",
+      "D": "balance of currency account"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q33",
+     "source": "JAMB 2018 Q33",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>A situation in which a commodity is sold abroad below its cost of production in the home country is known as</p>",
+     "options": {
+      "A": "dumping",
+      "B": "counter trade",
+      "C": "bilateral trade",
+      "D": "trade liberalisation"
+     },
+     "answer": "A",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "International Economic Organisations",
+   "questions": [
+    {
+     "ref": "2010 Q48",
+     "source": "JAMB 2010 Q48",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>One of the objectives of ADB is to</p>",
+     "options": {
+      "A": "provide subsidies on imported goods to member countries",
+      "B": "mobilize short-term loans for member countries",
+      "C": "promote economic and social development of member countries",
+      "D": "provide technical assistance to only poor member countries"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q50",
+     "source": "JAMB 2011 Q50",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The World Trade Organization is responsible for</p>",
+     "options": {
+      "A": "stabilizing and harmonizing oil prices",
+      "B": "ensuring equal participation of countries in trade",
+      "C": "modernising world economies",
+      "D": "minimizing obstacles to international trade and investment"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q48",
+     "source": "JAMB 2012 Q48",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>One of the functions of ECOWAS is to</p>",
+     "options": {
+      "A": "provide funds for infrastructural development",
+      "B": "determine prices of exports",
+      "C": "redistribute income among citizens",
+      "D": "provide employment for citizens of member nations"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q47",
+     "source": "JAMB 2013 Q47",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>One of the main achievements of the Economic Commission for Africa is</p>",
+     "options": {
+      "A": "eliminating trade restrictions among states",
+      "B": "encouraging transport and communication development",
+      "C": "guaranteeing a steady flow of foreign investment into Africa",
+      "D": "providing the machinery for collaboration on monetary issues"
+     },
+     "answer": "B",
+     "explanation": "The ECA's best-known achievements are in transport and communications (e.g. the Trans-African Highway). Removing trade barriers is the work of trade blocs like ECOWAS."
+    },
+    {
+     "ref": "2014 Q48",
+     "source": "JAMB 2014 Q48",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The main objective of WTO is to</p>",
+     "options": {
+      "A": "ensure adequate protection of infant industries",
+      "B": "provide a mechanism for tariff reduction",
+      "C": "assist countries with chronic balance of payments problems",
+      "D": "assist developing countries to execute developmental projects"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q28",
+     "source": "JAMB 2015 Q28",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The major function of the International Monetary Fund is the</p>",
+     "options": {
+      "A": "provision of short-run loans to medium scale industries",
+      "B": "provision of long-term loans for infrastructure",
+      "C": "development of agriculture in member countries",
+      "D": "maintenance of stable exchange rates"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q5",
+     "source": "JAMB 2016 Q5",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The Economic Community of West African States (ECOWAS) is an example of</p>",
+     "options": {
+      "A": "globalization",
+      "B": "regional marketing board",
+      "C": "economic integration",
+      "D": "economic union"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q40",
+     "source": "JAMB 2017 Q40",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The role of IBRD as an international institution is to</p>",
+     "options": {
+      "A": "improve trading among member nations",
+      "B": "finance private businesses in member nations",
+      "C": "facilitate the development of infrastructure in member nations",
+      "D": "solve the problem of balance of payments of member nations"
+     },
+     "answer": "C",
+     "explanation": "The IBRD (World Bank) lends for reconstruction and development projects such as infrastructure."
+    },
+    {
+     "ref": "2018 Q10",
+     "source": "JAMB 2018 Q10",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The Economic Community of West African States (ECOWAS) has been slow in achieving its objectives because of</p>",
+     "options": {
+      "A": "the activities of multinationals",
+      "B": "inadequate personnel at the secretariat",
+      "C": "political instability",
+      "D": "inadequate international support"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q16",
+     "source": "JAMB 2018 Q16",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The full meaning of OPEC is</p>",
+     "options": {
+      "A": "Oil and Petroleum Exporting Countries",
+      "B": "Original Petroleum Exporting Countries",
+      "C": "Organisation of Petrol Exporting Countries",
+      "D": "Organisation of Petroleum Exporting Countries"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q35",
+     "source": "JAMB 2018 Q35",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The Economic Commission for Africa was set up by the</p>",
+     "options": {
+      "A": "UNO",
+      "B": "ECOWAS",
+      "C": "OAU",
+      "D": "IMF"
+     },
+     "answer": "A",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Factors of Production and their Theories",
+   "questions": [
+    {
+     "ref": "2010 Q25",
+     "source": "JAMB 2010 Q25",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The demand curve for factors of production</p>",
+     "options": {
+      "A": "is perfectly elastic",
+      "B": "slopes upwards",
+      "C": "slopes downwards",
+      "D": "is perfectly inelastic"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q34",
+     "source": "JAMB 2010 Q34",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A strategy for curbing unemployment is to</p>",
+     "options": {
+      "A": "implement government stabilization policy",
+      "B": "increase taxes and decrease government expenditure",
+      "C": "increase government expenditure and decrease taxes",
+      "D": "ensure even distribution of job opportunities"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q50",
+     "source": "JAMB 2010 Q50",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The amount of labour hired depends on the</p>",
+     "options": {
+      "A": "number of skilled labour available",
+      "B": "skill of labour",
+      "C": "marginal productivity of labour",
+      "D": "price of the inputs"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q47",
+     "source": "JAMB 2011 Q47",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A change from one industry to another by a worker is an example of</p>",
+     "options": {
+      "A": "geographical mobility",
+      "B": "horizontal mobility",
+      "C": "professional advancement",
+      "D": "vertical mobility"
+     },
+     "answer": "B",
+     "explanation": "Moving to another industry at the same level of work is horizontal (occupational) mobility."
+    },
+    {
+     "ref": "2011 Q48",
+     "source": "JAMB 2011 Q48",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The money paid per hour for work done is</p>",
+     "options": {
+      "A": "salary",
+      "B": "wage rate",
+      "C": "cost",
+      "D": "bonus"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q49",
+     "source": "JAMB 2012 Q49",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The reward for machinery and equipment in the process of production is known as</p>",
+     "options": {
+      "A": "profit",
+      "B": "interest",
+      "C": "rent",
+      "D": "wage"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q50",
+     "source": "JAMB 2012 Q50",
+     "year": 2012,
+     "difficulty": "hard",
+     "text": "<p>The diagram below shows the demand for and supply of labour. If a minimum wage OW is fixed above the equilibrium wage, it will lead to</p>",
+     "options": {
+      "A": "full employment of resources",
+      "B": "unemployment",
+      "C": "inflation",
+      "D": "full employment of factors of production"
+     },
+     "answer": "B",
+     "explanation": "A minimum wage above equilibrium raises the quantity of labour supplied above the quantity demanded, causing unemployment.",
+     "image": "/questions/economics/eco-2012-q50.png"
+    },
+    {
+     "ref": "2013 Q43",
+     "source": "JAMB 2013 Q43",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The quality of the labour force in Nigeria can be improved by</p>",
+     "options": {
+      "A": "establishing more tertiary institutions",
+      "B": "creating sufficient job opportunities",
+      "C": "encouraging the study of science and technology",
+      "D": "establishing more skills acquisition centres"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q48",
+     "source": "JAMB 2013 Q48",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The rate of interest charged on loans depends largely on</p>",
+     "options": {
+      "A": "the prevailing exchange rate",
+      "B": "marginal efficiency of capital",
+      "C": "the risk associated with the loan",
+      "D": "the prevailing tax rate"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q49",
+     "source": "JAMB 2013 Q49",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A valid explanation for real wage growth is</p>",
+     "options": {
+      "A": "an increase in the rate of productivity",
+      "B": "the rising cost of capital accumulation",
+      "C": "a contraction of employment in service industries",
+      "D": "an increase in the quantity of labour"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q50",
+     "source": "JAMB 2013 Q50",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If Mr. X lost his clerical job at a store and searched for a similar job for ten months before finding one, this implies that Mr. X was</p>",
+     "options": {
+      "A": "structurally unemployed",
+      "B": "frictionally unemployed",
+      "C": "seasonally unemployed",
+      "D": "cyclically unemployed"
+     },
+     "answer": "B",
+     "explanation": "Being out of work while searching for a similar job is frictional unemployment."
+    },
+    {
+     "ref": "2015 Q5",
+     "source": "JAMB 2015 Q5",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Structural unemployment is mainly caused by</p>",
+     "options": {
+      "A": "a change in the consumption pattern",
+      "B": "a change in the business cycle",
+      "C": "a decrease in the output level",
+      "D": "seasonal variation"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q15",
+     "source": "JAMB 2016 Q15",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The wage rate is mostly related to</p>",
+     "options": {
+      "A": "marginal productivity of labour",
+      "B": "average productivity of labour",
+      "C": "marginal efficiency of investment",
+      "D": "total productivity of labour"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q14",
+     "source": "JAMB 2017 Q14",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The reward for capital as a factor of production is</p>",
+     "options": {
+      "A": "interest",
+      "B": "rent",
+      "C": "profit",
+      "D": "wage"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q2",
+     "source": "JAMB 2018 Q2",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The reward for capital is</p>",
+     "options": {
+      "A": "interest",
+      "B": "rent",
+      "C": "risk",
+      "D": "premium"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q18",
+     "source": "JAMB 2018 Q18",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Productive resources can also be called</p>",
+     "options": {
+      "A": "principles of production",
+      "B": "factors of production",
+      "C": "items of production",
+      "D": "labour and materials resources"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q27",
+     "source": "JAMB 2018 Q27",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Which of the following items is not an example of circulating capital?</p>",
+     "options": {
+      "A": "Raw material",
+      "B": "Money",
+      "C": "Fuel",
+      "D": "Machinery"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q30",
+     "source": "JAMB 2018 Q30",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Efficiency of labour in a country is determined by the following except the</p>",
+     "options": {
+      "A": "social attitude to work",
+      "B": "education and training",
+      "C": "total population",
+      "D": "working conditions of workers"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q39",
+     "source": "JAMB 2018 Q39",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>When a union is composed of workers with the same skill, it is called</p>",
+     "options": {
+      "A": "an industrial union",
+      "B": "a workers' union",
+      "C": "a craft union",
+      "D": "a technical union"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  }
+ ]
+}

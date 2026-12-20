@@ -38,7 +38,7 @@ const MockResult = lazy(() => import('./pages/student/MockResult'));
 const Analytics = lazy(() => import('./pages/student/Analytics'));
 const Bookmarks = lazy(() => import('./pages/student/Bookmarks'));
 const History = lazy(() => import('./pages/student/History'));
-const Leaderboard = lazy(() => import('./pages/student/Leaderboard'));
+const Leaderboard = lazy(() => import('./pages/shared/Leaderboard'));
 const Subscription = lazy(() => import('./pages/student/Subscription'));
 
 const StaffDashboard = lazy(() => import('./pages/staff/Dashboard'));
@@ -135,6 +135,7 @@ export default function App() {
               <Route path="/staff/results" element={<StaffResults />} />
               <Route path="/staff/results/:id" element={<ExamResults />} />
               <Route path="/staff/announcements" element={<Announcements manage />} />
+              <Route path="/staff/leaderboard" element={<Leaderboard />} />
             </Route>
           </Route>
 
@@ -157,6 +158,7 @@ export default function App() {
               <Route path="/admin/exams/:id" element={<ExamDetail />} />
               <Route path="/admin/exams/:id/edit" element={<ExamWizard />} />
               <Route path="/admin/exams/:id/results" element={<ExamResults />} />
+              <Route path="/admin/leaderboard" element={<Leaderboard />} />
               <Route path="/admin/announcements" element={<Announcements manage />} />
               <Route path="/admin/codes" element={<Codes />} />
               <Route path="/admin/audit-log" element={<AuditLog />} />

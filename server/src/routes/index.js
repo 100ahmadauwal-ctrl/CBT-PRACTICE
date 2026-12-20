@@ -4,7 +4,7 @@ const validate = require('../middleware/validate');
 const { authLimiter } = require('../middleware/rateLimit');
 const { imageUpload, sheetUpload, captureUpload } = require('../middleware/upload');
 const { requireSubscription } = require('../middleware/subscription');
-const { idParam, z, objectId } = require('../validators/common');
+const { idParam, z, objectId, optionalId } = require('../validators/common');
 
 const auth = require('../controllers/authController');
 const users = require('../controllers/userController');
@@ -14,6 +14,7 @@ const exams = require('../controllers/examController');
 const student = require('../controllers/studentController');
 const practice = require('../controllers/practiceController');
 const analytics = require('../controllers/analyticsController');
+const leaderboard = require('../controllers/leaderboardController');
 const comms = require('../controllers/communicationController');
 const admin = require('../controllers/adminController');
 
@@ -162,9 +163,23 @@ router.delete('/bookmarks/:id', STUDENT, validate({ params: idParam }), practice
 
 /* Analytics */
 router.get('/analytics/me', STUDENT, analytics.studentAnalytics);
-router.get('/analytics/leaderboard', STUDENT, analytics.leaderboard);
 router.get('/analytics/admin', ADMIN, analytics.adminOverview);
 router.get('/analytics/staff', authorize('staff'), analytics.staffOverview);
+
+/* Leaderboards: live exams (one exam, or all combined) and practice. Every signed-in role. */
+const boardQuery = z
+  .object({
+    class: optionalId,
+    scope: z.enum(['class', 'school']).optional(),
+    page: z.coerce.number().int().min(1).optional(),
+    limit: z.coerce.number().int().min(1).max(200).optional(),
+  })
+  .passthrough();
+router.get('/leaderboard/summary', leaderboard.summary);
+router.get('/leaderboard/exams', leaderboard.exams);
+router.get('/leaderboard/exams/:id', validate({ params: idParam, query: boardQuery }), leaderboard.exam);
+router.get('/leaderboard/overall', validate({ query: boardQuery }), leaderboard.overall);
+router.get('/leaderboard/practice', validate({ query: boardQuery }), leaderboard.practice);
 
 /* Announcements and notifications */
 router.get('/announcements', comms.listAnnouncements);

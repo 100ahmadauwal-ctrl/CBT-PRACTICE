@@ -7,6 +7,7 @@ import { ButtonLink, Panel, Badge, EmptyState, ErrorState, SkeletonLines, Alert 
 import { formatDateTime, formatDuration, timeAgo, cn } from '../../lib/format';
 import { useNow } from '../../hooks/useCommon';
 import { ExamStateBadge, examWindowText, examActionLabel } from './examHelpers';
+import LeaderboardCard from '../../components/LeaderboardCard';
 
 const UNITS = [
   ['day', 86400],
@@ -176,6 +177,8 @@ export default function StudentDashboard() {
             </h2>
             <NextExam exam={q.data.nextExam} offsetMs={offsetMs} onPhaseChange={q.refetch} />
           </section>
+
+          <LeaderboardCard />
 
           <div className="grid gap-6 lg:grid-cols-2">
             <Panel title="Results" actions={<Link to="/student/results">All results</Link>}>

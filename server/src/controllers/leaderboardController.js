@@ -1,0 +1,315 @@
+const mongoose = require('mongoose');
+const User = require('../models/User');
+const Class = require('../models/Class');
+const Exam = require('../models/Exam');
+const ExamAttempt = require('../models/ExamAttempt');
+const PracticeAttempt = require('../models/PracticeAttempt');
+const ApiError = require('../utils/ApiError');
+const asyncHandler = require('../utils/asyncHandler');
+const { getPagination, pageResult } = require('../utils/pagination');
+const { ROLES } = require('../utils/constants');
+const { idOf } = require('../utils/time');
+
+const DAY = 24 * 60 * 60 * 1000;
+const PRACTICE_MIN_ANSWERED = 10;
+const { ObjectId } = mongoose.Types;
+
+/* ----------------------------- Who may see what ----------------------------- */
+
+/**
+ * Which submitted scripts of an exam the user may see on a leaderboard:
+ * - admin: every script, released or not;
+ * - staff: classes whose results are released, plus their own classes if they may see unreleased results;
+ * - student: classes whose results are released.
+ * Returns null when the user may see every script, [] when none, otherwise the class ids.
+ */
+function visibleClasses(exam, user) {
+  if (user.role === ROLES.ADMIN || exam.released) return null;
+  const classes = new Set((exam.releasedClasses || []).map(idOf));
+  if (user.role === ROLES.STAFF && user.permissions?.viewUnreleasedResults) {
+    (user.staffClasses || []).forEach((c) => classes.add(idOf(c)));
+  }
+  return [...classes];
+}
+
+/** Mongo filter for the scripts of one exam that the user may see, or null if none. */
+function attemptFilter(exam, user) {
+  const classes = visibleClasses(exam, user);
+  if (classes && !classes.length) return null;
+  const filter = { exam: exam._id, status: 'submitted' };
+  if (classes) filter.class = { $in: classes.map((c) => new ObjectId(c)) };
+  return filter;
+}
+
+/** Exams that have finished (time is up, or closed early) and have been published. */
+async function finishedExams() {
+  const now = new Date();
+  return Exam.find({ status: 'published', $or: [{ endAt: { $lte: now } }, { closedAt: { $lte: now } }] })
+    .select('title startAt endAt closedAt released releasedClasses subjects.subject')
+    .sort({ endAt: -1 })
+    .lean();
+}
+
+/** Students only see a short name (first name and surname initial) for other students. */
+function displayName(user, viewer, isMe) {
+  const full = user?.name || 'Deleted student';
+  if (viewer.role !== ROLES.STUDENT || isMe) return full;
+  const parts = full.trim().split(/\s+/);
+  return parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0]}.` : parts[0];
+}
+
+/** Ranks rows already sorted best first; equal keys share a position (1, 2, 2, 4). */
+function rank(rows, key) {
+  let position = 0;
+  let prev;
+  rows.forEach((r, i) => {
+    const k = key(r);
+    if (k !== prev) {
+      position = i + 1;
+      prev = k;
+    }
+    r.position = position;
+  });
+  return rows;
+}
+
+const percent = (score, max) => (max > 0 ? Math.round((score / max) * 1000) / 10 : 0);
+
+async function classOptions(ids) {
+  return Class.find(ids ? { _id: { $in: ids } } : {}).select('name').sort({ name: 1 }).lean();
+}
+
+/* ----------------------------- Live exams ----------------------------- */
+
+/** Finished exams that have at least one script the user may see, newest first, with the number of scripts. */
+async function examsList(user) {
+  const exams = await finishedExams();
+  const counts = await Promise.all(
+    exams.map((e) => {
+      const f = attemptFilter(e, user);
+      return f ? ExamAttempt.countDocuments(f) : 0;
+    })
+  );
+  return exams
+    .map((e, i) => ({ _id: e._id, title: e.title, endAt: e.closedAt && e.closedAt < e.endAt ? e.closedAt : e.endAt, candidates: counts[i] }))
+    .filter((e) => e.candidates > 0);
+}
+
+exports.exams = asyncHandler(async (req, res) => {
+  res.json({ items: await examsList(req.user) });
+});
+
+/** One live exam: every student who sat it, ranked by total score regardless of class. */
+async function examBoard(examId, user, query = {}) {
+  const exam = await Exam.findById(examId).select('title startAt endAt closedAt status released releasedClasses subjects.subject').lean();
+  if (!exam || exam.status !== 'published') throw ApiError.notFound('This exam was not found.');
+  const filter = attemptFilter(exam, user);
+  if (!filter) throw ApiError.forbidden('The results of this exam have not been released yet.');
+
+  const attempts = await ExamAttempt.find(filter)
+    .select('student class score subjectScores submittedAt startedAt')
+    .populate('student', 'name regNumber')
+    .populate('class', 'name')
+    .lean();
+
+  const me = String(user._id);
+  const rows = attempts
+    .map((a) => {
+      const isMe = String(a.student?._id) === me;
+      const maxScore = (a.subjectScores?.length || 0) * 100;
+      return {
+        attemptId: a._id,
+        studentId: a.student?._id,
+        name: displayName(a.student, user, isMe),
+        regNumber: user.role === ROLES.STUDENT ? undefined : a.student?.regNumber || '',
+        classId: idOf(a.class),
+        className: a.class?.name || '',
+        score: a.score,
+        maxScore,
+        percent: percent(a.score, maxScore),
+        // Time used breaks ties in the listing order only; equal scores share a position
+        minutes: a.submittedAt && a.startedAt ? Math.max(1, Math.round((a.submittedAt - a.startedAt) / 60000)) : null,
+        isMe,
+      };
+    })
+    .sort((a, b) => b.score - a.score || (a.minutes ?? 1e9) - (b.minutes ?? 1e9) || a.name.localeCompare(b.name));
+  rank(rows, (r) => r.score);
+
+  // Position within each class, among the scripts the user may see
+  const byClass = new Map();
+  rows.forEach((r) => {
+    const k = r.classId || 'none';
+    if (!byClass.has(k)) byClass.set(k, []);
+    byClass.get(k).push(r);
+  });
+  byClass.forEach((list) => {
+    let pos = 0;
+    let prev;
+    list.forEach((r, i) => {
+      if (r.score !== prev) {
+        pos = i + 1;
+        prev = r.score;
+      }
+      r.classPosition = pos;
+      r.classSize = list.length;
+    });
+  });
+
+  const scores = rows.map((r) => r.score);
+  const summary = rows.length
+    ? {
+        candidates: rows.length,
+        highest: Math.max(...scores),
+        average: Math.round(scores.reduce((s, v) => s + v, 0) / rows.length),
+        classes: byClass.size,
+      }
+    : { candidates: 0, highest: 0, average: 0, classes: 0 };
+
+  const shown = query.class ? rows.filter((r) => r.classId === String(query.class)) : rows;
+  const p = getPagination(query, { defaultLimit: 50, maxLimit: 200 });
+  return {
+    ...pageResult(shown.slice(p.skip, p.skip + p.limit), shown.length, p),
+    exam: { _id: exam._id, title: exam.title, endAt: exam.endAt, released: exam.released },
+    summary,
+    me: rows.find((r) => r.isMe) || null,
+    classes: await classOptions([...byClass.keys()].filter((k) => k !== 'none')),
+  };
+}
+
+exports.exam = asyncHandler(async (req, res) => {
+  res.json(await examBoard(req.params.id, req.user, req.query));
+});
+
+/* ----------------------------- Overall (all live exams) ----------------------------- */
+
+/**
+ * Every live exam the user may see, combined. Students are ranked by their
+ * average percentage over the exams they sat, then by the number of exams.
+ */
+async function overallBoard(user, query = {}) {
+  const exams = await finishedExams();
+  const or = exams.map((e) => attemptFilter(e, user)).filter(Boolean);
+  const rowsAgg = or.length
+    ? await ExamAttempt.aggregate([
+        { $match: { $or: or } },
+        { $project: { student: 1, exam: 1, score: 1, max: { $multiply: [{ $size: { $ifNull: ['$subjectScores', []] } }, 100] } } },
+        {
+          $group: {
+            _id: '$student',
+            exams: { $sum: 1 },
+            score: { $sum: '$score' },
+            max: { $sum: '$max' },
+            best: { $max: '$score' },
+          },
+        },
+      ])
+    : [];
+
+  const users = await User.find({ _id: { $in: rowsAgg.map((r) => r._id) } })
+    .select('name regNumber class')
+    .populate('class', 'name')
+    .lean();
+  const byId = new Map(users.map((u) => [String(u._id), u]));
+  const me = String(user._id);
+
+  const rows = rowsAgg
+    .map((r) => {
+      const u = byId.get(String(r._id));
+      const isMe = String(r._id) === me;
+      return {
+        studentId: r._id,
+        name: displayName(u, user, isMe),
+        regNumber: user.role === ROLES.STUDENT ? undefined : u?.regNumber || '',
+        classId: idOf(u?.class),
+        className: u?.class?.name || '',
+        exams: r.exams,
+        totalScore: r.score,
+        averageScore: Math.round(r.score / r.exams),
+        best: r.best,
+        percent: percent(r.score, r.max),
+        isMe,
+      };
+    })
+    .sort((a, b) => b.percent - a.percent || b.exams - a.exams || b.totalScore - a.totalScore || a.name.localeCompare(b.name));
+  rank(rows, (r) => `${r.percent}|${r.exams}`);
+
+  const shown = query.class ? rows.filter((r) => r.classId === String(query.class)) : rows;
+  const p = getPagination(query, { defaultLimit: 50, maxLimit: 200 });
+  return {
+    ...pageResult(shown.slice(p.skip, p.skip + p.limit), shown.length, p),
+    examCount: or.length,
+    me: rows.find((r) => r.isMe) || null,
+    classes: await classOptions([...new Set(rows.map((r) => r.classId).filter(Boolean))]),
+  };
+}
+
+exports.overall = asyncHandler(async (req, res) => {
+  res.json(await overallBoard(req.user, req.query));
+});
+
+/* ----------------------------- Practice ----------------------------- */
+
+/** Correct answers in practice and mock exams over the last 30 days. */
+exports.practice = asyncHandler(async (req, res) => {
+  const isStudent = req.user.role === ROLES.STUDENT;
+  const scope = isStudent && req.query.scope !== 'school' ? 'class' : 'school';
+  const since = new Date(Date.now() - 30 * DAY);
+  const match = { status: 'submitted', submittedAt: { $gte: since }, answeredCount: { $gt: 0 } };
+  const classId = isStudent ? (scope === 'class' ? idOf(req.user.class) : null) : req.query.class || null;
+  if (classId) {
+    const classmates = await User.find({ role: ROLES.STUDENT, class: classId }).distinct('_id');
+    match.student = { $in: classmates };
+  }
+  const agg = await PracticeAttempt.aggregate([
+    { $match: match },
+    { $group: { _id: '$student', answered: { $sum: '$answeredCount' }, correct: { $sum: '$correctCount' }, sessions: { $sum: 1 } } },
+    { $match: { answered: { $gte: PRACTICE_MIN_ANSWERED } } },
+    { $addFields: { accuracy: { $round: [{ $multiply: [{ $divide: ['$correct', '$answered'] }, 100] }, 0] } } },
+    { $sort: { correct: -1, accuracy: -1 } },
+    { $limit: 500 },
+  ]);
+  const users = await User.find({ _id: { $in: agg.map((r) => r._id) } }).select('name regNumber class').populate('class', 'name').lean();
+  const byId = new Map(users.map((u) => [String(u._id), u]));
+  const me = String(req.user._id);
+  const rows = agg.map((r) => {
+    const u = byId.get(String(r._id));
+    const isMe = String(r._id) === me;
+    return {
+      studentId: r._id,
+      name: displayName(u, req.user, isMe),
+      regNumber: isStudent ? undefined : u?.regNumber || '',
+      className: u?.class?.name || '',
+      answered: r.answered,
+      correct: r.correct,
+      accuracy: r.accuracy,
+      sessions: r.sessions,
+      isMe,
+    };
+  });
+  rank(rows, (r) => r.correct);
+  const p = getPagination(req.query, { defaultLimit: 50, maxLimit: 200 });
+  res.json({
+    ...pageResult(rows.slice(p.skip, p.skip + p.limit), rows.length, p),
+    scope,
+    since,
+    minAnswered: PRACTICE_MIN_ANSWERED,
+    me: rows.find((r) => r.isMe) || null,
+    classes: isStudent ? [] : await classOptions(),
+  });
+});
+
+/* ----------------------------- Dashboard card ----------------------------- */
+
+/** Top five of the latest live exam and of the overall table, with the viewer's own places. */
+exports.summary = asyncHandler(async (req, res) => {
+  const pick = (data) => ({ top: data.items, me: data.me, total: data.total });
+  const latest = (await examsList(req.user))[0];
+  const [examData, overallData] = await Promise.all([
+    latest ? examBoard(latest._id, req.user, { limit: 5 }) : null,
+    overallBoard(req.user, { limit: 5 }),
+  ]);
+  res.json({
+    latestExam: examData ? { ...pick(examData), exam: examData.exam, summary: examData.summary } : null,
+    overall: { ...pick(overallData), examCount: overallData.examCount },
+  });
+});

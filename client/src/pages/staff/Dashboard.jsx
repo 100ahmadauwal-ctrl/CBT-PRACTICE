@@ -6,6 +6,7 @@ import { useAuth } from '../../store/auth';
 import { PageHeader, Panel, Figures, ButtonLink, ErrorState, SkeletonLines, Table, TH, TD, Alert } from '../../components/ui';
 import { plainText } from '../../components/MathText';
 import { formatDate, timeAgo } from '../../lib/format';
+import LeaderboardCard from '../../components/LeaderboardCard';
 
 export default function StaffDashboard() {
   const user = useAuth((s) => s.user);
@@ -123,6 +124,8 @@ export default function StaffDashboard() {
           </ul>
         )}
       </Panel>
+
+      <LeaderboardCard />
 
       {classes.length > 0 && (
         <Panel title="My classes">

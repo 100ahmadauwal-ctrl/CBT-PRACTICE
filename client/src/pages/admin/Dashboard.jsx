@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Plus, UserPlus } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api';
 import { PageHeader, Panel, Figures, ButtonLink, ErrorState, SkeletonLines, Table, TH, TD, Tabs } from '../../components/ui';
+import LeaderboardCard from '../../components/LeaderboardCard';
 import { ChartFrame, Bars, SimpleTable } from '../../components/Charts';
 import { formatDateTime, timeAgo, plural } from '../../lib/format';
 import { windowText } from './examMeta';
@@ -185,6 +186,8 @@ export default function AdminDashboard() {
           )}
         </ChartFrame>
       </div>
+
+      <LeaderboardCard />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Coming up" actions={<Link to="/admin/exams?phase=upcoming">All upcoming</Link>}>

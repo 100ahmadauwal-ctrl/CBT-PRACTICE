@@ -18,7 +18,7 @@ const { connectDB, disconnectDB } = require('../config/db');
 const { Subject, Topic, Question, User, AuditLog } = require('../models');
 const { OPTION_KEYS, DIFFICULTIES } = require('../utils/constants');
 
-const BANKS = { english: 'english.json', biology: 'biology.json', chemistry: 'chemistry.json', mathematics: 'mathematics.json', government: 'government.json' };
+const BANKS = { english: 'english.json', biology: 'biology.json', chemistry: 'chemistry.json', mathematics: 'mathematics.json', government: 'government.json', economics: 'economics.json', literature: 'literature.json', irs: 'irs.json' };
 
 const keyOf = (text, options) => [text, ...OPTION_KEYS.map((k) => options[k])].map((s) => String(s).trim()).join('\u0001');
 
