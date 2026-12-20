@@ -82,7 +82,7 @@ exports.list = asyncHandler(async (req, res) => {
   }
   const filter = and.length ? { $and: and } : {};
   const p = getPagination(req.query);
-  let query = Question.find(filter).select(FULL).sort({ createdAt: -1 }).skip(p.skip).limit(p.limit);
+  let query = Question.find(filter).select(FULL).sort({ createdAt: -1, _id: -1 }).skip(p.skip).limit(p.limit);
   POPULATE.forEach((pp) => { query = query.populate(pp); });
   const [items, total] = await Promise.all([query.lean(), Question.countDocuments(filter)]);
   res.json(pageResult(items, total, p));

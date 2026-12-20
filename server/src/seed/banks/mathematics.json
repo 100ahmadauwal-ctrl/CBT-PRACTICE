@@ -1,0 +1,5286 @@
+{
+ "subject": "MTH",
+ "source": "JAMB UTME Mathematics past questions 2010-2018",
+ "topics": [
+  {
+   "name": "Number Bases and Modular Arithmetic",
+   "questions": [
+    {
+     "ref": "2010 Q2",
+     "source": "JAMB 2010 Q2",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Find \\(r\\), if \\(6r7_8 = 511_9\\)</p>",
+     "options": {
+      "A": "5",
+      "B": "2",
+      "C": "3",
+      "D": "6"
+     },
+     "answer": "C",
+     "explanation": "6r7₈ = 391 + 8r and 511₉ = 415, so r = 3."
+    },
+    {
+     "ref": "2011 Q2",
+     "source": "JAMB 2011 Q2",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>If \\(2q3_5 = 77_8\\), find \\(q\\)</p>",
+     "options": {
+      "A": "2",
+      "B": "1",
+      "C": "4",
+      "D": "0"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q2",
+     "source": "JAMB 2012 Q2",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Convert \\(72_6\\) to a number in base three</p>",
+     "options": {
+      "A": "2211",
+      "B": "2121",
+      "C": "1212",
+      "D": "1122"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q2",
+     "source": "JAMB 2013 Q2",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Convert \\(27_{10}\\) to another number in base three</p>",
+     "options": {
+      "A": "\\(1100_3\\)",
+      "B": "\\(1000_3\\)",
+      "C": "\\(1001_3\\)",
+      "D": "\\(1010_3\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q14",
+     "source": "JAMB 2015 Q14",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Write the decimal number 39 to base 2</p>",
+     "options": {
+      "A": "100111",
+      "B": "110111",
+      "C": "111001",
+      "D": "100101"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q10",
+     "source": "JAMB 2017 Q10",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>\\[\\begin{array}{cccc} 4 &amp; 2 &amp; 4 &amp; 3 \\\\ -1 &amp; 3 &amp; x &amp; 4 \\\\ \\hline Y &amp; 3 &amp; 4 &amp; 4 \\end{array}\\]<br>Find \\(x\\) and \\(Y\\) respectively in the subtraction above carried out in base 5.</p>",
+     "options": {
+      "A": "2, 4",
+      "B": "3, 2",
+      "C": "4, 2",
+      "D": "4, 3"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q19",
+     "source": "JAMB 2018 Q19",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Convert \\(241_5\\) to base 8</p>",
+     "options": {
+      "A": "\\(71_8\\)",
+      "B": "\\(107_8\\)",
+      "C": "\\(176_8\\)",
+      "D": "\\(241_8\\)"
+     },
+     "answer": "B",
+     "explanation": "241₅ = 50 + 20 + 1 = 71, and 71 = 107₈."
+    }
+   ]
+  },
+  {
+   "name": "Fractions, Decimals, Approximations and Percentages",
+   "questions": [
+    {
+     "ref": "2010 Q4",
+     "source": "JAMB 2010 Q4",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A student measures a piece of rope and found that it was 1.26 m long. If the actual length of the rope was 1.25 m, what was the percentage error in the measurement?</p>",
+     "options": {
+      "A": "0.40%",
+      "B": "0.01%",
+      "C": "0.25%",
+      "D": "0.80%"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q5",
+     "source": "JAMB 2010 Q5",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>At what rate will the interest on ₦400 increase to ₦424 in 3 years, reckoning in simple interest?</p>",
+     "options": {
+      "A": "4%",
+      "B": "2%",
+      "C": "3%",
+      "D": "5%"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q6",
+     "source": "JAMB 2010 Q6",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If \\(p : q = \\frac{2}{3} : \\frac{5}{6}\\) and \\(q : r = \\frac{3}{4} : \\frac{1}{2}\\), find \\(p : q : r\\).</p>",
+     "options": {
+      "A": "9 : 10 : 15",
+      "B": "12 : 15 : 16",
+      "C": "12 : 15 : 10",
+      "D": "10 : 15 : 24"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q3",
+     "source": "JAMB 2011 Q3",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Simplify \\(\\dfrac{3\\frac{2}{3} \\times \\frac{5}{6} \\times \\frac{2}{3}}{\\frac{11}{15} \\times \\frac{3}{4} \\times \\frac{2}{27}}\\)</p>",
+     "options": {
+      "A": "\\(5\\frac{2}{3}\\)",
+      "B": "30",
+      "C": "\\(4\\frac{1}{3}\\)",
+      "D": "50"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q4",
+     "source": "JAMB 2011 Q4",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A man invested ₦5,000 for 9 months at 4%. What is the simple interest?</p>",
+     "options": {
+      "A": "₦150",
+      "B": "₦220",
+      "C": "₦130",
+      "D": "₦250"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q5",
+     "source": "JAMB 2011 Q5",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>If the numbers M, N, Q are in the ratio 5 : 4 : 3, find the value of \\(\\dfrac{2N - Q}{M}\\)</p>",
+     "options": {
+      "A": "2",
+      "B": "3",
+      "C": "1",
+      "D": "4"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q43",
+     "source": "JAMB 2011 Q43",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The sum of four consecutive integers is 34. Find the least of these numbers.</p>",
+     "options": {
+      "A": "7",
+      "B": "6",
+      "C": "8",
+      "D": "5"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q3",
+     "source": "JAMB 2012 Q3",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Simplify \\(\\dfrac{2\\frac{2}{3} \\times 1\\frac{1}{2}}{4\\frac{4}{5}}\\)</p>",
+     "options": {
+      "A": "\\(1\\frac{1}{4}\\)",
+      "B": "\\(1\\frac{1}{6}\\)",
+      "C": "\\(\\frac{5}{6}\\)",
+      "D": "\\(\\frac{4}{5}\\)"
+     },
+     "answer": "C",
+     "explanation": "(8/3 × 3/2) ÷ 24/5 = 4 × 5/24 = 5/6."
+    },
+    {
+     "ref": "2012 Q4",
+     "source": "JAMB 2012 Q4",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\dfrac{21}{9}\\) to 3 significant figures</p>",
+     "options": {
+      "A": "2.30",
+      "B": "2.31",
+      "C": "2.32",
+      "D": "2.33"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q5",
+     "source": "JAMB 2012 Q5",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A man earns ₦3,500 per month out of which he spends 15% on his children's education. If he spends an additional ₦1,950 on food, how much does he have left?</p>",
+     "options": {
+      "A": "₦525",
+      "B": "₦1,025",
+      "C": "₦1,950",
+      "D": "₦2,975"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q3",
+     "source": "JAMB 2013 Q3",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>3 girls share a number of apples in the ratio 5 : 3 : 2. If the highest share is 40 apples, find the smallest share.</p>",
+     "options": {
+      "A": "16",
+      "B": "38",
+      "C": "36",
+      "D": "24"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q4",
+     "source": "JAMB 2013 Q4",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\dfrac{1.25 \\times 0.025}{0.05}\\), correct to 1 decimal place</p>",
+     "options": {
+      "A": "6.3",
+      "B": "0.5",
+      "C": "0.6",
+      "D": "6.2"
+     },
+     "answer": "C",
+     "explanation": "1.25 × 0.025 ÷ 0.05 = 0.625, which is 0.6 to 1 decimal place."
+    },
+    {
+     "ref": "2013 Q5",
+     "source": "JAMB 2013 Q5",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Calculate the time taken for ₦3000 to earn ₦600 if invested at 8% simple interest</p>",
+     "options": {
+      "A": "\\(3\\frac{1}{2}\\) years",
+      "B": "\\(1\\frac{1}{2}\\) years",
+      "C": "\\(2\\frac{1}{2}\\) years",
+      "D": "3 years"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q3",
+     "source": "JAMB 2014 Q3",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A woman bought a grinder for ₦60,000. She sold it at a loss of 15%. How much did she sell it?</p>",
+     "options": {
+      "A": "₦50,000",
+      "B": "₦53,000",
+      "C": "₦52,000",
+      "D": "₦51,000"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q5",
+     "source": "JAMB 2014 Q5",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A man donates 10% of his monthly net earnings to his church. If it amounts to ₦4,500, what is his net monthly income?</p>",
+     "options": {
+      "A": "₦62,500",
+      "B": "₦40,500",
+      "C": "₦45,000",
+      "D": "₦52,500"
+     },
+     "answer": "C",
+     "explanation": "10% of his income is ₦4,500, so his income is ₦4,500 × 10 = ₦45,000."
+    },
+    {
+     "ref": "2015 Q8",
+     "source": "JAMB 2015 Q8",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>After getting a rise of 15%, a man's new monthly salary is ₦345. How much per month did he earn before the increase?</p>",
+     "options": {
+      "A": "₦350",
+      "B": "₦396.75",
+      "C": "₦300",
+      "D": "₦293.25"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q9",
+     "source": "JAMB 2015 Q9",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A trader goes to Ghana for \\(y\\) days with \\(Y\\) cedis. For the first \\(x\\) days, he spends \\(X\\) cedis per day. The amount he has to spend per day for the rest of his stay is</p>",
+     "options": {
+      "A": "\\(\\dfrac{Y(y + x)}{y - x}\\) cedis",
+      "B": "\\(\\dfrac{Yy + Xx}{y - x}\\) cedis",
+      "C": "\\(\\dfrac{Y - xy}{x - y}\\) cedis",
+      "D": "\\(\\dfrac{Y - Xx}{y - x}\\) cedis"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q12",
+     "source": "JAMB 2015 Q12",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>When a dealer sells a bicycle for ₦81, he makes a profit of 8%. What did he pay for the bicycle?</p>",
+     "options": {
+      "A": "₦87.48",
+      "B": "₦74.52",
+      "C": "₦75",
+      "D": "₦75.52"
+     },
+     "answer": "C",
+     "explanation": "Cost = 81 ÷ 1.08 = ₦75. (In the source, options A and C are both printed as ₦75; option A has been replaced.)"
+    },
+    {
+     "ref": "2015 Q36",
+     "source": "JAMB 2015 Q36",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Simplify \\(\\sqrt{\\dfrac{0.0023 \\times 750}{0.00345 \\times 1.25}}\\)</p>",
+     "options": {
+      "A": "15",
+      "B": "20",
+      "C": "40",
+      "D": "75"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q5",
+     "source": "JAMB 2016 Q5",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Simplify \\(3\\frac{1}{3} - 1\\frac{1}{4} \\times \\frac{2}{3} + 1\\frac{2}{5}\\)</p>",
+     "options": {
+      "A": "\\(2\\frac{17}{30}\\)",
+      "B": "\\(3\\frac{9}{10}\\)",
+      "C": "\\(4\\frac{1}{10}\\)",
+      "D": "\\(4\\frac{11}{36}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q14",
+     "source": "JAMB 2016 Q14",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>A man bought a second-hand photocopying machine for ₦34,000. He serviced it at a cost of ₦2,000 and then sold it at a profit of 15%. What was the selling price?</p>",
+     "options": {
+      "A": "₦37,550",
+      "B": "₦40,400",
+      "C": "₦41,400",
+      "D": "₦42,400"
+     },
+     "answer": "C",
+     "explanation": "He spent ₦34,000 + ₦2,000 = ₦36,000, and 115% of that is ₦41,400."
+    },
+    {
+     "ref": "2017 Q21",
+     "source": "JAMB 2017 Q21",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>A trader bought goats for ₦4000 each. He sold them for ₦180,000 at a loss of 25%. How many goats did he buy?</p>",
+     "options": {
+      "A": "60",
+      "B": "50",
+      "C": "45",
+      "D": "36"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q22",
+     "source": "JAMB 2017 Q22",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\dfrac{0.21 \\times 0.072 \\times 0.00054}{0.006 \\times 1.68 \\times 0.063}\\)</p>",
+     "options": {
+      "A": "0.01286",
+      "B": "0.01285",
+      "C": "0.1286",
+      "D": "0.1285"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q10",
+     "source": "JAMB 2018 Q10",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>A construction company is owned by two partners \\(x\\) and \\(y\\) and it is agreed that their profit will be divided in the ratio 4 : 5. At the end of the year, \\(y\\) received ₦5,000 more than \\(x\\). What is the total profit of the company per year?</p>",
+     "options": {
+      "A": "₦20,000",
+      "B": "₦25,000",
+      "C": "₦50,000",
+      "D": "₦45,000"
+     },
+     "answer": "D",
+     "explanation": "x : y = 4 : 5, and y − x = 1 part = ₦5,000, so the total profit of 9 parts is ₦45,000."
+    },
+    {
+     "ref": "2018 Q16",
+     "source": "JAMB 2018 Q16",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Correct each of the following 59.81798 and 0.0746829 to three significant figures and multiply them, giving your answer to three significant figures.</p>",
+     "options": {
+      "A": "4.46",
+      "B": "4.48",
+      "C": "4.47",
+      "D": "4.49"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q21",
+     "source": "JAMB 2018 Q21",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>By selling 20 oranges for ₦1.35 a trader makes a profit of 35%. What is his percentage gain or loss if he sells the same 20 oranges for ₦1.10?</p>",
+     "options": {
+      "A": "8%",
+      "B": "10%",
+      "C": "12%",
+      "D": "15%"
+     },
+     "answer": "B",
+     "explanation": "Cost = ₦1.35 ÷ 1.35 = ₦1.00, so selling for ₦1.10 gives a gain of 10%."
+    },
+    {
+     "ref": "2018 Q30",
+     "source": "JAMB 2018 Q30",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Calculate the simple interest on ₦1,500 for 8 years at 5% per annum</p>",
+     "options": {
+      "A": "₦5,000",
+      "B": "₦600",
+      "C": "₦500",
+      "D": "₦150"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q38",
+     "source": "JAMB 2018 Q38",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>A baking recipe calls for 2.5 kg of sugar and 4.5 kg of flour. With this recipe some cakes were baked using 24.5 kg of a mixture of sugar and flour. How much sugar was used?</p>",
+     "options": {
+      "A": "12.25 kg",
+      "B": "6.75 kg",
+      "C": "8.75 kg",
+      "D": "15.75 kg"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q39",
+     "source": "JAMB 2018 Q39",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Two cars \\(x\\) and \\(y\\) start at the same point and travel towards a point P which is 150 km away. If the average speed of \\(y\\) is 60 km per hour and \\(x\\) arrives at P 25 minutes earlier than \\(y\\), what is the average speed of \\(x\\)?</p>",
+     "options": {
+      "A": "\\(51\\frac{3}{9}\\) km per hour",
+      "B": "72 km per hour",
+      "C": "66 km per hour",
+      "D": "\\(37\\frac{1}{2}\\) km per hour"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Indices, Logarithms and Surds",
+   "questions": [
+    {
+     "ref": "2010 Q7",
+     "source": "JAMB 2010 Q7",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\left(\\frac{81}{16}\\right)^{-\\frac{1}{4}} \\times 2^{-1}\\)</p>",
+     "options": {
+      "A": "\\(\\frac{1}{3}\\)",
+      "B": "6",
+      "C": "3",
+      "D": "\\(\\frac{1}{6}\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q8",
+     "source": "JAMB 2010 Q8",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Given that \\(\\log 2 = 0.3010\\), \\(\\log 7 = 0.8451\\). Evaluate \\(\\log 112\\).</p>",
+     "options": {
+      "A": "2.5441",
+      "B": "2.0491",
+      "C": "2.1461",
+      "D": "3.1461"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q9",
+     "source": "JAMB 2010 Q9",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Rationalise \\(\\dfrac{2\\sqrt{3} + \\sqrt{5}}{\\sqrt{5} - \\sqrt{3}}\\)</p>",
+     "options": {
+      "A": "\\(\\dfrac{3\\sqrt{15} + 11}{2}\\)",
+      "B": "\\(\\dfrac{3\\sqrt{15} - 11}{2}\\)",
+      "C": "\\(3\\sqrt{15} - 11\\)",
+      "D": "\\(3\\sqrt{15} + 11\\)"
+     },
+     "answer": "A",
+     "explanation": "Multiply top and bottom by √5 + √3: (2√15 + 6 + 5 + √15) ÷ (5 − 3) = (3√15 + 11)/2."
+    },
+    {
+     "ref": "2010 Q10",
+     "source": "JAMB 2010 Q10",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Express the product of 0.21 and 0.34 in standard form</p>",
+     "options": {
+      "A": "\\(7.14 \\times 10^{-3}\\)",
+      "B": "\\(7.14 \\times 10^{-1}\\)",
+      "C": "\\(7.14 \\times 10^{-2}\\)",
+      "D": "\\(7.14 \\times 10^{-4}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q6",
+     "source": "JAMB 2011 Q6",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Simplify \\(\\left(\\frac{16}{81}\\right)^{\\frac{1}{4}} \\div \\left(\\frac{9}{16}\\right)^{-\\frac{1}{2}}\\)</p>",
+     "options": {
+      "A": "\\(\\frac{2}{3}\\)",
+      "B": "\\(\\frac{1}{2}\\)",
+      "C": "\\(\\frac{8}{9}\\)",
+      "D": "\\(\\frac{1}{3}\\)"
+     },
+     "answer": "B",
+     "explanation": "(16/81)^¼ ÷ (9/16)^−½ = 2/3 ÷ 4/3 = 1/2."
+    },
+    {
+     "ref": "2011 Q7",
+     "source": "JAMB 2011 Q7",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>If \\(\\log_3 18 + \\log_3 3 - \\log_3 x = 3\\), find \\(x\\).</p>",
+     "options": {
+      "A": "1",
+      "B": "2",
+      "C": "0",
+      "D": "3"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q8",
+     "source": "JAMB 2011 Q8",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Rationalize \\(\\dfrac{2 - \\sqrt{5}}{3 - \\sqrt{5}}\\)</p>",
+     "options": {
+      "A": "\\(\\dfrac{1 - \\sqrt{5}}{2}\\)",
+      "B": "\\(\\dfrac{1 - \\sqrt{5}}{4}\\)",
+      "C": "\\(\\dfrac{\\sqrt{5} - 1}{2}\\)",
+      "D": "\\(\\dfrac{1 + \\sqrt{5}}{4}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q9",
+     "source": "JAMB 2011 Q9",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Simplify \\(\\left(\\sqrt{2} + \\frac{1}{\\sqrt{3}}\\right)\\left(\\sqrt{2} - \\frac{1}{\\sqrt{3}}\\right)\\)</p>",
+     "options": {
+      "A": "\\(\\frac{7}{3}\\)",
+      "B": "\\(\\frac{5}{3}\\)",
+      "C": "\\(\\frac{5}{2}\\)",
+      "D": "\\(\\frac{3}{2}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q6",
+     "source": "JAMB 2012 Q6",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>If \\(27^{x+2} \\div 9^{x+1} = 3^{2x}\\), find \\(x\\)</p>",
+     "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q7",
+     "source": "JAMB 2012 Q7",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>If \\(\\log_3 x^2 = -8\\), what is \\(x\\)?</p>",
+     "options": {
+      "A": "\\(\\frac{1}{3}\\)",
+      "B": "\\(\\frac{1}{9}\\)",
+      "C": "\\(\\frac{1}{27}\\)",
+      "D": "\\(\\frac{1}{81}\\)"
+     },
+     "answer": "D",
+     "explanation": "x² = 3⁻⁸, so x = 3⁻⁴ = 1/81."
+    },
+    {
+     "ref": "2012 Q8",
+     "source": "JAMB 2012 Q8",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Simplify \\((\\sqrt{6} + 2)^2 - (\\sqrt{6} - 2)^2\\)</p>",
+     "options": {
+      "A": "\\(2\\sqrt{6}\\)",
+      "B": "\\(4\\sqrt{6}\\)",
+      "C": "\\(8\\sqrt{6}\\)",
+      "D": "\\(16\\sqrt{6}\\)"
+     },
+     "answer": "C",
+     "explanation": "(√6 + 2)² − (√6 − 2)² = 4 × 2√6 = 8√6."
+    },
+    {
+     "ref": "2013 Q7",
+     "source": "JAMB 2013 Q7",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If \\(\\log_{10} 4 = 0.6021\\), evaluate \\(\\log_{10} 4^{\\frac{1}{3}}\\)</p>",
+     "options": {
+      "A": "1.8063",
+      "B": "0.2007",
+      "C": "0.3011",
+      "D": "0.9021"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q8",
+     "source": "JAMB 2013 Q8",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Simplify \\(\\dfrac{\\sqrt{5}\\,(\\sqrt{147} - \\sqrt{12})}{\\sqrt{15}}\\)</p>",
+     "options": {
+      "A": "\\(\\frac{1}{9}\\)",
+      "B": "9",
+      "C": "5",
+      "D": "\\(\\frac{1}{5}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q4",
+     "source": "JAMB 2014 Q4",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Express the product of 0.00043 and 2000 in standard form.</p>",
+     "options": {
+      "A": "\\(8.6 \\times 10\\)",
+      "B": "\\(8.3 \\times 10^{-3}\\)",
+      "C": "\\(8.6 \\times 10^{-2}\\)",
+      "D": "\\(8.6 \\times 10^{-1}\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q6",
+     "source": "JAMB 2014 Q6",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>If \\(\\log 7.5 = 0.8751\\), evaluate \\(2\\log 75 + \\log 750\\).</p>",
+     "options": {
+      "A": "66.253",
+      "B": "6.6252",
+      "C": "6.6253",
+      "D": "66.252"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q7",
+     "source": "JAMB 2014 Q7",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Solve for \\(x\\) in \\(8x^{-2} = \\frac{2}{25}\\)</p>",
+     "options": {
+      "A": "10",
+      "B": "4",
+      "C": "6",
+      "D": "8"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q8",
+     "source": "JAMB 2014 Q8",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Simplify \\(\\dfrac{2\\sqrt{2} - \\sqrt{3}}{\\sqrt{2} + \\sqrt{3}}\\)</p>",
+     "options": {
+      "A": "\\(3\\sqrt{6} + 1\\)",
+      "B": "\\(3\\sqrt{6} - 7\\)",
+      "C": "\\(3\\sqrt{6} + 7\\)",
+      "D": "\\(3\\sqrt{6} - 1\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q9",
+     "source": "JAMB 2014 Q9",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\log_2 8 + \\log_2 16 - \\log_2 4\\)</p>",
+     "options": {
+      "A": "6",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q2",
+     "source": "JAMB 2015 Q2",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Find a square root of \\(170 - 20\\sqrt{30}\\)</p>",
+     "options": {
+      "A": "\\(2\\sqrt{10} - 5\\)",
+      "B": "\\(3\\sqrt{5} - 8\\sqrt{6}\\)",
+      "C": "\\(2\\sqrt{5} - 5\\sqrt{6}\\)",
+      "D": "\\(5\\sqrt{5} - 2\\sqrt{6}\\)"
+     },
+     "answer": "C",
+     "explanation": "170 − 20√30 = (5√6 − 2√5)², so its square roots are ±(5√6 − 2√5). Option C, 2√5 − 5√6, is the negative root."
+    },
+    {
+     "ref": "2015 Q28",
+     "source": "JAMB 2015 Q28",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Given that \\(\\log_a 2 = 0.693\\) and \\(\\log_a 3 = 1.097\\), find \\(\\log_a 13.5\\)</p>",
+     "options": {
+      "A": "1.404",
+      "B": "1.790",
+      "C": "2.598",
+      "D": "2.790"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q35",
+     "source": "JAMB 2015 Q35",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>If \\(\\log_8 10 = x\\), evaluate \\(\\log_8 5\\) in terms of \\(x\\).</p>",
+     "options": {
+      "A": "\\(\\frac{1}{2}x\\)",
+      "B": "\\(x - \\frac{1}{4}\\)",
+      "C": "\\(x - \\frac{1}{3}\\)",
+      "D": "\\(x - \\frac{1}{2}\\)"
+     },
+     "answer": "C",
+     "explanation": "log₈ 5 = log₈ 10 − log₈ 2 = x − 1/3."
+    },
+    {
+     "ref": "2016 Q1",
+     "source": "JAMB 2016 Q1",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Without using tables, evaluate \\(\\log_2 4 + \\log_4 2 - \\log_{25} 5\\)</p>",
+     "options": {
+      "A": "\\(\\frac{1}{2}\\)",
+      "B": "\\(\\frac{1}{5}\\)",
+      "C": "0",
+      "D": "2"
+     },
+     "answer": "D",
+     "explanation": "log₂ 4 + log₄ 2 − log₂₅ 5 = 2 + ½ − ½ = 2."
+    },
+    {
+     "ref": "2016 Q21",
+     "source": "JAMB 2016 Q21",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Rationalize \\(\\dfrac{2\\sqrt{3} + \\sqrt{5}}{\\sqrt{5} - \\sqrt{3}}\\)</p>",
+     "options": {
+      "A": "\\(\\dfrac{3\\sqrt{15} + 11}{2}\\)",
+      "B": "\\(\\dfrac{3\\sqrt{15} - 11}{2}\\)",
+      "C": "\\(3\\sqrt{15} - 11\\)",
+      "D": "\\(3\\sqrt{15} + 11\\)"
+     },
+     "answer": "A",
+     "explanation": "(2√3 + √5)(√5 + √3) ÷ (5 − 3) = (3√15 + 11)/2."
+    },
+    {
+     "ref": "2016 Q25",
+     "source": "JAMB 2016 Q25",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Without using tables, evaluate \\((343)^{\\frac{1}{3}} \\times (0.14)^{-1} \\times (25)^{-\\frac{1}{2}}\\)</p>",
+     "options": {
+      "A": "10",
+      "B": "12",
+      "C": "8",
+      "D": "7"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q33",
+     "source": "JAMB 2016 Q33",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>\\(\\dfrac{0.0001432}{1940000} = k \\times 10^n\\) where \\(1 \\le k &lt; 10\\) and \\(n\\) is a whole number. The values of \\(k\\) and \\(n\\) are</p>",
+     "options": {
+      "A": "7.381 and −11",
+      "B": "2.34 and 10",
+      "C": "3.871 and 2",
+      "D": "7.831 and −11"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q35",
+     "source": "JAMB 2016 Q35",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Rationalize \\(\\dfrac{5\\sqrt{7} - 7\\sqrt{5}}{\\sqrt{7} - \\sqrt{5}}\\)</p>",
+     "options": {
+      "A": "\\(-2\\sqrt{35}\\)",
+      "B": "\\(\\sqrt{7} - 6\\sqrt{5}\\)",
+      "C": "\\(-\\sqrt{35}\\)",
+      "D": "\\(4\\sqrt{7}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q38",
+     "source": "JAMB 2016 Q38",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Simplify \\(\\left(\\sqrt[3]{64 \\times 10^3}\\right)^{-1}\\)</p>",
+     "options": {
+      "A": "80",
+      "B": "40",
+      "C": "\\(\\frac{1}{40}\\)",
+      "D": "\\(\\frac{1}{80}\\)"
+     },
+     "answer": "C",
+     "explanation": "∛(64 × 10³) = 4 × 10 = 40, and 40⁻¹ = 1/40."
+    },
+    {
+     "ref": "2017 Q35",
+     "source": "JAMB 2017 Q35",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Find without using a logarithm table the value of \\(\\dfrac{\\log_3 27 - \\log_{\\frac{1}{4}} 64}{\\log_{\\frac{1}{3}} 81}\\)</p>",
+     "options": {
+      "A": "\\(\\frac{7}{4}\\)",
+      "B": "\\(-\\frac{7}{4}\\)",
+      "C": "\\(-\\frac{3}{2}\\)",
+      "D": "\\(\\frac{7}{3}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q2",
+     "source": "JAMB 2018 Q2",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Express the product of 0.00043 and 2000 in standard form</p>",
+     "options": {
+      "A": "\\(8.6 \\times 10\\)",
+      "B": "\\(8.6 \\times 10^{-3}\\)",
+      "C": "\\(8.6 \\times 10^{-2}\\)",
+      "D": "\\(8.6 \\times 10^{-1}\\)"
+     },
+     "answer": "D",
+     "explanation": "0.00043 × 2000 = 0.86 = 8.6 × 10⁻¹."
+    },
+    {
+     "ref": "2018 Q3",
+     "source": "JAMB 2018 Q3",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Simplify \\(\\dfrac{2\\sqrt{2} - \\sqrt{3}}{\\sqrt{2} + \\sqrt{3}}\\)</p>",
+     "options": {
+      "A": "\\(5\\sqrt{6} + 1\\)",
+      "B": "\\(3\\sqrt{6} - 7\\)",
+      "C": "\\(3\\sqrt{6} + 7\\)",
+      "D": "\\(3\\sqrt{6} - 1\\)"
+     },
+     "answer": "B",
+     "explanation": "Multiply top and bottom by √2 − √3: (2√2 − √3)(√2 − √3) ÷ (2 − 3) = (7 − 3√6) ÷ (−1) = 3√6 − 7."
+    },
+    {
+     "ref": "2018 Q22",
+     "source": "JAMB 2018 Q22",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Simplify without using tables \\(\\dfrac{2\\sqrt{14} \\times 3\\sqrt{21}}{7\\sqrt{24} \\times 2\\sqrt{98}}\\)</p>",
+     "options": {
+      "A": "\\(\\dfrac{3\\sqrt{14}}{4}\\)",
+      "B": "\\(\\dfrac{3\\sqrt{2}}{4}\\)",
+      "C": "\\(\\dfrac{3\\sqrt{14}}{28}\\)",
+      "D": "\\(\\dfrac{3\\sqrt{2}}{28}\\)"
+     },
+     "answer": "D",
+     "explanation": "Numerator = 6√294 = 42√6. Denominator = 14√2352 = 392√3. The ratio is 42√6/(392√3) = 3√2/28."
+    }
+   ]
+  },
+  {
+   "name": "Sets",
+   "questions": [
+    {
+     "ref": "2010 Q12",
+     "source": "JAMB 2010 Q12",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>In a survey of 50 newspaper readers, 40 read Champion and 30 read Guardian. How many read both papers?</p>",
+     "options": {
+      "A": "15",
+      "B": "5",
+      "C": "10",
+      "D": "20"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q10",
+     "source": "JAMB 2011 Q10",
+     "year": 2011,
+     "difficulty": "hard",
+     "text": "<p>From the Venn diagram below, the complement of the set \\(P \\cap Q\\) is given by</p>",
+     "options": {
+      "A": "{a, b, d, e}",
+      "B": "{b, d}",
+      "C": "{a, e}",
+      "D": "{c}"
+     },
+     "answer": "A",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2011-q10.png"
+    },
+    {
+     "ref": "2012 Q9",
+     "source": "JAMB 2012 Q9",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>If P is a set of all prime factors of 30 and Q is a set of all factors of 18 less than 10, find \\(P \\cap Q\\)</p>",
+     "options": {
+      "A": "{3}",
+      "B": "{2, 3}",
+      "C": "{2, 3, 5}",
+      "D": "{1, 2}"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q10",
+     "source": "JAMB 2012 Q10",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>In a class of 46 students, 22 play football and 26 play volleyball. If 3 students play both games, how many play neither?</p>",
+     "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+     },
+     "answer": "A",
+     "explanation": "22 + 26 − 3 = 45 students play at least one game, so 46 − 45 = 1 plays neither."
+    },
+    {
+     "ref": "2013 Q10",
+     "source": "JAMB 2013 Q10",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If \\(P = \\{x : x \\text{ is odd},\\ -1 &lt; x \\le 20\\}\\) and \\(Q = \\{y : y \\text{ is prime},\\ -2 &lt; y \\le 25\\}\\), find \\(P \\cap Q\\)</p>",
+     "options": {
+      "A": "{3, 5, 7, 11, 13, 17, 19}",
+      "B": "{2, 3, 5, 7, 11, 13, 17, 19}",
+      "C": "{3, 5, 7, 11, 17, 19}",
+      "D": "{3, 5, 11, 13, 17, 19}"
+     },
+     "answer": "A",
+     "explanation": "P ∩ Q holds the odd primes from 1 to 19: {3, 5, 7, 11, 13, 17, 19}. 2 is prime but not odd."
+    },
+    {
+     "ref": "2014 Q10",
+     "source": "JAMB 2014 Q10",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>If P = {1, 2, 3, 4, 5} and \\(P \\cup Q\\) = {1, 2, 3, 4, 5, 6, 7}, list the elements in Q</p>",
+     "options": {
+      "A": "{5, 7}",
+      "B": "{6}",
+      "C": "{7}",
+      "D": "{6, 7}"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q11",
+     "source": "JAMB 2014 Q11",
+     "year": 2014,
+     "difficulty": "hard",
+     "text": "<p>From the Venn diagram below of sets P, Q and R, the shaded parts represent</p>",
+     "options": {
+      "A": "\\((P \\cap Q) \\cap (P \\cap R)\\)",
+      "B": "\\((P \\cap Q) \\cup (P \\cap R)\\)",
+      "C": "\\((P \\cup Q) \\cap (P \\cup R)\\)",
+      "D": "\\((P \\cup Q) \\cup (P \\cup R)\\)"
+     },
+     "answer": "B",
+     "explanation": "The shading covers the whole of P ∩ Q and the whole of P ∩ R, so it shows (P ∩ Q) ∪ (P ∩ R).",
+     "image": "/questions/mathematics/mth-2014-q11.png"
+    },
+    {
+     "ref": "2017 Q9",
+     "source": "JAMB 2017 Q9",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Given \\(\\mu\\) = {even numbers between 0 and 30}, P = {multiples of 6 between 0 and 30}, Q = {multiples of 4 between 0 and 30}. Find \\((P \\cup Q)'\\)</p>",
+     "options": {
+      "A": "{2, 10, 14, 22, 26}",
+      "B": "{4, 8, 12, 16, 20, 24, 28}",
+      "C": "{2, 4, 14, 18, 26}",
+      "D": "{0, 2, 6, 22, 26}"
+     },
+     "answer": "A",
+     "explanation": "P ∪ Q = {4, 6, 8, 12, 16, 18, 20, 24, 28}, so its complement in μ is {2, 10, 14, 22, 26}. (In the source, options A and B are printed the same; option B has been replaced.)"
+    }
+   ]
+  },
+  {
+   "name": "Polynomials",
+   "questions": [
+    {
+     "ref": "2010 Q13",
+     "source": "JAMB 2010 Q13",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Make Q the subject of the formula if \\(P = \\frac{M}{5}(X + Q) + 1\\)</p>",
+     "options": {
+      "A": "\\(\\dfrac{5P + MX - 5}{M}\\)",
+      "B": "\\(\\dfrac{5P - MX - 5}{M}\\)",
+      "C": "\\(\\dfrac{5P - MX + 5}{M}\\)",
+      "D": "\\(\\dfrac{5P + MX + 5}{M}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q14",
+     "source": "JAMB 2010 Q14",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If \\(9x^2 + 6xy + 4y^2\\) is a factor of \\(27x^3 - 8y^3\\), find the other factor.</p>",
+     "options": {
+      "A": "\\(3x - 2y\\)",
+      "B": "\\(2y - 3x\\)",
+      "C": "\\(2y + 3x\\)",
+      "D": "\\(3x + 2y\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q15",
+     "source": "JAMB 2010 Q15",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Factorize completely \\(\\dfrac{x^3 + 3x^2 - 10x}{2x^2 - 8}\\)</p>",
+     "options": {
+      "A": "\\(\\dfrac{x^2 + 5}{2x + 4}\\)",
+      "B": "\\(\\dfrac{x(x + 5)}{2(x + 2)}\\)",
+      "C": "\\(\\dfrac{x(x - 5)}{2(x + 2)}\\)",
+      "D": "\\(\\dfrac{x(x - 5)}{2(x - 2)}\\)"
+     },
+     "answer": "B",
+     "explanation": "x³ + 3x² − 10x = x(x + 5)(x − 2) and 2x² − 8 = 2(x − 2)(x + 2), so the fraction is x(x + 5)/2(x + 2)."
+    },
+    {
+     "ref": "2010 Q16",
+     "source": "JAMB 2010 Q16",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Solve for \\(x\\) and \\(y\\) if \\(x - y = 2\\) and \\(x^2 - y^2 = 8\\)</p>",
+     "options": {
+      "A": "(1, 3)",
+      "B": "(3, 1)",
+      "C": "(−1, 3)",
+      "D": "(−3, 1)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q13",
+     "source": "JAMB 2011 Q13",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Find the remainder when \\(x^3 - 2x^2 + 3x - 3\\) is divided by \\(x^2 + 1\\)</p>",
+     "options": {
+      "A": "\\(2x - 1\\)",
+      "B": "\\(x + 3\\)",
+      "C": "\\(2x + 1\\)",
+      "D": "\\(x - 3\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q14",
+     "source": "JAMB 2011 Q14",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Factorize completely \\(9y^2 - 16x^2\\)</p>",
+     "options": {
+      "A": "\\((3y - 2x)(3y + 4x)\\)",
+      "B": "\\((3y + 4x)(3y + 4x)\\)",
+      "C": "\\((3y + 2x)(3y - 4x)\\)",
+      "D": "\\((3y - 4x)(3y + 4x)\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q15",
+     "source": "JAMB 2011 Q15",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Solve for \\(x\\) and \\(y\\) respectively in the simultaneous equations \\(-2x - 5y = 3\\), \\(x + 3y = 0\\)</p>",
+     "options": {
+      "A": "−3, −9",
+      "B": "9, −3",
+      "C": "−9, 3",
+      "D": "3, −9"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q11",
+     "source": "JAMB 2012 Q11",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Make \\(n\\) the subject of the formula if \\(w = \\dfrac{v(2 + cn)}{1 - cn}\\)</p>",
+     "options": {
+      "A": "\\(\\dfrac{1}{c}\\left(\\dfrac{w - 2v}{v + w}\\right)\\)",
+      "B": "\\(\\dfrac{1}{c}\\left(\\dfrac{w - 2v}{v - w}\\right)\\)",
+      "C": "\\(\\dfrac{1}{c}\\left(\\dfrac{w + 2v}{v - w}\\right)\\)",
+      "D": "\\(\\dfrac{1}{c}\\left(\\dfrac{w + 2v}{v + w}\\right)\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q12",
+     "source": "JAMB 2012 Q12",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Find the remainder when \\(2x^3 - 11x^2 + 8x - 1\\) is divided by \\(x + 3\\)</p>",
+     "options": {
+      "A": "−871",
+      "B": "−781",
+      "C": "−187",
+      "D": "−178"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q13",
+     "source": "JAMB 2012 Q13",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Solve for \\(x\\) and \\(y\\) in the equations below&lt;br&gt;\\(x^2 - y^2 = 4\\)&lt;br&gt;\\(x + y = 2\\)</p>",
+     "options": {
+      "A": "\\(x = 0,\\ y = -2\\)",
+      "B": "\\(x = 0,\\ y = 2\\)",
+      "C": "\\(x = 2,\\ y = 0\\)",
+      "D": "\\(x = -2,\\ y = 0\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q11",
+     "source": "JAMB 2013 Q11",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If \\(S = \\sqrt{t^2 - 4t + 4}\\), find \\(t\\) in terms of \\(S\\)</p>",
+     "options": {
+      "A": "\\(S - 2\\)",
+      "B": "\\(S^2 + 2\\)",
+      "C": "\\(S^2 - 2\\)",
+      "D": "\\(S + 2\\)"
+     },
+     "answer": "D",
+     "explanation": "t² − 4t + 4 = (t − 2)², so S = t − 2 and t = S + 2."
+    },
+    {
+     "ref": "2013 Q12",
+     "source": "JAMB 2013 Q12",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If \\(x - 4\\) is a factor of \\(x^2 - x - k\\), then \\(k\\) is</p>",
+     "options": {
+      "A": "20",
+      "B": "2",
+      "C": "4",
+      "D": "12"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q13",
+     "source": "JAMB 2013 Q13",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The remainder when \\(6p^3 - p^2 - 47p + 30\\) is divided by \\(p - 3\\) is</p>",
+     "options": {
+      "A": "63",
+      "B": "18",
+      "C": "21",
+      "D": "42"
+     },
+     "answer": "D",
+     "explanation": "By the remainder theorem, f(3) = 162 − 9 − 141 + 30 = 42."
+    },
+    {
+     "ref": "2013 Q17",
+     "source": "JAMB 2013 Q17",
+     "year": 2013,
+     "difficulty": "hard",
+     "text": "<p>The graph below is correctly represented by</p>",
+     "options": {
+      "A": "\\(y = x^2 - x - 1\\)",
+      "B": "\\(y = x^2 + x - 2\\)",
+      "C": "\\(y = x^2 - x - 2\\)",
+      "D": "\\(y = x^2 - 3x + 2\\)"
+     },
+     "answer": "C",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2013-q17.png"
+    },
+    {
+     "ref": "2014 Q12",
+     "source": "JAMB 2014 Q12",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>If \\(gt^2 - k - w = 0\\), make \\(g\\) the subject of the formula</p>",
+     "options": {
+      "A": "\\(\\dfrac{k - w}{t}\\)",
+      "B": "\\(\\dfrac{k + w}{t^2}\\)",
+      "C": "\\(\\dfrac{k - w}{t^2}\\)",
+      "D": "\\(\\dfrac{k + w}{t}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q13",
+     "source": "JAMB 2014 Q13",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Factorize \\(2y^2 - 15xy + 18x^2\\)</p>",
+     "options": {
+      "A": "\\((3y + 2x)(y - 6x)\\)",
+      "B": "\\((2y - 3x)(y + 6x)\\)",
+      "C": "\\((2y - 3x)(y - 6x)\\)",
+      "D": "\\((2y + 3x)(y - 6x)\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q14",
+     "source": "JAMB 2014 Q14",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Find the value of \\(k\\) if \\(y - 1\\) is a factor of \\(y^3 + 4y^2 + ky - 6\\)</p>",
+     "options": {
+      "A": "0",
+      "B": "−6",
+      "C": "−14",
+      "D": "1"
+     },
+     "answer": "D",
+     "explanation": "If y − 1 is a factor, f(1) = 1 + 4 + k − 6 = 0, so k = 1."
+    },
+    {
+     "ref": "2015 Q3",
+     "source": "JAMB 2015 Q3",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Multiply \\((x + 3y + 5)\\) by \\((2x^2 + 5y + 2)\\)</p>",
+     "options": {
+      "A": "\\(2x^3 + 3yx^2 + 10xy + 15y^2 + 13y + 10x^2 + 2x + 10\\)",
+      "B": "\\(2x^3 + 6yx^2 + 5xy + 15y^2 + 31y + 10x^2 + 2x + 10\\)",
+      "C": "\\(2x^3 + 3yx^2 + 5xy + 10y^2 + 13y + 5x^2 + 2x + 10\\)",
+      "D": "\\(2x^3 + 6yx^2 + 5xy + 15y^2 + 13y + 10x^2 + 2x + 10\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q17",
+     "source": "JAMB 2015 Q17",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Find a two-digit number such that three times the tens digit is 2 less than twice the units digit and twice the number is 20 greater than the number obtained by reversing the digits.</p>",
+     "options": {
+      "A": "24",
+      "B": "42",
+      "C": "74",
+      "D": "47"
+     },
+     "answer": "D",
+     "explanation": "47: 3 × 4 = 12 = 2 × 7 − 2, and 2 × 47 = 94 = 74 + 20. 24 fits the first condition only."
+    },
+    {
+     "ref": "2015 Q21",
+     "source": "JAMB 2015 Q21",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The graphical method of solving the equation \\(x^3 + 3x^2 + 4x - 28 = 0\\) is by drawing the graphs of the curves</p>",
+     "options": {
+      "A": "\\(y = x^3\\) and \\(y = 3x^2 + 4x - 48\\)",
+      "B": "\\(y = x^3 + 3x^2 + 4x - 28\\) and the line \\(y = 1\\)",
+      "C": "\\(y = x^3 + 3x^2 + 4x\\) and \\(y = \\frac{28}{x}\\)",
+      "D": "\\(y = x^2 + 3x + 4\\) and \\(y = \\frac{28}{x}\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q29",
+     "source": "JAMB 2015 Q29",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>If the function \\(f(x) = x^3 + 2x^2 + qx - 6\\) is divisible by the factor \\(x + 1\\), find \\(q\\).</p>",
+     "options": {
+      "A": "−5",
+      "B": "−2",
+      "C": "2",
+      "D": "5"
+     },
+     "answer": "A",
+     "explanation": "f(−1) = −1 + 2 − q − 6 = 0, so q = −5."
+    },
+    {
+     "ref": "2015 Q30",
+     "source": "JAMB 2015 Q30",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>What value of \\(g\\) will make the expression \\(4x^2 - 18xy + g\\) a perfect square?</p>",
+     "options": {
+      "A": "9",
+      "B": "\\(\\dfrac{9y^2}{4}\\)",
+      "C": "\\(81y^2\\)",
+      "D": "\\(\\dfrac{81y^2}{4}\\)"
+     },
+     "answer": "D",
+     "explanation": "\\(4x^2 - 18xy + \\frac{81y^2}{4} = \\left(2x - \\frac{9y}{2}\\right)^2\\)."
+    },
+    {
+     "ref": "2016 Q2",
+     "source": "JAMB 2016 Q2",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Find the values of \\(p\\) for which the equation \\(x^2 - (p - 2)x + 2p + 1 = 0\\) has equal roots.</p>",
+     "options": {
+      "A": "(0, 12)",
+      "B": "(1, 2)",
+      "C": "(21, 0)",
+      "D": "(4, 5)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q6",
+     "source": "JAMB 2016 Q6",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Factorize \\(1 - (a - b)^2\\)</p>",
+     "options": {
+      "A": "\\((1 - a - b)(1 - a + b)\\)",
+      "B": "\\((1 - a + b)(1 + a - b)\\)",
+      "C": "\\((1 - a + b)(1 - a + b)\\)",
+      "D": "\\((1 - a - b)(1 + a - b)\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q12",
+     "source": "JAMB 2016 Q12",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Find the value of \\(k\\) if the expression \\(kx^3 + x^2 - 5x - 2\\) leaves a remainder 2 when it is divided by \\(2x + 1\\).</p>",
+     "options": {
+      "A": "10",
+      "B": "8",
+      "C": "−10",
+      "D": "−8"
+     },
+     "answer": "C",
+     "explanation": "By the remainder theorem, f(−½) = −k/8 + ¼ + 5/2 − 2 = −k/8 + ¾ = 2, so k = −10."
+    },
+    {
+     "ref": "2016 Q27",
+     "source": "JAMB 2016 Q27",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>When the expression \\(pm^2 + qm + 1\\) is divided by \\((m - 1)\\), it has a remainder 2 and when divided by \\((m + 1)\\) the remainder is 4. Find \\(p\\) and \\(q\\) respectively.</p>",
+     "options": {
+      "A": "2, −1",
+      "B": "−1, 2",
+      "C": "3, −2",
+      "D": "−2, 3"
+     },
+     "answer": "A",
+     "explanation": "By the remainder theorem, p + q + 1 = 2 and p − q + 1 = 4, so p = 2 and q = −1."
+    },
+    {
+     "ref": "2016 Q28",
+     "source": "JAMB 2016 Q28",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Divide \\(2x^3 + 11x^2 + 17x + 6\\) by \\(2x + 1\\)</p>",
+     "options": {
+      "A": "\\(x^2 + 5x + 6\\)",
+      "B": "\\(2x^2 + 5x + 6\\)",
+      "C": "\\(2x^2 - 5x + 6\\)",
+      "D": "\\(x^2 - 5x + 6\\)"
+     },
+     "answer": "A",
+     "explanation": "(2x + 1)(x² + 5x + 6) = 2x³ + 11x² + 17x + 6."
+    },
+    {
+     "ref": "2016 Q36",
+     "source": "JAMB 2016 Q36",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>If \\(2x + 3y = 1\\) and \\(x - 2y = 11\\), find \\((x + y)\\)</p>",
+     "options": {
+      "A": "5",
+      "B": "−3",
+      "C": "8",
+      "D": "2"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q5",
+     "source": "JAMB 2017 Q5",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The graph of the function \\(y = x^2 + 4\\) and a straight line PQ are drawn to solve the equation \\(x^2 - 3x + 2 = 0\\). What is the equation of PQ?</p>",
+     "options": {
+      "A": "\\(y = 3x - 2\\)",
+      "B": "\\(y = 3x + 2\\)",
+      "C": "\\(y = 3x - 4\\)",
+      "D": "\\(y = 3x + 4\\)"
+     },
+     "answer": "B",
+     "explanation": "x² − 3x + 2 = 0 is the same as x² + 4 = 3x + 2, so PQ is y = 3x + 2."
+    },
+    {
+     "ref": "2017 Q16",
+     "source": "JAMB 2017 Q16",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>A polynomial in \\(x\\) whose zeros are −2, −1 and 3 is</p>",
+     "options": {
+      "A": "\\(x^3 - 7x + 6\\)",
+      "B": "\\(x^3 + 7x - 6\\)",
+      "C": "\\(x^3 + 7x + 6\\)",
+      "D": "\\(x^3 - 7x - 6\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q31",
+     "source": "JAMB 2017 Q31",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>If two graphs \\(y = px^2 + q\\) and \\(y = 2x^2 - 1\\) intersect at \\(x = 2\\), find the value of \\(p\\) in terms of \\(q\\).</p>",
+     "options": {
+      "A": "\\(\\dfrac{7 + q}{8}\\)",
+      "B": "\\(\\dfrac{8 - q}{2}\\)",
+      "C": "\\(\\dfrac{q - 8}{7}\\)",
+      "D": "\\(\\dfrac{7 - q}{4}\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q4",
+     "source": "JAMB 2018 Q4",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>If \\(gt^2 - u - w = 0\\), make \\(g\\) the subject of the formula</p>",
+     "options": {
+      "A": "\\(\\dfrac{u - w}{t}\\)",
+      "B": "\\(\\dfrac{u + w}{t^2}\\)",
+      "C": "\\(\\dfrac{u - w}{t^2}\\)",
+      "D": "\\(\\dfrac{u + w}{t}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q5",
+     "source": "JAMB 2018 Q5",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Find the value of \\(u\\) if \\(y - 1\\) is a factor of \\(y^3 + 4y^2 + uy - 6\\)</p>",
+     "options": {
+      "A": "0",
+      "B": "−6",
+      "C": "−4",
+      "D": "1"
+     },
+     "answer": "D",
+     "explanation": "f(1) = 1 + 4 + u − 6 = 0, so u = 1."
+    },
+    {
+     "ref": "2018 Q11",
+     "source": "JAMB 2018 Q11",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>If \\(x = 1\\) is a root of the equation \\(x^3 - 2x^2 - 5x + 6 = 0\\), find the other roots</p>",
+     "options": {
+      "A": "−3 and 2",
+      "B": "−2 and 2",
+      "C": "3 and −2",
+      "D": "1 and 3"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q13",
+     "source": "JAMB 2018 Q13",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Simplify \\(\\dfrac{x - 7}{x^2 - 9} \\times \\dfrac{x^2 - 3x}{x^2 - 49}\\)</p>",
+     "options": {
+      "A": "\\(\\dfrac{x}{(x - 3)(x + 7)}\\)",
+      "B": "\\(\\dfrac{(x + 3)(x + 7)}{x}\\)",
+      "C": "\\(\\dfrac{x}{(x - 3)(x - 7)}\\)",
+      "D": "\\(\\dfrac{x}{(x + 3)(x + 7)}\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q23",
+     "source": "JAMB 2018 Q23",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Make \\(y\\) the subject of the formula \\(Z = x^2 + \\dfrac{1}{y^3}\\)</p>",
+     "options": {
+      "A": "\\(y = \\dfrac{1}{(Z - x^2)^3}\\)",
+      "B": "\\(y = \\dfrac{1}{(Z + x^2)^3}\\)",
+      "C": "\\(y = \\dfrac{1}{(Z - x^2)^{\\frac{1}{3}}}\\)",
+      "D": "\\(y = \\dfrac{1}{3\\sqrt{Z} - 3\\sqrt{x^2}}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q24",
+     "source": "JAMB 2018 Q24",
+     "year": 2018,
+     "difficulty": "hard",
+     "text": "<p>A cubic function \\(f(x)\\) is specified by the graph shown below. The values of the independent variable for which the function vanishes are</p>",
+     "options": {
+      "A": "−1, 0, 1",
+      "B": "\\(-1 \\le x \\le 1\\)",
+      "C": "\\(x &lt; -1\\)",
+      "D": "\\(x &gt; 1\\)"
+     },
+     "answer": "A",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2018-q24.png"
+    },
+    {
+     "ref": "2018 Q29",
+     "source": "JAMB 2018 Q29",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Make L the subject of the formula if \\(d = \\sqrt{\\dfrac{42w}{5L}}\\)</p>",
+     "options": {
+      "A": "\\(\\sqrt{\\dfrac{42w}{5d}}\\)",
+      "B": "\\(\\dfrac{42w}{5d^2}\\)",
+      "C": "\\(\\sqrt{\\dfrac{42}{5d^2}}\\)",
+      "D": "\\(\\dfrac{1}{2}\\sqrt{\\dfrac{42w}{5}}\\)"
+     },
+     "answer": "B",
+     "explanation": "\\(d^2 = \\dfrac{42w}{5L}\\), so \\(L = \\dfrac{42w}{5d^2}\\)."
+    }
+   ]
+  },
+  {
+   "name": "Variation",
+   "questions": [
+    {
+     "ref": "2010 Q17",
+     "source": "JAMB 2010 Q17",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If \\(y\\) varies directly as the square root of \\(x\\) and \\(y = 3\\) when \\(x = 16\\), calculate \\(y\\) when \\(x = 64\\)</p>",
+     "options": {
+      "A": "5",
+      "B": "12",
+      "C": "6",
+      "D": "3"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q18",
+     "source": "JAMB 2010 Q18",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If \\(x\\) is inversely proportional to \\(y\\) and \\(x = 2\\frac{1}{2}\\) when \\(y = 2\\), find \\(x\\) if \\(y = 4\\)</p>",
+     "options": {
+      "A": "\\(2\\frac{1}{4}\\)",
+      "B": "5",
+      "C": "4",
+      "D": "\\(1\\frac{1}{4}\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q16",
+     "source": "JAMB 2011 Q16",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>If \\(x\\) varies directly as the square root of \\(y\\) and \\(x = 81\\) when \\(y = 9\\), find \\(x\\) when \\(y = 1\\frac{7}{9}\\)</p>",
+     "options": {
+      "A": "\\(20\\frac{1}{4}\\)",
+      "B": "27",
+      "C": "\\(2\\frac{1}{4}\\)",
+      "D": "36"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q17",
+     "source": "JAMB 2011 Q17",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>T varies inversely as the cube of R. When R = 3, \\(T = \\frac{2}{81}\\), find T when R = 2</p>",
+     "options": {
+      "A": "\\(\\frac{1}{18}\\)",
+      "B": "\\(\\frac{1}{12}\\)",
+      "C": "\\(\\frac{1}{24}\\)",
+      "D": "\\(\\frac{1}{6}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q14",
+     "source": "JAMB 2012 Q14",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>If \\(y\\) varies directly as \\(\\sqrt{n}\\) and \\(y = 4\\) when \\(n = 4\\), find \\(y\\) when \\(n = 1\\frac{7}{9}\\)</p>",
+     "options": {
+      "A": "\\(\\sqrt{17}\\)",
+      "B": "\\(\\frac{4}{3}\\)",
+      "C": "\\(\\frac{8}{3}\\)",
+      "D": "\\(\\frac{2}{3}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q15",
+     "source": "JAMB 2012 Q15",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>U is inversely proportional to the cube of V and U = 81 when V = 2. Find U when V = 3</p>",
+     "options": {
+      "A": "24",
+      "B": "27",
+      "C": "32",
+      "D": "36"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q14",
+     "source": "JAMB 2013 Q14",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>P varies jointly as \\(m\\) and \\(u\\), and varies inversely as \\(q\\). Given that \\(p = 4\\), \\(m = 3\\) and \\(u = 2\\) and \\(q = 1\\), find the value of \\(p\\) when \\(m = 6\\), \\(u = 4\\) and \\(q = \\frac{8}{5}\\)</p>",
+     "options": {
+      "A": "10",
+      "B": "\\(\\frac{288}{5}\\)",
+      "C": "\\(\\frac{128}{5}\\)",
+      "D": "15"
+     },
+     "answer": "A",
+     "explanation": "p = kmu/q. From 4 = 6k, k = 2/3. Then p = (2/3 × 24) ÷ 8/5 = 10."
+    },
+    {
+     "ref": "2013 Q15",
+     "source": "JAMB 2013 Q15",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If \\(r\\) varies inversely as the square root of \\(s\\) and \\(t\\), how does \\(s\\) vary with \\(r\\) and \\(t\\)?</p>",
+     "options": {
+      "A": "\\(s\\) varies directly as \\(r^2\\) and \\(t^2\\)",
+      "B": "\\(s\\) varies directly as \\(r\\) and \\(t\\)",
+      "C": "\\(s\\) varies inversely as \\(r\\) and \\(t^2\\)",
+      "D": "\\(s\\) varies inversely as \\(r^2\\) and \\(t\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q15",
+     "source": "JAMB 2014 Q15",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>\\(y\\) varies directly as \\(w^2\\). When \\(y = 8\\), \\(w = 2\\). Find \\(y\\) when \\(w = 3\\)</p>",
+     "options": {
+      "A": "6",
+      "B": "18",
+      "C": "12",
+      "D": "9"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q16",
+     "source": "JAMB 2014 Q16",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>P varies directly as Q and inversely as R. When Q = 36 and R = 16, P = 27. Find the relation between P, Q and R.</p>",
+     "options": {
+      "A": "\\(P = \\dfrac{12}{QR}\\)",
+      "B": "\\(P = \\dfrac{Q}{12R}\\)",
+      "C": "\\(P = \\dfrac{12Q}{R}\\)",
+      "D": "\\(P = 12QR\\)"
+     },
+     "answer": "C",
+     "explanation": "P = kQ/R. From 27 = 36k/16, k = 12, so P = 12Q/R."
+    }
+   ]
+  },
+  {
+   "name": "Inequalities",
+   "questions": [
+    {
+     "ref": "2010 Q19",
+     "source": "JAMB 2010 Q19",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>For what range of values of \\(x\\) is \\(\\frac{1}{2}x + \\frac{1}{4} &gt; \\frac{1}{3}x + \\frac{1}{2}\\)?</p>",
+     "options": {
+      "A": "\\(x &gt; -\\frac{3}{2}\\)",
+      "B": "\\(x &gt; \\frac{3}{2}\\)",
+      "C": "\\(x &lt; \\frac{2}{3}\\)",
+      "D": "\\(x &gt; -\\frac{2}{3}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q20",
+     "source": "JAMB 2010 Q20",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Solve the inequalities \\(-6 \\le 4 - 2x &lt; 5 - x\\)</p>",
+     "options": {
+      "A": "\\(-1 \\le x &lt; 6\\)",
+      "B": "\\(-1 &lt; x \\le 5\\)",
+      "C": "\\(-1 &lt; x &lt; 5\\)",
+      "D": "\\(-1 \\le x \\le 6\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q18",
+     "source": "JAMB 2011 Q18",
+     "year": 2011,
+     "difficulty": "hard",
+     "text": "<p>Which of the following diagrams represents the solution of the inequalities \\(y \\le x - 2\\) and \\(y \\ge x^2 - 4\\)?</p>",
+     "options": {
+      "A": "Diagram A",
+      "B": "Diagram B",
+      "C": "Diagram C",
+      "D": "Diagram D"
+     },
+     "answer": "B",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2011-q18.png"
+    },
+    {
+     "ref": "2011 Q19",
+     "source": "JAMB 2011 Q19",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Solve the inequality \\(-6(x + 3) \\le 4(x - 2)\\)</p>",
+     "options": {
+      "A": "\\(x \\le 2\\)",
+      "B": "\\(x \\ge -1\\)",
+      "C": "\\(x \\ge -2\\)",
+      "D": "\\(x \\le -1\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q20",
+     "source": "JAMB 2011 Q20",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Solve the inequality \\(x^2 + 2x &gt; 15\\)</p>",
+     "options": {
+      "A": "\\(x &lt; -3\\) or \\(x &gt; 5\\)",
+      "B": "\\(-5 &lt; x &lt; 3\\)",
+      "C": "\\(x &lt; 3\\) or \\(x &gt; 5\\)",
+      "D": "\\(x &gt; 3\\) or \\(x &lt; -5\\)"
+     },
+     "answer": "D",
+     "explanation": "x² + 2x − 15 &gt; 0 means (x + 5)(x − 3) &gt; 0, so x &lt; −5 or x &gt; 3."
+    },
+    {
+     "ref": "2012 Q16",
+     "source": "JAMB 2012 Q16",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The value of \\(y\\) for which \\(\\frac{1}{5}y + \\frac{1}{5} &lt; \\frac{1}{2}y + \\frac{2}{5}\\) is</p>",
+     "options": {
+      "A": "\\(y &gt; \\frac{2}{3}\\)",
+      "B": "\\(y &lt; \\frac{2}{3}\\)",
+      "C": "\\(y &gt; -\\frac{2}{3}\\)",
+      "D": "\\(y &lt; -\\frac{2}{3}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q17",
+     "source": "JAMB 2012 Q17",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Find the range of values of \\(m\\) which satisfy \\((m - 3)(m - 4) &lt; 0\\)</p>",
+     "options": {
+      "A": "\\(2 &lt; m &lt; 5\\)",
+      "B": "\\(-3 &lt; m &lt; 4\\)",
+      "C": "\\(3 &lt; m &lt; 4\\)",
+      "D": "\\(-4 &lt; m &lt; 3\\)"
+     },
+     "answer": "C",
+     "explanation": "(m − 3)(m − 4) &lt; 0 between the roots, so 3 &lt; m &lt; 4."
+    },
+    {
+     "ref": "2012 Q18",
+     "source": "JAMB 2012 Q18",
+     "year": 2012,
+     "difficulty": "hard",
+     "text": "<p>The shaded region below is represented by the equation</p>",
+     "options": {
+      "A": "\\(y \\le 4x + 2\\)",
+      "B": "\\(y \\ge 4x + 2\\)",
+      "C": "\\(y \\le -4x + 4\\)",
+      "D": "\\(y \\le 4x + 4\\)"
+     },
+     "answer": "C",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2012-q18.png"
+    },
+    {
+     "ref": "2013 Q16",
+     "source": "JAMB 2013 Q16",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(3(x + 2) &gt; 6(x + 3)\\)</p>",
+     "options": {
+      "A": "\\(x &lt; -4\\)",
+      "B": "\\(x &gt; 4\\)",
+      "C": "\\(x &lt; 4\\)",
+      "D": "\\(x &gt; -4\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q18",
+     "source": "JAMB 2013 Q18",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Solve for \\(x\\): \\(|x - 2| &lt; 3\\)</p>",
+     "options": {
+      "A": "\\(-1 &lt; x &lt; 5\\)",
+      "B": "\\(x &lt; 1\\)",
+      "C": "\\(x &lt; 5\\)",
+      "D": "\\(-1 &lt; x &lt; 3\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q17",
+     "source": "JAMB 2014 Q17",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>What is the solution of \\(\\dfrac{x - 5}{x + 3} &lt; -1\\)?</p>",
+     "options": {
+      "A": "\\(x &lt; -3\\) or \\(x &gt; 5\\)",
+      "B": "\\(-3 &lt; x &lt; 1\\)",
+      "C": "\\(x &lt; -3\\) or \\(x &gt; 1\\)",
+      "D": "\\(-3 &lt; x &lt; 5\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q18",
+     "source": "JAMB 2014 Q18",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Evaluate the inequality \\(\\frac{x}{2} + \\frac{3}{4} \\le \\frac{5x}{6} - \\frac{7}{12}\\)</p>",
+     "options": {
+      "A": "\\(x \\ge -4\\)",
+      "B": "\\(x \\ge 4\\)",
+      "C": "\\(x \\le 3\\)",
+      "D": "\\(x \\ge -3\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q7",
+     "source": "JAMB 2016 Q7",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Find the range of values of \\(x\\) which satisfy the inequality \\(\\left(\\frac{x}{2} + \\frac{x}{3} + \\frac{x}{4}\\right) &lt; 1\\)</p>",
+     "options": {
+      "A": "\\(x &lt; \\frac{12}{13}\\)",
+      "B": "\\(x &lt; 13\\)",
+      "C": "\\(x &lt; 3\\)",
+      "D": "\\(x &lt; \\frac{13}{12}\\)"
+     },
+     "answer": "A",
+     "explanation": "x/2 + x/3 + x/4 = 13x/12 &lt; 1, so x &lt; 12/13."
+    },
+    {
+     "ref": "2016 Q13",
+     "source": "JAMB 2016 Q13",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>If \\(y = x^2 - x - 12\\), find the range of values of \\(x\\) for which \\(y \\ge 0\\).</p>",
+     "options": {
+      "A": "\\(x &lt; -2\\) or \\(x &gt; 4\\)",
+      "B": "\\(x \\le -3\\) or \\(x \\ge 4\\)",
+      "C": "\\(-3 &lt; x \\le 4\\)",
+      "D": "\\(-3 \\le x \\le 4\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Progressions",
+   "questions": [
+    {
+     "ref": "2010 Q21",
+     "source": "JAMB 2010 Q21",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Find the sum to infinity of the following series: \\(0.5 + 0.05 + 0.005 + 0.0005 + \\dots\\)</p>",
+     "options": {
+      "A": "\\(\\frac{5}{9}\\)",
+      "B": "\\(\\frac{5}{7}\\)",
+      "C": "\\(\\frac{5}{8}\\)",
+      "D": "\\(\\frac{5}{11}\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q22",
+     "source": "JAMB 2010 Q22",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The 3rd term of an arithmetic progression is −9 and the 7th term is −29. Find the 10th term of the progression</p>",
+     "options": {
+      "A": "44",
+      "B": "−165",
+      "C": "−44",
+      "D": "165"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q21",
+     "source": "JAMB 2011 Q21",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Find the sum of the first 18 terms of the series 3, 6, 9, …</p>",
+     "options": {
+      "A": "505",
+      "B": "513",
+      "C": "433",
+      "D": "635"
+     },
+     "answer": "B",
+     "explanation": "The series 3, 6, 9, … has a = 3 and d = 3, so S₁₈ = 9(6 + 51) = 513."
+    },
+    {
+     "ref": "2011 Q22",
+     "source": "JAMB 2011 Q22",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The second term of a geometric series is 4 while the fourth term is 16. Find the sum of the first five terms</p>",
+     "options": {
+      "A": "60",
+      "B": "62",
+      "C": "54",
+      "D": "64"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q19",
+     "source": "JAMB 2012 Q19",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The nth term of a sequence is \\(n^2 - 6n - 4\\). Find the sum of the 3rd and 4th terms.</p>",
+     "options": {
+      "A": "24",
+      "B": "23",
+      "C": "−24",
+      "D": "−25"
+     },
+     "answer": "D",
+     "explanation": "T₃ = 9 − 18 − 4 = −13 and T₄ = 16 − 24 − 4 = −12, so T₃ + T₄ = −25."
+    },
+    {
+     "ref": "2012 Q20",
+     "source": "JAMB 2012 Q20",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The sum to infinity of a geometric progression is \\(-\\frac{1}{10}\\) and the first term is \\(-\\frac{1}{8}\\). Find the common ratio of the progression.</p>",
+     "options": {
+      "A": "\\(-\\frac{1}{5}\\)",
+      "B": "\\(-\\frac{1}{4}\\)",
+      "C": "\\(-\\frac{1}{3}\\)",
+      "D": "\\(-\\frac{1}{2}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q19",
+     "source": "JAMB 2013 Q19",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If the sum of the first two terms of a G.P. is 3, and the sum of the second and the third terms is −6, find the sum of the first term and the common ratio</p>",
+     "options": {
+      "A": "−5",
+      "B": "5",
+      "C": "−2",
+      "D": "−3"
+     },
+     "answer": "A",
+     "explanation": "a + ar = 3 and ar + ar² = −6 give r = −2 and a = −3, so a + r = −5."
+    },
+    {
+     "ref": "2013 Q20",
+     "source": "JAMB 2013 Q20",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The nth term of the progression \\(\\frac{4}{2}, \\frac{7}{3}, \\frac{10}{4}, \\frac{13}{5}, \\dots\\) is</p>",
+     "options": {
+      "A": "\\(\\dfrac{3n + 1}{n - 1}\\)",
+      "B": "\\(\\dfrac{3n - 1}{n + 1}\\)",
+      "C": "\\(\\dfrac{1 - 3n}{n + 1}\\)",
+      "D": "\\(\\dfrac{3n + 1}{n + 1}\\)"
+     },
+     "answer": "D",
+     "explanation": "The numerators 4, 7, 10, 13 are 3n + 1 and the denominators 2, 3, 4, 5 are n + 1. (In the source, options B and D are printed the same; option B has been replaced.)"
+    },
+    {
+     "ref": "2014 Q19",
+     "source": "JAMB 2014 Q19",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The 4th term of an A.P. is 13 while the 10th term is 31. Find the 24th term.</p>",
+     "options": {
+      "A": "69",
+      "B": "89",
+      "C": "75",
+      "D": "73"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q20",
+     "source": "JAMB 2014 Q20",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>What is the common ratio of the G.P. \\((\\sqrt{10} + \\sqrt{5}) + (\\sqrt{10} + 2\\sqrt{5}) + \\dots\\)?</p>",
+     "options": {
+      "A": "5",
+      "B": "\\(\\sqrt{2}\\)",
+      "C": "\\(\\sqrt{5}\\)",
+      "D": "3"
+     },
+     "answer": "B",
+     "explanation": "r = (√10 + 2√5) ÷ (√10 + √5). Multiplying top and bottom by (√10 − √5) gives √50 ÷ 5 = √2."
+    },
+    {
+     "ref": "2015 Q1",
+     "source": "JAMB 2015 Q1",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The sum of the progression \\(1 + x + x^2 + \\dots\\) is</p>",
+     "options": {
+      "A": "\\(\\dfrac{1}{1 - x}\\)",
+      "B": "\\(\\dfrac{1}{1 + x}\\)",
+      "C": "\\(\\dfrac{1}{x - 1}\\)",
+      "D": "\\(\\dfrac{1}{x}\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q13",
+     "source": "JAMB 2015 Q13",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Which of the formulae below represents the general term of the following set of numbers? \\(\\left\\{-1, \\frac{2}{3}, -\\frac{1}{2}, \\frac{2}{5}, \\dots\\right\\}\\) for \\(n = 1, 2, 3, 4, \\dots\\)</p>",
+     "options": {
+      "A": "\\(\\dfrac{2}{n - 1}\\)",
+      "B": "\\((-1)^{n+1}\\dfrac{2}{n + 1}\\)",
+      "C": "\\((-1)^{n}\\dfrac{2}{n + 1}\\)",
+      "D": "\\(\\dfrac{n}{2n - 1}\\)"
+     },
+     "answer": "C",
+     "explanation": "The terms are −1, 2/3, −1/2, 2/5, … = (−1)ⁿ × 2/(n + 1)."
+    },
+    {
+     "ref": "2015 Q26",
+     "source": "JAMB 2015 Q26",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Find the sum to infinity of the following sequence: \\(1, \\frac{9}{10}, \\left(\\frac{9}{10}\\right)^2, \\left(\\frac{9}{10}\\right)^3, \\dots\\)</p>",
+     "options": {
+      "A": "\\(\\frac{1}{10}\\)",
+      "B": "\\(\\frac{9}{10}\\)",
+      "C": "\\(\\frac{10}{9}\\)",
+      "D": "10"
+     },
+     "answer": "D",
+     "explanation": "S∞ = 1 ÷ (1 − 9/10) = 10."
+    },
+    {
+     "ref": "2015 Q38",
+     "source": "JAMB 2015 Q38",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The first term of a geometric progression is twice its common ratio. Find the sum of the first two terms of the progression if its sum to infinity is 8.</p>",
+     "options": {
+      "A": "\\(\\frac{8}{5}\\)",
+      "B": "\\(\\frac{8}{3}\\)",
+      "C": "\\(\\frac{72}{25}\\)",
+      "D": "\\(\\frac{56}{9}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q16",
+     "source": "JAMB 2016 Q16",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The sum of the first \\(n\\) terms of the arithmetic progression 5, 11, 17, 23, 29, 35, … is</p>",
+     "options": {
+      "A": "\\(n(3n - 0)\\)",
+      "B": "\\(n(3n + 2)\\)",
+      "C": "\\(n(3n + 2.5)\\)",
+      "D": "\\(n(3n + 5)\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q25",
+     "source": "JAMB 2018 Q25",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Find the eleventh term of the progression 4, 8, 16, …</p>",
+     "options": {
+      "A": "\\(2^{13}\\)",
+      "B": "\\(2^{12}\\)",
+      "C": "\\(2^{11}\\)",
+      "D": "\\(2^{16}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Binary Operations",
+   "questions": [
+    {
+     "ref": "2010 Q23",
+     "source": "JAMB 2010 Q23",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If \\(x * y = x + y^2\\), find the value of \\((2 * 3) * 5\\)</p>",
+     "options": {
+      "A": "36",
+      "B": "11",
+      "C": "25",
+      "D": "55"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q24",
+     "source": "JAMB 2010 Q24",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If \\(p\\) and \\(q\\) are two non-zero numbers and \\(18(p + q) = (18 + p)q\\), which of the following must be true?</p>",
+     "options": {
+      "A": "\\(q = 18\\)",
+      "B": "\\(p = 18\\)",
+      "C": "\\(p &lt; 1\\)",
+      "D": "\\(q &lt; 1\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q23",
+     "source": "JAMB 2011 Q23",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A binary operation \\(\\oplus\\) on real numbers is defined by \\(x \\oplus y = xy + x + y\\) for two real numbers \\(x\\) and \\(y\\). Find the value of \\(3 \\oplus -\\frac{2}{3}\\)</p>",
+     "options": {
+      "A": "\\(-\\frac{1}{2}\\)",
+      "B": "\\(\\frac{1}{3}\\)",
+      "C": "−1",
+      "D": "2"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q21",
+     "source": "JAMB 2012 Q21",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The binary operation \\(*\\) is defined on the set of integers such that \\(p * q = pq + p - q\\). Find \\(2 * (3 * 4)\\)</p>",
+     "options": {
+      "A": "11",
+      "B": "13",
+      "C": "15",
+      "D": "22"
+     },
+     "answer": "B",
+     "explanation": "3 * 4 = 12 + 3 − 4 = 11, then 2 * 11 = 22 + 2 − 11 = 13."
+    },
+    {
+     "ref": "2012 Q22",
+     "source": "JAMB 2012 Q22",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The binary operation on the set of real numbers is defined by \\(m * n = \\frac{mn}{2}\\) for all \\(m, n \\in \\mathbb{R}\\). If the identity element is 2, find the inverse of −5</p>",
+     "options": {
+      "A": "\\(-\\frac{4}{5}\\)",
+      "B": "\\(-\\frac{2}{5}\\)",
+      "C": "4",
+      "D": "5"
+     },
+     "answer": "A",
+     "explanation": "The operation is m * n = mn/2 (identity 2). The inverse of −5 solves −5n/2 = 2, so n = −4/5."
+    },
+    {
+     "ref": "2013 Q21",
+     "source": "JAMB 2013 Q21",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If a binary operation \\(*\\) is defined by \\(x * y = x + 2y\\), find \\(2 * (3 * 4)\\)</p>",
+     "options": {
+      "A": "14",
+      "B": "26",
+      "C": "24",
+      "D": "16"
+     },
+     "answer": "C",
+     "explanation": "3 * 4 = 3 + 8 = 11, then 2 * 11 = 2 + 22 = 24."
+    },
+    {
+     "ref": "2014 Q21",
+     "source": "JAMB 2014 Q21",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A binary operation \\(*\\) is defined by \\(x * y = xy\\). If \\(x * x = 12 - x\\), find the possible values of \\(x\\)</p>",
+     "options": {
+      "A": "−3, −4",
+      "B": "3, 4",
+      "C": "3, −4",
+      "D": "−3, 4"
+     },
+     "answer": "C",
+     "explanation": "\\(x * x = x^2\\), so \\(x^2 + x - 12 = 0\\), giving \\((x - 3)(x + 4) = 0\\): \\(x = 3\\) or \\(x = -4\\). (In the source, options A and D are printed the same; option D has been replaced.)"
+    },
+    {
+     "ref": "2016 Q29",
+     "source": "JAMB 2016 Q29",
+     "year": 2016,
+     "difficulty": "hard",
+     "text": "<p>The identity element with respect to the operation \\(\\otimes\\) shown in the table below is</p>",
+     "options": {
+      "A": "p",
+      "B": "q",
+      "C": "r",
+      "D": "s"
+     },
+     "answer": "B",
+     "explanation": "Row q and column q of the table copy the other element (q ⊗ x = x ⊗ q = x), so q is the identity.",
+     "image": "/questions/mathematics/mth-2016-q29.png"
+    }
+   ]
+  },
+  {
+   "name": "Matrices and Determinants",
+   "questions": [
+    {
+     "ref": "2010 Q25",
+     "source": "JAMB 2010 Q25",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If \\(\\begin{vmatrix} x &amp; 3 \\\\ 2 &amp; 7 \\end{vmatrix} = 15\\), find the value of \\(x\\)</p>",
+     "options": {
+      "A": "3",
+      "B": "5",
+      "C": "4",
+      "D": "2"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q26",
+     "source": "JAMB 2010 Q26",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\begin{vmatrix} 2 &amp; 0 &amp; 0 \\\\ 4 &amp; 6 &amp; 3 \\\\ 8 &amp; 9 &amp; 1 \\end{vmatrix}\\)</p>",
+     "options": {
+      "A": "−42",
+      "B": "102",
+      "C": "18",
+      "D": "−102"
+     },
+     "answer": "A",
+     "explanation": "Expanding along the first row: 2(6 × 1 − 3 × 9) = 2(6 − 27) = −42."
+    },
+    {
+     "ref": "2010 Q27",
+     "source": "JAMB 2010 Q27",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If \\(P = \\begin{pmatrix} 2 &amp; -3 \\\\ 1 &amp; 1 \\end{pmatrix}\\), what is \\(P^{-1}\\)?</p>",
+     "options": {
+      "A": "\\(\\begin{pmatrix} \\frac{1}{5} &amp; \\frac{3}{5} \\\\ \\frac{1}{5} &amp; \\frac{2}{5} \\end{pmatrix}\\)",
+      "B": "\\(\\begin{pmatrix} \\frac{1}{5} &amp; \\frac{3}{5} \\\\ -\\frac{1}{5} &amp; \\frac{2}{5} \\end{pmatrix}\\)",
+      "C": "\\(\\begin{pmatrix} -\\frac{1}{5} &amp; \\frac{3}{5} \\\\ -\\frac{1}{5} &amp; \\frac{2}{5} \\end{pmatrix}\\)",
+      "D": "\\(\\begin{pmatrix} -\\frac{1}{5} &amp; -\\frac{3}{5} \\\\ -\\frac{1}{5} &amp; -\\frac{2}{5} \\end{pmatrix}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q25",
+     "source": "JAMB 2011 Q25",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\begin{vmatrix} 4 &amp; 2 &amp; -1 \\\\ 2 &amp; 3 &amp; -1 \\\\ -1 &amp; 1 &amp; 3 \\end{vmatrix}\\)</p>",
+     "options": {
+      "A": "25",
+      "B": "45",
+      "C": "15",
+      "D": "55"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q26",
+     "source": "JAMB 2011 Q26",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The inverse of matrix \\(N = \\begin{pmatrix} 2 &amp; 3 \\\\ 1 &amp; 4 \\end{pmatrix}\\) is</p>",
+     "options": {
+      "A": "\\(\\frac{1}{5}\\begin{pmatrix} 2 &amp; 1 \\\\ 3 &amp; 4 \\end{pmatrix}\\)",
+      "B": "\\(\\frac{1}{5}\\begin{pmatrix} 4 &amp; -3 \\\\ -1 &amp; 2 \\end{pmatrix}\\)",
+      "C": "\\(\\frac{1}{5}\\begin{pmatrix} 2 &amp; -1 \\\\ -3 &amp; 4 \\end{pmatrix}\\)",
+      "D": "\\(\\frac{1}{5}\\begin{pmatrix} 4 &amp; 1 \\\\ 3 &amp; 2 \\end{pmatrix}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q23",
+     "source": "JAMB 2012 Q23",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>If \\(\\begin{vmatrix} 5 &amp; 3 \\\\ x &amp; 2 \\end{vmatrix} = \\begin{vmatrix} 3 &amp; 5 \\\\ 4 &amp; 5 \\end{vmatrix}\\), find the value of \\(x\\)</p>",
+     "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "7"
+     },
+     "answer": "C",
+     "explanation": "10 − 3x = 15 − 20 = −5, so x = 5."
+    },
+    {
+     "ref": "2012 Q24",
+     "source": "JAMB 2012 Q24",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Given that \\(I_3\\) is a unit matrix of order 3, find \\(|I_3|\\)</p>",
+     "options": {
+      "A": "−1",
+      "B": "0",
+      "C": "1",
+      "D": "2"
+     },
+     "answer": "C",
+     "explanation": "The determinant of a unit (identity) matrix of any order is 1."
+    },
+    {
+     "ref": "2013 Q22",
+     "source": "JAMB 2013 Q22",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If \\(P = \\begin{pmatrix} 5 &amp; 3 \\\\ 2 &amp; 1 \\end{pmatrix}\\) and \\(Q = \\begin{pmatrix} 4 &amp; 2 \\\\ 3 &amp; 5 \\end{pmatrix}\\), find \\(2P + Q\\)</p>",
+     "options": {
+      "A": "\\(\\begin{pmatrix} 7 &amp; 7 \\\\ 8 &amp; 14 \\end{pmatrix}\\)",
+      "B": "\\(\\begin{pmatrix} 8 &amp; 14 \\\\ 7 &amp; 7 \\end{pmatrix}\\)",
+      "C": "\\(\\begin{pmatrix} 7 &amp; 7 \\\\ 14 &amp; 8 \\end{pmatrix}\\)",
+      "D": "\\(\\begin{pmatrix} 14 &amp; 8 \\\\ 7 &amp; 7 \\end{pmatrix}\\)"
+     },
+     "answer": "D",
+     "explanation": "2P + Q = [10 + 4, 6 + 2; 4 + 3, 2 + 5] = [14 8; 7 7]."
+    },
+    {
+     "ref": "2013 Q23",
+     "source": "JAMB 2013 Q23",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Find the inverse of \\(\\begin{pmatrix} 5 &amp; 3 \\\\ 6 &amp; 4 \\end{pmatrix}\\)</p>",
+     "options": {
+      "A": "\\(\\begin{pmatrix} 2 &amp; \\frac{3}{2} \\\\ -3 &amp; -\\frac{5}{2} \\end{pmatrix}\\)",
+      "B": "\\(\\begin{pmatrix} 2 &amp; \\frac{3}{2} \\\\ -3 &amp; \\frac{5}{2} \\end{pmatrix}\\)",
+      "C": "\\(\\begin{pmatrix} 2 &amp; -\\frac{3}{2} \\\\ -3 &amp; -\\frac{5}{2} \\end{pmatrix}\\)",
+      "D": "\\(\\begin{pmatrix} 2 &amp; -\\frac{3}{2} \\\\ -3 &amp; \\frac{5}{2} \\end{pmatrix}\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q22",
+     "source": "JAMB 2014 Q22",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Find \\(y\\), if \\(\\begin{pmatrix} 5 &amp; -6 \\\\ 2 &amp; -7 \\end{pmatrix}\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 7 \\\\ -11 \\end{pmatrix}\\)</p>",
+     "options": {
+      "A": "2",
+      "B": "8",
+      "C": "5",
+      "D": "3"
+     },
+     "answer": "D",
+     "explanation": "5x − 6y = 7 and 2x − 7y = −11 give y = 3 (and x = 5)."
+    },
+    {
+     "ref": "2014 Q23",
+     "source": "JAMB 2014 Q23",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>If \\(\\begin{vmatrix} -x &amp; 12 \\\\ -1 &amp; 4 \\end{vmatrix} = -12\\), find \\(x\\)</p>",
+     "options": {
+      "A": "6",
+      "B": "−6",
+      "C": "−2",
+      "D": "3"
+     },
+     "answer": "A",
+     "explanation": "−4x + 12 = −12, so x = 6."
+    },
+    {
+     "ref": "2014 Q24",
+     "source": "JAMB 2014 Q24",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Find the value of \\(\\begin{vmatrix} 0 &amp; 3 &amp; 2 \\\\ 1 &amp; 7 &amp; 8 \\\\ 0 &amp; 5 &amp; 4 \\end{vmatrix}\\)</p>",
+     "options": {
+      "A": "−2",
+      "B": "12",
+      "C": "10",
+      "D": "−1"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q37",
+     "source": "JAMB 2015 Q37",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Find the matrix T if ST = I, where \\(S = \\begin{pmatrix} -1 &amp; 1 \\\\ 1 &amp; -2 \\end{pmatrix}\\) and I is the identity matrix</p>",
+     "options": {
+      "A": "\\(\\begin{pmatrix} -2 &amp; 1 \\\\ -1 &amp; 1 \\end{pmatrix}\\)",
+      "B": "\\(\\begin{pmatrix} -2 &amp; -1 \\\\ -1 &amp; -1 \\end{pmatrix}\\)",
+      "C": "\\(\\begin{pmatrix} -1 &amp; -1 \\\\ 0 &amp; -1 \\end{pmatrix}\\)",
+      "D": "\\(\\begin{pmatrix} -1 &amp; 1 \\\\ 0 &amp; 1 \\end{pmatrix}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q2",
+     "source": "JAMB 2017 Q2",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>If \\(P = \\begin{pmatrix} 2 &amp; 1 \\\\ -3 &amp; 0 \\end{pmatrix}\\) and I is a 2 × 2 unit matrix, evaluate \\(P^2 - 2P + 4I\\)</p>",
+     "options": {
+      "A": "\\(\\begin{pmatrix} 9 &amp; 4 \\\\ -12 &amp; 1 \\end{pmatrix}\\)",
+      "B": "\\(\\begin{pmatrix} -3 &amp; 0 \\\\ 0 &amp; -3 \\end{pmatrix}\\)",
+      "C": "\\(\\begin{pmatrix} 1 &amp; 0 \\\\ 0 &amp; 1 \\end{pmatrix}\\)",
+      "D": "\\(\\begin{pmatrix} 1 &amp; 4 \\\\ 4 &amp; 1 \\end{pmatrix}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q17",
+     "source": "JAMB 2017 Q17",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>If M and N are two matrices defined by \\(M = \\begin{pmatrix} 1 &amp; 3 &amp; 2 \\\\ 4 &amp; 5 &amp; -1 \\\\ -3 &amp; 2 &amp; 0 \\end{pmatrix}\\) and \\(N = \\begin{pmatrix} 1 &amp; -2 &amp; 3 \\\\ 4 &amp; -1 &amp; 5 \\\\ 2 &amp; -3 &amp; -1 \\end{pmatrix}\\), evaluate \\(2M - 3N\\)</p>",
+     "options": {
+      "A": "\\(\\begin{pmatrix} -1 &amp; 12 &amp; 5 \\\\ 4 &amp; 7 &amp; 3 \\\\ 0 &amp; -5 &amp; -3 \\end{pmatrix}\\)",
+      "B": "\\(\\begin{pmatrix} -1 &amp; 0 &amp; -5 \\\\ -4 &amp; 7 &amp; -17 \\\\ 0 &amp; -5 &amp; 3 \\end{pmatrix}\\)",
+      "C": "\\(\\begin{pmatrix} -1 &amp; 12 &amp; -5 \\\\ -4 &amp; 13 &amp; -17 \\\\ -12 &amp; 13 &amp; 3 \\end{pmatrix}\\)",
+      "D": "\\(\\begin{pmatrix} -1 &amp; 12 &amp; -5 \\\\ 4 &amp; 13 &amp; 13 \\\\ -12 &amp; 13 &amp; 3 \\end{pmatrix}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q25",
+     "source": "JAMB 2017 Q25",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>If \\(N = \\begin{pmatrix} 3 &amp; 5 &amp; -4 \\\\ 6 &amp; -3 &amp; -5 \\\\ -2 &amp; 2 &amp; 1 \\end{pmatrix}\\), find \\(|N|\\)</p>",
+     "options": {
+      "A": "17",
+      "B": "23",
+      "C": "65",
+      "D": "91"
+     },
+     "answer": "A",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Euclidean Geometry",
+   "questions": [
+    {
+     "ref": "2010 Q28",
+     "source": "JAMB 2010 Q28",
+     "year": 2010,
+     "difficulty": "hard",
+     "text": "<p>From the diagram below, find \\(x\\)</p>",
+     "options": {
+      "A": "65°",
+      "B": "50°",
+      "C": "55°",
+      "D": "75°"
+     },
+     "answer": "A",
+     "explanation": "RS is a diameter, so ∠RTS = 90° and ∠TSR = 65°. By the alternate segment theorem, x = 65°.",
+     "image": "/questions/mathematics/mth-2010-q28.png"
+    },
+    {
+     "ref": "2010 Q29",
+     "source": "JAMB 2010 Q29",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The interior angles of a quadrilateral are \\((x + 15)°\\), \\((2x - 45)°\\), \\((x - 30)°\\) and \\((x + 10)°\\). Find the value of the least interior angle.</p>",
+     "options": {
+      "A": "102°",
+      "B": "52°",
+      "C": "82°",
+      "D": "112°"
+     },
+     "answer": "B",
+     "explanation": "The angles add to 5x − 50 = 360, so x = 82 and the angles are 97°, 119°, 52° and 92°."
+    },
+    {
+     "ref": "2010 Q30",
+     "source": "JAMB 2010 Q30",
+     "year": 2010,
+     "difficulty": "hard",
+     "text": "<p>From the cyclic quadrilateral TUVW below, find the value of \\(x\\)</p>",
+     "options": {
+      "A": "23°",
+      "B": "26°",
+      "C": "24°",
+      "D": "20°"
+     },
+     "answer": "C",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2010-q30.png"
+    },
+    {
+     "ref": "2011 Q27",
+     "source": "JAMB 2011 Q27",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>What is the size of each interior angle of a 12-sided regular polygon?</p>",
+     "options": {
+      "A": "120°",
+      "B": "150°",
+      "C": "30°",
+      "D": "180°"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q29",
+     "source": "JAMB 2011 Q29",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A chord of a circle of radius 7 cm is 5 cm from the centre of the circle. What is the length of the chord?</p>",
+     "options": {
+      "A": "\\(4\\sqrt{6}\\) cm",
+      "B": "\\(3\\sqrt{6}\\) cm",
+      "C": "\\(6\\sqrt{6}\\) cm",
+      "D": "\\(2\\sqrt{6}\\) cm"
+     },
+     "answer": "A",
+     "explanation": "Half the chord = √(7² − 5²) = √24 = 2√6, so the chord is 4√6 cm."
+    },
+    {
+     "ref": "2012 Q25",
+     "source": "JAMB 2012 Q25",
+     "year": 2012,
+     "difficulty": "hard",
+     "text": "<p>In the diagram below, QR ∥ TU, ∠PQR = 80° and ∠PSU = 95°. Calculate ∠SUT.</p>",
+     "options": {
+      "A": "15°",
+      "B": "25°",
+      "C": "30°",
+      "D": "80°"
+     },
+     "answer": "A",
+     "explanation": "∠SQR = 180° − 80° = 100°. Co-interior angles with the parallel lines give the angle between SQ and the parallel direction at S as 80°, so SU is 95° − 80° = 15° below that direction, and ∠SUT = 15° (alternate angles).",
+     "image": "/questions/mathematics/mth-2012-q25.png"
+    },
+    {
+     "ref": "2012 Q26",
+     "source": "JAMB 2012 Q26",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The angles of a polygon are given by \\(x\\), \\(2x\\), \\(3x\\), \\(4x\\) and \\(5x\\) respectively. Find the value of \\(x\\).</p>",
+     "options": {
+      "A": "24°",
+      "B": "30°",
+      "C": "33°",
+      "D": "36°"
+     },
+     "answer": "D",
+     "explanation": "A 5-sided polygon has angle sum 540°, so 15x = 540 and x = 36°."
+    },
+    {
+     "ref": "2012 Q27",
+     "source": "JAMB 2012 Q27",
+     "year": 2012,
+     "difficulty": "hard",
+     "text": "<p>In the diagram below, PQR is a circle with centre O. If ∠QPR is \\(x°\\), find ∠QRP.</p>",
+     "options": {
+      "A": "\\(x°\\)",
+      "B": "\\((90 - x)°\\)",
+      "C": "\\((90 + x)°\\)",
+      "D": "\\((180 - x)°\\)"
+     },
+     "answer": "B",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2012-q27.png"
+    },
+    {
+     "ref": "2013 Q25",
+     "source": "JAMB 2013 Q25",
+     "year": 2013,
+     "difficulty": "hard",
+     "text": "<p>The value of \\(x\\) in the figure below is</p>",
+     "options": {
+      "A": "70°",
+      "B": "130°",
+      "C": "110°",
+      "D": "100°"
+     },
+     "answer": "B",
+     "explanation": "Through R draw a line parallel to the two arrows. The upper arm makes 180° − 110° = 70° with it and the lower arm makes 180° − 120° = 60°, so x = 70° + 60° = 130°.",
+     "image": "/questions/mathematics/mth-2013-q25.png"
+    },
+    {
+     "ref": "2013 Q26",
+     "source": "JAMB 2013 Q26",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If the angles of a quadrilateral are \\((3y + 10)°\\), \\((2y + 30)°\\), \\((y + 20)°\\) and \\(4y°\\), find the value of \\(y\\).</p>",
+     "options": {
+      "A": "66°",
+      "B": "12°",
+      "C": "30°",
+      "D": "42°"
+     },
+     "answer": "C",
+     "explanation": "The angles add to 10y + 60 = 360, so y = 30."
+    },
+    {
+     "ref": "2014 Q25",
+     "source": "JAMB 2014 Q25",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>How many sides has a regular polygon whose interior angle is 135° each?</p>",
+     "options": {
+      "A": "8",
+      "B": "12",
+      "C": "10",
+      "D": "9"
+     },
+     "answer": "A",
+     "explanation": "Each exterior angle is 180° − 135° = 45°, so the polygon has 360 ÷ 45 = 8 sides."
+    },
+    {
+     "ref": "2014 Q26",
+     "source": "JAMB 2014 Q26",
+     "year": 2014,
+     "difficulty": "hard",
+     "text": "<p>In the figure below, KL ∥ NM and LN bisects ∠KNM. If ∠KLN is 54° and ∠MKN is 35°, calculate the size of ∠KMN.</p>",
+     "options": {
+      "A": "19°",
+      "B": "91°",
+      "C": "89°",
+      "D": "37°"
+     },
+     "answer": "D",
+     "explanation": "∠LNM = ∠KLN = 54° (alternate angles, KL ∥ NM). LN bisects ∠KNM, so ∠KNM = 108°. In triangle KMN, ∠KMN = 180° − 108° − 35° = 37°.",
+     "image": "/questions/mathematics/mth-2014-q26.png"
+    },
+    {
+     "ref": "2014 Q27",
+     "source": "JAMB 2014 Q27",
+     "year": 2014,
+     "difficulty": "hard",
+     "text": "<p>From the figure below, what is the value of \\(p\\)?</p>",
+     "options": {
+      "A": "135°",
+      "B": "90°",
+      "C": "60°",
+      "D": "45°"
+     },
+     "answer": "B",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2014-q27.png"
+    },
+    {
+     "ref": "2015 Q6",
+     "source": "JAMB 2015 Q6",
+     "year": 2015,
+     "difficulty": "hard",
+     "text": "<p>In the diagram below, PQ is parallel to RS. Calculate the value of \\(x\\).</p>",
+     "options": {
+      "A": "20°",
+      "B": "40°",
+      "C": "60°",
+      "D": "80°"
+     },
+     "answer": "B",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2015-q6.png"
+    },
+    {
+     "ref": "2015 Q15",
+     "source": "JAMB 2015 Q15",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A pentagon has four equal angles. If the size of the fifth angle is 60°, find the size of each of the four equal angles.</p>",
+     "options": {
+      "A": "60°",
+      "B": "108°",
+      "C": "120°",
+      "D": "150°"
+     },
+     "answer": "C",
+     "explanation": "A pentagon's angles add to 540°, so 4x + 60 = 540 and x = 120°."
+    },
+    {
+     "ref": "2015 Q19",
+     "source": "JAMB 2015 Q19",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>In △XYZ, XY = 3 cm, XZ = 5 cm and YZ = 7 cm. If the bisector of ∠XYZ meets XZ at W, what is the length of XW?</p>",
+     "options": {
+      "A": "1.5 cm",
+      "B": "2.5 cm",
+      "C": "3 cm",
+      "D": "4 cm"
+     },
+     "answer": "A",
+     "explanation": "The bisector of ∠XYZ divides XZ in the ratio XY : YZ = 3 : 7, so XW = 3/10 × 5 = 1.5 cm."
+    },
+    {
+     "ref": "2015 Q39",
+     "source": "JAMB 2015 Q39",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>In △MNO, MN = 6 units, MO = 4 units and NO = 12 units. If the bisector of angle M meets NO at P, calculate NP.</p>",
+     "options": {
+      "A": "4.8 units",
+      "B": "7.2 units",
+      "C": "8.0 units",
+      "D": "18.0 units"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q40",
+     "source": "JAMB 2016 Q40",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Find the number of sides of a regular polygon whose interior angle is twice the exterior angle.</p>",
+     "options": {
+      "A": "2",
+      "B": "3",
+      "C": "6",
+      "D": "8"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q23",
+     "source": "JAMB 2017 Q23",
+     "year": 2017,
+     "difficulty": "hard",
+     "text": "<p>In the diagram below, PST is a straight line and PQ = QS = RS. If ∠RST = 72°, find \\(x\\).</p>",
+     "options": {
+      "A": "36°",
+      "B": "18°",
+      "C": "72°",
+      "D": "24°"
+     },
+     "answer": "D",
+     "explanation": "In isosceles triangle PQS, ∠QSP = x, so the exterior angle ∠SQR = 2x. In isosceles triangle QSR, ∠SRQ = 2x too. ∠RST is exterior to triangle PRS, so 72° = x + 2x and x = 24°.",
+     "image": "/questions/mathematics/mth-2017-q23.png"
+    },
+    {
+     "ref": "2017 Q36",
+     "source": "JAMB 2017 Q36",
+     "year": 2017,
+     "difficulty": "hard",
+     "text": "<p>In the figure below, determine the angle marked \\(y\\).</p>",
+     "options": {
+      "A": "66°",
+      "B": "110°",
+      "C": "26°",
+      "D": "70°"
+     },
+     "answer": "A",
+     "explanation": "In triangle PQT, ∠PTQ = 180° − 44° − 70° = 66°. QRST is cyclic, so its exterior angle at T equals the interior opposite angle at R: y = 66°.",
+     "image": "/questions/mathematics/mth-2017-q36.png"
+    },
+    {
+     "ref": "2018 Q17",
+     "source": "JAMB 2018 Q17",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>One interior angle of a convex hexagon is 170° and each of the remaining angles is equal to \\(x°\\). Find \\(x\\).</p>",
+     "options": {
+      "A": "120°",
+      "B": "110°",
+      "C": "105°",
+      "D": "102°"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Mensuration",
+   "questions": [
+    {
+     "ref": "2010 Q31",
+     "source": "JAMB 2010 Q31",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If the two smaller sides of a right-angled triangle are 4 cm and 5 cm, find its area.</p>",
+     "options": {
+      "A": "10 cm²",
+      "B": "6 cm²",
+      "C": "8 cm²",
+      "D": "24 cm²"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q32",
+     "source": "JAMB 2010 Q32",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>An arc subtends an angle of 50° at the centre of a circle of radius 6 cm. Calculate the area of the sector formed. \\(\\left[\\pi = \\frac{22}{7}\\right]\\)</p>",
+     "options": {
+      "A": "\\(\\frac{90}{7}\\) cm²",
+      "B": "\\(\\frac{110}{7}\\) cm²",
+      "C": "\\(\\frac{100}{7}\\) cm²",
+      "D": "\\(\\frac{80}{7}\\) cm²"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q33",
+     "source": "JAMB 2010 Q33",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A cylindrical pipe 50 cm long with radius 7 cm has one end open. What is the total surface area of the pipe?</p>",
+     "options": {
+      "A": "\\(700\\pi\\) cm²",
+      "B": "\\(98\\pi\\) cm²",
+      "C": "\\(350\\pi\\) cm²",
+      "D": "\\(749\\pi\\) cm²"
+     },
+     "answer": "D",
+     "explanation": "Curved surface + one end = 2πrh + πr² = πr(2h + r) = π × 7 × 107 = 749π cm²."
+    },
+    {
+     "ref": "2011 Q28",
+     "source": "JAMB 2011 Q28",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A circle of perimeter 28 cm is opened to form a square. What is the maximum possible area of the square?</p>",
+     "options": {
+      "A": "56 cm²",
+      "B": "49 cm²",
+      "C": "98 cm²",
+      "D": "28 cm²"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q30",
+     "source": "JAMB 2011 Q30",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A solid metal cube of side 3 cm is placed in a rectangular tank of dimensions 3, 4 and 5 cm. What volume of water can the tank now hold?</p>",
+     "options": {
+      "A": "48 cm³",
+      "B": "33 cm³",
+      "C": "60 cm³",
+      "D": "27 cm³"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q28",
+     "source": "JAMB 2012 Q28",
+     "year": 2012,
+     "difficulty": "hard",
+     "text": "<p>Find the area of the trapezium below.</p>",
+     "options": {
+      "A": "91 cm²",
+      "B": "78 cm²",
+      "C": "60 cm²",
+      "D": "19 cm²"
+     },
+     "answer": "C",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2012-q28.png"
+    },
+    {
+     "ref": "2012 Q29",
+     "source": "JAMB 2012 Q29",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A circular arc subtends an angle of 150° at the centre of a circle of radius 12 cm. Calculate the area of the sector of the arc.</p>",
+     "options": {
+      "A": "\\(30\\pi\\) cm²",
+      "B": "\\(60\\pi\\) cm²",
+      "C": "\\(120\\pi\\) cm²",
+      "D": "\\(150\\pi\\) cm²"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q30",
+     "source": "JAMB 2012 Q30",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Calculate the volume of a cuboid of length 0.76 cm, breadth 2.6 cm and height 0.82 cm.</p>",
+     "options": {
+      "A": "3.92 cm³",
+      "B": "2.13 cm³",
+      "C": "1.97 cm³",
+      "D": "1.62 cm³"
+     },
+     "answer": "D",
+     "explanation": "0.76 × 2.6 × 0.82 = 1.62 cm³."
+    },
+    {
+     "ref": "2013 Q27",
+     "source": "JAMB 2013 Q27",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A square tile has side 30 cm. How many of these tiles will cover a rectangular floor of length 7.2 m and width 4.2 m?</p>",
+     "options": {
+      "A": "720",
+      "B": "336",
+      "C": "420",
+      "D": "576"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q28",
+     "source": "JAMB 2013 Q28",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Find the length of a chord which subtends an angle of 90° at the centre of a circle whose radius is 8 cm.</p>",
+     "options": {
+      "A": "\\(8\\sqrt{3}\\) cm",
+      "B": "4 cm",
+      "C": "8 cm",
+      "D": "\\(8\\sqrt{2}\\) cm"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q29",
+     "source": "JAMB 2013 Q29",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A chord of a circle subtends an angle of 120° at the centre of a circle of diameter \\(4\\sqrt{3}\\) cm. Calculate the area of the major sector.</p>",
+     "options": {
+      "A": "\\(32\\pi\\) cm²",
+      "B": "\\(4\\pi\\) cm²",
+      "C": "\\(8\\pi\\) cm²",
+      "D": "\\(16\\pi\\) cm²"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q30",
+     "source": "JAMB 2014 Q30",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A cylindrical tank has a capacity of 6160 m³. What is the depth of the tank if the radius of its base is 28 m? \\(\\left[\\pi = \\frac{22}{7}\\right]\\)</p>",
+     "options": {
+      "A": "8.0 m",
+      "B": "7.5 m",
+      "C": "5.0 m",
+      "D": "2.5 m"
+     },
+     "answer": "D",
+     "explanation": "πr²h = 22/7 × 28² × h = 2464h = 6160, so h = 2.5 m."
+    },
+    {
+     "ref": "2015 Q11",
+     "source": "JAMB 2015 Q11",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A solid cylinder of radius 3 cm has a total surface area of \\(36\\pi\\) cm². Find its height.</p>",
+     "options": {
+      "A": "2 cm",
+      "B": "3 cm",
+      "C": "4 cm",
+      "D": "5 cm"
+     },
+     "answer": "B",
+     "explanation": "Total surface area = 2πr² + 2πrh = 18π + 6πh = 36π, so h = 3 cm."
+    },
+    {
+     "ref": "2015 Q16",
+     "source": "JAMB 2015 Q16",
+     "year": 2015,
+     "difficulty": "hard",
+     "text": "<p>In the figure below, PQ ∥ SR, ST ∥ RQ, PS = 7 cm, PT = 7 cm and SR = 4 cm. Find the ratio of the area of QRST to the area of PQRS.</p>",
+     "options": {
+      "A": "56 : 77",
+      "B": "56 : 105",
+      "C": "28 : 105",
+      "D": "28 : 49"
+     },
+     "answer": "B",
+     "explanation": "QRST is a parallelogram of area 4 × 7 = 28 cm². PQRS is a trapezium of area ½(11 + 4) × 7 = 52.5 cm². 28 : 52.5 = 56 : 105.",
+     "image": "/questions/mathematics/mth-2015-q16.png"
+    },
+    {
+     "ref": "2015 Q22",
+     "source": "JAMB 2015 Q22",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A sector of a circle is bounded by two radii 7 cm long and an arc of length 6 cm. Find the area of the sector.</p>",
+     "options": {
+      "A": "42 cm²",
+      "B": "3 cm²",
+      "C": "21 cm²",
+      "D": "24 cm²"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q31",
+     "source": "JAMB 2015 Q31",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>An arc of a circle subtends an angle of 70° at the centre. If the radius of the circle is 6 cm, calculate the area of the sector subtended by the given angle. \\(\\left[\\pi = \\frac{22}{7}\\right]\\)</p>",
+     "options": {
+      "A": "22 cm²",
+      "B": "44 cm²",
+      "C": "66 cm²",
+      "D": "88 cm²"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q15",
+     "source": "JAMB 2016 Q15",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Find the radius of a sphere whose surface area is 154 cm². \\(\\left[\\pi = \\frac{22}{7}\\right]\\)</p>",
+     "options": {
+      "A": "7.00 cm",
+      "B": "3.50 cm",
+      "C": "3.00 cm",
+      "D": "1.75 cm"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q23",
+     "source": "JAMB 2016 Q23",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>A cylindrical pipe 50 cm long with radius 7 cm has one end open. What is the total surface area of the pipe?</p>",
+     "options": {
+      "A": "\\(100\\pi\\) cm²",
+      "B": "\\(98\\pi\\) cm²",
+      "C": "\\(350\\pi\\) cm²",
+      "D": "\\(749\\pi\\) cm²"
+     },
+     "answer": "D",
+     "explanation": "Curved surface + one end = 2πrh + πr² = πr(2h + r) = π × 7 × 107 = 749π cm²."
+    },
+    {
+     "ref": "2016 Q30",
+     "source": "JAMB 2016 Q30",
+     "year": 2016,
+     "difficulty": "hard",
+     "text": "<p>In the figure below, PQST is a parallelogram and TSR is a straight line. If the area of △QRS is 20 cm², find the area of the trapezium PQRT.</p>",
+     "options": {
+      "A": "35 cm²",
+      "B": "65 cm²",
+      "C": "70 cm²",
+      "D": "140 cm²"
+     },
+     "answer": "C",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2016-q30.png"
+    },
+    {
+     "ref": "2017 Q12",
+     "source": "JAMB 2017 Q12",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>PQRSTV is a regular hexagon of side 7 cm inscribed in a circle. Find the circumference of the circle. \\(\\left[\\pi = \\frac{22}{7}\\right]\\)</p>",
+     "options": {
+      "A": "12 cm",
+      "B": "42 cm",
+      "C": "44 cm",
+      "D": "56 cm"
+     },
+     "answer": "C",
+     "explanation": "A regular hexagon of side 7 cm fits in a circle of radius 7 cm, so the circumference is 2 × 22/7 × 7 = 44 cm."
+    },
+    {
+     "ref": "2017 Q38",
+     "source": "JAMB 2017 Q38",
+     "year": 2017,
+     "difficulty": "hard",
+     "text": "<p>What is the volume of the triangular prism drawn below?</p>",
+     "options": {
+      "A": "160 cm³",
+      "B": "48 cm³",
+      "C": "96 cm³",
+      "D": "120 cm³"
+     },
+     "answer": "B",
+     "explanation": "The end face is a right-angled triangle with hypotenuse 5 cm and side 4 cm, so the third side is 3 cm. Volume = ½ × 3 × 4 × 8 = 48 cm³.",
+     "image": "/questions/mathematics/mth-2017-q38.png"
+    },
+    {
+     "ref": "2018 Q36",
+     "source": "JAMB 2018 Q36",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The volume of a hemispherical bowl is \\(718\\frac{2}{3}\\) cm³. Find its radius. \\(\\left[\\pi = \\frac{22}{7}\\right]\\)</p>",
+     "options": {
+      "A": "4.0 cm",
+      "B": "5.6 cm",
+      "C": "7.0 cm",
+      "D": "3.6 cm"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Loci",
+   "questions": [
+    {
+     "ref": "2010 Q34",
+     "source": "JAMB 2010 Q34",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>What is the locus of points that are equidistant from the points P(1, 3) and Q(3, 5)?</p>",
+     "options": {
+      "A": "\\(y = -x + 6\\)",
+      "B": "\\(y = x + 2\\)",
+      "C": "\\(y = -x - 6\\)",
+      "D": "\\(y = x - 6\\)"
+     },
+     "answer": "A",
+     "explanation": "The locus is the perpendicular bisector of PQ. The midpoint is (2, 4) and PQ has gradient 1, so the bisector has gradient −1: y = −x + 6. (In the source, options A and B are printed the same; option B has been replaced.)"
+    },
+    {
+     "ref": "2011 Q31",
+     "source": "JAMB 2011 Q31",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The perpendicular bisector of a line XY is the locus of a point</p>",
+     "options": {
+      "A": "whose distance from X is always twice its distance from Y",
+      "B": "whose distance from Y is always twice its distance from X",
+      "C": "which moves on the line XY",
+      "D": "which is equidistant from the points X and Y"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q31",
+     "source": "JAMB 2012 Q31",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The locus of a point equidistant from the intersection of the lines \\(3x - 7y + 7 = 0\\) and \\(4x - 6y + 1 = 0\\) is a</p>",
+     "options": {
+      "A": "line parallel to \\(7x + 13y + 8 = 0\\)",
+      "B": "circle",
+      "C": "semicircle",
+      "D": "bisector of the line \\(7x + 13y + 8 = 0\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q30",
+     "source": "JAMB 2013 Q30",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The locus of the points which are equidistant from the line PQ forms a</p>",
+     "options": {
+      "A": "perpendicular line to PQ",
+      "B": "circle centre P",
+      "C": "circle centre Q",
+      "D": "pair of parallel lines to PQ"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q31",
+     "source": "JAMB 2014 Q31",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The locus of a dog tethered to a pole with a rope of 4 m is a</p>",
+     "options": {
+      "A": "semi-circle with radius 4 m",
+      "B": "circle with diameter 4 m",
+      "C": "circle with radius 4 m",
+      "D": "semi-circle with diameter 4 m"
+     },
+     "answer": "C",
+     "explanation": "Every point the dog can reach at full stretch is 4 m from the pole, so the locus is a circle of radius 4 m."
+    }
+   ]
+  },
+  {
+   "name": "Coordinate Geometry",
+   "questions": [
+    {
+     "ref": "2010 Q35",
+     "source": "JAMB 2010 Q35",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Find the distance between the points \\(\\left(\\frac{1}{2}, \\frac{1}{2}\\right)\\) and \\(\\left(-\\frac{1}{2}, -\\frac{1}{2}\\right)\\)</p>",
+     "options": {
+      "A": "\\(\\sqrt{2}\\)",
+      "B": "0",
+      "C": "1",
+      "D": "\\(\\sqrt{3}\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q36",
+     "source": "JAMB 2010 Q36",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Find the gradient of the line passing through the points P(1, 1) and Q(2, 5).</p>",
+     "options": {
+      "A": "4",
+      "B": "2",
+      "C": "3",
+      "D": "5"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q37",
+     "source": "JAMB 2010 Q37",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Find the equation of a line parallel to \\(y = -4x + 2\\) passing through (2, 3)</p>",
+     "options": {
+      "A": "\\(y - 4x + 11 = 0\\)",
+      "B": "\\(y - 4x - 11 = 0\\)",
+      "C": "\\(y + 4x + 11 = 0\\)",
+      "D": "\\(y + 4x - 11 = 0\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q32",
+     "source": "JAMB 2011 Q32",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The midpoint of P(x, y) and Q(8, 6) is (5, 8). Find \\(x\\) and \\(y\\).</p>",
+     "options": {
+      "A": "(2, 10)",
+      "B": "(2, 8)",
+      "C": "(2, 12)",
+      "D": "(2, 6)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q33",
+     "source": "JAMB 2011 Q33",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Find the equation of a line perpendicular to the line \\(2y = 5x + 4\\) which passes through (4, 2).</p>",
+     "options": {
+      "A": "\\(5y - 2x - 18 = 0\\)",
+      "B": "\\(5y + 2x - 18 = 0\\)",
+      "C": "\\(5y - 2x + 18 = 0\\)",
+      "D": "\\(5y + 2x - 2 = 0\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q32",
+     "source": "JAMB 2012 Q32",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The gradient of the straight line joining the points P(5, −7) and Q(−2, −3) is</p>",
+     "options": {
+      "A": "\\(\\frac{1}{2}\\)",
+      "B": "\\(\\frac{2}{5}\\)",
+      "C": "\\(-\\frac{4}{7}\\)",
+      "D": "\\(-\\frac{2}{3}\\)"
+     },
+     "answer": "C",
+     "explanation": "Gradient = (−3 − (−7)) ÷ (−2 − 5) = −4/7."
+    },
+    {
+     "ref": "2012 Q33",
+     "source": "JAMB 2012 Q33",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The distance between the point (4, 3) and the intersection of \\(y = 2x + 4\\) and \\(y = 7 - x\\) is</p>",
+     "options": {
+      "A": "\\(\\sqrt{13}\\)",
+      "B": "\\(3\\sqrt{2}\\)",
+      "C": "\\(\\sqrt{26}\\)",
+      "D": "\\(10\\sqrt{5}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q34",
+     "source": "JAMB 2012 Q34",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Find the equation of the line through the points (−2, 1) and \\(\\left(-\\frac{1}{2}, 4\\right)\\)</p>",
+     "options": {
+      "A": "\\(y = 2x - 3\\)",
+      "B": "\\(y = 2x + 5\\)",
+      "C": "\\(y = 3x - 2\\)",
+      "D": "\\(y = 2x + 1\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q31",
+     "source": "JAMB 2013 Q31",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If the mid-point of the line PQ is (2, 3) and the point P is (−2, 1), find the coordinates of the point Q.</p>",
+     "options": {
+      "A": "(8, 6)",
+      "B": "(5, 6)",
+      "C": "(0, 4)",
+      "D": "(6, 5)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q32",
+     "source": "JAMB 2014 Q32",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Find the mid-point of S(−5, 4) and T(−3, −2)</p>",
+     "options": {
+      "A": "(4, −1)",
+      "B": "(−4, 2)",
+      "C": "(4, −2)",
+      "D": "(−4, 1)"
+     },
+     "answer": "D",
+     "explanation": "Mid-point = ((−5 − 3)/2, (4 − 2)/2) = (−4, 1)."
+    },
+    {
+     "ref": "2014 Q33",
+     "source": "JAMB 2014 Q33",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The gradient of a line joining \\((x, 4)\\) and (1, 2) is \\(\\frac{1}{2}\\). Find the value of \\(x\\).</p>",
+     "options": {
+      "A": "−5",
+      "B": "5",
+      "C": "3",
+      "D": "−3"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q34",
+     "source": "JAMB 2014 Q34",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>What is the equation of the line that cuts the y-axis at (0, 5) and the x-axis at (5, 0)?</p>",
+     "options": {
+      "A": "\\(y = -x - 5\\)",
+      "B": "\\(y = x + 5\\)",
+      "C": "\\(y = -x + 5\\)",
+      "D": "\\(y = x - 5\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q35",
+     "source": "JAMB 2014 Q35",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Calculate the mid-point of the line segment \\(y - 4x + 3 = 0\\), which lies between the x-axis and y-axis.</p>",
+     "options": {
+      "A": "\\(\\left(-\\frac{2}{3}, \\frac{3}{2}\\right)\\)",
+      "B": "\\(\\left(\\frac{3}{8}, -\\frac{3}{2}\\right)\\)",
+      "C": "\\(\\left(\\frac{3}{8}, \\frac{3}{2}\\right)\\)",
+      "D": "\\(\\left(-\\frac{3}{2}, \\frac{3}{2}\\right)\\)"
+     },
+     "answer": "B",
+     "explanation": "The line y = 4x − 3 meets the x-axis at (3/4, 0) and the y-axis at (0, −3), so the mid-point is (3/8, −3/2)."
+    },
+    {
+     "ref": "2014 Q36",
+     "source": "JAMB 2014 Q36",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Find the equation of the straight line through (−2, 3) and perpendicular to \\(4x + 3y - 5 = 0\\)</p>",
+     "options": {
+      "A": "\\(5x - 2y - 11 = 0\\)",
+      "B": "\\(3x - 4y + 18 = 0\\)",
+      "C": "\\(3x + 2y - 18 = 0\\)",
+      "D": "\\(4x + 5y + 3 = 0\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q39",
+     "source": "JAMB 2016 Q39",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Find the value of \\(p\\) if the line joining \\((p, 4)\\) and \\((6, -2)\\) is perpendicular to the line joining \\((2, p)\\) and \\((-1, 3)\\).</p>",
+     "options": {
+      "A": "0",
+      "B": "3",
+      "C": "4",
+      "D": "6"
+     },
+     "answer": "C",
+     "explanation": "Gradients −6/(6 − p) and (3 − p)/(−3) must multiply to −1, which gives p = 4."
+    },
+    {
+     "ref": "2017 Q3",
+     "source": "JAMB 2017 Q3",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Find the value of \\(a\\) if the line \\(2y - ax + 4 = 0\\) is perpendicular to the line \\(y + \\frac{1}{4}x - 1 = 0\\)</p>",
+     "options": {
+      "A": "−4",
+      "B": "4",
+      "C": "8",
+      "D": "−8"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q32",
+     "source": "JAMB 2017 Q32",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>A straight line makes an angle of 30° with the positive x-axis and cuts the y-axis at \\(y = 5\\). Find the equation of the straight line.</p>",
+     "options": {
+      "A": "\\(\\sqrt{3}\\,y = x + 5\\sqrt{3}\\)",
+      "B": "\\(\\sqrt{3}\\,y = -x + 5\\sqrt{3}\\)",
+      "C": "\\(y = x + 5\\)",
+      "D": "\\(y = \\frac{1}{10}x + 5\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q35",
+     "source": "JAMB 2018 Q35",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>If the lines \\(3y = 4x - 1\\) and \\(qy = x + 3\\) are parallel to each other, the value of \\(q\\) is</p>",
+     "options": {
+      "A": "\\(-\\frac{4}{3}\\)",
+      "B": "\\(-\\frac{5}{4}\\)",
+      "C": "\\(\\frac{4}{5}\\)",
+      "D": "\\(\\frac{3}{4}\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Trigonometry",
+   "questions": [
+    {
+     "ref": "2010 Q38",
+     "source": "JAMB 2010 Q38",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If \\(\\cot\\theta = \\frac{8}{15}\\), where \\(\\theta\\) is acute, find \\(\\sin\\theta\\)</p>",
+     "options": {
+      "A": "\\(\\frac{13}{15}\\)",
+      "B": "\\(\\frac{15}{17}\\)",
+      "C": "\\(\\frac{8}{17}\\)",
+      "D": "\\(\\frac{16}{17}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q39",
+     "source": "JAMB 2010 Q39",
+     "year": 2010,
+     "difficulty": "hard",
+     "text": "<p>If the area of △PQR above is \\(12\\sqrt{3}\\) cm², find the value of \\(q\\).</p>",
+     "options": {
+      "A": "6 cm",
+      "B": "8 cm",
+      "C": "7 cm",
+      "D": "5 cm"
+     },
+     "answer": "A",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2010-q39.png"
+    },
+    {
+     "ref": "2011 Q34",
+     "source": "JAMB 2011 Q34",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>In a right-angled triangle, if \\(\\tan\\theta = \\frac{3}{4}\\), what is \\(\\cos\\theta - \\sin\\theta\\)?</p>",
+     "options": {
+      "A": "\\(\\frac{2}{5}\\)",
+      "B": "\\(\\frac{3}{5}\\)",
+      "C": "\\(\\frac{1}{5}\\)",
+      "D": "\\(\\frac{4}{5}\\)"
+     },
+     "answer": "C",
+     "explanation": "tan θ = 3/4 gives cos θ = 4/5 and sin θ = 3/5, so cos θ − sin θ = 1/5."
+    },
+    {
+     "ref": "2011 Q35",
+     "source": "JAMB 2011 Q35",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A man walks 100 m due West from a point X to Y, he then walks 100 m due North to a point Z. Find the bearing of X from Z.</p>",
+     "options": {
+      "A": "195°",
+      "B": "135°",
+      "C": "225°",
+      "D": "045°"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q35",
+     "source": "JAMB 2012 Q35",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>If angle \\(\\theta\\) is 135°, evaluate \\(\\cos\\theta\\)</p>",
+     "options": {
+      "A": "\\(\\frac{1}{2}\\)",
+      "B": "\\(\\frac{\\sqrt{2}}{2}\\)",
+      "C": "\\(-\\frac{\\sqrt{2}}{2}\\)",
+      "D": "\\(-\\frac{1}{2}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q36",
+     "source": "JAMB 2012 Q36",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A man stands on a tree 150 cm high and sees a boat at an angle of depression of 74°. Find the distance of the boat from the base of the tree.</p>",
+     "options": {
+      "A": "52 cm",
+      "B": "43 cm",
+      "C": "40 cm",
+      "D": "15 cm"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q33",
+     "source": "JAMB 2013 Q33",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>In triangle PQR, q = 8 cm, r = 6 cm and \\(\\cos P = \\frac{1}{12}\\). Find p.</p>",
+     "options": {
+      "A": "\\(\\sqrt{108}\\) cm",
+      "B": "\\(\\sqrt{9}\\) cm",
+      "C": "\\(\\sqrt{92}\\) cm",
+      "D": "10 cm"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q34",
+     "source": "JAMB 2013 Q34",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If \\(\\tan\\theta = \\frac{3}{4}\\), find the value of \\(\\sin\\theta + \\cos\\theta\\)</p>",
+     "options": {
+      "A": "\\(1\\frac{1}{3}\\)",
+      "B": "\\(1\\frac{2}{3}\\)",
+      "C": "\\(1\\frac{3}{5}\\)",
+      "D": "\\(1\\frac{2}{5}\\)"
+     },
+     "answer": "D",
+     "explanation": "tan θ = 3/4 gives sin θ = 3/5 and cos θ = 4/5, so sin θ + cos θ = 7/5 = 1⅖."
+    },
+    {
+     "ref": "2014 Q28",
+     "source": "JAMB 2014 Q28",
+     "year": 2014,
+     "difficulty": "hard",
+     "text": "<p>Find the value of \\(x\\) in the figure below.</p>",
+     "options": {
+      "A": "\\(4\\sqrt{3}\\) cm",
+      "B": "\\(120\\sqrt{3}\\) cm",
+      "C": "\\(10\\sqrt{3}\\) cm",
+      "D": "\\(5\\sqrt{3}\\) cm"
+     },
+     "answer": "C",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2014-q28.png"
+    },
+    {
+     "ref": "2014 Q37",
+     "source": "JAMB 2014 Q37",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>If \\(\\sin\\theta = \\frac{12}{13}\\), find the value of \\(1 + \\cos\\theta\\)</p>",
+     "options": {
+      "A": "\\(\\frac{5}{13}\\)",
+      "B": "\\(\\frac{25}{13}\\)",
+      "C": "\\(\\frac{18}{13}\\)",
+      "D": "\\(\\frac{8}{13}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q4",
+     "source": "JAMB 2015 Q4",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A force of 5 units acts on a particle in the direction to the east and another force of 4 units acts on the particle in the direction north-east. The resultant of the two forces is</p>",
+     "options": {
+      "A": "\\(\\sqrt{3}\\) units",
+      "B": "3 units",
+      "C": "\\(\\sqrt{41 + 20\\sqrt{2}}\\) units",
+      "D": "\\(\\sqrt{41} + 20\\sqrt{2}\\) units"
+     },
+     "answer": "C",
+     "explanation": "R² = 5² + 4² + 2 × 5 × 4 × cos 45° = 41 + 20√2, so R = √(41 + 20√2)."
+    },
+    {
+     "ref": "2015 Q7",
+     "source": "JAMB 2015 Q7",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A ladder resting on a vertical wall makes an angle whose tangent is 2.4 with the ground. If the distance between the foot of the ladder and the wall is 50 cm, what is the length of the ladder?</p>",
+     "options": {
+      "A": "1.4 m",
+      "B": "1.1 m",
+      "C": "1.2 m",
+      "D": "1.3 m"
+     },
+     "answer": "D",
+     "explanation": "Height = 2.4 × 0.5 = 1.2 m, so the ladder is √(1.2² + 0.5²) = 1.3 m. (In the source, options A and D are both printed as 1.3 m; option A has been replaced.)"
+    },
+    {
+     "ref": "2015 Q27",
+     "source": "JAMB 2015 Q27",
+     "year": 2015,
+     "difficulty": "hard",
+     "text": "<p>Which of the following is a sketch of \\(y = 3\\sin x\\)?</p>",
+     "options": {
+      "A": "Graph A",
+      "B": "Graph B",
+      "C": "Graph C",
+      "D": "Graph D"
+     },
+     "answer": "B",
+     "explanation": "y = 3 sin x passes through the origin, rises to 3 at π/2 and falls to −3 at −π/2. Only graph B does this.",
+     "image": "/questions/mathematics/mth-2015-q27.png"
+    },
+    {
+     "ref": "2015 Q32",
+     "source": "JAMB 2015 Q32",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The angle of elevation of a building from a measuring instrument placed on the ground is 30°. If the building is 40 m high, how far is the instrument from the foot of the building?</p>",
+     "options": {
+      "A": "\\(\\frac{20}{\\sqrt{3}}\\) m",
+      "B": "\\(\\frac{40}{\\sqrt{3}}\\) m",
+      "C": "\\(20\\sqrt{3}\\) m",
+      "D": "\\(40\\sqrt{3}\\) m"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q6",
+     "source": "JAMB 2017 Q6",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>If \\(\\frac{\\pi}{2} \\le \\theta &lt; 2\\pi\\), find the maximum value of \\(f(\\theta) = \\dfrac{4}{6 + 2\\cos\\theta}\\)</p>",
+     "options": {
+      "A": "4",
+      "B": "1",
+      "C": "\\(\\frac{2}{3}\\)",
+      "D": "\\(\\frac{1}{3}\\)"
+     },
+     "answer": "B",
+     "explanation": "f(θ) is largest when 6 + 2 cos θ is smallest, that is when cos θ = −1 (θ = π), giving 4/4 = 1."
+    },
+    {
+     "ref": "2017 Q13",
+     "source": "JAMB 2017 Q13",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The shadow of a pole \\(5\\sqrt{3}\\) m high is 5 m. Find the angle of elevation of the sun.</p>",
+     "options": {
+      "A": "50°",
+      "B": "45°",
+      "C": "60°",
+      "D": "75°"
+     },
+     "answer": "C",
+     "explanation": "tan θ = 5√3 ÷ 5 = √3, so θ = 60°."
+    }
+   ]
+  },
+  {
+   "name": "Differentiation",
+   "questions": [
+    {
+     "ref": "2010 Q40",
+     "source": "JAMB 2010 Q40",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If \\(y = (2x + 1)^3\\), find \\(\\dfrac{dy}{dx}\\)</p>",
+     "options": {
+      "A": "\\(3(2x + 1)^2\\)",
+      "B": "\\(3(2x + 1)\\)",
+      "C": "\\(6(2x + 1)\\)",
+      "D": "\\(6(2x + 1)^2\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q41",
+     "source": "JAMB 2010 Q41",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If \\(y = x\\sin x\\), find \\(\\dfrac{dy}{dx}\\)</p>",
+     "options": {
+      "A": "\\(\\cos x + x\\sin x\\)",
+      "B": "\\(\\sin x + x\\cos x\\)",
+      "C": "\\(\\sin x - x\\cos x\\)",
+      "D": "\\(\\sin x - \\cos x\\)"
+     },
+     "answer": "B",
+     "explanation": "By the product rule, d/dx (x sin x) = sin x + x cos x. (In the source, options A and B are printed the same; option A has been replaced.)"
+    },
+    {
+     "ref": "2011 Q36",
+     "source": "JAMB 2011 Q36",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The derivative of \\((2x + 1)(3x + 1)\\) is</p>",
+     "options": {
+      "A": "\\(12x + 1\\)",
+      "B": "\\(6x + 5\\)",
+      "C": "\\(6x + 1\\)",
+      "D": "\\(12x + 5\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q37",
+     "source": "JAMB 2011 Q37",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Find the derivative of \\(\\dfrac{\\sin\\theta}{\\cos\\theta}\\)</p>",
+     "options": {
+      "A": "\\(\\sec^2\\theta\\)",
+      "B": "\\(\\tan\\theta\\,\\mathrm{cosec}\\,\\theta\\)",
+      "C": "\\(\\mathrm{cosec}\\,\\theta\\sec\\theta\\)",
+      "D": "\\(\\mathrm{cosec}^2\\,\\theta\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q37",
+     "source": "JAMB 2012 Q37",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>If \\(y = x^2 - \\dfrac{1}{x}\\), find \\(\\dfrac{dy}{dx}\\)</p>",
+     "options": {
+      "A": "\\(2x - \\dfrac{1}{x^2}\\)",
+      "B": "\\(2x + x^2\\)",
+      "C": "\\(2x - x^2\\)",
+      "D": "\\(2x + \\dfrac{1}{x^2}\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q38",
+     "source": "JAMB 2012 Q38",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Find \\(\\dfrac{dy}{dx}\\) if \\(y = \\cos x\\)</p>",
+     "options": {
+      "A": "\\(\\sin x\\)",
+      "B": "\\(-\\sin x\\)",
+      "C": "\\(\\tan x\\)",
+      "D": "\\(-\\tan x\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q35",
+     "source": "JAMB 2013 Q35",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If \\(y = (2x + 2)^3\\), find \\(\\dfrac{dy}{dx}\\)</p>",
+     "options": {
+      "A": "\\(3(2x + 2)\\)",
+      "B": "\\(6(2x + 2)^2\\)",
+      "C": "\\(3(2x + 2)^2\\)",
+      "D": "\\(6(2x + 2)\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q36",
+     "source": "JAMB 2013 Q36",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If \\(y = x\\sin x\\), find \\(\\dfrac{dy}{dx}\\)</p>",
+     "options": {
+      "A": "\\(\\cos x + x\\sin x\\)",
+      "B": "\\(\\sin x + x\\cos x\\)",
+      "C": "\\(\\sin x - \\cos x\\)",
+      "D": "\\(\\cos x - x\\sin x\\)"
+     },
+     "answer": "B",
+     "explanation": "d/dx (x sin x) = sin x + x cos x (product rule)."
+    },
+    {
+     "ref": "2014 Q38",
+     "source": "JAMB 2014 Q38",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>If \\(y = 4x^3 - 2x^2 + x\\), find \\(\\dfrac{dy}{dx}\\)</p>",
+     "options": {
+      "A": "\\(12x^2 - 4x + 1\\)",
+      "B": "\\(8x^2 - 2x + 1\\)",
+      "C": "\\(8x^2 - 4x + 1\\)",
+      "D": "\\(12x^2 - 2x + 1\\)"
+     },
+     "answer": "A",
+     "explanation": "dy/dx = 12x² − 4x + 1."
+    },
+    {
+     "ref": "2014 Q39",
+     "source": "JAMB 2014 Q39",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>If \\(y = \\cos 3x\\), find \\(\\dfrac{dy}{dx}\\)</p>",
+     "options": {
+      "A": "\\(-3\\sin 3x\\)",
+      "B": "\\(\\frac{1}{3}\\sin 3x\\)",
+      "C": "\\(-\\frac{1}{3}\\sin 3x\\)",
+      "D": "\\(3\\sin 3x\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q34",
+     "source": "JAMB 2015 Q34",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>\\(\\dfrac{d}{dx}\\cos(3x^2 - 2x)\\) is equal to</p>",
+     "options": {
+      "A": "\\(-\\sin(6x - 2)\\)",
+      "B": "\\(-\\sin(3x^2 - 2)\\)",
+      "C": "\\((6x - 2)\\sin(3x^2 - 2x)\\)",
+      "D": "\\(-(6x - 2)\\sin(3x^2 - 2x)\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q10",
+     "source": "JAMB 2016 Q10",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Differentiate \\((\\cos q - \\sin q)^2\\) with respect to \\(q\\).</p>",
+     "options": {
+      "A": "\\(-2\\cos 2q\\)",
+      "B": "\\(-2\\sin 2q\\)",
+      "C": "\\(1 - 2\\cos 2q\\)",
+      "D": "\\(1 - 2\\sin 2q\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Application of Differentiation",
+   "questions": [
+    {
+     "ref": "2010 Q42",
+     "source": "JAMB 2010 Q42",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>At what value of \\(x\\) does the function \\(y = -3 - 2x + x^2\\) attain a minimum value?</p>",
+     "options": {
+      "A": "1",
+      "B": "−4",
+      "C": "−1",
+      "D": "4"
+     },
+     "answer": "A",
+     "explanation": "y = x² − 2x − 3, so dy/dx = 2x − 2 = 0 at x = 1, and d²y/dx² = 2 &gt; 0, a minimum."
+    },
+    {
+     "ref": "2011 Q38",
+     "source": "JAMB 2011 Q38",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Find the value of \\(x\\) at the minimum point of the curve \\(y = x^3 + x^2 - x + 1\\)</p>",
+     "options": {
+      "A": "\\(\\frac{1}{3}\\)",
+      "B": "\\(-\\frac{1}{3}\\)",
+      "C": "1",
+      "D": "−1"
+     },
+     "answer": "A",
+     "explanation": "dy/dx = 3x² + 2x − 1 = (3x − 1)(x + 1) = 0 at x = 1/3 or x = −1. d²y/dx² = 6x + 2 is positive at x = 1/3, so the minimum is at x = 1/3. (In the source, options C and D are both printed as 1; option D has been replaced.)"
+    },
+    {
+     "ref": "2013 Q37",
+     "source": "JAMB 2013 Q37",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The radius of a circle is increasing at the rate of 0.02 cm s⁻¹. Find the rate at which the area is increasing when the radius of the circle is 7 cm. \\(\\left[\\pi = \\frac{22}{7}\\right]\\)</p>",
+     "options": {
+      "A": "0.35 cm² s⁻¹",
+      "B": "0.88 cm² s⁻¹",
+      "C": "0.75 cm² s⁻¹",
+      "D": "0.55 cm² s⁻¹"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q40",
+     "source": "JAMB 2014 Q40",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Find the minimum value of \\(y = x^2 - 2x - 3\\)</p>",
+     "options": {
+      "A": "−4",
+      "B": "4",
+      "C": "1",
+      "D": "−1"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q17",
+     "source": "JAMB 2016 Q17",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>What value of \\(x\\) will make the function \\(x(4 - x)\\) a maximum?</p>",
+     "options": {
+      "A": "4",
+      "B": "3",
+      "C": "2",
+      "D": "1"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q28",
+     "source": "JAMB 2018 Q28",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Find the value of \\(x\\) for which the function \\(f(x) = 2x^3 - x^2 - 4x + 4\\) has a maximum value</p>",
+     "options": {
+      "A": "\\(\\frac{2}{3}\\)",
+      "B": "1",
+      "C": "\\(-\\frac{2}{3}\\)",
+      "D": "−1"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Integration",
+   "questions": [
+    {
+     "ref": "2010 Q43",
+     "source": "JAMB 2010 Q43",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\displaystyle\\int_0^2 (x^3 + x^2)\\,dx\\)</p>",
+     "options": {
+      "A": "\\(2\\frac{5}{6}\\)",
+      "B": "\\(6\\frac{2}{3}\\)",
+      "C": "\\(4\\frac{5}{6}\\)",
+      "D": "\\(12\\frac{5}{6}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q44",
+     "source": "JAMB 2010 Q44",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Find \\(\\displaystyle\\int (\\sin x + 2)\\,dx\\)</p>",
+     "options": {
+      "A": "\\(\\cos x + x^2 + k\\)",
+      "B": "\\(\\cos x + 2x + k\\)",
+      "C": "\\(-\\cos x + 2x + k\\)",
+      "D": "\\(-\\cos x + x^2 + k\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q39",
+     "source": "JAMB 2011 Q39",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\displaystyle\\int_0^1 (3 - 2x)\\,dx\\)</p>",
+     "options": {
+      "A": "3",
+      "B": "5",
+      "C": "2",
+      "D": "6"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q40",
+     "source": "JAMB 2011 Q40",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Find \\(\\displaystyle\\int \\cos 4x\\,dx\\)</p>",
+     "options": {
+      "A": "\\(\\frac{3}{4}\\sin 4x + k\\)",
+      "B": "\\(-\\frac{1}{4}\\sin 4x + k\\)",
+      "C": "\\(-\\frac{3}{4}\\sin 4x + k\\)",
+      "D": "\\(\\frac{1}{4}\\sin 4x + k\\)"
+     },
+     "answer": "D",
+     "explanation": "∫ cos 4x dx = ¼ sin 4x + k."
+    },
+    {
+     "ref": "2012 Q39",
+     "source": "JAMB 2012 Q39",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\displaystyle\\int_1^2 (x^2 - 4x)\\,dx\\)</p>",
+     "options": {
+      "A": "\\(\\frac{11}{3}\\)",
+      "B": "\\(\\frac{3}{11}\\)",
+      "C": "\\(-\\frac{3}{11}\\)",
+      "D": "\\(-\\frac{11}{3}\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q40",
+     "source": "JAMB 2012 Q40",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\displaystyle\\int_0^{\\frac{\\pi}{4}} \\sec^2\\theta\\,d\\theta\\)</p>",
+     "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q38",
+     "source": "JAMB 2013 Q38",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Integrate \\(\\displaystyle\\int \\frac{1 + x}{x^3}\\,dx\\)</p>",
+     "options": {
+      "A": "\\(2x^2 - \\frac{1}{x} + k\\)",
+      "B": "\\(-\\frac{1}{2x^2} - \\frac{1}{x} + k\\)",
+      "C": "\\(-\\frac{x^2}{2} - \\frac{1}{x} + k\\)",
+      "D": "\\(x^2 - \\frac{1}{x} + k\\)"
+     },
+     "answer": "B",
+     "explanation": "∫ (x⁻³ + x⁻²) dx = −1/(2x²) − 1/x + k."
+    },
+    {
+     "ref": "2013 Q39",
+     "source": "JAMB 2013 Q39",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\displaystyle\\int_0^{\\frac{\\pi}{2}} \\sin x\\,dx\\)</p>",
+     "options": {
+      "A": "−2",
+      "B": "2",
+      "C": "1",
+      "D": "−1"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q41",
+     "source": "JAMB 2014 Q41",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\displaystyle\\int \\sin 2x\\,dx\\)</p>",
+     "options": {
+      "A": "\\(-\\cos 2x + k\\)",
+      "B": "\\(\\cos 2x + k\\)",
+      "C": "\\(\\frac{1}{2}\\cos 2x + k\\)",
+      "D": "\\(-\\frac{1}{2}\\cos 2x + k\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q42",
+     "source": "JAMB 2014 Q42",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\displaystyle\\int (2x + 3)^{\\frac{1}{2}}\\,dx\\)</p>",
+     "options": {
+      "A": "\\(-\\frac{1}{12}(2x + 3)^{\\frac{3}{4}} + k\\)",
+      "B": "\\(-\\frac{1}{12}(2x + 3)^{6} + k\\)",
+      "C": "\\(\\frac{1}{3}(2x + 3)^{\\frac{1}{2}} + k\\)",
+      "D": "\\(\\frac{1}{3}(2x + 3)^{\\frac{3}{2}} + k\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q33",
+     "source": "JAMB 2015 Q33",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Integrate \\(\\frac{1}{x} + \\cos x\\) with respect to \\(x\\)</p>",
+     "options": {
+      "A": "\\(-\\frac{1}{x} + \\sin x + k\\)",
+      "B": "\\(\\ln x + \\sin x + k\\)",
+      "C": "\\(\\ln x - \\sin x + k\\)",
+      "D": "\\(-\\frac{1}{8}\\sin x + k\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q32",
+     "source": "JAMB 2016 Q32",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Find the equation of the curve which passes through the point (2, 5) and whose gradient at any point is given by \\(6x - 5\\)</p>",
+     "options": {
+      "A": "\\(6x^2 - 5x\\)",
+      "B": "\\(6x^2 + 5x + 5\\)",
+      "C": "\\(3x^2 - 5x - 5\\)",
+      "D": "\\(3x^2 - 5x + 3\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q1",
+     "source": "JAMB 2017 Q1",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>If \\(\\dfrac{dy}{dx} = 2x - 3\\) and \\(y = 3\\) when \\(x = 0\\), find \\(y\\) in terms of \\(x\\)</p>",
+     "options": {
+      "A": "\\(2x^2 - 3x\\)",
+      "B": "\\(x^2 - 3x\\)",
+      "C": "\\(x^2 - 3x - 3\\)",
+      "D": "\\(x^2 - 3x + 3\\)"
+     },
+     "answer": "D",
+     "explanation": "y = ∫(2x − 3) dx = x² − 3x + c, and y = 3 at x = 0 gives c = 3."
+    },
+    {
+     "ref": "2017 Q33",
+     "source": "JAMB 2017 Q33",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Find the area bounded by the curves \\(y = 4 - x^2\\) and \\(y = 2x + 1\\).</p>",
+     "options": {
+      "A": "\\(10\\frac{1}{3}\\) sq. units",
+      "B": "\\(10\\frac{2}{3}\\) sq. units",
+      "C": "\\(20\\frac{1}{3}\\) sq. units",
+      "D": "\\(20\\frac{2}{3}\\) sq. units"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q34",
+     "source": "JAMB 2018 Q34",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\(\\displaystyle\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\cos x\\,dx\\)</p>",
+     "options": {
+      "A": "0",
+      "B": "1",
+      "C": "2",
+      "D": "3"
+     },
+     "answer": "C",
+     "explanation": "With limits −π/2 to π/2, ∫cos x dx = sin(π/2) − sin(−π/2) = 2."
+    }
+   ]
+  },
+  {
+   "name": "Representation of Data",
+   "questions": [
+    {
+     "ref": "2010 Q45",
+     "source": "JAMB 2010 Q45",
+     "year": 2010,
+     "difficulty": "hard",
+     "text": "<p>From the table below, if the pass mark is 5, how many students failed the test?</p>",
+     "options": {
+      "A": "7",
+      "B": "2",
+      "C": "6",
+      "D": "9"
+     },
+     "answer": "D",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2010-q45.png"
+    },
+    {
+     "ref": "2011 Q42",
+     "source": "JAMB 2011 Q42",
+     "year": 2011,
+     "difficulty": "hard",
+     "text": "<p>The bar chart below shows the distribution of SS2 students in a school. Find the total number of students.</p>",
+     "options": {
+      "A": "180",
+      "B": "135",
+      "C": "210",
+      "D": "105"
+     },
+     "answer": "A",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2011-q42.png"
+    },
+    {
+     "ref": "2012 Q41",
+     "source": "JAMB 2012 Q41",
+     "year": 2012,
+     "difficulty": "hard",
+     "text": "<p>The grades of 36 students in a class test are as shown in the pie chart below. How many students have excellent?</p>",
+     "options": {
+      "A": "12",
+      "B": "9",
+      "C": "8",
+      "D": "7"
+     },
+     "answer": "D",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2012-q41.png"
+    },
+    {
+     "ref": "2012 Q42",
+     "source": "JAMB 2012 Q42",
+     "year": 2012,
+     "difficulty": "hard",
+     "text": "<p>The bar chart below shows the distribution of marks in a class test. If the pass mark is 5, what percentage of students failed the test?</p>",
+     "options": {
+      "A": "10%",
+      "B": "20%",
+      "C": "50%",
+      "D": "60%"
+     },
+     "answer": "C",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2012-q42.png"
+    },
+    {
+     "ref": "2013 Q40",
+     "source": "JAMB 2013 Q40",
+     "year": 2013,
+     "difficulty": "hard",
+     "text": "<p>The bar chart below shows the allotment of time (in minutes) per week for selected subjects in a certain school. What is the total time allocated to the six subjects per week?</p>",
+     "options": {
+      "A": "960 mins",
+      "B": "200 mins",
+      "C": "460 mins",
+      "D": "720 mins"
+     },
+     "answer": "D",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2013-q40.png"
+    },
+    {
+     "ref": "2014 Q43",
+     "source": "JAMB 2014 Q43",
+     "year": 2014,
+     "difficulty": "hard",
+     "text": "<p>The pie chart below shows the monthly distribution of a man's salary on food items. If he spent ₦8,000 on rice, how much did he spend on yam?</p>",
+     "options": {
+      "A": "₦42,000",
+      "B": "₦18,000",
+      "C": "₦16,000",
+      "D": "₦12,000"
+     },
+     "answer": "C",
+     "explanation": "Rice: 80° = ₦8,000, so 1° = ₦100. Yam = 360° − 70° − 80° − 50° = 160°, which is ₦16,000.",
+     "image": "/questions/mathematics/mth-2014-q43.png"
+    },
+    {
+     "ref": "2015 Q25",
+     "source": "JAMB 2015 Q25",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A world congress of mathematicians was held in Nice in 1970 with 800 people participating. There were 300 from Europe, 200 from America, 150 from Asia, 45 from Africa and 105 from Australia. Representing the above on a pie chart, the angle of the sector representing the participants from Asia is</p>",
+     "options": {
+      "A": "150°",
+      "B": "67.5°",
+      "C": "67°",
+      "D": "135°"
+     },
+     "answer": "B",
+     "explanation": "Asia's angle = 150/800 × 360° = 67.5°."
+    }
+   ]
+  },
+  {
+   "name": "Measures of Location",
+   "questions": [
+    {
+     "ref": "2011 Q45",
+     "source": "JAMB 2011 Q45",
+     "year": 2011,
+     "difficulty": "hard",
+     "text": "<p>Find the mode of the distribution in the table below.</p>",
+     "options": {
+      "A": "9",
+      "B": "8",
+      "C": "10",
+      "D": "7"
+     },
+     "answer": "D",
+     "explanation": "The modal class is 6–8. Mode = 5.5 + (3 ÷ (3 + 2)) × 3 ≈ 7.3, so 7 is the nearest option.",
+     "image": "/questions/mathematics/mth-2011-q45.png"
+    },
+    {
+     "ref": "2012 Q43",
+     "source": "JAMB 2012 Q43",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The mean of seven numbers is 96. If an eighth number is added, the mean becomes 112. Find the eighth number.</p>",
+     "options": {
+      "A": "126",
+      "B": "180",
+      "C": "216",
+      "D": "224"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q44",
+     "source": "JAMB 2012 Q44",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Find the median of 2, 3, 7, 3, 4, 5, 8, 9, 9, 4, 5, 3, 4, 2, 4 and 5</p>",
+     "options": {
+      "A": "9",
+      "B": "8",
+      "C": "7",
+      "D": "4"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q42",
+     "source": "JAMB 2013 Q42",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Find the mean of \\(t + 2\\), \\(2t - 4\\), \\(3t + 2\\) and \\(2t\\).</p>",
+     "options": {
+      "A": "\\(2t + 1\\)",
+      "B": "\\(t\\)",
+      "C": "\\(t + 1\\)",
+      "D": "\\(2t\\)"
+     },
+     "answer": "D",
+     "explanation": "(t + 2 + 2t − 4 + 3t + 2 + 2t) ÷ 4 = 8t ÷ 4 = 2t."
+    },
+    {
+     "ref": "2013 Q43",
+     "source": "JAMB 2013 Q43",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The mean of seven numbers is 10. If six of the numbers are 2, 4, 8, 14, 16 and 18, find the mode.</p>",
+     "options": {
+      "A": "14",
+      "B": "2",
+      "C": "6",
+      "D": "8"
+     },
+     "answer": "D",
+     "explanation": "The seven numbers add to 70, so the missing one is 70 − 62 = 8, and 8 then appears twice: the mode is 8."
+    },
+    {
+     "ref": "2013 Q44",
+     "source": "JAMB 2013 Q44",
+     "year": 2013,
+     "difficulty": "hard",
+     "text": "<p>Calculate the median age of the frequency distribution in the table below.</p>",
+     "options": {
+      "A": "35",
+      "B": "20",
+      "C": "25",
+      "D": "30"
+     },
+     "answer": "D",
+     "explanation": "There are 17 people, so the median is the 9th age. The cumulative frequencies are 3, 8, 9, …, so the 9th age is 30.",
+     "image": "/questions/mathematics/mth-2013-q44.png"
+    },
+    {
+     "ref": "2014 Q45",
+     "source": "JAMB 2014 Q45",
+     "year": 2014,
+     "difficulty": "hard",
+     "text": "<p>Find the mode of the distribution below.</p>",
+     "options": {
+      "A": "4",
+      "B": "1",
+      "C": "2",
+      "D": "3"
+     },
+     "answer": "A",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2014-q45.png"
+    },
+    {
+     "ref": "2014 Q46",
+     "source": "JAMB 2014 Q46",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Find the median of 5, 9, 1, 10, 3, 8, 9, 2, 4, 5, 5, 5, 7, 3 and 6</p>",
+     "options": {
+      "A": "3",
+      "B": "6",
+      "C": "5",
+      "D": "4"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q10",
+     "source": "JAMB 2015 Q10",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The mean of the numbers 1.2, 1.0, 0.4, 1.4, 0.8, 0.8, 1.2 and 1.1, correct to 1 decimal place, is</p>",
+     "options": {
+      "A": "1.5",
+      "B": "0.8",
+      "C": "1.0",
+      "D": "1.05"
+     },
+     "answer": "C",
+     "explanation": "The numbers add to 7.9, so the mean is 7.9 ÷ 8 = 0.9875, which is 1.0 to 1 decimal place."
+    },
+    {
+     "ref": "2015 Q20",
+     "source": "JAMB 2015 Q20",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Marks scored by some children in an arithmetic test are 5, 3, 6, 9, 4, 7, 8, 6, 2, 7, 8, 4, 5, 2, 1, 0, 6, 9, 0, 8. The arithmetic mean of the marks is</p>",
+     "options": {
+      "A": "6",
+      "B": "5",
+      "C": "7",
+      "D": "4"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q24",
+     "source": "JAMB 2015 Q24",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The arithmetic mean of the ages of 30 pupils in a class is 15.3 years. One boy leaves the class and one girl is enrolled, and the new average age of the 30 pupils in the class becomes 15.2 years. How much older is the boy than the girl?</p>",
+     "options": {
+      "A": "30 years",
+      "B": "6 years",
+      "C": "9 years",
+      "D": "3 years"
+     },
+     "answer": "D",
+     "explanation": "The total age falls from 30 × 15.3 = 459 to 30 × 15.2 = 456, so the boy is 3 years older than the girl."
+    },
+    {
+     "ref": "2016 Q34",
+     "source": "JAMB 2016 Q34",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Thirty boys and \\(x\\) girls sat for a test. The mean of the boys' scores and that of the girls were respectively 6 and 8. Find \\(x\\) if the total score was 468.</p>",
+     "options": {
+      "A": "38",
+      "B": "24",
+      "C": "36",
+      "D": "22"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Measures of Dispersion",
+   "questions": [
+    {
+     "ref": "2010 Q48",
+     "source": "JAMB 2010 Q48",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Find the standard deviation of 2, 3, 5 and 6</p>",
+     "options": {
+      "A": "\\(\\sqrt{\\frac{5}{2}}\\)",
+      "B": "\\(\\sqrt{10}\\)",
+      "C": "\\(\\sqrt{6}\\)",
+      "D": "\\(\\sqrt{\\frac{2}{5}}\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q45",
+     "source": "JAMB 2012 Q45",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Find the range of 4, 9, 6, 3, 2, 8, 10 and 11</p>",
+     "options": {
+      "A": "11",
+      "B": "9",
+      "C": "8",
+      "D": "4"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q46",
+     "source": "JAMB 2012 Q46",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Find the standard deviation of 2, 3, 8, 10 and 12</p>",
+     "options": {
+      "A": "3.9",
+      "B": "4.9",
+      "C": "5.9",
+      "D": "6.9"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q45",
+     "source": "JAMB 2013 Q45",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>If the variance of \\(3 + x\\), 6, 4, \\(x\\) and \\(7 - x\\) is 4 and the mean is 5, find the standard deviation</p>",
+     "options": {
+      "A": "3",
+      "B": "\\(\\sqrt{2}\\)",
+      "C": "\\(\\sqrt{3}\\)",
+      "D": "2"
+     },
+     "answer": "D",
+     "explanation": "The standard deviation is the square root of the variance: √4 = 2."
+    },
+    {
+     "ref": "2013 Q46",
+     "source": "JAMB 2013 Q46",
+     "year": 2013,
+     "difficulty": "hard",
+     "text": "<p>The table below shows the scores of 20 students in a further mathematics test. What is the range of the distribution?</p>",
+     "options": {
+      "A": "3",
+      "B": "10",
+      "C": "7",
+      "D": "6"
+     },
+     "answer": "C",
+     "explanation": "The lowest score is 3 and the highest is 10, so the range is 7.",
+     "image": "/questions/mathematics/mth-2013-q46.png"
+    },
+    {
+     "ref": "2014 Q47",
+     "source": "JAMB 2014 Q47",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Find the standard deviation of 5, 4, 3, 2, 1</p>",
+     "options": {
+      "A": "\\(\\sqrt{10}\\)",
+      "B": "\\(\\sqrt{2}\\)",
+      "C": "\\(\\sqrt{3}\\)",
+      "D": "\\(\\sqrt{6}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q4",
+     "source": "JAMB 2017 Q4",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Calculate the mean deviation of the set of numbers 7, 3, 14, 9, 7 and 8.</p>",
+     "options": {
+      "A": "\\(2\\frac{1}{6}\\)",
+      "B": "\\(2\\frac{1}{2}\\)",
+      "C": "\\(1\\frac{1}{6}\\)",
+      "D": "\\(2\\frac{1}{3}\\)"
+     },
+     "answer": "D",
+     "explanation": "The mean is 48 ÷ 6 = 8. The absolute deviations 1, 5, 6, 1, 1, 0 add to 14, so the mean deviation is 14/6 = 2⅓."
+    }
+   ]
+  },
+  {
+   "name": "Permutation and Combination",
+   "questions": [
+    {
+     "ref": "2010 Q49",
+     "source": "JAMB 2010 Q49",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>In how many ways can a committee of 2 women and 3 men be chosen from 6 men and 5 women?</p>",
+     "options": {
+      "A": "50",
+      "B": "200",
+      "C": "100",
+      "D": "30"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q11",
+     "source": "JAMB 2011 Q11",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Raial has 7 different posters to be hung in her bedroom, living room and kitchen. If she places one poster in each of the 3 rooms, how many choices does she have?</p>",
+     "options": {
+      "A": "49",
+      "B": "170",
+      "C": "21",
+      "D": "210"
+     },
+     "answer": "D",
+     "explanation": "Choose a poster for each room in turn: 7 × 6 × 5 = 210."
+    },
+    {
+     "ref": "2011 Q47",
+     "source": "JAMB 2011 Q47",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>In how many ways can the letters of the word ELATION be arranged?</p>",
+     "options": {
+      "A": "6!",
+      "B": "7!",
+      "C": "5!",
+      "D": "8!"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q48",
+     "source": "JAMB 2011 Q48",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>In how many ways can five people sit round a circular table?</p>",
+     "options": {
+      "A": "24",
+      "B": "60",
+      "C": "12",
+      "D": "120"
+     },
+     "answer": "A",
+     "explanation": "n people round a table can sit in (n − 1)! ways, so (5 − 1)! = 24."
+    },
+    {
+     "ref": "2012 Q47",
+     "source": "JAMB 2012 Q47",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Evaluate \\({}^{n+1}C_{n-2}\\) if \\(n = 15\\)</p>",
+     "options": {
+      "A": "3630",
+      "B": "3360",
+      "C": "1120",
+      "D": "560"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q48",
+     "source": "JAMB 2012 Q48",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>In how many ways can the letters of the word TOTALITY be arranged?</p>",
+     "options": {
+      "A": "6720",
+      "B": "6270",
+      "C": "6207",
+      "D": "6027"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q47",
+     "source": "JAMB 2013 Q47",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>In how many ways can a student select 2 subjects from 5 subjects?</p>",
+     "options": {
+      "A": "\\(\\dfrac{5!}{2!\\,3!}\\)",
+      "B": "\\(\\dfrac{5!}{2!}\\)",
+      "C": "\\(\\dfrac{5!}{3!}\\)",
+      "D": "\\(\\dfrac{5!}{2!\\,2!}\\)"
+     },
+     "answer": "A",
+     "explanation": "⁵C₂ = 5!/(2! 3!) = 10."
+    },
+    {
+     "ref": "2013 Q48",
+     "source": "JAMB 2013 Q48",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>In how many ways can 3 seats be occupied if 5 people are willing to sit?</p>",
+     "options": {
+      "A": "5",
+      "B": "120",
+      "C": "60",
+      "D": "20"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q48",
+     "source": "JAMB 2014 Q48",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>In how many ways can a team of 3 girls be selected from 7 girls?</p>",
+     "options": {
+      "A": "\\(\\dfrac{7!}{2!\\,5!}\\)",
+      "B": "\\(\\dfrac{7!}{3!}\\)",
+      "C": "\\(\\dfrac{7!}{4!}\\)",
+      "D": "\\(\\dfrac{7!}{3!\\,4!}\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q18",
+     "source": "JAMB 2016 Q18",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>In how many ways can a delegation of 3 be chosen from 5 men and 3 women, if at least 1 man and 1 woman must be included?</p>",
+     "options": {
+      "A": "15",
+      "B": "28",
+      "C": "30",
+      "D": "45"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q27",
+     "source": "JAMB 2018 Q27",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>In how many ways can 6 subjects be selected from 10 subjects for an examination?</p>",
+     "options": {
+      "A": "218",
+      "B": "216",
+      "C": "215",
+      "D": "210"
+     },
+     "answer": "D",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Probability",
+   "questions": [
+    {
+     "ref": "2010 Q50",
+     "source": "JAMB 2010 Q50",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>If three unbiased coins are tossed, find the probability that they are all heads.</p>",
+     "options": {
+      "A": "\\(\\frac{1}{8}\\)",
+      "B": "\\(\\frac{1}{3}\\)",
+      "C": "\\(\\frac{1}{6}\\)",
+      "D": "\\(\\frac{1}{9}\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q49",
+     "source": "JAMB 2011 Q49",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Find the probability that a number picked at random from the set {43, 44, 45, …, 60} is a prime number.</p>",
+     "options": {
+      "A": "\\(\\frac{2}{3}\\)",
+      "B": "\\(\\frac{1}{3}\\)",
+      "C": "\\(\\frac{2}{9}\\)",
+      "D": "\\(\\frac{7}{9}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q50",
+     "source": "JAMB 2011 Q50",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>In a class of 60 students, 30 offer Physics and 40 offer Chemistry. If a student is picked at random from the class, what is the probability that the student offers both Physics and Chemistry?</p>",
+     "options": {
+      "A": "\\(\\frac{1}{3}\\)",
+      "B": "\\(\\frac{1}{4}\\)",
+      "C": "\\(\\frac{1}{2}\\)",
+      "D": "\\(\\frac{1}{6}\\)"
+     },
+     "answer": "D",
+     "explanation": "30 + 40 − 60 = 10 students offer both, so the probability is 10/60 = 1/6."
+    },
+    {
+     "ref": "2012 Q49",
+     "source": "JAMB 2012 Q49",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The probability that a student passes a physics test is \\(\\frac{2}{3}\\). If he takes three physics tests, what is the probability that he passes two of the tests?</p>",
+     "options": {
+      "A": "\\(\\frac{4}{9}\\)",
+      "B": "\\(\\frac{6}{9}\\)",
+      "C": "\\(\\frac{4}{27}\\)",
+      "D": "\\(\\frac{2}{27}\\)"
+     },
+     "answer": "A",
+     "explanation": "P(exactly two passes) = 3 × (2/3)² × (1/3) = 4/9."
+    },
+    {
+     "ref": "2012 Q50",
+     "source": "JAMB 2012 Q50",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The probabilities that a man and his wife live for 80 years are \\(\\frac{2}{3}\\) and \\(\\frac{3}{5}\\) respectively. Find the probability that at least one of them will live up to 80 years.</p>",
+     "options": {
+      "A": "\\(\\frac{2}{15}\\)",
+      "B": "\\(\\frac{3}{15}\\)",
+      "C": "\\(\\frac{7}{15}\\)",
+      "D": "\\(\\frac{13}{15}\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q49",
+     "source": "JAMB 2013 Q49",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>What is the probability that an integer \\(x\\) \\((1 \\le x \\le 25)\\) chosen at random is divisible by both 2 and 3?</p>",
+     "options": {
+      "A": "\\(\\frac{4}{25}\\)",
+      "B": "\\(\\frac{3}{4}\\)",
+      "C": "\\(\\frac{1}{25}\\)",
+      "D": "\\(\\frac{1}{5}\\)"
+     },
+     "answer": "A",
+     "explanation": "The multiples of 6 from 1 to 25 are 6, 12, 18 and 24, so the probability is 4/25."
+    },
+    {
+     "ref": "2013 Q50",
+     "source": "JAMB 2013 Q50",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A basket contains 9 apples, 8 bananas and 7 oranges. A fruit is picked from the basket. Find the probability that it is neither an apple nor an orange.</p>",
+     "options": {
+      "A": "\\(\\frac{7}{24}\\)",
+      "B": "\\(\\frac{2}{3}\\)",
+      "C": "\\(\\frac{3}{8}\\)",
+      "D": "\\(\\frac{1}{3}\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q49",
+     "source": "JAMB 2014 Q49",
+     "year": 2014,
+     "difficulty": "hard",
+     "text": "<p>The table below represents the outcome of throwing a die 100 times. What is the probability of obtaining at least a 4?</p>",
+     "options": {
+      "A": "\\(\\frac{3}{4}\\)",
+      "B": "\\(\\frac{1}{5}\\)",
+      "C": "\\(\\frac{1}{2}\\)",
+      "D": "\\(\\frac{2}{5}\\)"
+     },
+     "answer": "D",
+     "explanation": "",
+     "image": "/questions/mathematics/mth-2014-q49.png"
+    },
+    {
+     "ref": "2014 Q50",
+     "source": "JAMB 2014 Q50",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A number is chosen at random from 10 to 30, both inclusive. What is the probability that the number is divisible by 3?</p>",
+     "options": {
+      "A": "\\(\\frac{3}{5}\\)",
+      "B": "\\(\\frac{2}{15}\\)",
+      "C": "\\(\\frac{1}{10}\\)",
+      "D": "\\(\\frac{1}{3}\\)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q8",
+     "source": "JAMB 2016 Q8",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>A crate of soft drinks contains 10 bottles of Coca-Cola, 8 of Fanta and 6 of Sprite. If one bottle is selected at random, what is the probability that it is NOT a Coca-Cola bottle?</p>",
+     "options": {
+      "A": "\\(\\frac{5}{12}\\)",
+      "B": "\\(\\frac{1}{3}\\)",
+      "C": "\\(\\frac{3}{4}\\)",
+      "D": "\\(\\frac{7}{12}\\)"
+     },
+     "answer": "D",
+     "explanation": "14 of the 24 bottles are not Coca-Cola, so the probability is 14/24 = 7/12."
+    },
+    {
+     "ref": "2017 Q15",
+     "source": "JAMB 2017 Q15",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>A container has 30 gold medals, 22 silver medals and 18 bronze medals. If one medal is selected at random from the container, what is the probability that it is not a gold medal?</p>",
+     "options": {
+      "A": "\\(\\frac{4}{7}\\)",
+      "B": "\\(\\frac{3}{7}\\)",
+      "C": "\\(\\frac{11}{35}\\)",
+      "D": "\\(\\frac{9}{35}\\)"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q20",
+     "source": "JAMB 2017 Q20",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>What is the probability that an integer \\(x\\), \\(\\{1 \\le x \\le 20\\}\\), chosen at random is divisible by both 2 and 3?</p>",
+     "options": {
+      "A": "\\(\\frac{1}{20}\\)",
+      "B": "\\(\\frac{1}{3}\\)",
+      "C": "\\(\\frac{3}{20}\\)",
+      "D": "\\(\\frac{7}{20}\\)"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q34",
+     "source": "JAMB 2017 Q34",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Teams P and Q are involved in a game of football. What is the probability that the game ends in a draw?</p>",
+     "options": {
+      "A": "\\(\\frac{1}{4}\\)",
+      "B": "\\(\\frac{1}{3}\\)",
+      "C": "\\(\\frac{1}{2}\\)",
+      "D": "\\(\\frac{2}{3}\\)"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  }
+ ]
+}

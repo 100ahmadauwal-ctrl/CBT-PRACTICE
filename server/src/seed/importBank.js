@@ -3,6 +3,7 @@
  * Loads a JSON past-question bank (src/seed/banks/<name>.json) into the question bank.
  *   npm run import:bank -- english                        -> JAMB Use of English 2010-2018
  *   npm run import:bank -- biology                        -> JAMB Biology 2010-2018
+ *   npm run import:bank -- mathematics                    -> JAMB Mathematics 2010-2018
  *   npm run import:bank -- biology --remove-empty-topics  -> also deletes the subject's other topics that have no questions
  *
  * Bank format: { subject: 'ENG', source, topics: [{ name, questions: [
@@ -17,7 +18,7 @@ const { connectDB, disconnectDB } = require('../config/db');
 const { Subject, Topic, Question, User, AuditLog } = require('../models');
 const { OPTION_KEYS, DIFFICULTIES } = require('../utils/constants');
 
-const BANKS = { english: 'english.json', biology: 'biology.json', chemistry: 'chemistry.json' };
+const BANKS = { english: 'english.json', biology: 'biology.json', chemistry: 'chemistry.json', mathematics: 'mathematics.json', government: 'government.json' };
 
 const keyOf = (text, options) => [text, ...OPTION_KEYS.map((k) => options[k])].map((s) => String(s).trim()).join('\u0001');
 

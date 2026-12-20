@@ -1,0 +1,6106 @@
+{
+ "subject": "GOV",
+ "source": "JAMB UTME Government past questions 2010-2018",
+ "topics": [
+  {
+   "name": "Basic Concepts in Government",
+   "questions": [
+    {
+     "ref": "2010 Q2",
+     "source": "JAMB 2010 Q2",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Nation-state is synonymous with ______</p>",
+     "options": {
+      "A": "Self-actualization",
+      "B": "Sovereignty",
+      "C": "Liberation",
+      "D": "Nationalism"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q3",
+     "source": "JAMB 2010 Q3",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A fundamental component of political culture is ______</p>",
+     "options": {
+      "A": "Social values",
+      "B": "Family values",
+      "C": "Community structure",
+      "D": "Economic values"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q2",
+     "source": "JAMB 2011 Q2",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The development of attitudes and beliefs about a political system is ______</p>",
+     "options": {
+      "A": "Political emancipation",
+      "B": "Political socialization",
+      "C": "Political participation",
+      "D": "Political orientation"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q3",
+     "source": "JAMB 2011 Q3",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Political behavior is governed by</p>",
+     "options": {
+      "A": "Political socialization",
+      "B": "Political ideology",
+      "C": "Political economy",
+      "D": "Political culture"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q4",
+     "source": "JAMB 2011 Q4",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>In a nation, sovereignty is vested in the ______</p>",
+     "options": {
+      "A": "Community",
+      "B": "State",
+      "C": "Elite",
+      "D": "Electorate"
+     },
+     "answer": "B",
+     "explanation": "Sovereignty is an attribute of the state. In a democracy the electorate holds political sovereignty, but the question asks about the nation-state."
+    },
+    {
+     "ref": "2012 Q2",
+     "source": "JAMB 2012 Q2",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The distinctive attribute of a state is the monopoly of</p>",
+     "options": {
+      "A": "Control",
+      "B": "Power",
+      "C": "Violence",
+      "D": "Justice"
+     },
+     "answer": "C",
+     "explanation": "Max Weber: the state holds the monopoly of the legitimate use of physical force (violence)."
+    },
+    {
+     "ref": "2012 Q3",
+     "source": "JAMB 2012 Q3",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>State as a political entity refers to</p>",
+     "options": {
+      "A": "An organized group within a definite territory",
+      "B": "An association of men in a given society",
+      "C": "A branch of a nation",
+      "D": "A geographical location"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q4",
+     "source": "JAMB 2012 Q4",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Political values are acquired in any given society through</p>",
+     "options": {
+      "A": "Political re-orientation",
+      "B": "Political campaign",
+      "C": "Political socialization",
+      "D": "Political indoctrination"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q5",
+     "source": "JAMB 2012 Q5",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>In a democratic government, political sovereignty is vested in the</p>",
+     "options": {
+      "A": "Legislature",
+      "B": "Elite",
+      "C": "Executive",
+      "D": "Electorate"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q2",
+     "source": "JAMB 2013 Q2",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Power that is delegated is exercised</p>",
+     "options": {
+      "A": "By devolution",
+      "B": "Directly",
+      "C": "By coercion",
+      "D": "Indirect"
+     },
+     "answer": "D",
+     "explanation": "Delegated power is exercised indirectly, by an agent on behalf of the holder."
+    },
+    {
+     "ref": "2013 Q3",
+     "source": "JAMB 2013 Q3",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>De Jure sovereign is acquired through</p>",
+     "options": {
+      "A": "Law",
+      "B": "Grant",
+      "C": "Treaty",
+      "D": "Force"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q4",
+     "source": "JAMB 2013 Q4",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A group of people who live together under a common law within a definite territory is a</p>",
+     "options": {
+      "A": "Community",
+      "B": "Nation - State",
+      "C": "Nation",
+      "D": "State"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q5",
+     "source": "JAMB 2013 Q5",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Political socialization is associated with</p>",
+     "options": {
+      "A": "Military take-over of civilian government",
+      "B": "The transmission of political values",
+      "C": "Political transition",
+      "D": "Free choice of party programmes"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q2",
+     "source": "JAMB 2014 Q2",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The necessary attributes of a state are</p>",
+     "options": {
+      "A": "Police, army, sovereignty and custom",
+      "B": "Resources, population, sovereignty and government",
+      "C": "Sovereignty, police, army and immigration",
+      "D": "Definite territory, population, sovereignty and government"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q3",
+     "source": "JAMB 2014 Q3",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The process of taking part in political and public affairs can be termed political</p>",
+     "options": {
+      "A": "Socialization",
+      "B": "Recognition",
+      "C": "Culture",
+      "D": "Participation"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q4",
+     "source": "JAMB 2014 Q4",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Membership of a society is</p>",
+     "options": {
+      "A": "Constitutional",
+      "B": "Conventional",
+      "C": "Mandatory",
+      "D": "Voluntary"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q5",
+     "source": "JAMB 2014 Q5",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>In a democratic political system, the political sovereign is usually the</p>",
+     "options": {
+      "A": "Legislature",
+      "B": "Constitution",
+      "C": "Political parties",
+      "D": "Electorate"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q34",
+     "source": "JAMB 2015 Q34",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Personal authority is synonymous with</p>",
+     "options": {
+      "A": "Charismatic authority",
+      "B": "Instrumental authority",
+      "C": "Sacred authority",
+      "D": "Legal authority"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q17",
+     "source": "JAMB 2016 Q17",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Which of these is an attribute of the state?</p>",
+     "options": {
+      "A": "Dress mode",
+      "B": "Language",
+      "C": "Religion",
+      "D": "Population"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q26",
+     "source": "JAMB 2016 Q26",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The process through which citizens acquire political values is</p>",
+     "options": {
+      "A": "Education",
+      "B": "Acculturation",
+      "C": "Socialization",
+      "D": "Participation"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q39",
+     "source": "JAMB 2016 Q39",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The type of authority that is based on personal qualities is</p>",
+     "options": {
+      "A": "Charismatic",
+      "B": "Legal",
+      "C": "Traditional",
+      "D": "Coercive"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q45",
+     "source": "JAMB 2016 Q45",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>A sovereign state is one</p>",
+     "options": {
+      "A": "Whose government decisions are made independent of foreign interference",
+      "B": "Whose constitution can be changed by a military government",
+      "C": "In which authority is vested in the military",
+      "D": "Where its citizens can speak without fear or favour"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q7",
+     "source": "JAMB 2017 Q7",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The right of a state is known as</p>",
+     "options": {
+      "A": "Authority",
+      "B": "Power",
+      "C": "Sovereignty",
+      "D": "Legitimacy"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q31",
+     "source": "JAMB 2017 Q31",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>A social group consisting of two or more people who interact and identify with one another is</p>",
+     "options": {
+      "A": "Nation",
+      "B": "Society",
+      "C": "Government",
+      "D": "State"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q3",
+     "source": "JAMB 2018 Q3",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The primary function of government in a state is to</p>",
+     "options": {
+      "A": "Build schools and hospitals",
+      "B": "Provide transport services",
+      "C": "Engage in campaigns and rallies",
+      "D": "Maintain law and order"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q6",
+     "source": "JAMB 2018 Q6",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is a legal source of political authority?</p>",
+     "options": {
+      "A": "Power from the gun",
+      "B": "Economic power",
+      "C": "Minority power",
+      "D": "Power from the electorate"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q8",
+     "source": "JAMB 2018 Q8",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>In democracies, the political participation could be restricted on the basis of</p>",
+     "options": {
+      "A": "Religion",
+      "B": "Age",
+      "C": "Sex",
+      "D": "Class"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q11",
+     "source": "JAMB 2018 Q11",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is not an agent of political socialisation?</p>",
+     "options": {
+      "A": "Tourism",
+      "B": "Mass media",
+      "C": "Peer group",
+      "D": "University"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q12",
+     "source": "JAMB 2018 Q12",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Political sovereignty belongs to</p>",
+     "options": {
+      "A": "The people",
+      "B": "Government",
+      "C": "Military",
+      "D": "The parliament"
+     },
+     "answer": "A",
+     "explanation": "Political sovereignty rests with the people (the electorate); legal sovereignty rests with the law-making body."
+    },
+    {
+     "ref": "2018 Q27",
+     "source": "JAMB 2018 Q27",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The ability to command obedience is called</p>",
+     "options": {
+      "A": "Authority",
+      "B": "Influence",
+      "C": "Legitimacy",
+      "D": "Mobilisation"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q28",
+     "source": "JAMB 2018 Q28",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Legitimacy is determined mainly by</p>",
+     "options": {
+      "A": "Charisma",
+      "B": "Influence",
+      "C": "Acceptance",
+      "D": "Desire"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Forms of Government",
+   "questions": [
+    {
+     "ref": "2010 Q4",
+     "source": "JAMB 2010 Q4",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A form of oligarchy in which gifted people are at the helm of affairs is ______</p>",
+     "options": {
+      "A": "Aristocracy",
+      "B": "Theocracy",
+      "C": "Plutocracy",
+      "D": "Gerontocracy"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q5",
+     "source": "JAMB 2010 Q5",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A state that is ruled by an elected citizen is ______</p>",
+     "options": {
+      "A": "A monarchy",
+      "B": "A plutocracy",
+      "C": "A republic",
+      "D": "An empire"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q6",
+     "source": "JAMB 2010 Q6",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A true democracy in the modern sense exists where the ______</p>",
+     "options": {
+      "A": "Elected representatives rule",
+      "B": "Majority of the people rule",
+      "C": "Majority of the people vote",
+      "D": "Elite rules"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q5",
+     "source": "JAMB 2011 Q5",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is a feature of democracy?</p>",
+     "options": {
+      "A": "Interdependence of states",
+      "B": "State responsibilities to society",
+      "C": "Power vested in minority parties",
+      "D": "Popular consultation"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q6",
+     "source": "JAMB 2013 Q6",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>According to Aristotle, a form of government in which the few rule for the benefit of all is</p>",
+     "options": {
+      "A": "Diarchy",
+      "B": "Aristocracy",
+      "C": "Autocracy",
+      "D": "Polyarch"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q7",
+     "source": "JAMB 2013 Q7 (also 2016 Q50)",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Rule by the old people is known as</p>",
+     "options": {
+      "A": "Monarchy",
+      "B": "Gerontocracy",
+      "C": "Feudalism",
+      "D": "Theocracy"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q6",
+     "source": "JAMB 2014 Q6",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>One basic feature of a monarchical form of government is that</p>",
+     "options": {
+      "A": "The ruler has a fixed tenure powers is absolute",
+      "B": "Separation of powers is absolute",
+      "C": "Members of the executive are elected",
+      "D": "Succession is through heredity"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q10",
+     "source": "JAMB 2014 Q10",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>An example of a country ruled by a constitutional monarch is</p>",
+     "options": {
+      "A": "Libya",
+      "B": "Uganda",
+      "C": "Morocco",
+      "D": "Italy"
+     },
+     "answer": "C",
+     "explanation": "Morocco is a constitutional monarchy. Italy has been a republic since 1946."
+    },
+    {
+     "ref": "2015 Q31",
+     "source": "JAMB 2015 Q31",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A form of government in which the sovereign power to rule is vested in a small number of people considered as the best qualified to rule is</p>",
+     "options": {
+      "A": "Autocracy",
+      "B": "Theocracy",
+      "C": "Gerontocracy",
+      "D": "Aristocracy"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q38",
+     "source": "JAMB 2015 Q38",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Aristocracy is described as a form of government in which</p>",
+     "options": {
+      "A": "Popular citizens rule",
+      "B": "The clergy rules",
+      "C": "Few citizens rule",
+      "D": "Best citizens rule"
+     },
+     "answer": "D",
+     "explanation": "Aristocracy means rule by the best (Greek aristos). \"Few citizens rule\" describes oligarchy."
+    },
+    {
+     "ref": "2015 Q49",
+     "source": "JAMB 2015 Q49",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Rule by divine right is a basis of</p>",
+     "options": {
+      "A": "Absolute monarchy",
+      "B": "Representative democracy",
+      "C": "The republican system",
+      "D": "The feudal system"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q33",
+     "source": "JAMB 2016 Q33",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>According to Aristotle, a form of government in which the few rule for the benefit of all is</p>",
+     "options": {
+      "A": "Aristocracy",
+      "B": "Polyarchy",
+      "C": "Diarchy",
+      "D": "Autocracy"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q2",
+     "source": "JAMB 2017 Q2",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is a merit of aristocracy?</p>",
+     "options": {
+      "A": "Leaders must have military experience",
+      "B": "The best citizen is in control of government",
+      "C": "Organised few control the government",
+      "D": "Majority control the government"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q24",
+     "source": "JAMB 2017 Q24",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is a major feature of democracy?</p>",
+     "options": {
+      "A": "Capacity to influence people",
+      "B": "Existence of political office holders",
+      "C": "Decision making",
+      "D": "Consent of the people"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q5",
+     "source": "JAMB 2018 Q5",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is a basic principle of democracy? Rule by</p>",
+     "options": {
+      "A": "The majority and the right of the minority",
+      "B": "The minority at the expense of the majority",
+      "C": "The wealthy few",
+      "D": "Two political parties"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q25",
+     "source": "JAMB 2018 Q25",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>A system of government where political powers are inherited is called</p>",
+     "options": {
+      "A": "Monarchy",
+      "B": "Diarchy",
+      "C": "Democracy",
+      "D": "Aristocracy"
+     },
+     "answer": "A",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Arms of Government",
+   "questions": [
+    {
+     "ref": "2010 Q8",
+     "source": "JAMB 2010 Q8",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The legislative body of the United States of America is the ______</p>",
+     "options": {
+      "A": "Parliament",
+      "B": "National Assembly",
+      "C": "Congress",
+      "D": "Council"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q10",
+     "source": "JAMB 2010 Q10 (also 2016 Q2)",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The upper house in most federal systems is created to ______</p>",
+     "options": {
+      "A": "Ensure equality of federating units",
+      "B": "Prevent excesses of the executive",
+      "C": "Oversee and check the lower house",
+      "D": "Enable experienced elders make inputs to governance"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q10",
+     "source": "JAMB 2011 Q10",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Members of a parliament are required to report the proceedings of the house to their ______</p>",
+     "options": {
+      "A": "Constituencies",
+      "B": "Local government chairmen",
+      "C": "Traditional rulers",
+      "D": "Political parties"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q6",
+     "source": "JAMB 2012 Q6",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>One judicial function performed by the executive is</p>",
+     "options": {
+      "A": "Granting of amnesty",
+      "B": "Implementing judicial orders",
+      "C": "Ensuring obedience to the law",
+      "D": "Appointing judges"
+     },
+     "answer": "A",
+     "explanation": "Granting amnesty / prerogative of mercy is the executive's judicial function."
+    },
+    {
+     "ref": "2013 Q8",
+     "source": "JAMB 2013 Q8",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>As an executive, the commissioner is charged with the responsibility of</p>",
+     "options": {
+      "A": "Implementing laws",
+      "B": "Writing laws",
+      "C": "Giving loans",
+      "D": "Making laws"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q9",
+     "source": "JAMB 2013 Q9 (also 2016 Q23)",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Rules adjudication is a primary function of the</p>",
+     "options": {
+      "A": "Judiciary",
+      "B": "Executive",
+      "C": "Government",
+      "D": "Legislature"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q10",
+     "source": "JAMB 2013 Q10",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The judiciary controls the executive in federal state through</p>",
+     "options": {
+      "A": "Delegated legislation",
+      "B": "Judicial overview",
+      "C": "Judicial review",
+      "D": "Motions"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q7",
+     "source": "JAMB 2014 Q7",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>One main advantage of bicameral legislature is that it</p>",
+     "options": {
+      "A": "Is not easy to manipulate bills",
+      "B": "Makes for quick deliberation during emergencies",
+      "C": "Makes passage of bills easy",
+      "D": "Is less cumbersome to pass bills"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q8",
+     "source": "JAMB 2014 Q8",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The court that has ultimate power to interpret the constitution is the</p>",
+     "options": {
+      "A": "Court of Appeal",
+      "B": "Supreme Court",
+      "C": "Magistrate Court",
+      "D": "High Court"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q13",
+     "source": "JAMB 2015 Q13",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>In the judicial parlance, writ means</p>",
+     "options": {
+      "A": "Restraining order",
+      "B": "Prohibitive order",
+      "C": "Acquitting order",
+      "D": "Sentencing order"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q13",
+     "source": "JAMB 2016 Q13",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>As an executive, the commissioner is charged with the responsibility of</p>",
+     "options": {
+      "A": "Writing laws",
+      "B": "Implementing laws",
+      "C": "Giving loans",
+      "D": "Law making"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q40",
+     "source": "JAMB 2016 Q40",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The judiciary controls the executive in federal systems through</p>",
+     "options": {
+      "A": "Judicial overview",
+      "B": "Motions",
+      "C": "Delegated legislation",
+      "D": "Judicial review"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q7",
+     "source": "JAMB 2018 Q7",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Which organ of government is vested with the responsibility of initiating bills and recommending them to the legislature for consideration?</p>",
+     "options": {
+      "A": "Federal House of Representatives",
+      "B": "Executive",
+      "C": "Senate",
+      "D": "Judiciary"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Structures of Governance",
+   "questions": [
+    {
+     "ref": "2010 Q11",
+     "source": "JAMB 2010 Q11",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>In which of the following systems is the power of the component units more than that of the central government?</p>",
+     "options": {
+      "A": "Monarchical",
+      "B": "Federal",
+      "C": "Unitary",
+      "D": "Confederal"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q9",
+     "source": "JAMB 2011 Q9",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A major weakness of confederation is</p>",
+     "options": {
+      "A": "Over-concentration of authority",
+      "B": "Tendency towards secession",
+      "C": "Lack of local independence",
+      "D": "Lack of common currency"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q11",
+     "source": "JAMB 2011 Q11",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Which of the following Country is a unitary state?</p>",
+     "options": {
+      "A": "Nigeria",
+      "B": "India",
+      "C": "United States of America",
+      "D": "Ghana"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q7",
+     "source": "JAMB 2012 Q7",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A governmental system in which constitutional supremacy resides in the center is</p>",
+     "options": {
+      "A": "Federal",
+      "B": "Confederal",
+      "C": "Unitary",
+      "D": "Parliamentary"
+     },
+     "answer": "C",
+     "explanation": "In a unitary state all constitutional authority resides at the centre."
+    },
+    {
+     "ref": "2013 Q11",
+     "source": "JAMB 2013 Q11",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>One major advantage of the unitary system is that it tends of make government</p>",
+     "options": {
+      "A": "Free of controversy",
+      "B": "Distant from the people",
+      "C": "Popular among the masses",
+      "D": "Strong and stable"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q16",
+     "source": "JAMB 2013 Q16",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The act of transferring autonomous powers to subordinate agencies is</p>",
+     "options": {
+      "A": "Concentration",
+      "B": "Deconcentration",
+      "C": "Delegation",
+      "D": "Devolution"
+     },
+     "answer": "D",
+     "explanation": "Devolution transfers powers to subordinate units that then exercise them autonomously."
+    },
+    {
+     "ref": "2014 Q9",
+     "source": "JAMB 2014 Q9",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Unitary system of government is more suitable to a country</p>",
+     "options": {
+      "A": "With a relatively small area and a homogenous population",
+      "B": "That is sparsely populated",
+      "C": "That possesses a strong and modern army",
+      "D": "With a robust and dynamic economy"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q22",
+     "source": "JAMB 2015 Q22",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Under the unitary arrangement, the centre is vested with</p>",
+     "options": {
+      "A": "Limited power over the constituent units",
+      "B": "Equal power with the constituent units",
+      "C": "Insignificant power",
+      "D": "Absolute power"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q30",
+     "source": "JAMB 2017 Q30",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Both federal and state governments derive power from the</p>",
+     "options": {
+      "A": "Residual list",
+      "B": "Concurrent list",
+      "C": "Exclusive list",
+      "D": "Regional list"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q35",
+     "source": "JAMB 2017 Q35",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The concentration of power on the units is a merit of</p>",
+     "options": {
+      "A": "Quasi-federal-system",
+      "B": "Confederal system",
+      "C": "Federal system",
+      "D": "System"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q1",
+     "source": "JAMB 2018 Q1",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Between 1960 and 1980, Nigeria experienced all the following systems of government except</p>",
+     "options": {
+      "A": "Unitary",
+      "B": "Federal",
+      "C": "Confederal",
+      "D": "Parliamentary"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Systems of Governance",
+   "questions": [
+    {
+     "ref": "2010 Q7",
+     "source": "JAMB 2010 Q7",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>In a parliamentary system, when the legislature passes a vote of no confidence on the executive, it means that the ______</p>",
+     "options": {
+      "A": "Executive is expected to go on suspension",
+      "B": "Legislature ceases to trust the executive",
+      "C": "Executive is required to resign",
+      "D": "Legislature commences legal proceeding against the executive"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q13",
+     "source": "JAMB 2010 Q13",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>In a cabinet system of government, executive power is exercised by the</p>",
+     "options": {
+      "A": "Head of government",
+      "B": "Monarch",
+      "C": "President",
+      "D": "Dominant party"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q34",
+     "source": "JAMB 2010 Q34",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>In which of the following is the ceremonial and executive powers fused?</p>",
+     "options": {
+      "A": "Presidential system of government",
+      "B": "Parliamentary system of government",
+      "C": "Federal system of government",
+      "D": "Unitary system of government"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q12",
+     "source": "JAMB 2011 Q12",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Ending a session of parliament by royal proclamation means the</p>",
+     "options": {
+      "A": "Expiration of parliament",
+      "B": "Prorogation of parliament",
+      "C": "Adjournment of parliament",
+      "D": "Dissolution of parliament"
+     },
+     "answer": "B",
+     "explanation": "Ending a session by royal proclamation is prorogation; dissolution ends the life of the parliament itself."
+    },
+    {
+     "ref": "2011 Q13",
+     "source": "JAMB 2011 Q13",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A main feature of the parliamentary system is that</p>",
+     "options": {
+      "A": "The executive consists of all party members",
+      "B": "Judges are drawn from the ruling party",
+      "C": "Electoral commissioners leave at the end of their tenure",
+      "D": "The executive is appointed by the legislature"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q8",
+     "source": "JAMB 2012 Q8",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A political system which empowers the leader with the ultimate responsibility to execute laws is</p>",
+     "options": {
+      "A": "Parliamentarianism",
+      "B": "Presidentialism",
+      "C": "Dictatorship",
+      "D": "Autocracy"
+     },
+     "answer": "B",
+     "explanation": "In presidentialism the president is the chief executive with final responsibility for executing laws."
+    },
+    {
+     "ref": "2012 Q16",
+     "source": "JAMB 2012 Q16",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The bringing of a session of a parliament to an end through royal proclamation is known as</p>",
+     "options": {
+      "A": "Political impasse",
+      "B": "Dissolution of parliament",
+      "C": "Vote of no confidence",
+      "D": "Prorogation of parliament"
+     },
+     "answer": "D",
+     "explanation": "Ending a session by royal proclamation is prorogation."
+    },
+    {
+     "ref": "2013 Q12",
+     "source": "JAMB 2013 Q12",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The presidential system differs from the parliamentary system of government in that</p>",
+     "options": {
+      "A": "The principle of collective responsibility applies",
+      "B": "Executive and legislative powers are fused",
+      "C": "Powers of the three arms of government are merged",
+      "D": "The tenure of office of the president is limited"
+     },
+     "answer": "D",
+     "explanation": "A, B and C describe the parliamentary system; the presidential system has a fixed, limited tenure."
+    },
+    {
+     "ref": "2015 Q29",
+     "source": "JAMB 2015 Q29",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A feature of the presidential system is that</p>",
+     "options": {
+      "A": "The president has an indefinite term of office",
+      "B": "There is a separate election for the executive and the legislature",
+      "C": "The president is a member of the legislature",
+      "D": "The cabinet is collectively accountable to the legislature"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q42",
+     "source": "JAMB 2015 Q42",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Fixed tenure of office is associated with the</p>",
+     "options": {
+      "A": "Parliamentary system",
+      "B": "Monarchical system",
+      "C": "Republican system",
+      "D": "Presidential"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q14",
+     "source": "JAMB 2016 Q14",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>A good example of a country that operates a cabinet system of government is</p>",
+     "options": {
+      "A": "France",
+      "B": "Cameroun",
+      "C": "Nigeria",
+      "D": "Britain"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q15",
+     "source": "JAMB 2017 Q15",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The chief executive system is associated with</p>",
+     "options": {
+      "A": "Federalism",
+      "B": "Presidentialism",
+      "C": "Parliamentary",
+      "D": "Unitarism"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q14",
+     "source": "JAMB 2018 Q14",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>In a republic parliamentary system of government, the ceremonial Head of State is the</p>",
+     "options": {
+      "A": "Chief Justice",
+      "B": "Prime Minister",
+      "C": "President",
+      "D": "Queen"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q32",
+     "source": "JAMB 2018 Q32",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The concept of collective responsibility is synonymous with</p>",
+     "options": {
+      "A": "Presidential system of government",
+      "B": "Military system of government",
+      "C": "Unitary system of government",
+      "D": "Parliamentary system of government"
+     },
+     "answer": "D",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Political Ideologies",
+   "questions": [
+    {
+     "ref": "2010 Q12",
+     "source": "JAMB 2010 Q12",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>One of the general tenets of fascist doctrine is that the leader is ______</p>",
+     "options": {
+      "A": "Supreme relative to the constitution",
+      "B": "Weak relative to the constitution",
+      "C": "Subordinate to the laws of the state",
+      "D": "Subordinate to the norms of the society"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q6",
+     "source": "JAMB 2011 Q6",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Private ownership of the means of production is central to</p>",
+     "options": {
+      "A": "Fascism",
+      "B": "Feudalism",
+      "C": "Capitalism",
+      "D": "Communism"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q7",
+     "source": "JAMB 2011 Q7",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>A system based on hierarchies of land ownership is ______</p>",
+     "options": {
+      "A": "Feudalism",
+      "B": "Totalitarianism",
+      "C": "Communism",
+      "D": "Fascism"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q14",
+     "source": "JAMB 2011 Q14",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>In a socialist economy, private accumulation of wealth is</p>",
+     "options": {
+      "A": "Prohibited",
+      "B": "Regulated",
+      "C": "Limited",
+      "D": "Encouraged"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q10",
+     "source": "JAMB 2012 Q10",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The private ownership of the means of production is a feature of</p>",
+     "options": {
+      "A": "Capitalism",
+      "B": "Socialism",
+      "C": "Communalism",
+      "D": "Communism"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q11",
+     "source": "JAMB 2012 Q11",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>In a feudal system, the two major classes are the serfs and the</p>",
+     "options": {
+      "A": "Masses",
+      "B": "Vassals",
+      "C": "Lords",
+      "D": "Elite"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q13",
+     "source": "JAMB 2013 Q13",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Which of the following advocates equitable distribution of wealth?</p>",
+     "options": {
+      "A": "Capitalism",
+      "B": "Aristocracy",
+      "C": "Socialism",
+      "D": "Plutocracy"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q11",
+     "source": "JAMB 2014 Q11",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The development of a classless society is the goal of</p>",
+     "options": {
+      "A": "Marxism",
+      "B": "Conservation",
+      "C": "Feudalism",
+      "D": "Liberalism"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q9",
+     "source": "JAMB 2015 Q9",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A mode of production in which the resources of a community are pooled together for the general well-being of the people is called</p>",
+     "options": {
+      "A": "Communism",
+      "B": "Communalism",
+      "C": "Socialism",
+      "D": "Capitalism"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q20",
+     "source": "JAMB 2015 Q20",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>One of the features of a fascist government is that</p>",
+     "options": {
+      "A": "Political power is decentralized",
+      "B": "It gives room for opposition",
+      "C": "The state defines the rights of individuals",
+      "D": "Sovereignty is identified with landed property"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q45",
+     "source": "JAMB 2015 Q45",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A feature of communalism is that</p>",
+     "options": {
+      "A": "Ownership of land is vested in the community",
+      "B": "A landowner can employ landless men",
+      "C": "Landless men have no privileges as citizens",
+      "D": "Sovereignty is identified with landed property"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q11",
+     "source": "JAMB 2016 Q11",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The development of a classless society is the goal of</p>",
+     "options": {
+      "A": "Marxism",
+      "B": "Feudalism",
+      "C": "Liberalism",
+      "D": "Conservatism"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q36",
+     "source": "JAMB 2017 Q36",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>In fascism, the leader is</p>",
+     "options": {
+      "A": "Supreme",
+      "B": "Democratic",
+      "C": "Rich",
+      "D": "Religious"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q30",
+     "source": "JAMB 2018 Q30",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is the lowest in the hierarchy of feudal system?</p>",
+     "options": {
+      "A": "Knights",
+      "B": "Serfs",
+      "C": "Nobles",
+      "D": "Lords"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Constitution",
+   "questions": [
+    {
+     "ref": "2011 Q15",
+     "source": "JAMB 2011 Q15",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The earliest classification of constitutions was the work of</p>",
+     "options": {
+      "A": "Aristotle",
+      "B": "J.J. Rouseau",
+      "C": "K.C. Wheare",
+      "D": "Plato"
+     },
+     "answer": "A",
+     "explanation": "Aristotle made the first known classification of constitutions (his study of 158 Greek constitutions)."
+    },
+    {
+     "ref": "2012 Q12",
+     "source": "JAMB 2012 Q12",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>An example of a country with a flexible constitution is</p>",
+     "options": {
+      "A": "South Africa",
+      "B": "Britain",
+      "C": "Benin Republic",
+      "D": "The United States of America"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q14",
+     "source": "JAMB 2013 Q14",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A constitution that is difficult to amend is</p>",
+     "options": {
+      "A": "Rigid",
+      "B": "Written",
+      "C": "Unwritten",
+      "D": "Flexible"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q15",
+     "source": "JAMB 2013 Q15",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Which of the following constitutions is more suitable for centralization of political power?</p>",
+     "options": {
+      "A": "Unwritten constitution",
+      "B": "Rigid constitution",
+      "C": "Written constitution",
+      "D": "Flexible constitution"
+     },
+     "answer": "D",
+     "explanation": "A flexible constitution, easily changed by the central legislature, suits a centralised (unitary) system; rigid constitutions protect federal divisions of power."
+    },
+    {
+     "ref": "2014 Q12",
+     "source": "JAMB 2014 Q12 (also 2016 Q29)",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A flexible constitution is one which is</p>",
+     "options": {
+      "A": "Written by the parliament",
+      "B": "Easily amended",
+      "C": "Popular with the legislators",
+      "D": "Known to all the citizens"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q6",
+     "source": "JAMB 2015 Q6",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The judiciary contributes to the development of constitutions through</p>",
+     "options": {
+      "A": "Judicial review",
+      "B": "Historical records",
+      "C": "Bye-laws",
+      "D": "Acts of parliament"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q10",
+     "source": "JAMB 2017 Q10",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>A type of constitution that is difficult to amend is described as ______</p>",
+     "options": {
+      "A": "Written and flexible",
+      "B": "Rigid and written",
+      "C": "Unwritten and rigid",
+      "D": "Flexible and rigid"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q33",
+     "source": "JAMB 2018 Q33",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>A constitution is the</p>",
+     "options": {
+      "A": "Written document of traditional practices",
+      "B": "Functional aspect of government activities",
+      "C": "Supreme documents of the government",
+      "D": "Fundamental laws of the land"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q34",
+     "source": "JAMB 2018 Q34",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Which of the following cannot be found in a constitution?</p>",
+     "options": {
+      "A": "Fundamental Human Rights",
+      "B": "Manifestoes of political parties",
+      "C": "Organs of government",
+      "D": "Duties and obligations of citizens"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q35",
+     "source": "JAMB 2018 Q35",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>A rigid constitution is a feature of</p>",
+     "options": {
+      "A": "Unitary system",
+      "B": "Monarchical system",
+      "C": "Federal system",
+      "D": "Confederal system"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Principles of Democratic Government",
+   "questions": [
+    {
+     "ref": "2010 Q14",
+     "source": "JAMB 2010 Q14",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The principle of separation of powers is best practiced in the</p>",
+     "options": {
+      "A": "Presidential system",
+      "B": "Parliamentary system",
+      "C": "Monarchical system",
+      "D": "Feudal system"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q16",
+     "source": "JAMB 2011 Q16",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Constitutionalism refers to ______</p>",
+     "options": {
+      "A": "The process of drafting a constitution",
+      "B": "Amendment of an existing constitution",
+      "C": "The process of operating a constitution",
+      "D": "Strict adherence to a constitution"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q13",
+     "source": "JAMB 2012 Q13",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The rule of law is negation of</p>",
+     "options": {
+      "A": "Equality before the law",
+      "B": "Supremacy of the law",
+      "C": "Limited power",
+      "D": "Absolute power"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q14",
+     "source": "JAMB 2012 Q14",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>To ensure the rights and freedom of citizens, the powers of the arms of government must be</p>",
+     "options": {
+      "A": "Fused",
+      "B": "Incorporated",
+      "C": "Separated",
+      "D": "Rotated"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q13",
+     "source": "JAMB 2014 Q13 (also 2016 Q8)",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is a feature of checks and balances?</p>",
+     "options": {
+      "A": "Code of conduct",
+      "B": "Judicial precedent",
+      "C": "Judicial immunity",
+      "D": "Judicial review"
+     },
+     "answer": "D",
+     "explanation": "Judicial review lets the courts check the other arms; a code of conduct is about ethics, not checks and balances."
+    },
+    {
+     "ref": "2017 Q39",
+     "source": "JAMB 2017 Q39",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>An important element of the doctrine of separation of powers is</p>",
+     "options": {
+      "A": "Delegation of power",
+      "B": "Checks and Balances",
+      "C": "Rule of Law",
+      "D": "Concentration diffusion of powers"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q4",
+     "source": "JAMB 2018 Q4",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>A country is most likely to have a good government only if it has</p>",
+     "options": {
+      "A": "A good constitution but bad operators",
+      "B": "Good operators but bad constitution",
+      "C": "A good constitution and good operators",
+      "D": "Illegitimate government"
+     },
+     "answer": "C",
+     "explanation": "Good government needs both a good constitution and good operators."
+    },
+    {
+     "ref": "2018 Q15",
+     "source": "JAMB 2018 Q15",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>A representative government can be established through</p>",
+     "options": {
+      "A": "A general election",
+      "B": "A military coup",
+      "C": "Apartheid",
+      "D": "Espionage"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q26",
+     "source": "JAMB 2018 Q26",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Democracy can be promoted through</p>",
+     "options": {
+      "A": "Gerrymandering",
+      "B": "Slander",
+      "C": "Accountability",
+      "D": "Lobbying"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q29",
+     "source": "JAMB 2018 Q29",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>A.V. Dicey popularised the principle of</p>",
+     "options": {
+      "A": "Rule of law",
+      "B": "Democracy",
+      "C": "Political culture",
+      "D": "Separation of powers"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q31",
+     "source": "JAMB 2018 Q31",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>In which of the following political systems is rule of law most enhanced?</p>",
+     "options": {
+      "A": "Cabinet system",
+      "B": "Feudal system",
+      "C": "Fascist system",
+      "D": "Communist system"
+     },
+     "answer": "A",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Processes of Legislation",
+   "questions": [
+    {
+     "ref": "2010 Q15",
+     "source": "JAMB 2010 Q15",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A typical form of delegated legislation is</p>",
+     "options": {
+      "A": "An act",
+      "B": "A bill",
+      "C": "A decree",
+      "D": "A bye-law"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q9",
+     "source": "JAMB 2012 Q9",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A bill is a draft which is awaiting the consideration of the</p>",
+     "options": {
+      "A": "Executive",
+      "B": "Party caucus",
+      "C": "Legislature",
+      "D": "Judiciary"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q15",
+     "source": "JAMB 2012 Q15",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Delegated legislation is made by bodies others than the</p>",
+     "options": {
+      "A": "President",
+      "B": "Governor",
+      "C": "Parliament",
+      "D": "Judiciary"
+     },
+     "answer": "C",
+     "explanation": "Delegated legislation is law made by bodies other than parliament (ministers, local councils, agencies) under its authority."
+    },
+    {
+     "ref": "2014 Q14",
+     "source": "JAMB 2014 Q14",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Laws made by military governments at the state level are called</p>",
+     "options": {
+      "A": "Acts",
+      "B": "Decrees",
+      "C": "Bye-laws",
+      "D": "Edicts"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q42",
+     "source": "JAMB 2016 Q42",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Laws made by military governors are called</p>",
+     "options": {
+      "A": "Acts",
+      "B": "Bye-laws",
+      "C": "Edicts",
+      "D": "Decrees"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q37",
+     "source": "JAMB 2017 Q37",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Delegated legislation is the ______</p>",
+     "options": {
+      "A": "Limitation of responsibilities to agencies",
+      "B": "Transfer of responsibilities to agencies",
+      "C": "Deterring of responsibilities of agencies",
+      "D": "Facilitation responsibilities of agencies"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q16",
+     "source": "JAMB 2018 Q16",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Delegated legislation is suitable for</p>",
+     "options": {
+      "A": "Relieving the parliament of its workload",
+      "B": "Enthroning the rule of law",
+      "C": "Ensuring the fusion of powers",
+      "D": "Checking the executive arm of government"
+     },
+     "answer": "A",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Citizenship",
+   "questions": [
+    {
+     "ref": "2010 Q16",
+     "source": "JAMB 2010 Q16",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The rights of a citizen can be withdrawn by the state if the person</p>",
+     "options": {
+      "A": "Opposes the government violently",
+      "B": "Leaves the country permanently",
+      "C": "Is convicted of a serious crime",
+      "D": "Is pronounced dead"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q18",
+     "source": "JAMB 2011 Q18",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>One essential duty of a citizen to his state is to</p>",
+     "options": {
+      "A": "Support the government in power",
+      "B": "Recite the pledge",
+      "C": "Pay his tax",
+      "D": "Encourage other citizens"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q17",
+     "source": "JAMB 2012 Q17",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The right of citizens to participate in the affairs of government of their country is called</p>",
+     "options": {
+      "A": "Economic right",
+      "B": "Civil right",
+      "C": "Political right",
+      "D": "Social right"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q17",
+     "source": "JAMB 2013 Q17",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Which of the following types of citizenship cannot be withdrawn?</p>",
+     "options": {
+      "A": "Citizenship by conquest",
+      "B": "Citizenship by birth",
+      "C": "Honorary citizenship",
+      "D": "Citizenship by naturalization"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q15",
+     "source": "JAMB 2014 Q15 (also 2016 Q1)",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Citizenship is acquired by an alien through</p>",
+     "options": {
+      "A": "Naturalization",
+      "B": "Registration",
+      "C": "Birth",
+      "D": "Conferment"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q1",
+     "source": "JAMB 2017 Q1",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is a foremost right of a citizen?</p>",
+     "options": {
+      "A": "Religious right",
+      "B": "Academic right",
+      "C": "Right to life",
+      "D": "Private life"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q10",
+     "source": "JAMB 2018 Q10",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The limitation of the right to life can be found</p>",
+     "options": {
+      "A": "Among the people",
+      "B": "In the case of a convicted person",
+      "C": "In the executive",
+      "D": "In the government"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q13",
+     "source": "JAMB 2018 Q13",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>An alien who has lived in Nigeria for twenty years may acquire citizenship by</p>",
+     "options": {
+      "A": "Nationalisation",
+      "B": "Naturalization",
+      "C": "Registration",
+      "D": "Marriage"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "The Electoral Process",
+   "questions": [
+    {
+     "ref": "2010 Q17",
+     "source": "JAMB 2010 Q17",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>An electoral process in which candidates are selected for elective offices by party members is ______</p>",
+     "options": {
+      "A": "Primary election",
+      "B": "Electoral college",
+      "C": "Bye election",
+      "D": "General election"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q19",
+     "source": "JAMB 2011 Q19",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Franchise in an electoral process means the ______</p>",
+     "options": {
+      "A": "Right to vote",
+      "B": "Ownership of means of production",
+      "C": "The sovereignty of a nation",
+      "D": "Rights and duties of a citizen"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q18",
+     "source": "JAMB 2012 Q18",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The commission charged with the conduct of federal elections in Nigeria is</p>",
+     "options": {
+      "A": "NEC",
+      "B": "FEDECO",
+      "C": "INEC",
+      "D": "NECON"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q19",
+     "source": "JAMB 2012 Q19",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>An electoral system in which parties are assigned seats in the parliament commensurate to the number of votes polled is</p>",
+     "options": {
+      "A": "Absolute majority",
+      "B": "Simple majority",
+      "C": "Proportional representation",
+      "D": "Indirect election"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q20",
+     "source": "JAMB 2012 Q20",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>An intra-party activity for the selection of candidates for elective positions known as</p>",
+     "options": {
+      "A": "Primary election",
+      "B": "General election",
+      "C": "Mid-term election",
+      "D": "Bye-election"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q18",
+     "source": "JAMB 2013 Q18",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The right of citizens to vote is</p>",
+     "options": {
+      "A": "Universal suffrage",
+      "B": "Nationality suffrage",
+      "C": "Electoral suffrage",
+      "D": "Adult suffrage"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q16",
+     "source": "JAMB 2014 Q16",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The officer responsible for announcing the result of an election is known as</p>",
+     "options": {
+      "A": "Electoral officer",
+      "B": "Ballot officer",
+      "C": "Presiding officer",
+      "D": "Returning officer"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q36",
+     "source": "JAMB 2015 Q36",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>An electoral system in which a candidate with the highest number of votes in a constituency is declared winner is</p>",
+     "options": {
+      "A": "Alternative vote system",
+      "B": "Second ballot system",
+      "C": "Absolute majority system",
+      "D": "Simple majority system"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q6",
+     "source": "JAMB 2016 Q6",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The officer responsible for announcing the result of an election is referred to as the</p>",
+     "options": {
+      "A": "Electoral officer",
+      "B": "Presiding officer",
+      "C": "Returning officer",
+      "D": "Ballot officer"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q24",
+     "source": "JAMB 2016 Q24",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Franchise in an electoral process means the</p>",
+     "options": {
+      "A": "Sovereignty of a nation",
+      "B": "Rights and duties of citizens",
+      "C": "Ownership of means of production",
+      "D": "Right to vote"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q28",
+     "source": "JAMB 2017 Q28",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Universal Adult Suffrage permits all</p>",
+     "options": {
+      "A": "Citizens to vote",
+      "B": "Qualified male to vote",
+      "C": "Qualified citizens to vote",
+      "D": "Female to vote"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q9",
+     "source": "JAMB 2018 Q9",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Disenfranchisement refers to the</p>",
+     "options": {
+      "A": "Qualification of voters in an election",
+      "B": "Disqualification of fraudulent president aspirants",
+      "C": "Denial of the right to vote in an election",
+      "D": "Right to vote and be voted for"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Political Parties and Party Systems",
+   "questions": [
+    {
+     "ref": "2010 Q18",
+     "source": "JAMB 2010 Q18",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>In theory one major advantage of the one-party system is that it ______</p>",
+     "options": {
+      "A": "Eliminates intra-party conflict",
+      "B": "Serves as an instrument of national integration",
+      "C": "Promotes greater mass participation in government",
+      "D": "Guarantees social justice"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q20",
+     "source": "JAMB 2011 Q20",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The type of party system in practice is defined by the ______</p>",
+     "options": {
+      "A": "Relationship between the parties and electorate",
+      "B": "Structure of the political parties",
+      "C": "Manner in which the parties operate",
+      "D": "Number of political parties in a country"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q17",
+     "source": "JAMB 2014 Q17 (also 2016 Q49)",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The ultimate aim of political parties is to</p>",
+     "options": {
+      "A": "Formulate and implement policies",
+      "B": "Implement people-oriented programmes",
+      "C": "Acquire and exercise power",
+      "D": "Increase the political awareness of the electorate"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q8",
+     "source": "JAMB 2017 Q8",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The popularity of a political party in given democracy rests on its</p>",
+     "options": {
+      "A": "Constitution",
+      "B": "Manifesto",
+      "C": "Ideology",
+      "D": "Number of branches"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Pressure Groups",
+   "questions": [
+    {
+     "ref": "2010 Q19",
+     "source": "JAMB 2010 Q19",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A tactic employed by pressure groups to achieve their objectives is ______</p>",
+     "options": {
+      "A": "Memorandum",
+      "B": "Electioneering campaign",
+      "C": "Propaganda",
+      "D": "Lobbying"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q21",
+     "source": "JAMB 2011 Q21",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Pressure groups harmonize different individual concerns through</p>",
+     "options": {
+      "A": "Interest formulation",
+      "B": "Interest manipulation",
+      "C": "Interest mobilisation",
+      "D": "Interest aggregation"
+     },
+     "answer": "D",
+     "explanation": "Combining many individual demands into one common position is interest aggregation."
+    },
+    {
+     "ref": "2012 Q21",
+     "source": "JAMB 2012 Q21",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The primary aim of pressure groups is to</p>",
+     "options": {
+      "A": "Attract people's attention",
+      "B": "Protects the interest of members",
+      "C": "Captured political power",
+      "D": "Fight corrupt officials"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q19",
+     "source": "JAMB 2013 Q19",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A political party is different from a pressure group in its</p>",
+     "options": {
+      "A": "Objective",
+      "B": "Organization",
+      "C": "Strategy",
+      "D": "Source of finance"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q20",
+     "source": "JAMB 2013 Q20",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>One of the functions of pressure groups is to</p>",
+     "options": {
+      "A": "Nominate the president",
+      "B": "Prepare the budget",
+      "C": "Articulate the opinion of their members",
+      "D": "Contest elections to serve the people"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q18",
+     "source": "JAMB 2014 Q18 (also 2016 Q27)",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The main objective of pressure groups is to</p>",
+     "options": {
+      "A": "Serve as opposition to the government",
+      "B": "Promote the interest of political parties",
+      "C": "Influence legislation for the benefit of their members",
+      "D": "Protect the interest of the country against foreigners"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q17",
+     "source": "JAMB 2015 Q17",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The type of pressure group that champions the interest and the right of the under privileged is known as the</p>",
+     "options": {
+      "A": "Professional pressure groups",
+      "B": "Promotional interest groups",
+      "C": "Economic interest groups",
+      "D": "Educational pressure groups"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q23",
+     "source": "JAMB 2017 Q23",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Activities of pressure groups that influence governmental decisions are hampered by</p>",
+     "options": {
+      "A": "Its size",
+      "B": "Its leadership",
+      "C": "Its affiliation",
+      "D": "The economy"
+     },
+     "answer": "D",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Public Opinion",
+   "questions": [
+    {
+     "ref": "2010 Q20",
+     "source": "JAMB 2010 Q20",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Public opinion can be measured through</p>",
+     "options": {
+      "A": "Negotiation",
+      "B": "Referendum",
+      "C": "Strike action",
+      "D": "Rumour"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q22",
+     "source": "JAMB 2011 Q22",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Opinion polls are organized to find out the ______</p>",
+     "options": {
+      "A": "Benefits derived by people from government",
+      "B": "People's thought about a particular government policy",
+      "C": "People's expectations from the government",
+      "D": "Feelings of people about particular issues and policies"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q22",
+     "source": "JAMB 2012 Q22",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is used in gauging public opinion?</p>",
+     "options": {
+      "A": "Constitution",
+      "B": "Educational institution",
+      "C": "Mass media",
+      "D": "Electoral college"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q21",
+     "source": "JAMB 2013 Q21",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Public opinion refers to the</p>",
+     "options": {
+      "A": "Aggregate views of groups on particular government activities",
+      "B": "Views held by the president of a country",
+      "C": "Views of the chief justice of a country",
+      "D": "Aggregate of attitudes held by members of the national assembly"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q19",
+     "source": "JAMB 2014 Q19",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is not a dimension of public opinion?</p>",
+     "options": {
+      "A": "Substance",
+      "B": "Polling",
+      "C": "Orientation",
+      "D": "Intensity"
+     },
+     "answer": "B",
+     "explanation": "Polling is a way of measuring public opinion, not one of its dimensions (direction, intensity, substance, stability)."
+    },
+    {
+     "ref": "2015 Q44",
+     "source": "JAMB 2015 Q44",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Election can be used to measure the effectiveness of</p>",
+     "options": {
+      "A": "Pressure groups",
+      "B": "Political propaganda",
+      "C": "Political opinion",
+      "D": "Public opinion"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q25",
+     "source": "JAMB 2016 Q25",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Which of these is not a dimension of public opinion?</p>",
+     "options": {
+      "A": "Substance",
+      "B": "Intensity",
+      "C": "Orientation",
+      "D": "Polling"
+     },
+     "answer": "D",
+     "explanation": "Polling measures public opinion; it is not one of its dimensions."
+    },
+    {
+     "ref": "2017 Q27",
+     "source": "JAMB 2017 Q27",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>An effective means of measuring public opinion is</p>",
+     "options": {
+      "A": "Referendum",
+      "B": "Radio interview",
+      "C": "Letters to government",
+      "D": "Telephone calls"
+     },
+     "answer": "A",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "The Civil Service",
+   "questions": [
+    {
+     "ref": "2010 Q21",
+     "source": "JAMB 2010 Q21",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is the main function of the civil service?</p>",
+     "options": {
+      "A": "Implementing government policies",
+      "B": "Allocating resources to the federating units",
+      "C": "Supporting the party in power",
+      "D": "Mobilizing grass root support for government"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q31",
+     "source": "JAMB 2010 Q31",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The designation of ministers as chief executives and accounting officers was recommended by a commission headed by</p>",
+     "options": {
+      "A": "Jerome Udoji",
+      "B": "S.J. Cookey",
+      "C": "Simeon Adebo",
+      "D": "Dotun Philips"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q8",
+     "source": "JAMB 2011 Q8",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Which of the following performs quasi-legislative functions?</p>",
+     "options": {
+      "A": "The Judiciary",
+      "B": "The Traditional Institutions",
+      "C": "The Civil Service",
+      "D": "The Executive"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q23",
+     "source": "JAMB 2012 Q23",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A permanent structure that facilitates continuity and guarantees orderly conduct in governance is</p>",
+     "options": {
+      "A": "Bureaucracy",
+      "B": "Public corporation",
+      "C": "Ombudsman",
+      "D": "Political party"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q22",
+     "source": "JAMB 2013 Q22",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The class that oversees the implementation of government decisions and policies is the</p>",
+     "options": {
+      "A": "Executive",
+      "B": "Clerical",
+      "C": "Technical",
+      "D": "Administrative"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q20",
+     "source": "JAMB 2014 Q20",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The body that is responsible for the appointment, discipline, promotion and dismissal of civil servants is the</p>",
+     "options": {
+      "A": "Ministry of Labour and Productivity",
+      "B": "Ministry of Establishment",
+      "C": "Bureau for Public Service Reforms",
+      "D": "Civil Service Commission"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q21",
+     "source": "JAMB 2015 Q21",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Promotion and discipline of civil servants is the responsibility of the</p>",
+     "options": {
+      "A": "Federal Character Commission",
+      "B": "Ministry of Labour",
+      "C": "Civil Service Commission",
+      "D": "Public Complaints Commission"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q37",
+     "source": "JAMB 2015 Q37",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Which of the following belongs to the administrative cadre in the civil service?</p>",
+     "options": {
+      "A": "Executive Officers",
+      "B": "Surveyors",
+      "C": "Medical Director",
+      "D": "Deputy Director"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q50",
+     "source": "JAMB 2015 Q50",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>An important ingredient of the civil service is</p>",
+     "options": {
+      "A": "Hierarchy",
+      "B": "Imbalance",
+      "C": "Nepotism",
+      "D": "Partisanship"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q34",
+     "source": "JAMB 2017 Q34",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is a function of the civil service commission?</p>",
+     "options": {
+      "A": "Enforcement of law and order",
+      "B": "Payment of civil servants’ salaries",
+      "C": "Discipline of erring civil servants",
+      "D": "Protection of lives and properties"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Pre-colonial Polities",
+   "questions": [
+    {
+     "ref": "2010 Q22",
+     "source": "JAMB 2010 Q22",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Who was the political head of the Old Oyo Empire?</p>",
+     "options": {
+      "A": "Bashorun",
+      "B": "Oyomesi",
+      "C": "Aremo",
+      "D": "Alaafin"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q23",
+     "source": "JAMB 2010 Q23",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The Igbo political system was based on ______</p>",
+     "options": {
+      "A": "Age grades",
+      "B": "Umunna",
+      "C": "Family ties",
+      "D": "Umuada"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q24",
+     "source": "JAMB 2010 Q24",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The Aro age-grade system in Igbo land was</p>",
+     "options": {
+      "A": "A religious organization",
+      "B": "A political organization",
+      "C": "A commercial organization",
+      "D": "An imperial organization"
+     },
+     "answer": "A",
+     "explanation": "The Aro were known for the Ibini Ukpabi (\"Long Juju\") oracle, a religious institution they also used for trade."
+    },
+    {
+     "ref": "2011 Q23",
+     "source": "JAMB 2011 Q23",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>In pre-colonial Igboland, autocratic rule was made difficult by the ______</p>",
+     "options": {
+      "A": "Fear of dethronement",
+      "B": "Absence of a centralized system of authority",
+      "C": "Pressure from age grades",
+      "D": "Activities of cult societies"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q24",
+     "source": "JAMB 2011 Q24",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The Yoruba traditional system of government was ______</p>",
+     "options": {
+      "A": "Republican",
+      "B": "Democratic",
+      "C": "Monarchical",
+      "D": "Egalitarian"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q25",
+     "source": "JAMB 2011 Q25",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Under the pre-colonial Sokoto Caliphate system, the next in command to the sultan was the</p>",
+     "options": {
+      "A": "Alkali",
+      "B": "Galadima",
+      "C": "Madaki",
+      "D": "Waziri"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q26",
+     "source": "JAMB 2011 Q26",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Which of the following societies was classified as acephalous?</p>",
+     "options": {
+      "A": "Benin",
+      "B": "Ibibio",
+      "C": "Igbo",
+      "D": "Ijaw"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q24",
+     "source": "JAMB 2012 Q24",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>In the Hausa pre- colonial political system, a district was headed by</p>",
+     "options": {
+      "A": "A hakimi",
+      "B": "A dagaci",
+      "C": "An alkali",
+      "D": "A waziri"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q25",
+     "source": "JAMB 2012 Q25",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Which of the following ensured the practice of democracy in the pre-colonial Yoruba political system?</p>",
+     "options": {
+      "A": "Checks and balances",
+      "B": "Fusion of power",
+      "C": "Individual responsibility",
+      "D": "The rule of law"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q23",
+     "source": "JAMB 2013 Q23",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The performance of ritual rites in the Yoruba empire is the responsibility of the</p>",
+     "options": {
+      "A": "Aare-Onakakanfo",
+      "B": "Oba",
+      "C": "Ogboni",
+      "D": "Oyo mesi"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q24",
+     "source": "JAMB 2013 Q24 (also 2016 Q7)",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Under the emirate system, the commander of the army is the</p>",
+     "options": {
+      "A": "Hakimi",
+      "B": "Sarkin fada",
+      "C": "Madawaki",
+      "D": "Alkali"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q21",
+     "source": "JAMB 2014 Q21",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>In the pre-colonial Hausa political system, the Madawaki performed the-function of</p>",
+     "options": {
+      "A": "Minister of Works",
+      "B": "Minister of Education",
+      "C": "Minister of Defence",
+      "D": "Minister of Interior"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q22",
+     "source": "JAMB 2014 Q22",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>In the Old Oyo Empire, the Ajele</p>",
+     "options": {
+      "A": "Ensure the safety of all trade routes",
+      "B": "Ensure good governance of the districts",
+      "C": "Mobilized the army",
+      "D": "Was the Head of the army"
+     },
+     "answer": "B",
+     "explanation": "The Ajele were the Alaafin's resident agents who supervised the governance of subject towns."
+    },
+    {
+     "ref": "2015 Q3",
+     "source": "JAMB 2015 Q3",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Decision making in the traditional Igbo political system was conferred on the basis of</p>",
+     "options": {
+      "A": "Privilege",
+      "B": "Age",
+      "C": "Gender",
+      "D": "Status"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q39",
+     "source": "JAMB 2015 Q39",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The head of the Old Oyo Empire was the</p>",
+     "options": {
+      "A": "Alaafin",
+      "B": "Bashorun",
+      "C": "Ooni",
+      "D": "Are-Ona-kakanfo"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q46",
+     "source": "JAMB 2015 Q46",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>In the Hausa pre-colonial system, the officer in charge of fishing activities was the</p>",
+     "options": {
+      "A": "Sarkin Noma",
+      "B": "Sarkin Dogarai",
+      "C": "Sarkin Ruwa",
+      "D": "Sarkin Pawa"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q10",
+     "source": "JAMB 2016 Q10",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The performance of ritual rites in the Yoruba empire is the responsibility of the</p>",
+     "options": {
+      "A": "Aare-ona Kakanfo",
+      "B": "Oyomesi",
+      "C": "Ogboni",
+      "D": "Oba"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q26",
+     "source": "JAMB 2017 Q26",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Territorial defence in the Yoruba precolonial system was the responsibility of the</p>",
+     "options": {
+      "A": "Bashorun",
+      "B": "Oyomesi",
+      "C": "Aremo",
+      "D": "Are-Ona-Kakanfo"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q29",
+     "source": "JAMB 2017 Q29",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>In the pre-colonial Emirate system, the emir of Gwandu controlled the</p>",
+     "options": {
+      "A": "Central section",
+      "B": "Southern section",
+      "C": "Eastern section",
+      "D": "Western section"
+     },
+     "answer": "D",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Imperialist Penetration",
+   "questions": [
+    {
+     "ref": "2010 Q25",
+     "source": "JAMB 2010 Q25",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>France introduced the policy of assimilation in her colonies primarily to</p>",
+     "options": {
+      "A": "Teach them the art of leadership",
+      "B": "Give them a sound education",
+      "C": "Change their way of life",
+      "D": "Discourage them from ritual killings"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q26",
+     "source": "JAMB 2010 Q26",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The foremost British trading company on the West African coast was</p>",
+     "options": {
+      "A": "Royal Niger Company",
+      "B": "United African Company",
+      "C": "Lever Brothers",
+      "D": "John Holt and Sons"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q27",
+     "source": "JAMB 2010 Q27",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Which of these rulers resisted colonial rule and was deported to Calabar?</p>",
+     "options": {
+      "A": "King Kosoko",
+      "B": "King Dosunmu",
+      "C": "Oba Ovonramwen",
+      "D": "King Jaja"
+     },
+     "answer": "C",
+     "explanation": "Oba Ovonramwen of Benin was exiled to Calabar (1897). King Jaja of Opobo was deported to the West Indies."
+    },
+    {
+     "ref": "2011 Q27",
+     "source": "JAMB 2011 Q27",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Indirect rule encouraged</p>",
+     "options": {
+      "A": "Communal integration",
+      "B": "Exploitation and oppression",
+      "C": "Inter-communal cooperation",
+      "D": "The rise of nationalism"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q26",
+     "source": "JAMB 2012 Q26",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Colonization of Africa was mainly motivated by</p>",
+     "options": {
+      "A": "Security considerations",
+      "B": "Economic reasons",
+      "C": "Religious reasons",
+      "D": "Cultural factors"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q27",
+     "source": "JAMB 2012 Q27",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The French colonial system was underlined by the policy of</p>",
+     "options": {
+      "A": "Assimilation",
+      "B": "Paternalism",
+      "C": "Socialism",
+      "D": "Indirect rule"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q25",
+     "source": "JAMB 2013 Q25",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The indirect rule system of administration was more successful in the Northern Nigeria because</p>",
+     "options": {
+      "A": "Of the existence of an organized structure in the area",
+      "B": "The Europeans ensures that the farmlands",
+      "C": "The natives show little or no resistance",
+      "D": "The people were mainly interested in being governed indirectly"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q5",
+     "source": "JAMB 2015 Q5",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A major consequence of colonialism on Nigeria is</p>",
+     "options": {
+      "A": "Economic dependence",
+      "B": "The attainment of equal status with Europe",
+      "C": "Suppression of state structures",
+      "D": "The up-liftment of its image"
+     },
+     "answer": "A",
+     "explanation": "Economic dependence on Britain is the standard \"major consequence\" of colonial rule."
+    },
+    {
+     "ref": "2015 Q35",
+     "source": "JAMB 2015 Q35",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The administrative system used by the British in her colonies was</p>",
+     "options": {
+      "A": "Indigenous system",
+      "B": "Direct rule",
+      "C": "Indirect rule",
+      "D": "Policy of assimilation"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q12",
+     "source": "JAMB 2016 Q12",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The indirect rule system of administration was more successful in Northern Nigeria because</p>",
+     "options": {
+      "A": "The Europeans ensured that the farmlands of the natives were not confiscated",
+      "B": "Of the existence of an organised structure in the area",
+      "C": "The natives showed little or no resistance",
+      "D": "The people were mainly interested in being governed indirectly"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q17",
+     "source": "JAMB 2018 Q17",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The indirect rule system succeeded in the Hausa-Fulani society because the</p>",
+     "options": {
+      "A": "A society had only one religion",
+      "B": "People received Quranic education",
+      "C": "People were descendants of Uthman dan Fodio",
+      "D": "Existing administration favoured the system"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q18",
+     "source": "JAMB 2018 Q18",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The policy of Association was adopted by the</p>",
+     "options": {
+      "A": "British to replace their policy of Indirect Rule",
+      "B": "French to replace their policy of Assimilation",
+      "C": "British on their arrival in West Africa",
+      "D": "French on their departure from West Africa"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Process of Decolonization",
+   "questions": [
+    {
+     "ref": "2010 Q28",
+     "source": "JAMB 2010 Q28",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Nigerian nationalism was described as two-phased by</p>",
+     "options": {
+      "A": "John Payne Jackson",
+      "B": "Edward Wilmot Blyden",
+      "C": "James S. Coleman",
+      "D": "David Ricardo"
+     },
+     "answer": "C",
+     "explanation": "James S. Coleman (Nigeria: Background to Nationalism, 1958) described the two phases of Nigerian nationalism."
+    },
+    {
+     "ref": "2011 Q28",
+     "source": "JAMB 2011 Q28",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The main achievement of the nationalists in Nigeria was</p>",
+     "options": {
+      "A": "Registration of political parties",
+      "B": "Economic liberation of the nation",
+      "C": "Political liberation of the nation",
+      "D": "Building the nation"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q29",
+     "source": "JAMB 2011 Q29",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The major external factor that promoted nationalism in Nigeria was</p>",
+     "options": {
+      "A": "Pan-Africanism",
+      "B": "The Yom-Kippur War",
+      "C": "The Second World War",
+      "D": "Anti-apartheid Movement"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q28",
+     "source": "JAMB 2012 Q28",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Radical nationalism in Nigeria is generally attributed to the influence of</p>",
+     "options": {
+      "A": "Aminu Kano",
+      "B": "Herbert Macaulay",
+      "C": "Nnamdi Azikiwe",
+      "D": "Mbonu Ojike"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q29",
+     "source": "JAMB 2012 Q29",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Two foreigners that directly aroused nationalist feelings among Nigerians are</p>",
+     "options": {
+      "A": "Edward Blyden and Payne Jackson",
+      "B": "Casely Hayford and James Horton",
+      "C": "W.E Du Bois and H.O Davies",
+      "D": "Marcus Garvey and Casely Hayford"
+     },
+     "answer": "D",
+     "explanation": "H. O. Davies was a Nigerian. Marcus Garvey (Jamaica) and Casely Hayford (Gold Coast) were the foreign influences."
+    },
+    {
+     "ref": "2013 Q26",
+     "source": "JAMB 2013 Q26 (also 2016 Q4)",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The earliest nationalist activities in Nigeria were spearheaded by</p>",
+     "options": {
+      "A": "Trade unions",
+      "B": "Traditional rulers",
+      "C": "Political parties",
+      "D": "Educated elite"
+     },
+     "answer": "D",
+     "explanation": "The educated elite led the earliest nationalist activities."
+    },
+    {
+     "ref": "2013 Q27",
+     "source": "JAMB 2013 Q27",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The first notable nationalist movement in west Africa was the</p>",
+     "options": {
+      "A": "West African student union",
+      "B": "Nigeria youth movement",
+      "C": "Aborigines rights protection society",
+      "D": "National congress of British West Africa"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q23",
+     "source": "JAMB 2014 Q23",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The General Strike of 1945 was caused primarily by the</p>",
+     "options": {
+      "A": "Disparity in the criteria for employment",
+      "B": "Harshness in trade laws as it concerns the Africans",
+      "C": "Government's rejection of a demand for an increase of 50 percent in the cost of living allowance",
+      "D": "Persistent implementation of discriminatory laws"
+     },
+     "answer": "C",
+     "explanation": "The 1945 strike followed the government's rejection of the workers' demand for a 50% rise in the cost-of-living allowance."
+    },
+    {
+     "ref": "2014 Q25",
+     "source": "JAMB 2014 Q25",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>National agitation began in Nigeria with the</p>",
+     "options": {
+      "A": "Formation of West African Youth League",
+      "B": "Lagos protest against water rate in 1908",
+      "C": "Introduction of indirect rule",
+      "D": "Annexation of Lagos in 1861"
+     },
+     "answer": "B",
+     "explanation": "The 1908 Lagos water-rate protest is usually taken as the start of organised nationalist agitation."
+    },
+    {
+     "ref": "2014 Q26",
+     "source": "JAMB 2014 Q26",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The emergence of nationalism was essentially the result of the ills of</p>",
+     "options": {
+      "A": "Imperialism",
+      "B": "Independence",
+      "C": "Slavery",
+      "D": "Colonialism"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q27",
+     "source": "JAMB 2014 Q27",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Which of the following nationalists was the founder of Nigeria's first political party?</p>",
+     "options": {
+      "A": "Herbert Macaulay",
+      "B": "Abubakar Tafawa Balewa",
+      "C": "Ahmadu Bello",
+      "D": "Nnamdi Azikiwe"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q4",
+     "source": "JAMB 2015 Q4",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The political party that originated from Jamiyyar Mutanem Arewa was</p>",
+     "options": {
+      "A": "UMBC",
+      "B": "BYM",
+      "C": "NEPU",
+      "D": "NPC"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q18",
+     "source": "JAMB 2016 Q18",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The utmost goal of nationalism in Africa was</p>",
+     "options": {
+      "A": "Representation",
+      "B": "Independence",
+      "C": "Development",
+      "D": "Patriotism"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q25",
+     "source": "JAMB 2017 Q25",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The struggle for self- government from foreign rule is known as</p>",
+     "options": {
+      "A": "Imperialism",
+      "B": "Nationalism",
+      "C": "Patriotism",
+      "D": "Neo-colonialism"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q2",
+     "source": "JAMB 2018 Q2",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Which of the following was the first political party in Nigeria?</p>",
+     "options": {
+      "A": "The Action Group (AG)",
+      "B": "Northern People's Congress (NPC)",
+      "C": "National Council of Nigeria and the Camerouns (NCNC)",
+      "D": "Nigerian National Democratic Party (NNDP)"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q19",
+     "source": "JAMB 2018 Q19",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Nationalism in Africa eventually led to</p>",
+     "options": {
+      "A": "A rapid political awareness among the colonialists",
+      "B": "The alignment of the new states",
+      "C": "De-colonisation",
+      "D": "International economic groupings"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Constitutional Development in Nigeria",
+   "questions": [
+    {
+     "ref": "2010 Q29",
+     "source": "JAMB 2010 Q29",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>One major weakness of the Independence Constitution is that it</p>",
+     "options": {
+      "A": "Failed to provide the country with full sovereignty",
+      "B": "Gave total independence to Nigeria",
+      "C": "Gave full powers to the Supreme Court in Nigeria",
+      "D": "Empowered Britain to continue to rule"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q30",
+     "source": "JAMB 2010 Q30",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The first law-making body in Nigeria after amalgamation was</p>",
+     "options": {
+      "A": "Nigerian Council",
+      "B": "National Assembly",
+      "C": "Legislative Council",
+      "D": "Regional Assembly"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q24",
+     "source": "JAMB 2014 Q24",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Before 1945, the component units of Nigeria were</p>",
+     "options": {
+      "A": "Regions",
+      "B": "Districts",
+      "C": "Provinces",
+      "D": "States"
+     },
+     "answer": "C",
+     "explanation": "Before the Richards Constitution created regions (1946), Nigeria was divided into provinces."
+    },
+    {
+     "ref": "2014 Q28",
+     "source": "JAMB 2014 Q28",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The division of powers between the federal and regional governments into exclusive, concurrent and residual lists was done by the</p>",
+     "options": {
+      "A": "1979 Constitution",
+      "B": "1999 Constitution",
+      "C": "Independence Constitution",
+      "D": "Republican"
+     },
+     "answer": "C",
+     "explanation": "The exclusive/concurrent/residual split began with the 1954 Lyttleton Constitution and was kept in 1960; of the options, the Independence Constitution fits."
+    },
+    {
+     "ref": "2017 Q12",
+     "source": "JAMB 2017 Q12",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Elective principle in Nigeria was first introduced by</p>",
+     "options": {
+      "A": "Richards Constitution",
+      "B": "Macpherson Constitution",
+      "C": "Lyttleton Constitution",
+      "D": "Clifford Constitution"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q20",
+     "source": "JAMB 2018 Q20",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>One major achievement of the Richards Constitution of Nigeria was that it</p>",
+     "options": {
+      "A": "United the North and South under a single legislature",
+      "B": "Provided for official African members of the Executive Council",
+      "C": "Allowed the participation of traditional rulers in government",
+      "D": "Introduced the elective principle"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q21",
+     "source": "JAMB 2018 Q21",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The 1954 Constitution of Nigeria made the country a true federation because it provided for</p>",
+     "options": {
+      "A": "The abolition of representation of white officials",
+      "B": "The election of all members of parliament",
+      "C": "A division of functions between the centre and the regions",
+      "D": "The post of a Prime Minister at the centre"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q22",
+     "source": "JAMB 2018 Q22",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The decision to separate Lagos from the Western Region and make it a neutral Territory was taken at the party constitutional conference</p>",
+     "options": {
+      "A": "1950 general conference",
+      "B": "1953 constitutional conference",
+      "C": "1954 constitutional conference",
+      "D": "1963 All party constitutional conference"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Post-Independence Constitutions",
+   "questions": [
+    {
+     "ref": "2011 Q30",
+     "source": "JAMB 2011 Q30",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The presidential system of government was introduced in Nigeria with the Constitution of</p>",
+     "options": {
+      "A": "1989",
+      "B": "1999",
+      "C": "1960",
+      "D": "1979"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q32",
+     "source": "JAMB 2011 Q32",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Under the 1963 Republican Constitution, the power of judicial review was vested in the</p>",
+     "options": {
+      "A": "President",
+      "B": "Chief Justice",
+      "C": "Supreme Court",
+      "D": "Parliament"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q29",
+     "source": "JAMB 2014 Q29",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The Nigerian Independence Constitution was modified by the</p>",
+     "options": {
+      "A": "1979 Constitution",
+      "B": "1963 Constitution",
+      "C": "1999 Constitution",
+      "D": "1989 Constitution"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q30",
+     "source": "JAMB 2014 Q30",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The President of Nigeria was indirectly elected through secret ballot for a period of five years by the senate in</p>",
+     "options": {
+      "A": "A.1979",
+      "B": "1983",
+      "C": "1960",
+      "D": "1963"
+     },
+     "answer": "D",
+     "explanation": "Under the 1963 Republican Constitution the President was elected by Parliament by secret ballot for five years."
+    },
+    {
+     "ref": "2015 Q18",
+     "source": "JAMB 2015 Q18",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>A major innovation of the 1979 Constitution was the</p>",
+     "options": {
+      "A": "Increase in constitutional power of elected officials",
+      "B": "Creation of more state",
+      "C": "Prohibition of cross-carpeting",
+      "D": "Introduction of presidential system"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q9",
+     "source": "JAMB 2016 Q9",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Cross-carpeting was first outlawed in which of the following constitutions?</p>",
+     "options": {
+      "A": "1963 constitution",
+      "B": "1979 constitution",
+      "C": "1960 constitution",
+      "D": "1999 constitution"
+     },
+     "answer": "B",
+     "explanation": "Cross-carpeting was first prohibited by the 1979 Constitution."
+    }
+   ]
+  },
+  {
+   "name": "Institutions of Government in Post-Independence Nigeria",
+   "questions": [
+    {
+     "ref": "2011 Q33",
+     "source": "JAMB 2011 Q33",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The rules and regulations of the civil service are called?</p>",
+     "options": {
+      "A": "General Order",
+      "B": "Bureaucratic Order",
+      "C": "Service Order",
+      "D": "Administrative Order"
+     },
+     "answer": "A",
+     "explanation": "The civil service rules are the General Orders (now the Public Service Rules)."
+    },
+    {
+     "ref": "2011 Q42",
+     "source": "JAMB 2011 Q42",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Under the 1999 Constitutions of the Federal Republic of Nigeria, the appointment and posting of members of election tribunal on the elections conducted by INEC is the responsibility of the</p>",
+     "options": {
+      "A": "Chairman, Independent National Electoral Commission",
+      "B": "President of Nigeria",
+      "C": "Chief Justice of Nigeria",
+      "D": "President, Court of Appeal"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q30",
+     "source": "JAMB 2012 Q30",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Members of the Senate in Nigeria's First Republic were</p>",
+     "options": {
+      "A": "Elected directly by the people",
+      "B": "Elected by electoral college",
+      "C": "Nominated by regional and federal governments",
+      "D": "Nominated by the president of the house"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q31",
+     "source": "JAMB 2012 Q31",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>In Nigeria, the agency mainly responsible for the maintenance of internal peace and security is the</p>",
+     "options": {
+      "A": "Army",
+      "B": "Navy",
+      "C": "Civil Defence Corps",
+      "D": "Police"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q32",
+     "source": "JAMB 2012 Q32",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The National Assembly in Nigeria is primarily responsible for</p>",
+     "options": {
+      "A": "Executing laws",
+      "B": "Interpreting laws",
+      "C": "Ratifying appointments",
+      "D": "Making laws"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q28",
+     "source": "JAMB 2013 Q28 (also 2016 Q46)",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>In Nigeria’s first republic, the prime minister was both the</p>",
+     "options": {
+      "A": "Head of state and commander- in-chief of the armed forces",
+      "B": "Commander-in-chief of the armed forces and party leader",
+      "C": "Head of state and party leader",
+      "D": "Head of government and a lawmaker"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q30",
+     "source": "JAMB 2013 Q30 (also 2016 Q48)",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Under Nigeria's Second Republic, the Senate was under the leadership of</p>",
+     "options": {
+      "A": "J.S. Tarka",
+      "B": "Joseph Wayas",
+      "C": "Godwin Ume-Ezeoke",
+      "D": "John Wash Pam"
+     },
+     "answer": "B",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Public Commissions",
+   "questions": [
+    {
+     "ref": "2010 Q32",
+     "source": "JAMB 2010 Q32",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A major shortcoming of the Ombudsman is</p>",
+     "options": {
+      "A": "Lack of adequate resources",
+      "B": "Lack of clear-cut mandate",
+      "C": "Its inability to restrain bureaucratic excesses",
+      "D": "Lack of executive power to enforce decisions"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q34",
+     "source": "JAMB 2011 Q34",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The Code of Conduct Bureau was essentially established to</p>",
+     "options": {
+      "A": "Reduce corruption in public life",
+      "B": "Protect the rights of public servants",
+      "C": "Enhance probity and accountability in public service",
+      "D": "Ensure the independence of the public service"
+     },
+     "answer": "C",
+     "explanation": "A (reduce corruption) is close; the Bureau's stated aim is probity and accountability in public life."
+    },
+    {
+     "ref": "2012 Q33",
+     "source": "JAMB 2012 Q33",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The major factor militating against the efficient operation of electoral commissions in Nigeria is</p>",
+     "options": {
+      "A": "Inadequate public support",
+      "B": "Population size",
+      "C": "Inadequate skilled manpower",
+      "D": "Excessive political interference"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q34",
+     "source": "JAMB 2012 Q34",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A major objective of the public Complaints Commission is</p>",
+     "options": {
+      "A": "Training and promotion of public servants",
+      "B": "Settlement of disputes among individuals",
+      "C": "Addressing the grievances of individuals and groups",
+      "D": "Fighting corruption and indiscipline"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q31",
+     "source": "JAMB 2013 Q31",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The Revenue Mobilization, Allocation and Fiscal Commission is statutorily empowered to determine the remuneration of</p>",
+     "options": {
+      "A": "Only elected representatives",
+      "B": "Political office holders",
+      "C": "Employees of public corporations",
+      "D": "All civil servants"
+     },
+     "answer": "B",
+     "explanation": "RMAFC fixes the remuneration of political office holders (1999 Constitution, Third Schedule)."
+    },
+    {
+     "ref": "2013 Q32",
+     "source": "JAMB 2013 Q32",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The primary function of the Code of Conduct Bureau is to</p>",
+     "options": {
+      "A": "Ensure minimum standard of morality",
+      "B": "Retain custody of declarations",
+      "C": "Receive declaration of assets",
+      "D": "Ensure due process by public officers"
+     },
+     "answer": "A",
+     "explanation": "The Bureau exists to maintain a high standard of morality in public business (1999 Constitution, Fifth Schedule); receiving and keeping asset declarations (B, C) are the means."
+    },
+    {
+     "ref": "2014 Q31",
+     "source": "JAMB 2014 Q31",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The main function of the Federal Character Commission in Nigeria is</p>",
+     "options": {
+      "A": "Providing free social services to the citizens",
+      "B": "Ensuring fair representation of all states in the public service",
+      "C": "Reviewing unfair administrative decisions",
+      "D": "Settling disputes among societies"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q32",
+     "source": "JAMB 2014 Q32",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The power of appointing the chairman of the Independent National Electoral Commission is vested in the</p>",
+     "options": {
+      "A": "Senate",
+      "B": "Judicial Council",
+      "C": "Council of State",
+      "D": "President"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q30",
+     "source": "JAMB 2015 Q30",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The Chairman of the Federal Character Commission is appointed by the</p>",
+     "options": {
+      "A": "Secretary to the Government of the Federation",
+      "B": "National Assembly",
+      "C": "Minister of Labour and Productivity",
+      "D": "President"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q3",
+     "source": "JAMB 2016 Q3",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Public Complaints Commission is responsible for</p>",
+     "options": {
+      "A": "Investigating the use of false document",
+      "B": "Entertaining complaints against public servant",
+      "C": "Arresting public servant",
+      "D": "Sentencing erring public servants"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q19",
+     "source": "JAMB 2017 Q19",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The Ombudsman aims at</p>",
+     "options": {
+      "A": "Offering qualitative educational services",
+      "B": "Rendering alternative dispute resolution services",
+      "C": "Providing qualitative job opportunities",
+      "D": "Entertaining complaints on abuse of public office"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q22",
+     "source": "JAMB 2017 Q22",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>A major objective of Public Complaints Commission is</p>",
+     "options": {
+      "A": "Creating fair opportunities for all government employees",
+      "B": "Training and promoting public servants",
+      "C": "Addressing grievances of individuals and groups",
+      "D": "Creating an efficient work environment"
+     },
+     "answer": "C",
+     "explanation": "Addressing the grievances of individuals and groups is the Public Complaints Commission's core aim."
+    }
+   ]
+  },
+  {
+   "name": "Political Parties and Party Politics in Post-Independence Nigeria",
+   "questions": [
+    {
+     "ref": "2010 Q33",
+     "source": "JAMB 2010 Q33",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>One of the strong points of the multiparty Nigeria's Fourth Republic</p>",
+     "options": {
+      "A": "The provision for a bicameral legislature",
+      "B": "Wider political participation",
+      "C": "Government interference",
+      "D": "Wider anti-democracy campaign"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q31",
+     "source": "JAMB 2011 Q31",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The Action Group crisis of 1963 led to the formation of</p>",
+     "options": {
+      "A": "UPP",
+      "B": "NEPU",
+      "C": "NPC",
+      "D": "NCNC"
+     },
+     "answer": "A",
+     "explanation": "Chief S. L. Akintola formed the United People's Party (UPP) after the 1962 Action Group crisis."
+    },
+    {
+     "ref": "2011 Q35",
+     "source": "JAMB 2011 Q35",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Which of the following political parties was the first to be formed when the ban on politics was lifted in 1978?</p>",
+     "options": {
+      "A": "NPP",
+      "B": "PRP",
+      "C": "NPN",
+      "D": "UPN"
+     },
+     "answer": "D",
+     "explanation": "Awolowo's UPN was launched on 22 September 1978, a day after the ban on politics was lifted, and is usually named the first."
+    },
+    {
+     "ref": "2012 Q35",
+     "source": "JAMB 2012 Q35",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The three registered political parties at the inception of Nigeria’s Fourth Republic were</p>",
+     "options": {
+      "A": "PDP, DPP and PPA",
+      "B": "PDP, AD and APP",
+      "C": "PDP, AD and PPA",
+      "D": "PDP, APP and AC"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q33",
+     "source": "JAMB 2013 Q33",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The party system practiced in Nigeria's Third Republic was</p>",
+     "options": {
+      "A": "Two-party",
+      "B": "Zero-party",
+      "C": "One-party",
+      "D": "Multi-party"
+     },
+     "answer": "A",
+     "explanation": "The Third Republic had two parties, the SDP and the NRC."
+    },
+    {
+     "ref": "2014 Q39",
+     "source": "JAMB 2014 Q39",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The option A4 model was used in the conduct of the</p>",
+     "options": {
+      "A": "1999 elections",
+      "B": "2007 elections",
+      "C": "1983 elections",
+      "D": "1993 elections"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q8",
+     "source": "JAMB 2015 Q8",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Which of the following political parties contested the 1993 Presidential Election?</p>",
+     "options": {
+      "A": "NRC and SDP",
+      "B": "AD and APP",
+      "C": "UNCP and NDP",
+      "D": "PRP and DPP"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q33",
+     "source": "JAMB 2015 Q33",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The party that formed a coalition with the NPC in the First Republic was</p>",
+     "options": {
+      "A": "AG",
+      "B": "NDC",
+      "C": "NEPU",
+      "D": "NCNC"
+     },
+     "answer": "D",
+     "explanation": "The NPC formed the 1959 coalition government with the NCNC."
+    },
+    {
+     "ref": "2015 Q41",
+     "source": "JAMB 2015 Q41",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The remote cause of the Action Group Crisis of 1962 was the</p>",
+     "options": {
+      "A": "Fear of domination",
+      "B": "Abolition of federalism",
+      "C": "Personality clash among its leaders",
+      "D": "Issue of self-government"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q41",
+     "source": "JAMB 2016 Q41",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Which of the following was adjudged as the most free and fair election in Nigeria?</p>",
+     "options": {
+      "A": "1999 elections",
+      "B": "1993 elections",
+      "C": "2007 elections",
+      "D": "1982 elections"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q13",
+     "source": "JAMB 2017 Q13",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The three major political parties of the First Republic can be said to have had</p>",
+     "options": {
+      "A": "National outlook",
+      "B": "Regional and ethnic undertone",
+      "C": "Governmental funding",
+      "D": "Religious and sectional appeals"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q24",
+     "source": "JAMB 2018 Q24",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Which of the following did not generate political crisis in Nigeria?</p>",
+     "options": {
+      "A": "Adoption of Abuja as the New Federal Capital",
+      "B": "Motion for self-government in 1956 by Enahoro",
+      "C": "1965 election in the Western Region",
+      "D": "1964 General Elections"
+     },
+     "answer": "A",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Nigerian Federalism",
+   "questions": [
+    {
+     "ref": "2010 Q35",
+     "source": "JAMB 2010 Q35",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>A major contentious issue confronting Nigerian federalism is</p>",
+     "options": {
+      "A": "Poverty",
+      "B": "Education",
+      "C": "Health care delivery",
+      "D": "Revenue allocation"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q36",
+     "source": "JAMB 2011 Q36",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The principle of federal character was adopted in order to promote equitable allocation of</p>",
+     "options": {
+      "A": "Positions and appointments among people of various regions",
+      "B": "Appointments between the North and the South",
+      "C": "Opportunities between the males and females",
+      "D": "Revenue between groups in the country"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q37",
+     "source": "JAMB 2011 Q37",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The component units of the Nigerian Federation comprise</p>",
+     "options": {
+      "A": "National assembly, military, police and civil service",
+      "B": "Constituency, ward, emirate and chiefdom",
+      "C": "Federal, state, local government and federal capital territory",
+      "D": "Federal capital territory, national assembly, supreme court and civil service"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q41",
+     "source": "JAMB 2011 Q41",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Under whose regime were Akwa-Ibom and Katsina States created?</p>",
+     "options": {
+      "A": "Gen Murtala Muhammed",
+      "B": "Gen Ibrahim Babangida",
+      "C": "Gen Sani Abacha",
+      "D": "Gen Yakubu Gowon"
+     },
+     "answer": "B",
+     "explanation": "Akwa Ibom and Katsina were created in 1987 under Babangida."
+    },
+    {
+     "ref": "2012 Q36",
+     "source": "JAMB 2012 Q36",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The Sharia legal system was first introduced in the Fourth Republic in</p>",
+     "options": {
+      "A": "Kano State",
+      "B": "Katsina State",
+      "C": "Zamfara State",
+      "D": "Sokoto State"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q37",
+     "source": "JAMB 2012 Q37",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Quota system and federal character principles were entrenched in the 1979 constitution to ensure</p>",
+     "options": {
+      "A": "Loyalty",
+      "B": "Economic empowerment",
+      "C": "Equity",
+      "D": "Even development"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q34",
+     "source": "JAMB 2013 Q34",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Nigeria adopted the federal system of government because of</p>",
+     "options": {
+      "A": "Uneven development",
+      "B": "The availability of limited resources",
+      "C": "The adoption of a stat religion",
+      "D": "The fear of domination of minorities"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q36",
+     "source": "JAMB 2013 Q36",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Nigeria became a federation of thirty-six state during the era of</p>",
+     "options": {
+      "A": "Abdulsalami Abubakar",
+      "B": "Yakubu Gowon",
+      "C": "Ibrahim Babangida",
+      "D": "Sani Abacha"
+     },
+     "answer": "D",
+     "explanation": "The 36-state structure came in 1996 under Abacha."
+    },
+    {
+     "ref": "2013 Q37",
+     "source": "JAMB 2013 Q37",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Which of the following headed the committee that recommended the suitability of Abuja as a new federal city?</p>",
+     "options": {
+      "A": "Justice Baba Ardo",
+      "B": "Justice Atanda Fatai Williams",
+      "C": "Justice Udo Udoma",
+      "D": "Justice Akinola Aguda"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q33",
+     "source": "JAMB 2014 Q33",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The NCNC and the NPC facilitated the creation of the</p>",
+     "options": {
+      "A": "Eastern Region",
+      "B": "Mid-west Region",
+      "C": "Northern Region",
+      "D": "Western Region"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q34",
+     "source": "JAMB 2014 Q34 (also 2016 Q34)",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>One of the major problems of Nigerian federalism is</p>",
+     "options": {
+      "A": "Pre-colonial administrative structure among the units of federation",
+      "B": "Lack of revenue to cater for the demands of the federation",
+      "C": "Inadequate manpower to fill vacancies",
+      "D": "Imbalance in the structure and sizes of units of federation"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q35",
+     "source": "JAMB 2014 Q35",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Which of the following was done during the Gowon administration to reduce regional structural imbalance in the federation?</p>",
+     "options": {
+      "A": "Formation of political parties",
+      "B": "Appointment of ministers",
+      "C": "Creation of states",
+      "D": "Increase in revenue allocation"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q15",
+     "source": "JAMB 2016 Q15",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>In its bid to reduce regional structural imbalance in the federation, Gowon administration</p>",
+     "options": {
+      "A": "Formed political parties",
+      "B": "Increased allocation",
+      "C": "Created states",
+      "D": "Appointed ministers"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q36",
+     "source": "JAMB 2016 Q36",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The NCNC and NPC facilitated the creation of the</p>",
+     "options": {
+      "A": "Eastern Region",
+      "B": "Northern Region",
+      "C": "Western",
+      "D": "Mid-West Region"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q18",
+     "source": "JAMB 2017 Q18",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>In 1987, Nigeria attained a federation of</p>",
+     "options": {
+      "A": "19 states",
+      "B": "12 states",
+      "C": "21 states",
+      "D": "30 states"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Public Corporations and Parastatals",
+   "questions": [
+    {
+     "ref": "2010 Q36",
+     "source": "JAMB 2010 Q36",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The main purpose of establishing public enterprises in Nigeria is to</p>",
+     "options": {
+      "A": "Increase government revenue",
+      "B": "Provide essential services",
+      "C": "Enrich the elite",
+      "D": "Compete with the private sector"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q37",
+     "source": "JAMB 2010 Q37",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Parastatals are established to</p>",
+     "options": {
+      "A": "Enhance entrepreneurial skills",
+      "B": "Maximize government profits",
+      "C": "Expand business transactions",
+      "D": "Render social services"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q38",
+     "source": "JAMB 2011 Q38",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>In Nigeria, privatization and commercialization policies were introduced to</p>",
+     "options": {
+      "A": "Hand over the control of commercial ventures to citizens",
+      "B": "Increase the asset base of government",
+      "C": "Divest government major control of commercial ventures",
+      "D": "Allow government control of the private sector"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q39",
+     "source": "JAMB 2011 Q39",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>An example of a public corporation in Nigeria is</p>",
+     "options": {
+      "A": "National Universities Commission",
+      "B": "Nigerian Television Authority",
+      "C": "National Population Commission",
+      "D": "First Bank of Nigeria"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q38",
+     "source": "JAMB 2012 Q38",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Workers in the public corporations are known as</p>",
+     "options": {
+      "A": "Civil servants",
+      "B": "Private employees",
+      "C": "Public servants",
+      "D": "Professional employees"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q39",
+     "source": "JAMB 2012 Q39",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The central objective of privatization in Nigeria is to</p>",
+     "options": {
+      "A": "Reduce the retrenchment of workers",
+      "B": "Encourage prompt payment of salaries",
+      "C": "Improve standard of living",
+      "D": "Improve the efficiency of enterprises"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q38",
+     "source": "JAMB 2013 Q38",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A public corporation is managed by</p>",
+     "options": {
+      "A": "A minister",
+      "B": "A general manager",
+      "C": "The board of governors",
+      "D": "The board of directors"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q36",
+     "source": "JAMB 2014 Q36 (also 2016 Q37) (also 2016 Q43)",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>A problem of public corporations in Nigeria is</p>",
+     "options": {
+      "A": "Wastage of resources",
+      "B": "Choice of leadership",
+      "C": "Public control",
+      "D": "Emphasis on subsidies"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q37",
+     "source": "JAMB 2014 Q37",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>One feature of public corporations that was weakened by privatization is</p>",
+     "options": {
+      "A": "Government control",
+      "B": "Social control",
+      "C": "National integration",
+      "D": "Social harmony"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q14",
+     "source": "JAMB 2015 Q14",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Public corporations are controlled by the legislature through</p>",
+     "options": {
+      "A": "Daily monitoring of their activities",
+      "B": "Discipline of staff",
+      "C": "Approval of their annual budgets",
+      "D": "Recruitment of staff"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q16",
+     "source": "JAMB 2016 Q16",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The administrative head of a public corporation is the</p>",
+     "options": {
+      "A": "General Manager",
+      "B": "Permanent Secretary",
+      "C": "Chairman",
+      "D": "Chief Executive"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q31",
+     "source": "JAMB 2016 Q31",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>One feature of public corporations that was weakened by privatization was</p>",
+     "options": {
+      "A": "Social harmony",
+      "B": "National integration",
+      "C": "Social control",
+      "D": "Government control"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q16",
+     "source": "JAMB 2017 Q16",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Public Corporations are mainly funded through</p>",
+     "options": {
+      "A": "Foreign aid",
+      "B": "Shareholders fund",
+      "C": "Internally generated funds",
+      "D": "Government subvention"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q17",
+     "source": "JAMB 2017 Q17",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is the oldest Public Corporation in Nigeria?</p>",
+     "options": {
+      "A": "Power Distribution Company of Nigeria",
+      "B": "Nigeria Mining Corporation",
+      "C": "Nigerian Railway Corporation",
+      "D": "Nigerian Postal Services"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Local Government",
+   "questions": [
+    {
+     "ref": "2010 Q38",
+     "source": "JAMB 2010 Q38",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The General-Purpose Committee of the local government is the</p>",
+     "options": {
+      "A": "Cabinet or the local government",
+      "B": "Local government public relations unit",
+      "C": "Body responsible for supervising self-help projects",
+      "D": "Body for awarding contracts"
+     },
+     "answer": "A",
+     "explanation": "The General Purpose Committee (chairman, supervisors and secretary) works as the local government's cabinet."
+    },
+    {
+     "ref": "2011 Q40",
+     "source": "JAMB 2011 Q40",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Following the reform of the Native Authority system in Northern Nigeria, traditional rulers became</p>",
+     "options": {
+      "A": "Council",
+      "B": "Chief-and-Council",
+      "C": "Prefects",
+      "D": "Chief-in-Council"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q29",
+     "source": "JAMB 2013 Q29",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Under the 1979 Constitution, statutory allocation of revenue to local government councils is the responsibility of the</p>",
+     "options": {
+      "A": "House of Assembly",
+      "B": "National Economic Council",
+      "C": "Federal Legislature",
+      "D": "Council of State"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q39",
+     "source": "JAMB 2013 Q39",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A major source of revenue in the post - 1976 local government in Nigeria is</p>",
+     "options": {
+      "A": "Internally generated revenue",
+      "B": "The federation account",
+      "C": "Grants and loans",
+      "D": "The joint state-local government account"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q38",
+     "source": "JAMB 2014 Q38",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>One of the main duties of the Local Government Service Commission is to</p>",
+     "options": {
+      "A": "Handle requests for the creation of more local governments",
+      "B": "Supervise and manage the personnel a local government",
+      "C": "Conduct election into Local Council",
+      "D": "Create an enabling working environment for council workers"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q1",
+     "source": "JAMB 2015 Q1",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The tenure of an elected chairman of local government is determined by the</p>",
+     "options": {
+      "A": "Federal Executive Council",
+      "B": "National Union of Local Government Employees",
+      "C": "National Assembly",
+      "D": "State House of Assembly"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q2",
+     "source": "JAMB 2015 Q2",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The 1976 Reforms made the local government the</p>",
+     "options": {
+      "A": "Second-tier of government",
+      "B": "First-tier of government",
+      "C": "Fourth-tier of government",
+      "D": "Third-tier of government"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q28",
+     "source": "JAMB 2016 Q28",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The three-tier system of Nigerian Federalism was formalised by the</p>",
+     "options": {
+      "A": "2004 Pension reform",
+      "B": "1963 Republic Constitution",
+      "C": "1951 Hicks-Phillipson Commission's Report",
+      "D": "1976 local government reform"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q32",
+     "source": "JAMB 2016 Q32",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>One of the main duties of the Local Government Service Commission is to</p>",
+     "options": {
+      "A": "Create enabling working environment for council workers",
+      "B": "Conduct election into Local Council",
+      "C": "Supervise and manage the personnel of local governments",
+      "D": "Handle request for the creation of more local governments"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q6",
+     "source": "JAMB 2017 Q6",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Shortage of trained personnel is a major problem of the</p>",
+     "options": {
+      "A": "Federal Government",
+      "B": "State Governments",
+      "C": "Regional Governments",
+      "D": "Local Governments"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q9",
+     "source": "JAMB 2017 Q9",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>A system of local council that allows for rotational leadership is known as</p>",
+     "options": {
+      "A": "Single executive",
+      "B": "Dual executive",
+      "C": "Multi executive",
+      "D": "Collegiate executive"
+     },
+     "answer": "D",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "The Military in Nigerian Politics",
+   "questions": [
+    {
+     "ref": "2010 Q39",
+     "source": "JAMB 2010 Q39",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The highest organ of the state during the Babangida Regime was the</p>",
+     "options": {
+      "A": "Provisional Ruling Council",
+      "B": "Supreme Military Council",
+      "C": "Armed Forces Ruling Council",
+      "D": "Federal Executive Council"
+     },
+     "answer": "C",
+     "explanation": "Babangida's highest organ was the Armed Forces Ruling Council (AFRC). The Provisional Ruling Council belonged to Abacha."
+    },
+    {
+     "ref": "2010 Q40",
+     "source": "JAMB 2010 Q40",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Decree 34 of 1966 was unacceptable to many Nigerians because it was</p>",
+     "options": {
+      "A": "Seen as an instrument of impoverishment",
+      "B": "Perceived to abolish the federal system",
+      "C": "Promulgated without consultation with the people",
+      "D": "Considered as alien"
+     },
+     "answer": "B",
+     "explanation": "Unification Decree No. 34 abolished the regions and made Nigeria unitary, which was seen as an end to federalism."
+    },
+    {
+     "ref": "2012 Q40",
+     "source": "JAMB 2012 Q40",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>Military intervention in Nigeria arose from</p>",
+     "options": {
+      "A": "Perceived incapability of civilians to govern",
+      "B": "International pressure for change",
+      "C": "The desire for a military government",
+      "D": "Civilian's desire to relinquish power"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q41",
+     "source": "JAMB 2012 Q41",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The first institution introduced by the military to exercise legislative power was the</p>",
+     "options": {
+      "A": "Supreme military council",
+      "B": "Armed forces ruling council",
+      "C": "Federal executive council",
+      "D": "Provisional ruling council"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q35",
+     "source": "JAMB 2013 Q35",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The highest policy the making body under the Gowon Regime was</p>",
+     "options": {
+      "A": "Armed Forces Ruling Council",
+      "B": "Provisional Ruling Council",
+      "C": "Supreme Military Council",
+      "D": "Federal Executive Council"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q40",
+     "source": "JAMB 2013 Q40",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The provisional Ruling Council was the highest ruling body during the regime of</p>",
+     "options": {
+      "A": "Muhammadu Buhari",
+      "B": "Ibrahim Babangida",
+      "C": "Murtala Muhammed",
+      "D": "Sani Abacha"
+     },
+     "answer": "D",
+     "explanation": "The Provisional Ruling Council was Abacha's (and Abubakar's) highest body."
+    },
+    {
+     "ref": "2015 Q24",
+     "source": "JAMB 2015 Q24",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Abolition of civil liberty is an attribute of</p>",
+     "options": {
+      "A": "Presidential government",
+      "B": "Parliamentary government",
+      "C": "Military government",
+      "D": "Republic government"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q25",
+     "source": "JAMB 2015 Q25",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>One of the agencies introduced by the military to promote national interest was the</p>",
+     "options": {
+      "A": "National Youth Service Corps",
+      "B": "Directorate of Mass Mobilization for Social and Economic Reconstruction",
+      "C": "Directorate of Food, Roads and Rural Infrastructure",
+      "D": "National Directorate for Employment"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q28",
+     "source": "JAMB 2015 Q28",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The Babangida Regime differed from Buhari Regime because in the former</p>",
+     "options": {
+      "A": "Governors were assisted by commissioners",
+      "B": "Ministers executed government policies",
+      "C": "Governors were members of the National Council of State",
+      "D": "The post of Chairman, Joint Chiefs of Staff was created"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q4",
+     "source": "JAMB 2017 Q4",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The Structural Adjustment Programme was introduced under the</p>",
+     "options": {
+      "A": "Babangida Regime",
+      "B": "Obasanjo Regime",
+      "C": "Buhari Regime",
+      "D": "Abacha Regime"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q20",
+     "source": "JAMB 2017 Q20",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The apex body under the military regime of Yakubu Gowon was</p>",
+     "options": {
+      "A": "Supreme military Council",
+      "B": "Federal Executive Council",
+      "C": "The Armed Forces Ruling Council",
+      "D": "The national Council of State"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q23",
+     "source": "JAMB 2018 Q23",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The first Head of State and Head of Government in Nigeria was</p>",
+     "options": {
+      "A": "Lord Fredick Lugard",
+      "B": "Alhaji Abubakar Tafawa Balewa",
+      "C": "General J.T.U. Aguiyi Ironsi",
+      "D": "Alhaji Shehu Shagari"
+     },
+     "answer": "C",
+     "explanation": "Aguiyi-Ironsi (1966) was the first to hold both posts. Balewa was head of government only; Shagari was the first executive president."
+    }
+   ]
+  },
+  {
+   "name": "Foreign Policy",
+   "questions": [
+    {
+     "ref": "2010 Q46",
+     "source": "JAMB 2010 Q46",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The head of Nigeria's foreign mission in a Commonwealth nation is known as</p>",
+     "options": {
+      "A": "High commissioner",
+      "B": "Charge d’affaires",
+      "C": "Ambassador",
+      "D": "Attaché"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q46",
+     "source": "JAMB 2013 Q46 (also 2016 Q20)",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>A representative of a Commonwealth country in another member state is known as</p>",
+     "options": {
+      "A": "Consul-General",
+      "B": "Ambassador",
+      "C": "Attache",
+      "D": "High Commissioner"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q46",
+     "source": "JAMB 2014 Q46",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Commonwealth nations are represented in other member nation by</p>",
+     "options": {
+      "A": "Attaches",
+      "B": "Charged affaires",
+      "C": "Ambassadors",
+      "D": "High commissioners"
+     },
+     "answer": "D",
+     "explanation": "Commonwealth members exchange High Commissioners, not ambassadors."
+    },
+    {
+     "ref": "2015 Q48",
+     "source": "JAMB 2015 Q48",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Which of the following assists the president in the formulation of foreign policies)?</p>",
+     "options": {
+      "A": "Ministry of Foreign Affair",
+      "B": "Ministry of Interior",
+      "C": "Ministry of Defence",
+      "D": "Ministry of justice"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q3",
+     "source": "JAMB 2017 Q3",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is a strategy of foreign policy implementation?</p>",
+     "options": {
+      "A": "Cultural integration",
+      "B": "Democratic elections",
+      "C": "Political representation",
+      "D": "Propaganda"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q40",
+     "source": "JAMB 2017 Q40",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Nigeria's action towards the external environment is embedded in her</p>",
+     "options": {
+      "A": "State policy",
+      "B": "Party policy",
+      "C": "Government policy",
+      "D": "Foreign policy"
+     },
+     "answer": "D",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Nigeria's Foreign Policy",
+   "questions": [
+    {
+     "ref": "2010 Q41",
+     "source": "JAMB 2010 Q41",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Nigeria broke diplomatic relations with France in 1961 because of</p>",
+     "options": {
+      "A": "France's atomic test in the Sahara Desert",
+      "B": "General de-Gaulle's negative attitude towards her",
+      "C": "Her poor relations with the Francophone countries",
+      "D": "France's diplomatic relations with Israel"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q42",
+     "source": "JAMB 2010 Q42",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>An attribute that Nigeria shares with most non-aligned countries is</p>",
+     "options": {
+      "A": "The state of her economy",
+      "B": "Her heterogeneous population",
+      "C": "Her large population",
+      "D": "Her large size"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q43",
+     "source": "JAMB 2011 Q43",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Rhodesia was the former name of</p>",
+     "options": {
+      "A": "Zimbabwe",
+      "B": "Swaziland",
+      "C": "Zambia",
+      "D": "Namibia"
+     },
+     "answer": "A",
+     "explanation": "\"Rhodesia\" (1965–1979) is today's Zimbabwe. Zambia was Northern Rhodesia."
+    },
+    {
+     "ref": "2011 Q44",
+     "source": "JAMB 2011 Q44",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The adoption of non- alignment as a principle of Nigeria's foreign policy was aimed at</p>",
+     "options": {
+      "A": "Promoting Nigeria's leadership aspiration in Africa",
+      "B": "Attaining equal status with the world powers",
+      "C": "Fulfilling a basic requirement for acceptance in the UN Security Council",
+      "D": "Insulating Nigeria against having to take side in the Cold War"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q41",
+     "source": "JAMB 2013 Q41",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Nigeria's non-alignment policy in the sixties lacked real substance because of her</p>",
+     "options": {
+      "A": "Afrocentric policy",
+      "B": "Poor economic potential",
+      "C": "Partnership with Asian countries",
+      "D": "Close ties with Britain"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q42",
+     "source": "JAMB 2013 Q42",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Under the Technical Aid Corps, Nigerian experts are deployed to</p>",
+     "options": {
+      "A": "African, the pacific and the Caribbean",
+      "B": "Europe, South America and Asia",
+      "C": "The pacific, the Caribbean and Europe",
+      "D": "Asia, Africa and the pacific"
+     },
+     "answer": "A",
+     "explanation": "The Technical Aid Corps (1987) serves African, Caribbean and Pacific (ACP) countries."
+    },
+    {
+     "ref": "2014 Q40",
+     "source": "JAMB 2014 Q40",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The review of Nigerian foreign policy under the Murtala- Obasanjo regime was done by</p>",
+     "options": {
+      "A": "Phillips Commission",
+      "B": "Udoji Committee",
+      "C": "Aboyade Committee",
+      "D": "Adedeji Committee"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q42",
+     "source": "JAMB 2014 Q42",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The technical Aids Corps was established during the regime of</p>",
+     "options": {
+      "A": "Muhammadu Buhari",
+      "B": "Olusegun Obasanjo",
+      "C": "Sani Abacha",
+      "D": "Ibrahim Babangida"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q27",
+     "source": "JAMB 2015 Q27",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Nigeria's foreign relation with Britain was strained during the Buhari Regime because</p>",
+     "options": {
+      "A": "Britain tested atomic bomb in the Sahara-desert",
+      "B": "Britain refused to recognize the regime",
+      "C": "Nigeria refused to export crude oil to Britain",
+      "D": "Nigeria wanted to forcefully extradite Alhaji Umar Dikko from Britain"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q40",
+     "source": "JAMB 2015 Q40",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The Babangida Regime re- established diplomatic ties with</p>",
+     "options": {
+      "A": "France",
+      "B": "Germany",
+      "C": "Israel",
+      "D": "Britain"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q21",
+     "source": "JAMB 2016 Q21",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The review of Nigerian foreign policy under the Murtala- Obasanjo regime wa done by</p>",
+     "options": {
+      "A": "Udoji committee",
+      "B": "Aboyade committee",
+      "C": "Okigbo committee",
+      "D": "Adedeji committee"
+     },
+     "answer": "D",
+     "explanation": "The 1976 review of foreign policy was done by the Adedeji Committee. Udoji reviewed the public service."
+    },
+    {
+     "ref": "2016 Q38",
+     "source": "JAMB 2016 Q38",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Nigeria's non-alignment policy in the sixties lacked real substance because of her</p>",
+     "options": {
+      "A": "Poor economic potential",
+      "B": "Close ties with Britain",
+      "C": "Afro centric policy",
+      "D": "Partnership with Asian countries"
+     },
+     "answer": "B",
+     "explanation": "Close ties with Britain (e.g. the 1960 Anglo-Nigerian Defence Pact) undercut Nigeria's early non-alignment."
+    },
+    {
+     "ref": "2016 Q44",
+     "source": "JAMB 2016 Q44",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The pro-west orientation of Nigeria's foreign policy was mainly because of her</p>",
+     "options": {
+      "A": "Historical development",
+      "B": "Geographical locations",
+      "C": "Social structure",
+      "D": "Economic under-development"
+     },
+     "answer": "A",
+     "explanation": "Nigeria's pro-West tilt came from its colonial history with Britain."
+    },
+    {
+     "ref": "2018 Q36",
+     "source": "JAMB 2018 Q36",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>In 1973, following an OAU resolution, Nigeria broke diplomatic relations with</p>",
+     "options": {
+      "A": "South Africa",
+      "B": "France",
+      "C": "Israel",
+      "D": "Cuba"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q37",
+     "source": "JAMB 2018 Q37",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Nigeria's foreign policy of non- alignment was a reaction to</p>",
+     "options": {
+      "A": "British imperialism",
+      "B": "East-West ideological competition",
+      "C": "Militarism of ex-colonial powers",
+      "D": "World poverty"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q38",
+     "source": "JAMB 2018 Q38",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Which of the following countries had a strained relationship with Nigeria over the Angolan crisis of 1975?</p>",
+     "options": {
+      "A": "The Soviet Union",
+      "B": "Tanzania",
+      "C": "The United States of America",
+      "D": "South Africa"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Nigeria's Relations with African Countries",
+   "questions": [
+    {
+     "ref": "2010 Q44",
+     "source": "JAMB 2010 Q44",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Nigeria was classified as a frontline state for</p>",
+     "options": {
+      "A": "Participating in peacekeeping in the Congo",
+      "B": "Supporting the liberation efforts in Southern Africa",
+      "C": "Spearheading the formation of the African Union",
+      "D": "Helping to end the crisis in Liberia"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q42",
+     "source": "JAMB 2012 Q42",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The main focus of Nigeria's foreign policy since independence centers on</p>",
+     "options": {
+      "A": "South- south cooperation",
+      "B": "Sub-regionalism",
+      "C": "Globalism",
+      "D": "Afrocentrism"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q43",
+     "source": "JAMB 2012 Q43",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The country that championed decolonization in Africa was</p>",
+     "options": {
+      "A": "Nigeria",
+      "B": "South Africa",
+      "C": "Ghana",
+      "D": "Kenya"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q44",
+     "source": "JAMB 2012 Q44",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>A major drawback to the NEPAD initiative is its</p>",
+     "options": {
+      "A": "Articulation by few African leaders",
+      "B": "Affiliation by few African union",
+      "C": "Inability to empower the youth",
+      "D": "Reliance on Western donors for funds"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q43",
+     "source": "JAMB 2013 Q43 (also 2016 Q19)",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The centre-piece of Nigeria's foreign policy covers only</p>",
+     "options": {
+      "A": "Europe",
+      "B": "Africa",
+      "C": "Latin America",
+      "D": "Asia"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q41",
+     "source": "JAMB 2014 Q41",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Which of the following is a guiding principle of Nigeria's foreign policy?</p>",
+     "options": {
+      "A": "Decolonisation of all African states",
+      "B": "Total opposition to the Cold War",
+      "C": "Posting of only carrier diplomats as envoys",
+      "D": "Interference in the affairs of African countries"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q43",
+     "source": "JAMB 2014 Q43",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The granting of asylum to Charles Taylor by Nigeria was to</p>",
+     "options": {
+      "A": "Control Liberia",
+      "B": "Protect Nigerians in Liberia",
+      "C": "Promote peace in Liberia",
+      "D": "Defy he western powers"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q44",
+     "source": "JAMB 2014 Q44",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Nigeria is regarded as a frontline state because she</p>",
+     "options": {
+      "A": "Sent troops for peacekeeping in Somalia",
+      "B": "Sent policemen for peacekeeping in Namibia",
+      "C": "Assisted the liberation struggle in Southern Africa",
+      "D": "Assisted ECOMOG troops in Liberia"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q15",
+     "source": "JAMB 2015 Q15",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>One of the reasons for the adoption of Africa as the centre piece of Nigeria's foreign policy is to</p>",
+     "options": {
+      "A": "Encourage rivalry in Africa",
+      "B": "Monopolize African economies",
+      "C": "Protect her domestic environment",
+      "D": "Challenge the major powers"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q22",
+     "source": "JAMB 2016 Q22",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>Nigeria placed Africa at the centre of her foreign policy because of her</p>",
+     "options": {
+      "A": "Role in Congo crisis",
+      "B": "Size and wealth",
+      "C": "Desire to dominate the continent",
+      "D": "Potential role in Africa"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q32",
+     "source": "JAMB 2017 Q32",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Which of the following Nigerian president initiated and facilitated the creation of NEPAD?</p>",
+     "options": {
+      "A": "Goodluck Jonathan",
+      "B": "Olusegun Obasanjo",
+      "C": "Umaru Musa Yar'Adua",
+      "D": "Mohammadu Buhari"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q39",
+     "source": "JAMB 2018 Q39",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>The major liberation organisation which fought for Namibia's independence was</p>",
+     "options": {
+      "A": "SWAPO",
+      "B": "ANC",
+      "C": "FRELIMO",
+      "D": "M.P.L.A"
+     },
+     "answer": "A",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "Nigeria in International Organizations",
+   "questions": [
+    {
+     "ref": "2010 Q43",
+     "source": "JAMB 2010 Q43",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>Nigeria spearheaded the formation of ECOWAS during the regime of ______</p>",
+     "options": {
+      "A": "Olusegun Obasanjo",
+      "B": "Yakubu Gowon",
+      "C": "Murtala Muhammed",
+      "D": "Ibrahim Babangida"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q45",
+     "source": "JAMB 2010 Q45",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The prominent role Nigeria played in the UN in the 70's earned her</p>",
+     "options": {
+      "A": "Non-permanent membership of the Security Council",
+      "B": "Permanent membership of the Security Council",
+      "C": "Permanent representation at the UN",
+      "D": "Chairmanship of the General Assembly"
+     },
+     "answer": "A",
+     "explanation": "Nigeria was a non-permanent Security Council member in 1978–79; it chaired the General Assembly only in 1989 (Joseph Garba)."
+    },
+    {
+     "ref": "2013 Q45",
+     "source": "JAMB 2013 Q45",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Nigeria's role in the African Union was most prominent during the regime of</p>",
+     "options": {
+      "A": "President Olusegun Obasanjo",
+      "B": "President Shehu Shagari",
+      "C": "President Umaru Yar'adua",
+      "D": "President Ibrahim Babangida"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q45",
+     "source": "JAMB 2014 Q45",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The reason behind Nigeria's suspension from the Commonwealth in 1995 was</p>",
+     "options": {
+      "A": "Socio-cultural",
+      "B": "Legal",
+      "C": "Political",
+      "D": "Economic"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q10",
+     "source": "JAMB 2015 Q10",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Which of these international organizations was Nigeria a founding member?</p>",
+     "options": {
+      "A": "UNO",
+      "B": "The Commonwealth",
+      "C": "NATO",
+      "D": "ECOWAS"
+     },
+     "answer": "D",
+     "explanation": "Nigeria joined the UN and the Commonwealth after they were founded; it co-founded ECOWAS in 1975."
+    },
+    {
+     "ref": "2015 Q11",
+     "source": "JAMB 2015 Q11",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Nigeria's role in ECOWAS was significant in dispute resolution in</p>",
+     "options": {
+      "A": "Liberia",
+      "B": "Nigeria",
+      "C": "The Gambia",
+      "D": "Senegal"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q23",
+     "source": "JAMB 2015 Q23",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>Which of these international organizations is Nigeria a member majorly because of her economic interest?</p>",
+     "options": {
+      "A": "UN",
+      "B": "Commonwealth",
+      "C": "AU",
+      "D": "OEC"
+     },
+     "answer": "D",
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "name": "International Organizations",
+   "questions": [
+    {
+     "ref": "2010 Q47",
+     "source": "JAMB 2010 Q47",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>One major function of the Authority of Heads of State and Government of ECOWAS is</p>",
+     "options": {
+      "A": "Organizing international conferences",
+      "B": "Appointing the Executive Secretary",
+      "C": "Appointing staff of the Secretariat",
+      "D": "Preparing the budget of the Community"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q48",
+     "source": "JAMB 2010 Q48",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The tenure of non-permanent members of the Security Council is</p>",
+     "options": {
+      "A": "5 years",
+      "B": "2 years",
+      "C": "4 years",
+      "D": "6 years"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2010 Q49",
+     "source": "JAMB 2010 Q49",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The Secretary -General of the United Nations is appointed by the</p>",
+     "options": {
+      "A": "Security council acting alone",
+      "B": "General Assembly on the recommendation of the Security Council",
+      "C": "Permanent members of the Security Council on the recommendation of the General Assembly",
+      "D": "General Assembly in plenary session"
+     },
+     "answer": "B",
+     "explanation": "The UN Secretary-General is appointed by the General Assembly on the recommendation of the Security Council (UN Charter, Art. 97)."
+    },
+    {
+     "ref": "2010 Q50",
+     "source": "JAMB 2010 Q50",
+     "year": 2010,
+     "difficulty": "medium",
+     "text": "<p>The approval of treaties and agreements of the Economic Community of West African States is the responsibility of the</p>",
+     "options": {
+      "A": "Secretariat",
+      "B": "ECOWAS Tribunal",
+      "C": "Council of Ministers",
+      "D": "Assembly of Heads of State and Government"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q46",
+     "source": "JAMB 2011 Q46",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Which of the following was the secretary general of OPEC?</p>",
+     "options": {
+      "A": "Jibril Aminu",
+      "B": "Aret Adams",
+      "C": "Dalhatu Bayero",
+      "D": "Rilwanu Lukman"
+     },
+     "answer": "D",
+     "explanation": "Rilwanu Lukman served as OPEC Secretary-General."
+    },
+    {
+     "ref": "2011 Q47",
+     "source": "JAMB 2011 Q47",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Which of the following countries pioneered the idea of ECOWAS alongside Nigeria?</p>",
+     "options": {
+      "A": "Liberia",
+      "B": "Togo",
+      "C": "Cote d'Ivoire",
+      "D": "Mali"
+     },
+     "answer": "B",
+     "explanation": "Gowon of Nigeria and Eyadema of Togo pioneered ECOWAS."
+    },
+    {
+     "ref": "2011 Q48",
+     "source": "JAMB 2011 Q48",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Which of the following international organizations were in existence before the Second World War?</p>",
+     "options": {
+      "A": "The UNO",
+      "B": "The OAU",
+      "C": "The League of Nations",
+      "D": "The ECOWAS"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q49",
+     "source": "JAMB 2011 Q49",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>The organ of the United Nations responsible for the approval of its annual budget is the</p>",
+     "options": {
+      "A": "Secretariat",
+      "B": "Security Council",
+      "C": "General Assembly",
+      "D": "Economic and Social Council"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2011 Q50",
+     "source": "JAMB 2011 Q50",
+     "year": 2011,
+     "difficulty": "medium",
+     "text": "<p>Each member state is represented on the Board of Governors of OPEC for a period of</p>",
+     "options": {
+      "A": "2 years",
+      "B": "3 years",
+      "C": "4 years",
+      "D": "1 year"
+     },
+     "answer": "A",
+     "explanation": "OPEC Governors are appointed for two-year terms."
+    },
+    {
+     "ref": "2012 Q45",
+     "source": "JAMB 2012 Q45",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The structures of the African Union include</p>",
+     "options": {
+      "A": "The court of justice, pan African congress and people’s Assembly",
+      "B": "Pan African parliament, the court of justice and the peace and security council",
+      "C": "Specialized Technical commission, the court of justice and humanitarian board",
+      "D": "People's Assembly, Humanitarian Board and the peace and security council"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q46",
+     "source": "JAMB 2012 Q46",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>ECOMOG at the initial stage of its intervention in Liberia was perceived as</p>",
+     "options": {
+      "A": "Neutral",
+      "B": "Incompetent",
+      "C": "Partisan",
+      "D": "Invaders"
+     },
+     "answer": "C",
+     "explanation": "Charles Taylor's NPFL and others saw ECOMOG as partisan, a Nigerian-led force opposed to Taylor."
+    },
+    {
+     "ref": "2012 Q47",
+     "source": "JAMB 2012 Q47",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>One of the programmes binding members of the Commonwealth is the</p>",
+     "options": {
+      "A": "Food and aid programme",
+      "B": "Cultural programme",
+      "C": "Agenda for peace",
+      "D": "Scholarship scheme"
+     },
+     "answer": "D",
+     "explanation": "The Commonwealth Scholarship and Fellowship Plan is the best-known programme binding members."
+    },
+    {
+     "ref": "2012 Q48",
+     "source": "JAMB 2012 Q48",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The African leader mostly credited for spearheading the formation of the African Union is</p>",
+     "options": {
+      "A": "Muammar Gaddafi",
+      "B": "Abdelaziz Bouteflika",
+      "C": "Abdoulaye Wade",
+      "D": "Thabo Mbeki"
+     },
+     "answer": "A",
+     "explanation": "Muammar Gaddafi drove the 1999 Sirte Declaration that led to the African Union."
+    },
+    {
+     "ref": "2012 Q49",
+     "source": "JAMB 2012 Q49",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>As part of the reforms in the UN, two slots were proposed in the Security Council for ______</p>",
+     "options": {
+      "A": "Asia",
+      "B": "Africa",
+      "C": "America",
+      "D": "Europe"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2012 Q50",
+     "source": "JAMB 2012 Q50",
+     "year": 2012,
+     "difficulty": "medium",
+     "text": "<p>The founding members of OPEC are</p>",
+     "options": {
+      "A": "Algeria, Iran, Iraq, Saudi Arabia and Kuwait",
+      "B": "Nigeria, Libya, Iraq and Saudi Arabia",
+      "C": "Venezuela, Nigeria, Libya, Iran and Iraq",
+      "D": "Saudi Arabia, Iran, Iraq Kuwait and Venezuela"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q44",
+     "source": "JAMB 2013 Q44 (also 2016 Q35)",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>Which of the following countries pioneered the establishment of ECOWAS alongside Nigeria?</p>",
+     "options": {
+      "A": "Ghana",
+      "B": "Togo",
+      "C": "Algeria",
+      "D": "Cameroun"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q47",
+     "source": "JAMB 2013 Q47 (also 2016 Q5)",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The organ of UN that promotes voluntary co-operation among member states in diverse areas is the</p>",
+     "options": {
+      "A": "International Court of Justice",
+      "B": "General Assembly",
+      "C": "Economic and Social Council",
+      "D": "Security Council"
+     },
+     "answer": "C",
+     "explanation": "The Economic and Social Council (ECOSOC) promotes economic and social co-operation."
+    },
+    {
+     "ref": "2013 Q48",
+     "source": "JAMB 2013 Q48",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The main representative body of the United Nations is the</p>",
+     "options": {
+      "A": "Security Council",
+      "B": "General Assembly",
+      "C": "Trusteeship Council",
+      "D": "Secretariat"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q49",
+     "source": "JAMB 2013 Q49",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>The AU differs from the OAU in having</p>",
+     "options": {
+      "A": "Effective tools for decision enforcement",
+      "B": "No permanent headquarters",
+      "C": "A minimum of divergent viewpoints",
+      "D": "No assembly of Heads of State"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2013 Q50",
+     "source": "JAMB 2013 Q50",
+     "year": 2013,
+     "difficulty": "medium",
+     "text": "<p>OPEC has strong influence with the</p>",
+     "options": {
+      "A": "EU",
+      "B": "ADB",
+      "C": "AU",
+      "D": "IMF"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q47",
+     "source": "JAMB 2014 Q47",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The UN succeeded the</p>",
+     "options": {
+      "A": "League of Nations",
+      "B": "Warsaw Pact",
+      "C": "NATO",
+      "D": "SEATO"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q48",
+     "source": "JAMB 2014 Q48",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The number of permanent members of the UN Security Council is</p>",
+     "options": {
+      "A": "Seven",
+      "B": "Eight",
+      "C": "Five",
+      "D": "Six"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2014 Q49",
+     "source": "JAMB 2014 Q49",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>The Secretary General of the OAU holds office for a renewable period of</p>",
+     "options": {
+      "A": "Five years",
+      "B": "Six years",
+      "C": "Three years",
+      "D": "Four years"
+     },
+     "answer": "D",
+     "explanation": "The OAU Secretary-General was appointed for a renewable four-year term."
+    },
+    {
+     "ref": "2014 Q50",
+     "source": "JAMB 2014 Q50",
+     "year": 2014,
+     "difficulty": "medium",
+     "text": "<p>Former colonies of Britain belong to the association known as</p>",
+     "options": {
+      "A": "Commonwealth",
+      "B": "OECD",
+      "C": "NATO",
+      "D": "European Union"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q19",
+     "source": "JAMB 2015 Q19",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The organ of the AU that prepares for the meeting of the Assembly of Heads of State and Government is the</p>",
+     "options": {
+      "A": "Commission of Mediation, Conciliation and Arbitration",
+      "B": "African Parliament",
+      "C": "Council of Ministers",
+      "D": "General Secretariat"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q26",
+     "source": "JAMB 2015 Q26",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>One of the main objectives of OPEC is to</p>",
+     "options": {
+      "A": "Assist multinational companies to monopolize market",
+      "B": "Protect the interest of multinational companies",
+      "C": "Stabilize the income of developing nations",
+      "D": "Fix and allocate production to member nations"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2015 Q47",
+     "source": "JAMB 2015 Q47",
+     "year": 2015,
+     "difficulty": "medium",
+     "text": "<p>The social and Cultural Affairs Commission is a specialised agency of the</p>",
+     "options": {
+      "A": "OPEC",
+      "B": "Commonwealth",
+      "C": "UN",
+      "D": "ECOWAS"
+     },
+     "answer": "D",
+     "explanation": "The Social and Cultural Affairs Commission is an ECOWAS commission."
+    },
+    {
+     "ref": "2016 Q30",
+     "source": "JAMB 2016 Q30",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The main representative body of the United Nations is the</p>",
+     "options": {
+      "A": "Security Council",
+      "B": "Secretariat",
+      "C": "Trusteeship",
+      "D": "General Assembly"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2016 Q47",
+     "source": "JAMB 2016 Q47",
+     "year": 2016,
+     "difficulty": "medium",
+     "text": "<p>The AU differs from the OAU in having</p>",
+     "options": {
+      "A": "No permanent headquarters",
+      "B": "Effective mechanisms for enforcing its decisions",
+      "C": "A minimum of divergent viewpoints",
+      "D": "No assembly of Heads of state"
+     },
+     "answer": "B",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q5",
+     "source": "JAMB 2017 Q5",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>To facilitate the effective achievement of its objectives, ECOWAS is operationally structured with</p>",
+     "options": {
+      "A": "Councils",
+      "B": "Panels",
+      "C": "Committees",
+      "D": "Commissions"
+     },
+     "answer": "A",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q11",
+     "source": "JAMB 2017 Q11",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>The political achievement of UN is the promotion of</p>",
+     "options": {
+      "A": "Economic development",
+      "B": "Educational development",
+      "C": "International peace and security",
+      "D": "Democratic institution"
+     },
+     "answer": "C",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q21",
+     "source": "JAMB 2017 Q21",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>One of the problems of the Commonwealth of Nations is lack of</p>",
+     "options": {
+      "A": "Finance",
+      "B": "Administrative structures",
+      "C": "Cultural heterogeneity",
+      "D": "Capacity to enforce decisions"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2017 Q38",
+     "source": "JAMB 2017 Q38",
+     "year": 2017,
+     "difficulty": "medium",
+     "text": "<p>Which of the following countries significantly contributed to the formation of ECOMOG?</p>",
+     "options": {
+      "A": "Ghana",
+      "B": "Gambia",
+      "C": "Liberia",
+      "D": "Nigeria"
+     },
+     "answer": "D",
+     "explanation": ""
+    },
+    {
+     "ref": "2018 Q40",
+     "source": "JAMB 2018 Q40",
+     "year": 2018,
+     "difficulty": "medium",
+     "text": "<p>Which of these international organisations is the predecessor of the United Nations?</p>",
+     "options": {
+      "A": "The European Economic Community",
+      "B": "The organisation of American States",
+      "C": "The League of Nations",
+      "D": "The North Atlantic Treaty Organisation"
+     },
+     "answer": "C",
+     "explanation": ""
+    }
+   ]
+  }
+ ]
+}
