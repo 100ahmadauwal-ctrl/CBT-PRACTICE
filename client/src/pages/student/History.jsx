@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { api, qs } from '../../lib/api';
 import { PageHeader, DataTable, Pagination, Tabs, Badge, EmptyState, ButtonLink } from '../../components/ui';
+import { paperSummary } from '../../components/PaperYears';
 import { useTableState } from '../../hooks/useCommon';
 import { formatDateTime } from '../../lib/format';
 
@@ -45,8 +46,12 @@ export default function History() {
             render: (a) => (
               <>
                 {a.subjects.map((s) => s.name).join(', ')}
-                {(a.topic || a.year) && (
-                  <span className="block text-[0.875rem] text-ink-muted">{[a.topic?.name, a.year].filter(Boolean).join(' · ')}</span>
+                {a.papers?.length > 0 ? (
+                  <span className="block text-[0.875rem] text-ink-muted">{[a.topic?.name, paperSummary(a.papers, a.subjects).text].filter(Boolean).join(' · ')}</span>
+                ) : (
+                  (a.topic || a.year) && (
+                    <span className="block text-[0.875rem] text-ink-muted">{[a.topic?.name, a.year].filter(Boolean).join(' · ')}</span>
+                  )
                 )}
               </>
             ),

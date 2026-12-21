@@ -15,6 +15,54 @@ async function setup({ perSubject = 6 } = {}) {
 }
 
 describe('Practice and mock mode', () => {
+  test('a past paper draws each subject from its chosen year, completed from other years when short', async () => {
+    const { agent, subjects } = await setup({ perSubject: 50 });
+    // Mathematics 2019 has only 12 questions; Physics 2019 has 45 (more than the 40 needed)
+    const extra = (s, n, year) =>
+      Question.insertMany(
+        Array.from({ length: n }, (_, i) => ({
+          subject: s._id, text: `${s.code} ${year} question ${i + 1}`, options: { A: 'a', B: 'b', C: 'c', D: 'd' }, correctAnswer: 'A', status: 'approved', year,
+        }))
+      );
+    await extra(subjects.mth, 12, 2019);
+    await extra(subjects.phy, 45, 2019);
+    const meta = (await agent.get('/api/practice/meta')).body.subjects;
+    expect(meta.find((s) => s.code === 'MTH').years.map((y) => y.year)).toEqual([2020, 2019]);
+
+    const res = await agent.post('/api/practice').send({
+      mode: 'mock',
+      subjectIds: [subjects.eng, subjects.mth, subjects.phy, subjects.chm].map((s) => String(s._id)),
+      years: [
+        { subject: String(subjects.mth._id), year: 2019 },
+        { subject: String(subjects.phy._id), year: 2019 },
+      ],
+    });
+    expect(res.status).toBe(201);
+    const bySubject = (s) => res.body.questions.filter((q) => q.subject === String(s._id));
+    // English is not tied to a year: 50 in the bank, all of them used (JAMB length 60)
+    expect(bySubject(subjects.eng)).toHaveLength(50);
+    // Mathematics: all 12 questions of 2019, then 28 from other years to reach 40
+    const mth = bySubject(subjects.mth);
+    expect(mth).toHaveLength(40);
+    expect(mth.filter((q) => q.text.includes('2019'))).toHaveLength(12);
+    // Physics: 40 of its 45 questions from 2019, none from other years
+    const phy = bySubject(subjects.phy);
+    expect(phy).toHaveLength(40);
+    expect(phy.every((q) => q.text.includes('2019'))).toBe(true);
+    expect(res.body.papers).toEqual([
+      { subject: String(subjects.mth._id), year: 2019, fromYear: 12, fromOtherYears: 28 },
+      { subject: String(subjects.phy._id), year: 2019, fromYear: 40, fromOtherYears: 0 },
+    ]);
+
+    // Practice in the JAMB length takes a year for each of several subjects too
+    const practice = await agent.post('/api/practice').send({
+      mode: 'practice', jamb: true, subjectIds: [String(subjects.mth._id)], years: [{ subject: String(subjects.mth._id), year: 2019 }],
+    });
+    expect(practice.status).toBe(201);
+    expect(practice.body.questions).toHaveLength(40);
+    expect(practice.body.papers[0]).toMatchObject({ year: 2019, fromYear: 12, fromOtherYears: 28 });
+  });
+
   test('subjects and topics are limited to the student combination on the server', async () => {
     const { agent, subjects } = await setup();
     const list = await agent.get('/api/subjects');

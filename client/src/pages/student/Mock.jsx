@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api, errorCode, errorMessage } from '../../lib/api';
 import { PageHeader, Button, Checkbox, Alert, ErrorState, SkeletonLines, Panel } from '../../components/ui';
 import { formatDuration } from '../../lib/format';
+import { PaperYears, yearsPayload } from '../../components/PaperYears';
 
 // JAMB format: 60 Use of English questions, 40 for each other subject; 2 hours for 180 questions (40 seconds each)
 const SECONDS_PER_QUESTION = 40;
@@ -13,6 +14,8 @@ export default function Mock() {
   const navigate = useNavigate();
   const meta = useQuery({ queryKey: ['practice', 'meta'], queryFn: () => api.get('/practice/meta').then((r) => r.data) });
   const [selected, setSelected] = useState([]);
+  // Past-paper year of each subject ('' = mixed years)
+  const [years, setYears] = useState({});
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
 
@@ -35,7 +38,8 @@ export default function Mock() {
     setBusy(true);
     setError(null);
     try {
-      const { data } = await api.post('/practice', { mode: 'mock', subjectIds: selected });
+      const chosen = subjects.filter((s) => selected.includes(s._id));
+      const { data } = await api.post('/practice', { mode: 'mock', subjectIds: selected, years: yearsPayload(chosen, years) });
       try {
         await document.documentElement.requestFullscreen?.();
       } catch (err) {
@@ -75,6 +79,16 @@ export default function Mock() {
             ))}
           </div>
         </Panel>
+        {selected.length > 0 && (
+          <Panel title="Past paper" description="Write the questions of one JAMB year, or mix questions from every year.">
+            <PaperYears
+              subjects={subjects.filter((s) => selected.includes(s._id))}
+              years={years}
+              onChange={setYears}
+              lengthOf={jambCount}
+            />
+          </Panel>
+        )}
         <Panel title="Length">
           <p>
             Like the real exam: 60 Use of English questions and 40 for each other subject. Each subject is scored out of 100, so four subjects give a

@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api, errorCode, errorMessage } from '../../lib/api';
 import { PageHeader, Button, Field, Select, Checkbox, Alert, ErrorState, SkeletonLines, Panel, EmptyState } from '../../components/ui';
 import { formatDuration } from '../../lib/format';
+import { PaperYears, yearsPayload } from '../../components/PaperYears';
 
 // JAMB length: 60 Use of English questions, 40 for every other subject
 const jambCount = (s) => (s.isCompulsory || s.code === 'ENG' ? 60 : 40);
@@ -14,6 +15,8 @@ export default function Practice() {
   const meta = useQuery({ queryKey: ['practice', 'meta'], queryFn: () => api.get('/practice/meta').then((r) => r.data) });
   const [selected, setSelected] = useState(params.get('subject') ? [params.get('subject')] : []);
   const [form, setForm] = useState({ topicId: params.get('topic') || '', year: '', count: 'jamb', timed: false });
+  // Past-paper year of each subject when several are practised together ('' = mixed years)
+  const [years, setYears] = useState({});
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
 
@@ -58,6 +61,7 @@ export default function Practice() {
         subjectIds: chosen.map((s) => s._id),
         topicId: (single && form.topicId) || undefined,
         year: (single && form.year) || undefined,
+        years: single ? undefined : yearsPayload(chosen, years),
         ...(form.count === 'jamb' ? { jamb: true } : { count: Number(form.count) }),
         timed: form.timed,
       });
@@ -125,6 +129,11 @@ export default function Practice() {
                 </Field>
               </>
             )}
+            {chosen.length > 1 && (
+              <div className="sm:col-span-3">
+                <PaperYears subjects={chosen} years={years} onChange={setYears} />
+              </div>
+            )}
             <Field label={chosen.length > 1 ? 'Questions per subject' : 'Number of questions'} required>
               <Select value={form.count} onChange={(e) => setForm({ ...form, count: e.target.value })}>
                 <option value="jamb">JAMB standard (English 60, others 40)</option>
@@ -144,7 +153,7 @@ export default function Practice() {
           </div>
           <p className="mt-3 text-[0.9375rem] text-ink-muted">
             {chosen.length > 1
-              ? `${chosen.length} subjects, up to ${total} questions in all. To practise one topic or year, choose a single subject.`
+              ? `${chosen.length} subjects, up to ${total} questions in all. To practise one topic, choose a single subject.`
               : `Up to ${total} questions.`}
           </p>
           <p className="mt-2 text-[0.9375rem] text-ink-muted">

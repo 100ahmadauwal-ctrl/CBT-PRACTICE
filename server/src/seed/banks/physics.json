@@ -1,0 +1,909 @@
+{
+  "subject": "PHY",
+  "source": "JAMB UTME Physics past questions 2015-2018 (EduPadi, answers checked)",
+  "topics": [
+    {
+      "name": "Measurements and Units",
+      "questions": [
+        {
+          "ref": "EduPadi 2015 Q24",
+          "source": "JAMB 2015 (EduPadi Q24)",
+          "year": 2015,
+          "difficulty": "medium",
+          "text": "<p>For what values of a, b and c is the unit of work, the joule, dimensionally the same as \\(M^aL^bT^c\\)?</p>",
+          "options": {
+            "A": "1, – 2, 1",
+            "B": "1, 2, – 2",
+            "C": "1, 1, –2",
+            "D": "2, 2, 1"
+          },
+          "answer": "B",
+          "explanation": "Work = force × distance = (kg m s⁻²)(m) = kg m² s⁻², i.e. M¹L²T⁻². So a = 1, b = 2, c = −2."
+        }
+      ]
+    },
+    {
+      "name": "Scalars and Vectors",
+      "questions": [
+        {
+          "ref": "EduPadi 2015 Q10",
+          "source": "JAMB 2015 (EduPadi Q10)",
+          "year": 2015,
+          "difficulty": "easy",
+          "text": "<p>A vector quantity is completely described only when its ______ and ______ are stated.</p>",
+          "options": {
+            "A": "Magnitude and motion",
+            "B": "Magnitude and direction",
+            "C": "Distance and specified displacement",
+            "D": "Moment and momentum"
+          },
+          "answer": "B",
+          "explanation": "A vector has both magnitude and direction."
+        }
+      ]
+    },
+    {
+      "name": "Motion",
+      "questions": [
+        {
+          "ref": "EduPadi 2015 Q30",
+          "source": "JAMB 2015 (EduPadi Q30)",
+          "year": 2015,
+          "difficulty": "medium",
+          "text": "<p>A mango falls from rest from a height of 50 m. How long does it take to reach the ground? (Take g = 10 m/s²)</p>",
+          "options": {
+            "A": "2 s",
+            "B": "3 s",
+            "C": "4 s",
+            "D": "3.2 s"
+          },
+          "answer": "D",
+          "explanation": "h = ½gt², so t = √(2h/g) = √(100/10) = √10 ≈ 3.2 s."
+        },
+        {
+          "ref": "EduPadi 2016 Q20",
+          "source": "JAMB 2016 (EduPadi Q20)",
+          "year": 2016,
+          "difficulty": "medium",
+          "text": "<p>What force must be exerted on a mass of 60 kg to give it an upward acceleration of 10 m s⁻²? (g = 10 m s⁻²)</p>",
+          "options": {
+            "A": "300N",
+            "B": "600N",
+            "C": "1200N",
+            "D": "400N"
+          },
+          "answer": "C",
+          "explanation": "F − mg = ma, so F = m(g + a) = 60 × 20 = 1200 N."
+        },
+        {
+          "ref": "EduPadi 2016 Q22",
+          "source": "JAMB 2016 (EduPadi Q22)",
+          "year": 2016,
+          "difficulty": "medium",
+          "text": "<p>A projectile is fired from ground level with a velocity of 300 m s⁻¹ at 30° to the horizontal. How long does it take to reach its maximum height? (g = 10 m s⁻²)</p>",
+          "options": {
+            "A": "30s",
+            "B": "20s",
+            "C": "25s",
+            "D": "15s"
+          },
+          "answer": "D",
+          "explanation": "t = u sin θ ÷ g = 300 × 0.5 ÷ 10 = 15 s."
+        },
+        {
+          "ref": "EduPadi 2018 Q45",
+          "source": "JAMB 2018 (EduPadi Q45)",
+          "year": 2018,
+          "difficulty": "medium",
+          "text": "<p>A ball of mass 800 g moving horizontally at 5 m/s hits a vertical wall and rebounds with the same speed. The impulse on the ball is</p>",
+          "options": {
+            "A": "0 kg m/s",
+            "B": "2 kg m/s",
+            "C": "4 kg m/s",
+            "D": "8 kg m/s"
+          },
+          "answer": "D",
+          "explanation": "Impulse = change in momentum = 0.8 × (5 − (−5)) = 8 kg m/s."
+        },
+        {
+          "ref": "EduPadi 2018 Q47",
+          "source": "JAMB 2018 (EduPadi Q47)",
+          "year": 2018,
+          "difficulty": "medium",
+          "text": "<p>A body of mass 100 g moving at 10 m s⁻¹ hits a wall and moves back at 2.0 m s⁻¹ in the opposite direction. Calculate the change in momentum.</p>",
+          "options": {
+            "A": "0.8Ns",
+            "B": "1.2Ns",
+            "C": "12.0Ns",
+            "D": "80.0Ns"
+          },
+          "answer": "B",
+          "explanation": "Δp = 0.1 × (10 − (−2)) = 0.1 × 12 = 1.2 N s. (Some answer keys give 0.8 N s, which ignores the change of direction.)"
+        }
+      ]
+    },
+    {
+      "name": "Gravitational Field",
+      "questions": [
+        {
+          "ref": "EduPadi 2016 Q4",
+          "source": "JAMB 2016 (EduPadi Q4)",
+          "year": 2016,
+          "difficulty": "medium",
+          "text": "<p>A satellite moves in a circular orbit of radius 4R round the earth. The acceleration of the satellite in terms of g is</p>",
+          "options": {
+            "A": "\\(\\frac{g}{16}\\)",
+            "B": "\\(\\frac{g}{4}\\)",
+            "C": "\\(\\frac{4}{g}\\)",
+            "D": "\\(\\frac{16}{g}\\)"
+          },
+          "answer": "A",
+          "explanation": "Gravitational acceleration varies as 1/r². At r = 4R it is g/4² = g/16."
+        }
+      ]
+    },
+    {
+      "name": "Equilibrium of Forces",
+      "questions": [
+        {
+          "ref": "EduPadi 2016 Q21",
+          "source": "JAMB 2016 (EduPadi Q21)",
+          "year": 2016,
+          "difficulty": "medium",
+          "text": "<p>A metre rule is pivoted at its midpoint. A 10 N weight hangs 30 cm from the midpoint. How far from the midpoint, on the other side, must a 15 N weight hang to balance the rule?</p>",
+          "options": {
+            "A": "30 cm",
+            "B": "10 cm",
+            "C": "20 cm",
+            "D": "25 cm"
+          },
+          "answer": "C",
+          "explanation": "Moments balance: 10 × 30 = 15 × d, so d = 20 cm."
+        }
+      ]
+    },
+    {
+      "name": "Work, Energy and Power",
+      "questions": [
+        {
+          "ref": "EduPadi 2017 Q24",
+          "source": "JAMB 2017 (EduPadi Q24)",
+          "year": 2017,
+          "difficulty": "easy",
+          "text": "<p>A man of mass 50 kg climbs a flight of stairs 5 m high in 5 seconds. If g = 10 m s⁻², the power he expends is</p>",
+          "options": {
+            "A": "100 W",
+            "B": "200 W",
+            "C": "400 W",
+            "D": "500 W"
+          },
+          "answer": "D",
+          "explanation": "P = mgh ÷ t = 50 × 10 × 5 ÷ 5 = 500 W."
+        }
+      ]
+    },
+    {
+      "name": "Friction",
+      "questions": []
+    },
+    {
+      "name": "Simple Machines",
+      "questions": [
+        {
+          "ref": "EduPadi 2016 Q8",
+          "source": "JAMB 2016 (EduPadi Q8)",
+          "year": 2016,
+          "difficulty": "easy",
+          "text": "<p>Which of the following statements is correct about a machine?</p>",
+          "options": {
+            "A": "Its efficiency is always greater than 1",
+            "B": "Its efficiency decreases as friction increases",
+            "C": "Its velocity ratio depends on friction",
+            "D": "Its mechanical advantage increases as friction increases"
+          },
+          "answer": "B",
+          "explanation": "More friction wastes more of the work put in, so the efficiency falls. Velocity ratio depends only on the machine’s geometry."
+        },
+        {
+          "ref": "EduPadi 2017 Q11",
+          "source": "JAMB 2017 (EduPadi Q11)",
+          "year": 2017,
+          "difficulty": "medium",
+          "text": "<p>A block and tackle has 6 pulleys. An effort of 50 N supports a load of 200 N. Calculate the efficiency of the machine.</p>",
+          "options": {
+            "A": "80.0%",
+            "B": "76.6%",
+            "C": "66.7%",
+            "D": "60.7%"
+          },
+          "answer": "C",
+          "explanation": "VR = number of pulleys = 6. MA = 200 ÷ 50 = 4. Efficiency = 4/6 × 100 = 66.7%."
+        },
+        {
+          "ref": "EduPadi 2018 Q43",
+          "source": "JAMB 2018 (EduPadi Q43)",
+          "year": 2018,
+          "difficulty": "medium",
+          "text": "<p>A pulley system has three pulleys in the fixed block and two in the movable block. If its efficiency is 72%, its mechanical advantage is</p>",
+          "options": {
+            "A": "36.0",
+            "B": "7.2",
+            "C": "5.0",
+            "D": "3.6"
+          },
+          "answer": "D",
+          "explanation": "VR = total number of pulleys = 5. MA = efficiency × VR = 0.72 × 5 = 3.6."
+        }
+      ]
+    },
+    {
+      "name": "Elasticity",
+      "questions": []
+    },
+    {
+      "name": "Pressure",
+      "questions": []
+    },
+    {
+      "name": "Liquids at Rest",
+      "questions": [
+        {
+          "ref": "EduPadi 2016 Q39",
+          "source": "JAMB 2016 (EduPadi Q39)",
+          "year": 2016,
+          "difficulty": "medium",
+          "text": "<p>A body which weighs 50 N in air displaces 3.7 kg of water when partly immersed in water. What is the upthrust on the body? (g = 10 m s⁻²)</p>",
+          "options": {
+            "A": "8.7N",
+            "B": "37.0N",
+            "C": "87.0N",
+            "D": "13.0N"
+          },
+          "answer": "B",
+          "explanation": "Upthrust = weight of water displaced = 3.7 × 10 = 37 N."
+        },
+        {
+          "ref": "EduPadi 2017 Q5",
+          "source": "JAMB 2017 (EduPadi Q5)",
+          "year": 2017,
+          "difficulty": "medium",
+          "text": "<p>Calculate the upthrust on an object of volume 50 cm³ completely immersed in a liquid of density 10³ kg m⁻³. (g = 10 m s⁻²)</p>",
+          "options": {
+            "A": "0.8N",
+            "B": "2.5N",
+            "C": "0.5N",
+            "D": "1.0N"
+          },
+          "answer": "C",
+          "explanation": "Upthrust = Vρg = 50 × 10⁻⁶ × 1000 × 10 = 0.5 N."
+        },
+        {
+          "ref": "EduPadi 2018 Q80",
+          "source": "JAMB 2018 (EduPadi Q80)",
+          "year": 2018,
+          "difficulty": "hard",
+          "text": "<p>An object weighs 30 N in air and 21 N in water. What is its weight when completely immersed in a liquid of relative density 1.4?</p>",
+          "options": {
+            "A": "25.2N",
+            "B": "17.4N",
+            "C": "12.6N",
+            "D": "9.0N"
+          },
+          "answer": "B",
+          "explanation": "Upthrust in water = 9 N. In the liquid the upthrust is 1.4 × 9 = 12.6 N, so the apparent weight is 30 − 12.6 = 17.4 N."
+        }
+      ]
+    },
+    {
+      "name": "Temperature and Its Measurement",
+      "questions": [
+        {
+          "ref": "EduPadi 2015 Q19",
+          "source": "JAMB 2015 (EduPadi Q19)",
+          "year": 2015,
+          "difficulty": "easy",
+          "text": "<p>Convert 45°C to kelvin</p>",
+          "options": {
+            "A": "318K",
+            "B": "250K",
+            "C": "184K",
+            "D": "120K"
+          },
+          "answer": "A",
+          "explanation": "T(K) = θ(°C) + 273 = 45 + 273 = 318 K."
+        }
+      ]
+    },
+    {
+      "name": "Thermal Expansion",
+      "questions": []
+    },
+    {
+      "name": "Gas Laws",
+      "questions": [
+        {
+          "ref": "EduPadi 2015 Q6",
+          "source": "JAMB 2015 (EduPadi Q6)",
+          "year": 2015,
+          "difficulty": "easy",
+          "text": "<p>The general gas law can be written as</p>",
+          "options": {
+            "A": "PV ÷ T = a constant",
+            "B": "PV = a constant",
+            "C": "v/t = a constant",
+            "D": "p/T = a constant"
+          },
+          "answer": "A",
+          "explanation": "The general gas law combines Boyle’s and Charles’ laws: PV/T is constant for a fixed mass of gas."
+        },
+        {
+          "ref": "EduPadi 2016 Q29",
+          "source": "JAMB 2016 (EduPadi Q29)",
+          "year": 2016,
+          "difficulty": "medium",
+          "text": "<p>What happens to the pressure of an ideal gas at constant volume if its temperature is reduced to −273 °C?</p>",
+          "options": {
+            "A": "It will decrease",
+            "B": "it will drop to zero",
+            "C": "It will increase",
+            "D": "It will remain constant"
+          },
+          "answer": "B",
+          "explanation": "−273 °C is absolute zero (0 K). Pressure is proportional to absolute temperature, so it drops to zero."
+        },
+        {
+          "ref": "EduPadi 2017 Q49",
+          "source": "JAMB 2017 (EduPadi Q49)",
+          "year": 2017,
+          "difficulty": "easy",
+          "text": "<p>The volume of a fixed mass of gas is 10 cm³ when its pressure is 400 cmHg. Find its volume when the pressure is 200 cmHg at the same temperature.</p>",
+          "options": {
+            "A": "30cm<sup>3</sup>",
+            "B": "40cm<sup>3</sup>",
+            "C": "50cm<sup>3</sup>",
+            "D": "20cm<sup>3</sup>"
+          },
+          "answer": "D",
+          "explanation": "Boyle’s law: P₁V₁ = P₂V₂, so V₂ = 400 × 10 ÷ 200 = 20 cm³."
+        }
+      ]
+    },
+    {
+      "name": "Quantity of Heat",
+      "questions": [
+        {
+          "ref": "EduPadi 2015 Q31",
+          "source": "JAMB 2015 (EduPadi Q31)",
+          "year": 2015,
+          "difficulty": "easy",
+          "text": "<p>A piece of zinc has a heat capacity of 40 J/K. What is its mass, given that the specific heat capacity of zinc is 380 J/(kg K)?</p>",
+          "options": {
+            "A": "0.11kg",
+            "B": "0.12kg",
+            "C": "0.13kg",
+            "D": "0.14kg"
+          },
+          "answer": "A",
+          "explanation": "Heat capacity = mc, so m = 40 ÷ 380 ≈ 0.11 kg."
+        },
+        {
+          "ref": "EduPadi 2016 Q14",
+          "source": "JAMB 2016 (EduPadi Q14)",
+          "year": 2016,
+          "difficulty": "easy",
+          "text": "<p>The heat required to raise the temperature of a given mass of a substance by 1 K is known as its</p>",
+          "options": {
+            "A": "specific heat capacity",
+            "B": "specific latent heat of vaporization",
+            "C": "specific latent heat of fusion",
+            "D": "heat capacity"
+          },
+          "answer": "D",
+          "explanation": "Heat capacity is for the whole body. Specific heat capacity is per kilogram."
+        },
+        {
+          "ref": "EduPadi 2018 Q66",
+          "source": "JAMB 2018 (EduPadi Q66)",
+          "year": 2018,
+          "difficulty": "medium",
+          "text": "<p>150 g of water at 60 °C is added to 300 g of water at 20 °C and stirred. Calculate the temperature of the mixture, neglecting heat losses.</p>",
+          "options": {
+            "A": "33 °C",
+            "B": "40 °C",
+            "C": "25 °C",
+            "D": "10 °C"
+          },
+          "answer": "A",
+          "explanation": "Heat lost = heat gained: 150(60 − T) = 300(T − 20). 9000 − 150T = 300T − 6000, so 450T = 15000 and T ≈ 33 °C."
+        }
+      ]
+    },
+    {
+      "name": "Change of State",
+      "questions": []
+    },
+    {
+      "name": "Vapours",
+      "questions": [
+        {
+          "ref": "EduPadi 2016 Q3",
+          "source": "JAMB 2016 (EduPadi Q3)",
+          "year": 2016,
+          "difficulty": "easy",
+          "text": "<p>What happens to a pool of water on a day when the humidity of the air is very low?</p>",
+          "options": {
+            "A": "Temperature decreases",
+            "B": "Slow evaporation",
+            "C": "Temperature increases",
+            "D": "Rapid evaporation"
+          },
+          "answer": "D",
+          "explanation": "Dry air is far from saturation, so water evaporates from the pool quickly."
+        }
+      ]
+    },
+    {
+      "name": "Structure of Matter and Kinetic Theory",
+      "questions": []
+    },
+    {
+      "name": "Heat Transfer",
+      "questions": [
+        {
+          "ref": "EduPadi 2018 Q70",
+          "source": "JAMB 2018 (EduPadi Q70)",
+          "year": 2018,
+          "difficulty": "easy",
+          "text": "<p>A room is heated by a charcoal fire. A person standing away from the fire is warmed mainly by</p>",
+          "options": {
+            "A": "Convection",
+            "B": "Radiation",
+            "C": "Conduction",
+            "D": "Reflection"
+          },
+          "answer": "B",
+          "explanation": "Heat reaches a person to the side of the fire mainly as infrared radiation; convection currents carry hot air upwards."
+        }
+      ]
+    },
+    {
+      "name": "Waves",
+      "questions": [
+        {
+          "ref": "EduPadi 2015 Q21",
+          "source": "JAMB 2015 (EduPadi Q21)",
+          "year": 2015,
+          "difficulty": "easy",
+          "text": "<p>Radio waves belong to the class of waves whose speed in air is about</p>",
+          "options": {
+            "A": "34m/s",
+            "B": "3 ×10<sup>6</sup>m/s",
+            "C": "3 ×10<sup>8</sup>m/s",
+            "D": "3 × 10<sup>-8</sup>m/s"
+          },
+          "answer": "C",
+          "explanation": "Radio waves are electromagnetic waves, which all travel at about 3 × 10⁸ m/s."
+        },
+        {
+          "ref": "EduPadi 2017 Q25",
+          "source": "JAMB 2017 (EduPadi Q25)",
+          "year": 2017,
+          "difficulty": "easy",
+          "text": "<p>A radio station broadcasts at a frequency of 600 kHz. If the speed of radio waves in air is 3 × 10⁸ m s⁻¹, calculate the wavelength.</p>",
+          "options": {
+            "A": "2.20 × 10\\(^3\\)m",
+            "B": "5.0 × 10\\(^2\\)m",
+            "C": "5.0 × 10\\(^5\\)m",
+            "D": "11.8 × 10\\(^{11}\\)m"
+          },
+          "answer": "B",
+          "explanation": "λ = v ÷ f = 3 × 10⁸ ÷ 6 × 10⁵ = 500 m = 5.0 × 10² m."
+        }
+      ]
+    },
+    {
+      "name": "Propagation of Sound Waves",
+      "questions": [
+        {
+          "ref": "EduPadi 2018 Q62",
+          "source": "JAMB 2018 (EduPadi Q62)",
+          "year": 2018,
+          "difficulty": "medium",
+          "text": "<p>A man hears the echo of his shout from a nearby hill 2 s after he shouts. If the frequency of his voice is 260 Hz and its wavelength is 1.29 m, how far away is the hill?</p>",
+          "options": {
+            "A": "330.0m",
+            "B": "335.4m",
+            "C": "660.0m",
+            "D": "670.8m"
+          },
+          "answer": "B",
+          "explanation": "v = fλ = 260 × 1.29 = 335.4 m/s. The sound travels there and back, so distance = vt/2 = 335.4 × 2 ÷ 2 = 335.4 m."
+        }
+      ]
+    },
+    {
+      "name": "Characteristics of Sound Waves",
+      "questions": []
+    },
+    {
+      "name": "Light Energy",
+      "questions": [
+        {
+          "ref": "EduPadi 2015 Q8",
+          "source": "JAMB 2015 (EduPadi Q8)",
+          "year": 2015,
+          "difficulty": "easy",
+          "text": "<p>Which of the following is NOT a luminous object?</p>",
+          "options": {
+            "A": "The sun",
+            "B": "The moon",
+            "C": "A lighted candle",
+            "D": "A star"
+          },
+          "answer": "B",
+          "explanation": "The moon gives no light of its own; it reflects sunlight. The others produce their own light."
+        },
+        {
+          "ref": "EduPadi 2016 Q6",
+          "source": "JAMB 2016 (EduPadi Q6)",
+          "year": 2016,
+          "difficulty": "medium",
+          "text": "<p>If the distance between an object and the pinhole of a pinhole camera is halved, the size of the image</p>",
+          "options": {
+            "A": "is quadrupled",
+            "B": "is halved",
+            "C": "remains the same",
+            "D": "is doubled"
+          },
+          "answer": "D",
+          "explanation": "Image height ÷ object height = image distance ÷ object distance. Halving the object distance doubles the image."
+        }
+      ]
+    },
+    {
+      "name": "Reflection of Light",
+      "questions": [
+        {
+          "ref": "EduPadi 2016 Q15",
+          "source": "JAMB 2016 (EduPadi Q15)",
+          "year": 2016,
+          "difficulty": "easy",
+          "text": "<p>A boy in a barber’s shop sits between two parallel mirrors. How many images will he see?</p>",
+          "options": {
+            "A": "Infinite",
+            "B": "Ten",
+            "C": "Eight",
+            "D": "Forty"
+          },
+          "answer": "A",
+          "explanation": "Number of images = 360/θ − 1. For parallel mirrors θ = 0°, so the number of images is infinite."
+        },
+        {
+          "ref": "EduPadi 2018 Q50",
+          "source": "JAMB 2018 (EduPadi Q50)",
+          "year": 2018,
+          "difficulty": "medium",
+          "text": "<p>An object is placed 20 cm from a concave mirror of focal length 10 cm. The linear magnification of the image is</p>",
+          "options": {
+            "A": "0",
+            "B": "\\(\\frac{1}{2}\\)",
+            "C": "1",
+            "D": "2"
+          },
+          "answer": "C",
+          "explanation": "The object is at 2f (the centre of curvature), so the image is also at 20 cm. Magnification = v/u = 20/20 = 1."
+        }
+      ]
+    },
+    {
+      "name": "Refraction of Light",
+      "questions": [
+        {
+          "ref": "EduPadi 2016 Q42",
+          "source": "JAMB 2016 (EduPadi Q42)",
+          "year": 2016,
+          "difficulty": "hard",
+          "text": "<p>An object 10 cm from a converging lens forms a virtual image with magnification 3. What is the focal length of the lens?</p>",
+          "options": {
+            "A": "10cm",
+            "B": "20cm",
+            "C": "25cm",
+            "D": "15cm"
+          },
+          "answer": "D",
+          "explanation": "The virtual image is 30 cm from the lens on the object side. Real-is-positive: 1/f = 1/10 − 1/30 = 2/30, so f = 15 cm."
+        },
+        {
+          "ref": "EduPadi 2018 Q54",
+          "source": "JAMB 2018 (EduPadi Q54)",
+          "year": 2018,
+          "difficulty": "medium",
+          "text": "<p>A ray of light passes from air into water with an angle of incidence of 30°. Find the angle of refraction if the refractive index of water is 4/3.</p>",
+          "options": {
+            "A": "15\\(^o\\)",
+            "B": "18\\(^o\\)",
+            "C": "22\\(^o\\)",
+            "D": "24\\(^o\\)"
+          },
+          "answer": "C",
+          "explanation": "sin r = sin 30° ÷ (4/3) = 0.5 × 0.75 = 0.375, so r ≈ 22°."
+        }
+      ]
+    },
+    {
+      "name": "Optical Instruments",
+      "questions": [
+        {
+          "ref": "EduPadi 2016 Q10",
+          "source": "JAMB 2016 (EduPadi Q10)",
+          "year": 2016,
+          "difficulty": "easy",
+          "text": "<p>What is the angular magnification of a telescope whose objective and eyepiece lenses have focal lengths of 30 cm and 3 cm respectively?</p>",
+          "options": {
+            "A": "60",
+            "B": "10",
+            "C": "30",
+            "D": "90"
+          },
+          "answer": "B",
+          "explanation": "M = f(objective) ÷ f(eyepiece) = 30 ÷ 3 = 10."
+        },
+        {
+          "ref": "EduPadi 2018 Q83",
+          "source": "JAMB 2018 (EduPadi Q83)",
+          "year": 2018,
+          "difficulty": "medium",
+          "text": "<p>The lens of a camera has a focal length of 20 cm. How far from the film must the lens be to give a sharp image of an object 100 cm away?</p>",
+          "options": {
+            "A": "17 cm",
+            "B": "20 cm",
+            "C": "25 cm",
+            "D": "100 cm"
+          },
+          "answer": "C",
+          "explanation": "1/v = 1/f − 1/u = 1/20 − 1/100 = 4/100, so v = 25 cm. (Some answer keys give 17 cm, which is wrong.)"
+        }
+      ]
+    },
+    {
+      "name": "Dispersion of Light and Colours",
+      "questions": [
+        {
+          "ref": "EduPadi 2015 Q15",
+          "source": "JAMB 2015 (EduPadi Q15)",
+          "year": 2015,
+          "difficulty": "easy",
+          "text": "<p>The primary colours of light are</p>",
+          "options": {
+            "A": "red, blue and green",
+            "B": "cyan, magenta and yellow",
+            "C": "black, blue and green",
+            "D": "none of these"
+          },
+          "answer": "A",
+          "explanation": "Red, green and blue light mix to give all other colours; cyan, magenta and yellow are the secondary colours."
+        },
+        {
+          "ref": "EduPadi 2016 Q34",
+          "source": "JAMB 2016 (EduPadi Q34)",
+          "year": 2016,
+          "difficulty": "medium",
+          "text": "<p>What colour is obtained when magenta light is mixed with green light?</p>",
+          "options": {
+            "A": "Yellow",
+            "B": "Blue",
+            "C": "White",
+            "D": "Red"
+          },
+          "answer": "C",
+          "explanation": "Magenta is red + blue. Adding green gives red + blue + green, which is white light."
+        }
+      ]
+    },
+    {
+      "name": "Electrostatics",
+      "questions": [
+        {
+          "ref": "EduPadi 2017 Q3",
+          "source": "JAMB 2017 (EduPadi Q3)",
+          "year": 2017,
+          "difficulty": "easy",
+          "text": "<p>Calculate the electric field intensity between two parallel plates with a potential difference of 6.5 V when they are 35 cm apart.</p>",
+          "options": {
+            "A": "18.57NC\\(^{-1}\\)",
+            "B": "53.06N C\\(^{-1}\\)",
+            "C": "2.28NC\\(^{-1}\\)",
+            "D": "0.80NC\\(^{-1}\\)"
+          },
+          "answer": "A",
+          "explanation": "E = V/d = 6.5 ÷ 0.35 ≈ 18.57 N C⁻¹ (V m⁻¹)."
+        }
+      ]
+    },
+    {
+      "name": "Capacitors",
+      "questions": []
+    },
+    {
+      "name": "Electric Cells",
+      "questions": []
+    },
+    {
+      "name": "Current Electricity",
+      "questions": []
+    },
+    {
+      "name": "Electrical Energy and Power",
+      "questions": [
+        {
+          "ref": "EduPadi 2017 Q44",
+          "source": "JAMB 2017 (EduPadi Q44)",
+          "year": 2017,
+          "difficulty": "medium",
+          "text": "<p>What is the cost of running seven 40 W lamps and five 80 W lamps for 12 hours if electrical energy costs ₦7.00 per kWh?</p>",
+          "options": {
+            "A": "N80.00",
+            "B": "N45.36",
+            "C": "N65.00",
+            "D": "N57.12"
+          },
+          "answer": "D",
+          "explanation": "Power = 7 × 40 + 5 × 80 = 680 W. Energy = 0.68 × 12 = 8.16 kWh. Cost = 8.16 × 7 = ₦57.12."
+        },
+        {
+          "ref": "EduPadi 2018 Q53",
+          "source": "JAMB 2018 (EduPadi Q53)",
+          "year": 2018,
+          "difficulty": "easy",
+          "text": "<p>What is the resistance of a 40 W car headlamp that draws current from a 12 V battery?</p>",
+          "options": {
+            "A": "0.3Ω",
+            "B": "3.3Ω",
+            "C": "3.6Ω",
+            "D": "4.8Ω"
+          },
+          "answer": "C",
+          "explanation": "R = V² ÷ P = 144 ÷ 40 = 3.6 Ω."
+        },
+        {
+          "ref": "EduPadi 2018 Q64",
+          "source": "JAMB 2018 (EduPadi Q64)",
+          "year": 2018,
+          "difficulty": "easy",
+          "text": "<p>A 40 W instrument has a resistance of 90 Ω. At what voltage should it be operated?</p>",
+          "options": {
+            "A": "60V",
+            "B": "150V",
+            "C": "225V",
+            "D": "360V"
+          },
+          "answer": "A",
+          "explanation": "P = V² ÷ R, so V = √(40 × 90) = √3600 = 60 V."
+        }
+      ]
+    },
+    {
+      "name": "Magnets and Magnetic Fields",
+      "questions": []
+    },
+    {
+      "name": "Force on a Current-Carrying Conductor",
+      "questions": [
+        {
+          "ref": "EduPadi 2016 Q2",
+          "source": "JAMB 2016 (EduPadi Q2)",
+          "year": 2016,
+          "difficulty": "medium",
+          "text": "<p>A charged particle moves in a uniform magnetic field. If it moves parallel to the field, its path will</p>",
+          "options": {
+            "A": "Be a straight line",
+            "B": "Curve inwards",
+            "C": "Be a parabola",
+            "D": "Curve outwards"
+          },
+          "answer": "A",
+          "explanation": "The magnetic force is qvB sin θ. Moving parallel to the field, θ = 0, so there is no force and the path stays a straight line."
+        }
+      ]
+    },
+    {
+      "name": "Electromagnetic Induction",
+      "questions": [
+        {
+          "ref": "EduPadi 2017 Q21",
+          "source": "JAMB 2017 (EduPadi Q21)",
+          "year": 2017,
+          "difficulty": "easy",
+          "text": "<p>Which of the following changes converts an a.c. generator (dynamo) into a d.c. generator?</p>",
+          "options": {
+            "A": "The number of turns in the coil is increased",
+            "B": "The strength of the field magnet is increased",
+            "C": "The slip rings are replaced with a split-ring commutator",
+            "D": "The coil is wound on a soft-iron armature"
+          },
+          "answer": "C",
+          "explanation": "A split-ring commutator reverses the connections every half turn, so the output current always flows the same way."
+        }
+      ]
+    },
+    {
+      "name": "Simple A.C. Circuits",
+      "questions": [
+        {
+          "ref": "EduPadi 2015 Q2",
+          "source": "JAMB 2015 (EduPadi Q2)",
+          "year": 2015,
+          "difficulty": "medium",
+          "text": "<p>What is the inductance \\(L\\) of an inductor whose reactance is 1 Ω at a frequency of \\(\\frac{50}{\\pi}\\) Hz?</p>",
+          "options": {
+            "A": "100 H",
+            "B": "0.01H",
+            "C": "10H",
+            "D": "1H"
+          },
+          "answer": "B",
+          "explanation": "X = 2πfL, so 1 = 2π × (50/π) × L = 100L and L = 0.01 H."
+        },
+        {
+          "ref": "EduPadi 2017 Q20",
+          "source": "JAMB 2017 (EduPadi Q20)",
+          "year": 2017,
+          "difficulty": "easy",
+          "text": "<p>If the r.m.s. voltage of an a.c. supply is 240 V, its peak voltage is about</p>",
+          "options": {
+            "A": "240 V",
+            "B": "340 V",
+            "C": "480 V",
+            "D": "57 600 V"
+          },
+          "answer": "B",
+          "explanation": "Peak = √2 × r.m.s. = 1.414 × 240 ≈ 340 V."
+        }
+      ]
+    },
+    {
+      "name": "Conduction through Liquids and Gases",
+      "questions": [
+        {
+          "ref": "EduPadi 2017 Q6",
+          "source": "JAMB 2017 (EduPadi Q6)",
+          "year": 2017,
+          "difficulty": "easy",
+          "text": "<p>Under what conditions are cathode rays produced in a discharge tube?</p>",
+          "options": {
+            "A": "High pressure and low voltage",
+            "B": "High pressure and high voltage",
+            "C": "Low pressure and low voltage",
+            "D": "Low pressure and high voltage"
+          },
+          "answer": "D",
+          "explanation": "Cathode rays are produced when a gas at very low pressure is subjected to a very high voltage."
+        }
+      ]
+    },
+    {
+      "name": "Elementary Modern Physics",
+      "questions": [
+        {
+          "ref": "EduPadi 2018 Q11",
+          "source": "JAMB 2018 (EduPadi Q11)",
+          "year": 2018,
+          "difficulty": "easy",
+          "text": "<p>What type of reaction is represented by \\({}^{2}_{1}X + {}^{2}_{1}Y \\rightarrow {}^{3}_{2}Z + {}^{1}_{0}n\\) + energy?</p>",
+          "options": {
+            "A": "fusion reaction",
+            "B": "fission reaction",
+            "C": "Chain reaction",
+            "D": "radioactive decay"
+          },
+          "answer": "A",
+          "explanation": "Two light nuclei join to form a heavier nucleus and release energy: nuclear fusion."
+        }
+      ]
+    },
+    {
+      "name": "Introductory Electronics",
+      "questions": []
+    }
+  ]
+}

@@ -34,6 +34,11 @@ const practiceStart = z
     subjectIds: z.array(objectId).max(4).optional(),
     topicId: optionalId,
     year: optionalInt(1978, 2100),
+    // Past paper: the year to draw from, for each subject (subjects not listed mix all years)
+    years: z
+      .array(z.object({ subject: objectId, year: z.coerce.number().int().min(1978).max(2100) }))
+      .max(4)
+      .optional(),
     count: z.coerce.number().int().min(5, 'Choose at least 5 questions.').max(60, 'Choose at most 60 questions.').default(20),
     // JAMB length: 60 Use of English questions, 40 for each other subject (overrides count)
     jamb: z.boolean().optional().default(false),

@@ -9,6 +9,11 @@ const practiceAttemptSchema = new mongoose.Schema(
     subjects: [{ type: ObjectId, ref: 'Subject' }],
     topic: { type: ObjectId, ref: 'Topic' },
     year: Number,
+    // Past papers written: the year of each subject, and how many questions came from it.
+    // A year with fewer questions in the bank than the JAMB length is completed from other years.
+    papers: [
+      { _id: false, subject: { type: ObjectId, ref: 'Subject' }, year: Number, fromYear: Number, fromOtherYears: Number },
+    ],
     questions: [
       {
         _id: false,

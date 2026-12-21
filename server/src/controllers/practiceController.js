@@ -98,7 +98,7 @@ exports.meta = asyncHandler(async (req, res) => {
 });
 
 exports.start = asyncHandler(async (req, res) => {
-  const { mode, subjectId, subjectIds, topicId, year, count, jamb, timed } = req.body;
+  const { mode, subjectId, subjectIds, topicId, year, years, count, jamb, timed } = req.body;
   const student = req.user;
   const requested = mode === 'practice' ? (subjectIds && subjectIds.length ? subjectIds : [subjectId]) : subjectIds;
   let subjects = [...new Set(requested.map(String))];
@@ -113,37 +113,36 @@ exports.start = asyncHandler(async (req, res) => {
   const subjectById = checks[2].value;
   // As in JAMB: Use of English (the compulsory subject) comes first
   subjects.sort((a, b) => Number(Boolean(subjectById.get(b)?.isCompulsory)) - Number(Boolean(subjectById.get(a)?.isCompulsory)));
-  // Every subject's questions are drawn at the same time
-  const sampleAll = (matchFor, sizeFor) =>
-    Promise.all(subjects.map((sid) => sample(matchFor(sid), sizeFor(sid)))).then((lists) => lists.flat());
+  const single = subjects.length === 1;
+  // The past-paper year of each subject: chosen per subject, or the one year of a single-subject practice
+  const yearOf = new Map((years || []).filter((y) => subjects.includes(String(y.subject))).map((y) => [String(y.subject), y.year]));
+  if (mode === 'practice' && single && year && !yearOf.has(subjects[0])) yearOf.set(subjects[0], year);
+  const topicOnly = mode === 'practice' && single && topicId;
 
-  let items = [];
-  if (mode === 'practice') {
-    // One subject (with optional topic and year), or several subjects at once with `count` questions from each
-    const single = subjects.length === 1;
-    items = await sampleAll(
-      (sid) => {
-        const match = { ...PRACTICE_MATCH, subject: oid(sid) };
-        if (single && topicId) match.topic = oid(topicId);
-        if (single && year) match.year = year;
-        return match;
-      },
-      (sid) => (jamb ? jambQuestionCount(subjectById.get(sid)) : count)
+  // JAMB length (60 Use of English, 40 for each other subject) in a mock exam or a "JAMB standard" practice
+  const needFor = (sid) => (mode === 'mock' || jamb ? jambQuestionCount(subjectById.get(sid)) : count);
+  const papers = new Map();
+  const draw = async (sid) => {
+    const need = needFor(sid);
+    const base = { ...PRACTICE_MATCH, subject: oid(sid) };
+    if (topicOnly) base.topic = oid(topicId);
+    const y = yearOf.get(sid);
+    if (!y) return sample(base, need);
+    const own = await sample({ ...base, year: y }, need);
+    // A year with fewer questions in the bank than needed is completed from the subject's other years
+    // (practice on one topic keeps to its topic and year instead)
+    const extra = own.length < need && !topicOnly ? await sample({ ...base, year: { $ne: y } }, need - own.length) : [];
+    papers.set(sid, { subject: oid(sid), year: y, fromYear: own.length, fromOtherYears: extra.length });
+    return [...own, ...extra];
+  };
+  // Every subject's questions are drawn at the same time
+  const items = (await Promise.all(subjects.map(draw))).flat();
+  if (!items.length) {
+    throw ApiError.notFound(
+      mode === 'practice' && single
+        ? 'There are no questions for this choice yet. Try another topic or year, or choose "All topics".'
+        : 'There are no practice questions for these subjects yet.'
     );
-    if (!items.length) {
-      throw ApiError.notFound(
-        single
-          ? 'There are no questions for this choice yet. Try another topic or year, or choose "All topics".'
-          : 'There are no practice questions for these subjects yet.'
-      );
-    }
-  } else {
-    // A mock exam follows the JAMB format: 60 Use of English questions, 40 for each other subject
-    items = await sampleAll(
-      (sid) => ({ ...PRACTICE_MATCH, subject: oid(sid) }),
-      (sid) => jambQuestionCount(subjectById.get(sid))
-    );
-    if (!items.length) throw ApiError.notFound('There are no practice questions for these subjects yet.');
   }
 
   const now = new Date();
@@ -154,7 +153,8 @@ exports.start = asyncHandler(async (req, res) => {
     mode,
     subjects,
     topic: subjects.length === 1 ? topicId : undefined,
-    year: subjects.length === 1 ? year : undefined,
+    year: subjects.length === 1 ? yearOf.get(subjects[0]) : undefined,
+    papers: subjects.filter((sid) => papers.has(sid)).map((sid) => papers.get(sid)),
     questions: items.map((q) => ({ question: q._id, subject: q.subject, topic: q.topic })),
     total: items.length,
     durationMinutes: minutes,
@@ -178,6 +178,7 @@ async function payload(attempt) {
     subjects,
     questions,
     total: attempt.total,
+    papers: attempt.papers || [],
     answers: Object.fromEntries(attempt.questions.filter((q) => q.answer).map((q) => [String(q.question), q.answer])),
   };
   // Practice mode reveals the answer for each question as soon as it is answered
@@ -329,6 +330,7 @@ async function review(attempt) {
     startedAt: attempt.startedAt,
     submittedAt: attempt.submittedAt,
     total: attempt.total,
+    papers: attempt.papers || [],
     answeredCount: attempt.answeredCount,
     correctCount: attempt.correctCount,
     score: attempt.score,
