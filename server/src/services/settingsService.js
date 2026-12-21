@@ -1,3 +1,4 @@
+const { liveImage } = require('./storageService');
 const Setting = require('../models/Setting');
 
 let cache = null;
@@ -31,7 +32,7 @@ function publicSettings(s) {
     schoolShortName: s.schoolShortName,
     motto: s.motto,
     address: s.address,
-    logoUrl: s.logo?.url || null,
+    logoUrl: liveImage(s.logo)?.url || null,
     requireSubscription: s.requireSubscription,
   };
 }

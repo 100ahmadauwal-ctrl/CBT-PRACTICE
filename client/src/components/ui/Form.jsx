@@ -72,7 +72,7 @@ export const Select = forwardRef(function Select({ invalid, className, children,
 export function Checkbox({ label, description, className, invalid, ...props }) {
   const id = useId();
   return (
-    <div className={cn('flex items-start gap-3', className)}>
+    <div className={cn('flex items-start gap-3', props.disabled && 'opacity-60', className)}>
       <input
         id={props.id || id}
         type="checkbox"
@@ -80,7 +80,7 @@ export function Checkbox({ label, description, className, invalid, ...props }) {
         aria-invalid={invalid || undefined}
         {...props}
       />
-      <label htmlFor={props.id || id} className="cursor-pointer">
+      <label htmlFor={props.id || id} className={props.disabled ? 'cursor-not-allowed' : 'cursor-pointer'}>
         <span className="font-medium">{label}</span>
         {description && <span className="block text-sm text-ink-muted">{description}</span>}
       </label>

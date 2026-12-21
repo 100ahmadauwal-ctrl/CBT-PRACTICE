@@ -204,7 +204,6 @@ export default function ExamResults() {
           className="mb-5"
           title="Average score by subject"
           description={selectedClass ? `${selectedClass.name}, out of 100 per subject.` : 'Out of 100 per subject.'}
-          height={Math.max(160, subjectData.length * 44)}
           table={
             <SimpleTable
               columns={[

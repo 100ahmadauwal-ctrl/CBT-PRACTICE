@@ -12,7 +12,7 @@ const { randomCode } = require('../utils/shuffle');
 const { audit } = require('../services/auditService');
 const { notifyUsers } = require('../services/notifyService');
 const { getSettings, clearSettingsCache, publicSettings } = require('../services/settingsService');
-const { uploadImage, deleteImage } = require('../services/storageService');
+const { uploadImage, deleteImage, liveImage } = require('../services/storageService');
 const { getActiveSubscription, grantSubscription } = require('../services/subscriptionService');
 const paystack = require('../services/paystackService');
 const { toCsv } = require('../services/importService');
@@ -26,7 +26,7 @@ exports.publicSettings = asyncHandler(async (req, res) => {
 
 exports.getSettings = asyncHandler(async (req, res) => {
   const s = await getSettings();
-  res.json({ ...s, integrations: { cloudinary: config.cloudinary.enabled, email: config.smtp.enabled, paystack: config.paystack.enabled } });
+  res.json({ ...s, logo: liveImage(s.logo), integrations: { cloudinary: config.cloudinary.enabled, email: config.smtp.enabled, paystack: config.paystack.enabled } });
 });
 
 exports.updateSettings = asyncHandler(async (req, res) => {

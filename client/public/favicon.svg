@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="#165E3C"/><path d="M8 22.5h16" stroke="#F6F6F3" stroke-width="2.4" stroke-linecap="round"/><path d="M21 10.5a6.5 6.5 0 1 0 0 8" fill="none" stroke="#F6F6F3" stroke-width="2.6" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Chalkline CBT">
+  <!-- Chalkboard-green tile -->
+  <rect width="64" height="64" rx="15" fill="#165E3C"/>
+  <!-- Open book: the left page in white, the right page slightly shaded; the gap is the spine -->
+  <path d="M30.8 19.6C25.4 16 18.6 14.7 11 15.3v31c7.5-.6 14.3.7 19.8 4.4z" fill="#FFFFFF"/>
+  <path d="M33.2 19.6C38.6 16 45.4 14.7 53 15.3v31c-7.5-.6-14.3.7-19.8 4.4z" fill="#DCEBE2"/>
+  <!-- Chalk tick for a correct answer: gold, edged in green so it stays clear on the white pages -->
+  <path d="M21.5 32.5l7.5 7.5L45 23.5" fill="none" stroke="#165E3C" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21.5 32.5l7.5 7.5L45 23.5" fill="none" stroke="#F2B544" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

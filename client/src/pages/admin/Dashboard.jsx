@@ -167,7 +167,7 @@ export default function AdminDashboard() {
         <ChartFrame
           title="Average score by subject"
           description="School exams in the last four months, out of 100."
-          height={Math.max(200, d.subjectAverages.length * 40)}
+          empty={d.subjectAverages.length ? null : 'No exam results in the last four months.'}
           table={
             <SimpleTable
               columns={[
@@ -179,11 +179,7 @@ export default function AdminDashboard() {
             />
           }
         >
-          {d.subjectAverages.length ? (
-            <Bars data={d.subjectAverages} xKey="subject" yKey="average" horizontal domain={[0, 100]} tooltipFormat={(v, p) => `Average ${v} from ${p.candidates} scripts`} />
-          ) : (
-            <p className="px-3 text-ink-muted">No exam results in the last four months.</p>
-          )}
+          <Bars data={d.subjectAverages} xKey="subject" yKey="average" horizontal domain={[0, 100]} tooltipFormat={(v, p) => `Average ${v} from ${p.candidates} scripts`} />
         </ChartFrame>
       </div>
 

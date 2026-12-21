@@ -163,6 +163,8 @@ exports.listTopics = asyncHandler(async (req, res) => {
     filter.subject = { $in: await getStudentSubjectIds(req.user._id) };
   }
   const topics = await Topic.find(filter).sort({ name: 1 }).populate('subject', 'name code').lean();
+  // Students are never told how many questions the bank holds
+  if (req.user.role === ROLES.STUDENT) return res.json({ items: topics, total: topics.length, page: 1, pages: 1, limit: topics.length });
   const counts = await Question.aggregate([
     { $match: { topic: { $in: topics.map((t) => t._id) }, status: 'approved' } },
     { $group: { _id: '$topic', count: { $sum: 1 } } },

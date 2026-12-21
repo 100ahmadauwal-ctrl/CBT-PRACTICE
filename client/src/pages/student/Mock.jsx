@@ -17,14 +17,13 @@ export default function Mock() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (meta.data) setSelected(meta.data.subjects.map((s) => s._id));
+    if (meta.data) setSelected(meta.data.subjects.filter((s) => s.hasQuestions).map((s) => s._id));
   }, [meta.data]);
 
   if (meta.isLoading) return <SkeletonLines lines={6} />;
   if (meta.isError) return <ErrorState message={errorMessage(meta.error)} onRetry={meta.refetch} />;
   const subjects = meta.data.subjects;
-  // A subject with a small bank gives all it has
-  const total = subjects.filter((s) => selected.includes(s._id)).reduce((n, s) => n + Math.min(jambCount(s), s.questionCount), 0);
+  const total = subjects.filter((s) => selected.includes(s._id)).reduce((n, s) => n + jambCount(s), 0);
   const minutes = Math.max(5, Math.ceil((total * SECONDS_PER_QUESTION) / 60));
 
   const start = async (e) => {
@@ -70,7 +69,8 @@ export default function Mock() {
                 checked={selected.includes(s._id)}
                 onChange={(e) => setSelected((list) => (e.target.checked ? [...list, s._id] : list.filter((x) => x !== s._id)))}
                 label={`${s.name}: ${jambCount(s)} questions`}
-                description={`${s.questionCount} practice questions in the bank`}
+                description={s.hasQuestions ? undefined : 'No practice questions yet'}
+                disabled={!s.hasQuestions}
               />
             ))}
           </div>

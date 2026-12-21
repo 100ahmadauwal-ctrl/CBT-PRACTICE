@@ -6,6 +6,7 @@ const config = require('../config/env');
 const { setAuthCookies, clearAuthCookies, verifyRefreshToken, REFRESH_COOKIE } = require('../services/tokenService');
 const { getStudentSubjects } = require('../services/combinationService');
 const { classMap, subjectMap } = require('../services/refData');
+const { liveImage } = require('../services/storageService');
 const { audit } = require('../services/auditService');
 const { sendMail } = require('../services/mailer');
 const { getSettings } = require('../services/settingsService');
@@ -37,6 +38,7 @@ async function buildMe(user) {
       .map((s) => ({ _id: s._id, name: s.name, code: s.code }));
   }
   if (subjects) safe.subjects = subjects;
+  safe.avatar = liveImage(doc.avatar) || undefined;
   return safe;
 }
 

@@ -59,6 +59,9 @@ export default function Analytics() {
             xKey="label"
             yKey="percent"
             yFormat={(v) => `${v}%`}
+            // The axis shows day and month; the tooltip gives the full date
+            xFormat={(v) => String(v).replace(/\s\d{4}$/, '')}
+            tooltipLabel={(label) => label}
             tooltipFormat={(v, p) => `${p.title || p.type}: ${v}%`}
           />
         </ChartFrame>
@@ -66,6 +69,7 @@ export default function Analytics() {
         <ChartFrame
           title="Accuracy by subject"
           description="Share of practice and mock questions you got right."
+          empty={subjectData.length ? null : 'Answer some practice questions to see your accuracy in each subject.'}
           table={
             <SimpleTable
               columns={[

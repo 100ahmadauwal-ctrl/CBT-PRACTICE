@@ -73,7 +73,10 @@ async function practiceStats(subjectIds) {
   return out;
 }
 
-/** Subjects, topics (with question counts) and years the student can practise. */
+/**
+ * Subjects, topics and years the student can practise. Only topics and years that have
+ * questions are listed; the number of questions in the bank is never shown to students.
+ */
 exports.meta = asyncHandler(async (req, res) => {
   const subjects = await getStudentSubjects(req.user._id);
   const [stats, topicTable] = await Promise.all([practiceStats(subjects.map((s) => s._id)), topicMap()]);
@@ -82,13 +85,13 @@ exports.meta = asyncHandler(async (req, res) => {
       const st = stats.get(String(s._id));
       return {
         ...s,
-        questionCount: st.total,
-        topics: [...st.topics]
-          .map(([id, n]) => ({ topic: topicTable.get(id), questionCount: n }))
-          .filter((t) => t.topic && String(t.topic.subject) === String(s._id))
-          .sort((a, b) => a.topic.name.localeCompare(b.topic.name))
-          .map((t) => ({ _id: t.topic._id, name: t.topic.name, questionCount: t.questionCount })),
-        years: [...st.years].map(([y, n]) => ({ year: y, questionCount: n })).sort((a, b) => b.year - a.year),
+        hasQuestions: st.total > 0,
+        topics: [...st.topics.keys()]
+          .map((id) => topicTable.get(id))
+          .filter((t) => t && String(t.subject) === String(s._id))
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .map((t) => ({ _id: t._id, name: t.name })),
+        years: [...st.years.keys()].sort((a, b) => b - a).map((year) => ({ year })),
       };
     }),
   });

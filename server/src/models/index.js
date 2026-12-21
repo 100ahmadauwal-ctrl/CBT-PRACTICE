@@ -16,4 +16,5 @@ module.exports = {
   AuditLog: require('./AuditLog'),
   Setting: require('./Setting'),
   ProctorCapture: require('./ProctorCapture'),
+  StoredFile: require('./StoredFile'),
 };

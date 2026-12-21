@@ -14,6 +14,7 @@ const { apiLimiter } = require('./middleware/rateLimit');
 const { notFound, errorHandler } = require('./middleware/error');
 const { paystackWebhook } = require('./controllers/adminController');
 
+const { serveStoredFile } = require('./services/storageService');
 function createApp() {
   const app = express();
   app.set('trust proxy', 1);
@@ -39,6 +40,9 @@ function createApp() {
   if (!config.isTest) app.use(morgan(config.isProd ? 'combined' : 'dev'));
 
   app.use('/uploads', express.static(path.resolve(__dirname, '../uploads'), { maxAge: '7d', index: false, dotfiles: 'deny' }));
+
+  // Uploaded images kept in the database (public, cached by browsers; not rate-limited like the API)
+  app.get('/api/files/:id', serveStoredFile);
 
   app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected', time: new Date().toISOString() });

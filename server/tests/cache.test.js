@@ -57,14 +57,26 @@ describe('in-memory caches', () => {
     expect(after.body.user.subjects.map((s) => s.code)).toEqual(['ENG', 'BIO', 'MTH', 'PHY']);
   });
 
-  test('practice counts follow new and removed questions', async () => {
+  test('practice choices follow new and removed questions, and never show the bank size', async () => {
     const { subjects, agent } = await setup();
-    const count = async () => (await agent.get('/api/practice/meta')).body.subjects.find((s) => s.code === 'MTH').questionCount;
-    expect(await count()).toBe(3);
-    await Question.create({ subject: subjects.mth._id, text: 'New one', options: { A: 'a', B: 'b', C: 'c', D: 'd' }, correctAnswer: 'A', status: 'approved' });
-    expect(await count()).toBe(4);
+    const mth = async () => {
+      const res = await agent.get('/api/practice/meta');
+      expect(JSON.stringify(res.body)).not.toMatch(/questionCount|"count"/);
+      return res.body.subjects.find((s) => s.code === 'MTH');
+    };
+    expect((await mth()).hasQuestions).toBe(true);
+    expect((await mth()).years).toEqual([{ year: 2020 }]);
+    await Question.create({ subject: subjects.mth._id, year: 2015, text: 'New one', options: { A: 'a', B: 'b', C: 'c', D: 'd' }, correctAnswer: 'A', status: 'approved' });
+    expect((await mth()).years).toEqual([{ year: 2020 }, { year: 2015 }]);
     await Question.deleteMany({ subject: subjects.mth._id });
-    expect(await count()).toBe(0);
+    const after = await mth();
+    expect(after.hasQuestions).toBe(false);
+    expect(after.topics).toEqual([]);
+    expect(after.years).toEqual([]);
+
+    const topics = await agent.get('/api/topics');
+    expect(topics.status).toBe(200);
+    expect(JSON.stringify(topics.body)).not.toMatch(/questionCount/);
   });
 
   test('a changed answer key is used for marking at once', async () => {

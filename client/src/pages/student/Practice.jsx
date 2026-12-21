@@ -18,7 +18,8 @@ export default function Practice() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (meta.data && !selected.length && meta.data.subjects[0]) setSelected([meta.data.subjects[0]._id]);
+    const first = meta.data?.subjects.find((s) => s.hasQuestions);
+    if (first && !selected.length) setSelected([first._id]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [meta.data]);
 
@@ -92,7 +93,8 @@ export default function Practice() {
                 checked={selected.includes(s._id)}
                 onChange={(e) => toggle(s._id, e.target.checked)}
                 label={s.name}
-                description={`${s.questionCount} questions available`}
+                description={s.hasQuestions ? undefined : 'No practice questions yet'}
+                disabled={!s.hasQuestions}
               />
             ))}
           </div>
@@ -106,7 +108,7 @@ export default function Practice() {
                     <option value="">All topics</option>
                     {single.topics.map((t) => (
                       <option key={t._id} value={t._id}>
-                        {t.name} ({t.questionCount})
+                        {t.name}
                       </option>
                     ))}
                   </Select>
@@ -116,7 +118,7 @@ export default function Practice() {
                     <option value="">Any year</option>
                     {single.years.map((y) => (
                       <option key={y.year} value={y.year}>
-                        {y.year} ({y.questionCount})
+                        {y.year}
                       </option>
                     ))}
                   </Select>
@@ -143,7 +145,7 @@ export default function Practice() {
           <p className="mt-3 text-[0.9375rem] text-ink-muted">
             {chosen.length > 1
               ? `${chosen.length} subjects, up to ${total} questions in all. To practise one topic or year, choose a single subject.`
-              : `Up to ${total} questions. If there are fewer than that, you will get all that are available.`}
+              : `Up to ${total} questions.`}
           </p>
           <p className="mt-2 text-[0.9375rem] text-ink-muted">
             Practice uses the same screen as the real exam: subject tabs, the question grid, the calculator and the keyboard keys. Each answer is marked at once

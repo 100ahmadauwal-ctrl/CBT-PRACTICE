@@ -1,8 +1,12 @@
+const fs = require('fs');
+const path = require('path');
 const ExcelJS = require('exceljs');
 const PDFDocument = require('pdfkit');
 const { formatDateTime } = require('../utils/time');
 
 const BRAND = '#165E3C';
+// The app's logo (same artwork as the web app icons), read once
+const LOGO = fs.readFileSync(path.join(__dirname, '../assets/logo.png'));
 
 /**
  * rows: [{ position, outOf, regNumber, name, className, scores: { [subjectId]: number|null }, score, submittedAt }]
@@ -41,13 +45,13 @@ async function resultsWorkbook({ schoolName, exam, subjects, rows }) {
   return wb.xlsx.writeBuffer();
 }
 
+/** Gathers the PDF into a Buffer. Call doc.end() once everything has been drawn. */
 function collect(doc) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     doc.on('data', (c) => chunks.push(c));
     doc.on('end', () => resolve(Buffer.concat(chunks)));
     doc.on('error', reject);
-    doc.end();
   });
 }
 
@@ -107,6 +111,7 @@ function resultsPdf({ schoolName, exam, subjects, rows }) {
   });
 
   if (!rows.length) doc.fontSize(10).text('No submitted scripts yet.', startX, y);
+  doc.end();
   return done;
 }
 
@@ -119,6 +124,10 @@ function resultSlipPdf({ settings, exam, student, className, subjectRows, total,
   const left = doc.page.margins.left;
   const width = doc.page.width - left * 2;
 
+  // The app logo, centred above the school name
+  const logoSize = 34;
+  doc.image(LOGO, left + (width - logoSize) / 2, doc.y, { width: logoSize, height: logoSize });
+  doc.y += logoSize + 6;
   doc.fontSize(15).fillColor(BRAND).font('Helvetica-Bold').text(settings.schoolName, { align: 'center' });
   if (settings.motto) doc.fontSize(9).fillColor('#444').font('Helvetica-Oblique').text(settings.motto, { align: 'center' });
   if (settings.address) doc.fontSize(9).font('Helvetica').text(settings.address, { align: 'center' });
@@ -168,6 +177,7 @@ function resultSlipPdf({ settings, exam, student, className, subjectRows, total,
   doc.text('______________________________', left, y + 40);
   doc.text('Exam Officer / Principal', left, y + 54);
   doc.text(`Printed ${formatDateTime(new Date())}`, left, y + 54, { width, align: 'right' });
+  doc.end();
   return done;
 }
 
