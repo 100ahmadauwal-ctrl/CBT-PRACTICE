@@ -6,6 +6,10 @@ const examSubjectSchema = new mongoose.Schema(
   {
     subject: { type: ObjectId, ref: 'Subject', required: true },
     questionCount: { type: Number, required: true, min: 1, max: 100 },
+    // Where random questions are drawn from: one exam bank (none = every exam question of the subject)
+    bank: { type: ObjectId, ref: 'QuestionBank' },
+    // Only these topics (none = all topics). The questions are spread evenly across them.
+    topics: [{ type: ObjectId, ref: 'Topic' }],
     // The fixed question set for this subject. Picked by hand, or drawn at random
     // from the bank when the exam is published. Each student sees it in their own order.
     questions: [{ type: ObjectId, ref: 'Question' }],

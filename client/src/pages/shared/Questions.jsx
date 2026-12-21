@@ -10,7 +10,7 @@ import {
 } from '../../components/ui';
 import { MathText, plainText } from '../../components/MathText';
 import { useTableState, useSearchBox } from '../../hooks/useCommon';
-import { formatDate } from '../../lib/format';
+import { formatDate, plural } from '../../lib/format';
 import { toast } from '../../store/ui';
 
 export const STATUS_BADGE = {
@@ -25,7 +25,7 @@ function QuestionPreview({ question, onClose, actions }) {
     <Modal open onClose={onClose} title="Question" size="lg" footer={actions}>
       <p className="text-[0.9375rem] text-ink-muted mb-3">
         {[question.subject?.name, question.topic?.name, question.year, question.difficulty].filter(Boolean).join(' · ')}
-        {question.examOnly ? ' · Live exams' : ' · Practice'}
+        {question.examOnly ? ` · Live exams (${question.bank?.name || 'general pool'})` : ' · Practice'}
       </p>
       <MathText html={question.text} className="text-[1.0625rem]" />
       {question.image?.url && <img src={question.image.url} alt="Diagram for this question" className="mt-3 max-h-72 border border-line rounded" />}
@@ -105,13 +105,14 @@ export default function Questions() {
   const base = isAdmin ? '/admin/questions' : '/staff/questions';
   const navigate = useNavigate();
   const qc = useQueryClient();
-  const [state, update] = useTableState({ status: isAdmin ? '' : 'mine', pool: '', subject: '', topic: '', difficulty: '', year: '' });
+  const [state, update] = useTableState({ status: isAdmin ? '' : 'mine', pool: '', bank: '', subject: '', topic: '', difficulty: '', year: '' });
   const [search, setSearch] = useSearchBox(state.q, update);
   const [selected, setSelected] = useState([]);
   const [viewing, setViewing] = useState(null);
   const [rejecting, setRejecting] = useState(null);
   const [deleting, setDeleting] = useState(null);
   const [bulkBusy, setBulkBusy] = useState(false);
+  const [moveTo, setMoveTo] = useState('');
 
   const subjects = useQuery({ queryKey: ['subjects', 'all'], queryFn: () => api.get('/subjects').then((r) => r.data.items) });
   const topics = useQuery({
@@ -120,10 +121,11 @@ export default function Questions() {
     enabled: Boolean(state.subject),
   });
   const counts = useQuery({ queryKey: ['questions', 'counts'], queryFn: () => api.get('/questions/counts').then((r) => r.data) });
+  const banks = useQuery({ queryKey: ['question-banks'], queryFn: () => api.get('/question-banks').then((r) => r.data.items) });
 
   // Staff tabs: "mine" (all my questions), my questions by status, or the approved bank for their subjects
   const params = useMemo(() => {
-    const p = { page: state.page, q: state.q, pool: state.pool, subject: state.subject, topic: state.topic, difficulty: state.difficulty, year: state.year };
+    const p = { page: state.page, q: state.q, pool: state.pool, bank: state.bank, subject: state.subject, topic: state.topic, difficulty: state.difficulty, year: state.year };
     if (isAdmin) return { ...p, status: state.status };
     if (state.status === 'bank') return { ...p, status: 'approved' };
     return { ...p, mine: 'true', status: state.status === 'mine' ? '' : state.status };
@@ -174,6 +176,23 @@ export default function Questions() {
     }
   };
 
+  const move = async () => {
+    setBulkBusy(true);
+    try {
+      const { data } = await api.post('/questions/bulk-bank', { ids: selected, bank: moveTo === 'none' ? null : moveTo });
+      const where = moveTo === 'none' ? 'the general exam pool' : `"${banks.data?.find((b) => b._id === moveTo)?.name}"`;
+      toast.success(`${plural(data.matched, 'question')} now in ${where}.${data.skipped ? ` ${plural(data.skipped, 'practice question')} left as ${data.skipped === 1 ? 'it was' : 'they were'}: practice questions are never in an exam bank.` : ''}`);
+      setMoveTo('');
+      refresh();
+      qc.invalidateQueries({ queryKey: ['question-banks'] });
+      qc.invalidateQueries({ queryKey: ['exam-pool'] });
+    } catch (err) {
+      toast.error(errorMessage(err));
+    } finally {
+      setBulkBusy(false);
+    }
+  };
+
   const remove = async () => {
     try {
       await api.delete(`/questions/${deleting._id}`);
@@ -187,8 +206,9 @@ export default function Questions() {
 
   const canEdit = (row) => isAdmin || String(row.createdBy?._id) === String(user._id);
   const canDelete = (row) => isAdmin || (canEdit(row) && row.status !== 'approved');
-  const pendingRows = q.data?.items.filter((r) => r.status !== 'approved') || [];
-  const allSelected = pendingRows.length > 0 && pendingRows.every((r) => selected.includes(r._id));
+  const pageRows = q.data?.items || [];
+  const allSelected = pageRows.length > 0 && pageRows.every((r) => selected.includes(r._id));
+  const selectedPending = pageRows.filter((r) => selected.includes(r._id) && r.status !== 'approved').length;
 
   const columns = [
     ...(isAdmin
@@ -199,22 +219,21 @@ export default function Questions() {
               <input
                 type="checkbox"
                 className="h-5 w-5 accent-[rgb(var(--brand))]"
-                aria-label="Select all questions on this page that are not approved"
+                aria-label="Select all questions on this page"
                 checked={allSelected}
-                disabled={!pendingRows.length}
-                onChange={() => setSelected(allSelected ? [] : pendingRows.map((r) => r._id))}
+                disabled={!pageRows.length}
+                onChange={() => setSelected(allSelected ? [] : pageRows.map((r) => r._id))}
               />
             ),
-            render: (r) =>
-              r.status !== 'approved' ? (
-                <input
-                  type="checkbox"
-                  className="h-5 w-5 accent-[rgb(var(--brand))]"
-                  aria-label="Select this question"
-                  checked={selected.includes(r._id)}
-                  onChange={() => setSelected((s) => (s.includes(r._id) ? s.filter((x) => x !== r._id) : [...s, r._id]))}
-                />
-              ) : null,
+            render: (r) => (
+              <input
+                type="checkbox"
+                className="h-5 w-5 accent-[rgb(var(--brand))]"
+                aria-label="Select this question"
+                checked={selected.includes(r._id)}
+                onChange={() => setSelected((s) => (s.includes(r._id) ? s.filter((x) => x !== r._id) : [...s, r._id]))}
+              />
+            ),
           },
         ]
       : []),
@@ -230,7 +249,19 @@ export default function Questions() {
         </button>
       ),
     },
-    { key: 'pool', header: 'Used for', render: (r) => (r.examOnly ? <Badge tone="brand">Live exams</Badge> : <Badge>Practice</Badge>) },
+    {
+      key: 'pool',
+      header: 'Used for',
+      render: (r) =>
+        r.examOnly ? (
+          <>
+            <Badge tone="brand">Live exams</Badge>
+            <span className="block text-[0.875rem] text-ink-muted mt-0.5">{r.bank?.name || 'General pool'}</span>
+          </>
+        ) : (
+          <Badge>Practice</Badge>
+        ),
+    },
     { key: 'answer', header: 'Answer', className: 'font-semibold', render: (r) => r.correctAnswer },
     { key: 'difficulty', header: 'Level', className: 'capitalize' },
     { key: 'status', header: 'Status', render: (r) => <Badge tone={STATUS_BADGE[r.status].tone}>{STATUS_BADGE[r.status].label}</Badge> },
@@ -256,7 +287,7 @@ export default function Questions() {
     },
   ];
 
-  const hasFilters = state.q || state.pool || state.subject || state.topic || state.difficulty || state.year;
+  const hasFilters = state.q || state.pool || state.bank || state.subject || state.topic || state.difficulty || state.year;
 
   return (
     <div>
@@ -295,12 +326,25 @@ export default function Questions() {
           </Select>
         </Field>
         <Field label="Used for" filter className="sm:w-44">
-          <Select value={state.pool} onChange={(e) => update({ pool: e.target.value })}>
+          <Select value={state.pool} onChange={(e) => update({ pool: e.target.value, bank: e.target.value === 'practice' ? '' : state.bank })}>
             <option value="">Exams and practice</option>
             <option value="exam">Live exams</option>
             <option value="practice">Practice</option>
           </Select>
         </Field>
+        {state.pool !== 'practice' && (
+          <Field label="Exam bank" filter className="sm:w-52">
+            <Select value={state.bank} onChange={(e) => update({ bank: e.target.value, pool: e.target.value ? 'exam' : state.pool })}>
+              <option value="">All banks</option>
+              <option value="none">General pool (no bank)</option>
+              {banks.data?.map((b) => (
+                <option key={b._id} value={b._id}>
+                  {b.name}
+                </option>
+              ))}
+            </Select>
+          </Field>
+        )}
         <Field label="Topic" filter className="sm:w-52">
           <Select value={state.topic} onChange={(e) => update({ topic: e.target.value })} disabled={!state.subject}>
             <option value="">{state.subject ? 'All topics' : 'Choose a subject first'}</option>
@@ -323,7 +367,7 @@ export default function Questions() {
           <Input inputMode="numeric" value={state.year} onChange={(e) => update({ year: e.target.value.replace(/\D/g, '').slice(0, 4) })} placeholder="e.g. 2019" />
         </Field>
         {hasFilters && (
-          <Button variant="ghost" onClick={() => { setSearch(''); update({ q: '', pool: '', subject: '', topic: '', difficulty: '', year: '' }); }}>
+          <Button variant="ghost" onClick={() => { setSearch(''); update({ q: '', pool: '', bank: '', subject: '', topic: '', difficulty: '', year: '' }); }}>
             Clear filters
           </Button>
         )}
@@ -332,9 +376,28 @@ export default function Questions() {
       {isAdmin && selected.length > 0 && (
         <div className="flex flex-wrap items-center gap-3 mb-3 px-4 py-2.5 border border-brand bg-brand-soft rounded">
           <span className="font-semibold">{selected.length} selected</span>
-          <Button size="sm" loading={bulkBusy} onClick={() => approve(selected)}>
-            Approve selected
-          </Button>
+          {selectedPending > 0 && (
+            <Button size="sm" loading={bulkBusy} onClick={() => approve(selected)}>
+              Approve {selectedPending === selected.length ? 'selected' : `${selectedPending} not yet approved`}
+            </Button>
+          )}
+          <span className="inline-flex flex-wrap items-center gap-2">
+            <label htmlFor="move-to-bank" className="font-medium">
+              Move to
+            </label>
+            <Select id="move-to-bank" className="w-56" value={moveTo} onChange={(e) => setMoveTo(e.target.value)}>
+              <option value="">Choose an exam bank</option>
+              <option value="none">General pool (no bank)</option>
+              {banks.data?.map((b) => (
+                <option key={b._id} value={b._id}>
+                  {b.name}
+                </option>
+              ))}
+            </Select>
+            <Button size="sm" variant="secondary" disabled={!moveTo} loading={bulkBusy} onClick={move}>
+              Move
+            </Button>
+          </span>
           <Button size="sm" variant="ghost" onClick={() => setSelected([])}>
             Clear selection
           </Button>

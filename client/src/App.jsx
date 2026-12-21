@@ -48,6 +48,7 @@ const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
 const Users = lazy(() => import('./pages/admin/Users'));
 const UserImport = lazy(() => import('./pages/admin/UserImport'));
 const Classes = lazy(() => import('./pages/admin/Classes'));
+const ExamBanks = lazy(() => import('./pages/admin/ExamBanks'));
 const Subjects = lazy(() => import('./pages/admin/Subjects'));
 const Combinations = lazy(() => import('./pages/admin/Combinations'));
 const AdminExams = lazy(() => import('./pages/admin/Exams'));
@@ -150,6 +151,7 @@ export default function App() {
               <Route path="/admin/subjects" element={<Subjects />} />
               <Route path="/admin/combinations" element={<Combinations />} />
               <Route path="/admin/questions" element={<Questions />} />
+              <Route path="/admin/exam-banks" element={<ExamBanks />} />
               <Route path="/admin/questions/new" element={<QuestionEditor />} />
               <Route path="/admin/questions/import" element={<QuestionImport />} />
               <Route path="/admin/questions/:id/edit" element={<QuestionEditor />} />

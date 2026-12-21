@@ -1,7 +1,7 @@
 import {
   Home, ClipboardList, Award, BookOpen, Timer, LineChart, Bookmark, History, Trophy, Megaphone,
   CreditCard, UserCircle, Users, GraduationCap, School, Layers, FileQuestion, Library, KeyRound,
-  ScrollText, Settings, PlusCircle, BarChart3, Bell,
+  ScrollText, Settings, PlusCircle, BarChart3, Bell, Archive,
 } from 'lucide-react';
 
 /** Sidebar groups and the four bottom-nav items for each role. */
@@ -83,6 +83,7 @@ export const NAV = {
           { to: '/admin/exams', label: 'Exams and results', short: 'Exams', icon: ClipboardList },
           { to: '/admin/leaderboard', label: 'Leaderboard', icon: Trophy },
           { to: '/admin/questions', label: 'Question bank', short: 'Questions', icon: FileQuestion },
+          { to: '/admin/exam-banks', label: 'Exam banks', icon: Archive },
           { to: '/admin/subjects', label: 'Subjects and topics', icon: Library },
         ],
       },

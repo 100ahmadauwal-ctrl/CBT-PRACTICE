@@ -416,7 +416,17 @@ export default function ExamDetail() {
     ['When', windowText(exam.startAt, exam.endAt)],
     ['Length', formatDuration(exam.durationMinutes)],
     ['Subjects', exam.subjects.map((s) => `${s.subject?.name} (${s.questionCount})`).join(', ')],
-    ['Questions', exam.questionSource === 'random' ? 'Picked at random from the bank' : 'Chosen by hand'],
+    ['Questions', exam.questionSource === 'random' ? 'Picked at random, spread evenly over the chosen topics' : 'Chosen by hand'],
+    [
+      'Drawn from',
+      exam.subjects
+        .map((s) => {
+          const parts = [s.bank?.name ? `bank "${s.bank.name}"` : 'all exam questions'];
+          if (s.topics?.length) parts.push(`topics: ${s.topics.map((t) => t.name).join(', ')}`);
+          return `${s.subject?.name}: ${parts.join('; ')}`;
+        })
+        .join(' · '),
+    ],
     ['Classes', exam.targets.classes.map((c) => c.name).join(', ') || 'None'],
     ...(exam.targets.students.length ? [['Individual students', exam.targets.students.map((s) => s.name).join(', ')]] : []),
     ['Shuffling', [exam.shuffleQuestions && 'questions', exam.shuffleOptions && 'options'].filter(Boolean).join(' and ') || 'Off'],

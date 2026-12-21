@@ -5,6 +5,7 @@ module.exports = {
   Topic: require('./Topic'),
   StudentSubjectCombination: require('./StudentSubjectCombination'),
   Question: require('./Question'),
+  QuestionBank: require('./QuestionBank'),
   Exam: require('./Exam'),
   ExamAttempt: require('./ExamAttempt'),
   PracticeAttempt: require('./PracticeAttempt'),

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ImagePlus, Trash2 } from 'lucide-react';
 import { api, errorMessage, fieldErrors } from '../../lib/api';
@@ -18,6 +18,7 @@ const EMPTY = {
   difficulty: 'medium',
   // Questions added here are for live exams unless marked for practice
   examOnly: true,
+  bank: '',
   text: '',
   options: { A: '', B: '', C: '', D: '' },
   correctAnswer: '',
@@ -99,8 +100,10 @@ export default function QuestionEditor() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const fileInput = useRef(null);
+  const [params] = useSearchParams();
 
-  const [form, setForm] = useState(EMPTY);
+  // Opened from a bank (?bank=<id>): new questions go into that bank
+  const [form, setForm] = useState(() => ({ ...EMPTY, bank: params.get('bank') || '' }));
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -108,6 +111,7 @@ export default function QuestionEditor() {
 
   const existing = useQuery({ queryKey: ['question', id], queryFn: () => api.get(`/questions/${id}`).then((r) => r.data), enabled: editing });
   const subjects = useQuery({ queryKey: ['subjects', 'all'], queryFn: () => api.get('/subjects').then((r) => r.data.items) });
+  const banks = useQuery({ queryKey: ['question-banks'], queryFn: () => api.get('/question-banks').then((r) => r.data.items) });
   const topics = useQuery({
     queryKey: ['topics', form.subject],
     queryFn: () => api.get(`/topics?subject=${form.subject}`).then((r) => r.data.items),
@@ -123,6 +127,7 @@ export default function QuestionEditor() {
       year: q.year ? String(q.year) : '',
       difficulty: q.difficulty || 'medium',
       examOnly: Boolean(q.examOnly),
+      bank: q.bank?._id || q.bank || '',
       text: q.text || '',
       options: { A: q.options.A, B: q.options.B, C: q.options.C, D: q.options.D },
       correctAnswer: q.correctAnswer || '',
@@ -169,6 +174,7 @@ export default function QuestionEditor() {
       year: form.year || null,
       difficulty: form.difficulty,
       examOnly: form.examOnly,
+      bank: form.examOnly ? form.bank || null : null,
       text: form.text || '<p></p>',
       options: form.options,
       correctAnswer: form.correctAnswer,
@@ -181,10 +187,12 @@ export default function QuestionEditor() {
       qc.invalidateQueries({ queryKey: ['questions'] });
       qc.invalidateQueries({ queryKey: ['subjects'] });
       qc.invalidateQueries({ queryKey: ['question', id] });
+      qc.invalidateQueries({ queryKey: ['question-banks'] });
+      qc.invalidateQueries({ queryKey: ['exam-pool'] });
       toast.success(isAdmin ? 'The question has been saved.' : 'Saved. It will be checked by the administrator before students see it.');
       if (addAnother) {
         // Keep subject, topic, year and level for the next question
-        setForm((f) => ({ ...EMPTY, subject: f.subject, topic: f.topic, year: f.year, difficulty: f.difficulty, examOnly: f.examOnly }));
+        setForm((f) => ({ ...EMPTY, subject: f.subject, topic: f.topic, year: f.year, difficulty: f.difficulty, examOnly: f.examOnly, bank: f.bank }));
         setErrors({});
         window.scrollTo({ top: 0 });
       } else {
@@ -280,6 +288,33 @@ export default function QuestionEditor() {
               { value: 'practice', label: 'Practice', description: 'Added to the study bank for practice and mock exams. Never used in live exams.' },
             ]}
           />
+          {form.examOnly && (
+            <Field
+              className="mt-4 sm:max-w-md"
+              label="Exam bank"
+              error={errors.bank}
+              hint={
+                <>
+                  Keep exam questions in separate banks, e.g. one per term. When an exam is set, the admin chooses the bank and topics to draw from.
+                  {isAdmin && (
+                    <>
+                      {' '}
+                      <Link to="/admin/exam-banks">Manage exam banks</Link>
+                    </>
+                  )}
+                </>
+              }
+            >
+              <Select value={form.bank} onChange={(e) => set('bank', e.target.value)}>
+                <option value="">General pool (no bank)</option>
+                {banks.data?.map((b) => (
+                  <option key={b._id} value={b._id}>
+                    {b.name}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          )}
         </Panel>
 
         <Panel title="Question" description="Use the Formula button for maths, e.g. \(x^2 + 3x - 4 = 0\).">

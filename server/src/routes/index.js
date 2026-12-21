@@ -99,6 +99,7 @@ router.get('/questions/import/template', STAFF_OR_ADMIN, questions.importTemplat
 router.post('/questions/import', STAFF_OR_ADMIN, sheetUpload.single('file'), questions.importQuestions);
 router.post('/questions/image', STAFF_OR_ADMIN, imageUpload.single('file'), questions.uploadImage);
 router.post('/questions/bulk-approve', ADMIN, validate({ body: qv.bulkIds }), questions.bulkApprove);
+router.post('/questions/bulk-bank', ADMIN, validate({ body: qv.bulkBank }), questions.bulkBank);
 router.post('/questions', STAFF_OR_ADMIN, validate({ body: qv.questionBody }), questions.create);
 router.get('/questions/:id', STAFF_OR_ADMIN, validate({ params: idParam }), questions.get);
 router.put('/questions/:id', STAFF_OR_ADMIN, validate({ params: idParam, body: qv.questionBody.partial() }), questions.update);
@@ -106,9 +107,16 @@ router.delete('/questions/:id', STAFF_OR_ADMIN, validate({ params: idParam }), q
 router.post('/questions/:id/approve', ADMIN, validate({ params: idParam }), questions.approve);
 router.post('/questions/:id/reject', ADMIN, validate({ params: idParam, body: qv.rejectQuestion }), questions.reject);
 
+/* Exam banks: named collections of live-exam questions (admin manages, staff can file questions in them) */
+router.get('/question-banks', STAFF_OR_ADMIN, questions.listBanks);
+router.post('/question-banks', ADMIN, validate({ body: qv.bankBody }), questions.createBank);
+router.put('/question-banks/:id', ADMIN, validate({ params: idParam, body: qv.bankBody }), questions.updateBank);
+router.delete('/question-banks/:id', ADMIN, validate({ params: idParam }), questions.deleteBank);
+
 /* Exams (admin manages, staff can view their classes' results) */
 router.get('/exams', STAFF_OR_ADMIN, validate({ query: ev.listExams }), exams.list);
 router.post('/exams', ADMIN, validate({ body: ev.examBody }), exams.create);
+router.get('/exams/question-pool', ADMIN, exams.questionPool);
 router.get('/exams/:id', STAFF_OR_ADMIN, validate({ params: idParam }), exams.get);
 router.put('/exams/:id', ADMIN, validate({ params: idParam, body: ev.examBody }), exams.update);
 router.delete('/exams/:id', ADMIN, validate({ params: idParam }), exams.remove);

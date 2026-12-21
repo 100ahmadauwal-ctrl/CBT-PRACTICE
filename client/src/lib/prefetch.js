@@ -22,6 +22,7 @@ const PAGES = {
   ],
   staff: [
     () => import('../pages/shared/Questions'),
+    () => import('../pages/admin/ExamBanks'),
     () => import('../pages/staff/Results'),
     () => import('../pages/shared/Leaderboard'),
     () => import('../pages/shared/ExamResults'),

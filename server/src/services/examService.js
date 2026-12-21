@@ -2,6 +2,8 @@ const crypto = require('crypto');
 const mongoose = require('mongoose');
 const Question = require('../models/Question');
 const Subject = require('../models/Subject');
+const Topic = require('../models/Topic');
+const QuestionBank = require('../models/QuestionBank');
 const ExamAttempt = require('../models/ExamAttempt');
 const ApiError = require('../utils/ApiError');
 const { shuffle } = require('../utils/shuffle');
@@ -61,10 +63,81 @@ async function applyJambCounts(exam) {
   return byId;
 }
 
+/** The questions a subject's random draw may use: its exam questions, from one bank and some topics when chosen. */
+function poolMatch(sid, cfg) {
+  const match = { subject: toObjectId(sid), ...EXAM_POOL };
+  if (cfg.bank) match.bank = toObjectId(cfg.bank);
+  const topics = (cfg.topics || []).map(toObjectId);
+  if (topics.length) match.topic = { $in: topics };
+  return match;
+}
+
+/**
+ * Shares `need` questions as evenly as the topics allow: each topic gets an equal share, and what a
+ * small topic cannot give is shared among the others. e.g. 40 over topics holding 5, 30, 30 -> 5, 18, 17.
+ * @param {Array<{ id: string, available: number }>} topics
+ * @returns {Map<string, number>} topic id -> questions to draw
+ */
+function spreadAcrossTopics(topics, need) {
+  const take = new Map(topics.map((t) => [t.id, 0]));
+  let left = need;
+  let open = topics.filter((t) => t.available > 0);
+  while (left > 0 && open.length) {
+    const share = Math.max(1, Math.floor(left / open.length));
+    let given = 0;
+    for (const t of open) {
+      if (left - given <= 0) break;
+      const n = Math.min(share, t.available - take.get(t.id), left - given);
+      take.set(t.id, take.get(t.id) + n);
+      given += n;
+    }
+    left -= given;
+    open = open.filter((t) => take.get(t.id) < t.available);
+    if (!given) break;
+  }
+  return take;
+}
+
+/** Draws `need` random question ids for one subject, spread evenly over the chosen topics. */
+async function drawQuestions(sid, cfg, need) {
+  const topics = (cfg.topics || []).map(String);
+  if (topics.length < 2) {
+    const sampled = await Question.aggregate([{ $match: poolMatch(sid, cfg) }, { $sample: { size: need } }, { $project: { _id: 1 } }]);
+    return sampled.map((d) => d._id);
+  }
+  const counts = await Question.aggregate([{ $match: poolMatch(sid, cfg) }, { $group: { _id: '$topic', count: { $sum: 1 } } }]);
+  const available = new Map(counts.map((c) => [String(c._id), c.count]));
+  const plan = spreadAcrossTopics(topics.map((id) => ({ id, available: available.get(id) || 0 })), need);
+  const draws = await Promise.all(
+    [...plan.entries()]
+      .filter(([, n]) => n > 0)
+      .map(([topic, n]) =>
+        Question.aggregate([
+          { $match: { ...poolMatch(sid, { bank: cfg.bank }), topic: toObjectId(topic) } },
+          { $sample: { size: n } },
+          { $project: { _id: 1 } },
+        ])
+      )
+  );
+  return draws.flat().map((d) => d._id);
+}
+
+/** Says where a subject's questions come from, for messages: ' in the bank "X" for the topics A and B'. */
+async function describeSource(cfg) {
+  const [bank, topics] = await Promise.all([
+    cfg.bank ? QuestionBank.findById(cfg.bank).select('name').lean() : null,
+    cfg.topics?.length ? Topic.find({ _id: { $in: cfg.topics } }).select('name').lean() : [],
+  ]);
+  const names = topics.map((t) => t.name);
+  const topicText = names.length ? ` for the topic${names.length === 1 ? '' : 's'} ${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]}` : '';
+  return `${bank ? ` in the bank "${bank.name}"` : ''}${topicText}`;
+}
+
 /**
  * Fixes each subject's question set before the exam goes live, in the JAMB format.
  * Manual: the picked questions must be approved exam questions of the subject, exactly 60 or 40 of them.
- * Random: draws 60 or 40 approved exam questions from the exam pool.
+ * Random: draws 60 or 40 approved exam questions from the exam pool, or from the subject's chosen bank and
+ * topics, spread evenly over those topics.
  */
 async function prepareQuestionSets(exam) {
   const byId = await applyJambCounts(exam);
@@ -81,14 +154,13 @@ async function prepareQuestionSets(exam) {
         problems.push(`${name} needs exactly ${cfg.questionCount} approved exam questions, but ${cfg.questions.length} are picked.`);
       }
     } else {
-      const sampled = await Question.aggregate([
-        { $match: { subject: toObjectId(sid), ...EXAM_POOL } },
-        { $sample: { size: cfg.questionCount } },
-        { $project: { _id: 1 } },
-      ]);
-      const unique = [...new Map(sampled.map((d) => [String(d._id), d._id])).values()];
+      const sampled = await drawQuestions(sid, cfg, cfg.questionCount);
+      const unique = [...new Map(sampled.map((d) => [String(d), d])).values()];
       if (unique.length < cfg.questionCount) {
-        problems.push(`${name} has only ${unique.length} approved exam questions, but the exam needs ${cfg.questionCount}. Add more exam questions to the question bank first.`);
+        const where = await describeSource(cfg);
+        problems.push(
+          `${name} has only ${unique.length} approved exam questions${where}, but the exam needs ${cfg.questionCount}. ${where ? 'Choose more topics or another bank, or add' : 'Add'} more exam questions first.`
+        );
       }
       cfg.questions = unique;
     }
@@ -256,6 +328,8 @@ module.exports = {
   isTargeted,
   subjectsForStudent,
   EXAM_POOL,
+  poolMatch,
+  spreadAcrossTopics,
   approvedCounts,
   applyJambCounts,
   prepareQuestionSets,

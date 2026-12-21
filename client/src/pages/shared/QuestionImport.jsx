@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Download, FileSpreadsheet } from 'lucide-react';
 import { api, errorMessage, downloadFile } from '../../lib/api';
 import { useAuth } from '../../store/auth';
-import { PageHeader, Panel, Button, ButtonLink, Alert, Table, TH, TD, RadioGroup } from '../../components/ui';
+import { PageHeader, Panel, Button, ButtonLink, Alert, Table, TH, TD, RadioGroup, Field, Select } from '../../components/ui';
 import { toast } from '../../store/ui';
 import { plural } from '../../lib/format';
 
@@ -17,6 +17,7 @@ const COLUMNS = [
   ['answer', 'A, B, C or D', true],
   ['explanation', 'Short working shown after answering', false],
   ['exam_only', 'Leave empty to use the choice in step 2. Write yes for a live-exam question or no for a practice question.', false],
+  ['bank', 'Exam bank name for this row, e.g. SS3 First Term 2026. Leave empty to use the bank chosen in step 2. The bank must already exist.', false],
 ];
 
 export default function QuestionImport() {
@@ -30,6 +31,8 @@ export default function QuestionImport() {
   const [busy, setBusy] = useState(false);
   const [report, setReport] = useState(null);
   const [pool, setPool] = useState('exam');
+  const [bank, setBank] = useState('');
+  const banks = useQuery({ queryKey: ['question-banks'], queryFn: () => api.get('/question-banks').then((r) => r.data.items) });
 
   const choose = (f) => {
     setReport(null);
@@ -53,11 +56,14 @@ export default function QuestionImport() {
     try {
       const body = new FormData();
       body.append('pool', pool); // text fields go before the file so the server reads them
+      if (pool === 'exam' && bank) body.append('bank', bank);
       body.append('file', file);
       const { data } = await api.post('/questions/import', body, { timeout: 120000 });
       setReport(data);
       qc.invalidateQueries({ queryKey: ['questions'] });
       qc.invalidateQueries({ queryKey: ['subjects'] });
+      qc.invalidateQueries({ queryKey: ['question-banks'] });
+      qc.invalidateQueries({ queryKey: ['exam-pool'] });
       if (data.created) toast.success(`${plural(data.created, 'question')} added.`);
       setFile(null);
       if (input.current) input.current.value = '';
@@ -128,6 +134,18 @@ export default function QuestionImport() {
             { value: 'practice', label: 'Practice', description: 'Added to the study bank for practice and mock exams. Never used in live exams.' },
           ]}
         />
+        {pool === 'exam' && (
+          <Field className="mb-4 sm:max-w-md" label="Exam bank" hint="Every exam question in the file goes into this bank, unless its row names another bank in the bank column.">
+            <Select value={bank} onChange={(e) => setBank(e.target.value)}>
+              <option value="">General pool (no bank)</option>
+              {banks.data?.map((b) => (
+                <option key={b._id} value={b._id}>
+                  {b.name}
+                </option>
+              ))}
+            </Select>
+          </Field>
+        )}
         <input ref={input} id="question-file" type="file" accept=".csv,.xlsx" className="sr-only" onChange={(e) => choose(e.target.files?.[0])} />
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="secondary" icon={FileSpreadsheet} onClick={() => input.current?.click()}>

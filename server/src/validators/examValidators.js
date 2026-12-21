@@ -10,6 +10,8 @@ const examBody = z
           subject: objectId,
           questionCount: z.coerce.number().int().min(1, 'Each subject needs at least 1 question.').max(100, 'A subject can have at most 100 questions.'),
           questions: z.array(objectId).max(100).optional().default([]),
+          bank: z.preprocess((v) => (v === '' ? null : v), objectId.nullable().optional().default(null)),
+          topics: z.array(objectId).max(200).optional().default([]),
         })
       )
       .min(1, 'Choose at least one subject.')

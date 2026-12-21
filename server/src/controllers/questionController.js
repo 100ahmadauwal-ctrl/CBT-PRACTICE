@@ -2,6 +2,7 @@ const Question = require('../models/Question');
 const Subject = require('../models/Subject');
 const Topic = require('../models/Topic');
 const Exam = require('../models/Exam');
+const QuestionBank = require('../models/QuestionBank');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 const { getPagination, pageResult, searchRegex } = require('../utils/pagination');
@@ -16,6 +17,7 @@ const FULL = '+correctAnswer +explanation';
 const POPULATE = [
   { path: 'subject', select: 'name code' },
   { path: 'topic', select: 'name' },
+  { path: 'bank', select: 'name' },
   { path: 'createdBy', select: 'name regNumber role' },
   { path: 'approvedBy', select: 'name' },
 ];
@@ -51,6 +53,13 @@ async function assertTopic(subjectId, topicId) {
   if (!ok) throw ApiError.badRequest('The chosen topic does not belong to this subject.');
 }
 
+/** The exam bank a question goes into: only exam questions are kept in a bank. */
+async function resolveBank(bankId, examOnly) {
+  if (!examOnly || !bankId) return undefined;
+  if (!(await QuestionBank.exists({ _id: bankId }))) throw ApiError.badRequest('The chosen exam bank no longer exists. Choose another bank.');
+  return bankId;
+}
+
 function cleanBody(body) {
   const out = { ...body };
   if (body.text !== undefined) out.text = cleanRich(body.text);
@@ -63,7 +72,7 @@ function cleanBody(body) {
 }
 
 exports.list = asyncHandler(async (req, res) => {
-  const { subject, topic, status, difficulty, year, q, mine, pool } = req.query;
+  const { subject, topic, topics, bank, status, difficulty, year, q, mine, pool } = req.query;
   const and = [];
   if (subject) and.push({ subject });
   if (topic) and.push({ topic });
@@ -72,6 +81,9 @@ exports.list = asyncHandler(async (req, res) => {
   if (year) and.push({ year });
   if (pool === 'exam') and.push({ examOnly: true });
   if (pool === 'practice') and.push({ examOnly: { $ne: true } });
+  if (bank === 'none') and.push({ examOnly: true, bank: { $exists: false } });
+  else if (bank) and.push({ bank });
+  if (topics) and.push({ topic: { $in: topics.split(',') } });
   const rx = searchRegex(q);
   if (rx) and.push({ text: rx });
   if (mine === 'true') and.push({ createdBy: req.user._id });
@@ -110,8 +122,10 @@ exports.create = asyncHandler(async (req, res) => {
   if (!(await Subject.exists({ _id: body.subject }))) throw ApiError.badRequest('The chosen subject does not exist.');
   await assertTopic(body.subject, body.topic);
   const isAdmin = req.user.role === ROLES.ADMIN;
+  const bank = await resolveBank(body.bank, body.examOnly);
   const question = await Question.create({
     ...body,
+    bank,
     image: body.image || undefined,
     status: isAdmin ? 'approved' : 'pending',
     createdBy: req.user._id,
@@ -145,6 +159,9 @@ exports.update = asyncHandler(async (req, res) => {
   });
   if ('topic' in req.body) question.topic = body.topic || undefined;
   if ('image' in req.body) question.image = body.image || undefined;
+  if ('bank' in req.body) question.bank = await resolveBank(body.bank, question.examOnly);
+  // Practice questions are never in an exam bank
+  if (!question.examOnly) question.bank = undefined;
 
   if (!isAdmin) {
     question.status = 'pending';
@@ -240,12 +257,12 @@ exports.uploadImage = asyncHandler(async (req, res) => {
   res.status(201).json(image);
 });
 
-const TEMPLATE_HEADERS = ['subject', 'topic', 'year', 'difficulty', 'question', 'option_a', 'option_b', 'option_c', 'option_d', 'answer', 'explanation', 'exam_only'];
+const TEMPLATE_HEADERS = ['subject', 'topic', 'year', 'difficulty', 'question', 'option_a', 'option_b', 'option_c', 'option_d', 'answer', 'explanation', 'exam_only', 'bank'];
 
 exports.importTemplate = asyncHandler(async (req, res) => {
   const rows = [
-    ['Mathematics', 'Algebra', '2019', 'easy', 'Solve for x: 2x + 3 = 11', '3', '4', '5', '7', 'B', '2x = 8, so x = 4.', ''],
-    ['Physics', 'Mechanics', '2021', 'medium', 'The SI unit of force is the', 'joule', 'watt', 'newton', 'pascal', 'C', 'Force is measured in newtons (N).', ''],
+    ['Mathematics', 'Algebra', '2019', 'easy', 'Solve for x: 2x + 3 = 11', '3', '4', '5', '7', 'B', '2x = 8, so x = 4.', '', ''],
+    ['Physics', 'Mechanics', '2021', 'medium', 'The SI unit of force is the', 'joule', 'watt', 'newton', 'pascal', 'C', 'Force is measured in newtons (N).', '', ''],
   ];
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
   res.setHeader('Content-Disposition', 'attachment; filename="question-import-template.csv"');
@@ -265,6 +282,10 @@ exports.importQuestions = asyncHandler(async (req, res) => {
   const topicMap = new Map(topics.map((t) => [topicKey(t.subject, t.name), t._id]));
 
   const isAdmin = req.user.role === ROLES.ADMIN;
+  const banks = await QuestionBank.find().select('name').lean();
+  const bankByName = new Map(banks.map((b) => [b.name.trim().toLowerCase(), b._id]));
+  const fileBank = req.body?.bank ? banks.find((b) => String(b._id) === String(req.body.bank))?._id : undefined;
+  if (req.body?.bank && !fileBank) throw ApiError.badRequest('The chosen exam bank no longer exists. Choose another bank.');
   // The whole file is for live exams unless the uploader chose practice; an exam_only column (yes/no) overrides per row
   const fileIsExam = String(req.body?.pool || 'exam') !== 'practice';
   const YES = ['yes', 'true', '1', 'y'];
@@ -305,6 +326,12 @@ exports.importQuestions = asyncHandler(async (req, res) => {
         topicsCreated += 1;
       }
     }
+    let rowBank = fileBank;
+    const bankName = String(row.bank || '').trim();
+    if (bankName) {
+      rowBank = bankByName.get(bankName.toLowerCase());
+      if (!rowBank) { fail(`Unknown exam bank "${bankName}". Create it under Exam banks first, or leave the bank column empty.`); continue; }
+    }
     docs.push({
       subject: sid,
       topic,
@@ -325,6 +352,8 @@ exports.importQuestions = asyncHandler(async (req, res) => {
       approvedBy: isAdmin ? req.user._id : undefined,
       approvedAt: isAdmin ? new Date() : undefined,
     });
+    const doc = docs[docs.length - 1];
+    if (doc.examOnly && rowBank) doc.bank = rowBank;
   }
 
   if (docs.length) await Question.insertMany(docs, { ordered: false });
@@ -335,3 +364,101 @@ exports.importQuestions = asyncHandler(async (req, res) => {
   });
   res.status(201).json({ total: rows.length, created: docs.length, topicsCreated, failed, status: isAdmin ? 'approved' : 'pending' });
 });
+
+/* ----------------------------- Exam banks ----------------------------- */
+
+/** Moves exam questions into a bank (or back to the general exam pool). Practice questions are left alone. */
+exports.bulkBank = asyncHandler(async (req, res) => {
+  const { ids, bank } = req.body;
+  const target = bank ? await QuestionBank.findById(bank).select('name').lean() : null;
+  if (bank && !target) throw ApiError.badRequest('The chosen exam bank no longer exists.');
+  const filter = { _id: { $in: ids }, examOnly: true };
+  const result = target
+    ? await Question.updateMany(filter, { $set: { bank: target._id } })
+    : await Question.updateMany(filter, { $unset: { bank: '' } });
+  const moved = result.modifiedCount ?? result.nModified ?? 0;
+  const examCount = await Question.countDocuments(filter);
+  await audit(req, {
+    action: 'question.bank',
+    entity: 'Question',
+    summary: `Moved ${examCount} question(s) to ${target ? `the exam bank "${target.name}"` : 'the general exam pool'}`,
+    meta: { ids, bank: bank || null },
+  });
+  res.json({ moved, matched: examCount, skipped: ids.length - examCount });
+});
+
+/** Every exam bank with its question counts, plus the general pool (exam questions in no bank). */
+exports.listBanks = asyncHandler(async (req, res) => {
+  const [banks, rows] = await Promise.all([
+    QuestionBank.find().sort({ name: 1 }).populate('createdBy', 'name').lean(),
+    Question.aggregate([
+      { $match: { examOnly: true } },
+      { $group: { _id: { bank: '$bank', subject: '$subject', approved: { $eq: ['$status', 'approved'] } }, count: { $sum: 1 } } },
+    ]),
+  ]);
+  const subjects = new Map((await Subject.find().select('name code').lean()).map((x) => [String(x._id), x]));
+  const stats = new Map();
+  rows.forEach((r) => {
+    const key = r._id.bank ? String(r._id.bank) : 'none';
+    const st = stats.get(key) || { total: 0, approved: 0, bySubject: {} };
+    st.total += r.count;
+    if (r._id.approved) {
+      st.approved += r.count;
+      const sid = String(r._id.subject);
+      st.bySubject[sid] = (st.bySubject[sid] || 0) + r.count;
+    }
+    stats.set(key, st);
+  });
+  const shape = (key) => {
+    const st = stats.get(key) || { total: 0, approved: 0, bySubject: {} };
+    return {
+      total: st.total,
+      approved: st.approved,
+      subjects: Object.entries(st.bySubject)
+        .map(([sid, count]) => ({ _id: sid, name: subjects.get(sid)?.name || 'Unknown subject', count }))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    };
+  };
+  res.json({
+    items: banks.map((b) => ({ ...b, ...shape(String(b._id)) })),
+    general: shape('none'),
+  });
+});
+
+exports.createBank = asyncHandler(async (req, res) => {
+  const bank = await QuestionBank.create({ ...req.body, createdBy: req.user._id });
+  await audit(req, { action: 'bank.create', entity: 'QuestionBank', entityId: bank._id, summary: `Created the exam bank "${bank.name}"` });
+  res.status(201).json(bank);
+});
+
+exports.updateBank = asyncHandler(async (req, res) => {
+  const bank = await QuestionBank.findById(req.params.id);
+  if (!bank) throw ApiError.notFound('This exam bank was not found.');
+  const old = bank.name;
+  bank.name = req.body.name;
+  bank.description = req.body.description;
+  await bank.save();
+  await audit(req, { action: 'bank.update', entity: 'QuestionBank', entityId: bank._id, summary: old === bank.name ? `Edited the exam bank "${bank.name}"` : `Renamed the exam bank "${old}" to "${bank.name}"` });
+  res.json(bank);
+});
+
+/** Deletes a bank. Its questions are kept and go back to the general exam pool. */
+exports.deleteBank = asyncHandler(async (req, res) => {
+  const bank = await QuestionBank.findById(req.params.id);
+  if (!bank) throw ApiError.notFound('This exam bank was not found.');
+  // Exams that have not drawn their questions yet still depend on the bank
+  const waiting = await Exam.find({
+    'subjects.bank': bank._id,
+    $or: [{ status: 'draft' }, { status: 'published', startAt: { $gt: new Date() } }],
+  }).select('title').lean();
+  if (waiting.length) {
+    throw ApiError.conflict(
+      `This bank is used by ${waiting.length === 1 ? 'the exam' : 'the exams'} ${waiting.map((e) => `"${e.title}"`).join(', ')}. Choose another bank for ${waiting.length === 1 ? 'it' : 'them'} first.`
+    );
+  }
+  const { modifiedCount = 0 } = await Question.updateMany({ bank: bank._id }, { $unset: { bank: '' } });
+  await bank.deleteOne();
+  await audit(req, { action: 'bank.delete', entity: 'QuestionBank', entityId: bank._id, summary: `Deleted the exam bank "${bank.name}"; ${modifiedCount} question(s) moved to the general exam pool` });
+  res.status(204).end();
+});
+

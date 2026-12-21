@@ -25,6 +25,8 @@ const questionSchema = new mongoose.Schema(
     difficulty: { type: String, enum: DIFFICULTIES, default: 'medium' },
     // Questions kept for set exams only: never shown in practice or mock mode
     examOnly: { type: Boolean, default: false },
+    // The named exam bank this question is kept in (exam questions only); none = the general exam pool
+    bank: { type: ObjectId, ref: 'QuestionBank' },
     status: { type: String, enum: QUESTION_STATUSES, default: 'pending' },
     rejectionReason: { type: String, maxlength: 500 },
     createdBy: { type: ObjectId, ref: 'User' },
@@ -37,6 +39,7 @@ const questionSchema = new mongoose.Schema(
 questionSchema.index({ subject: 1, status: 1, examOnly: 1 });
 questionSchema.index({ subject: 1, topic: 1, year: 1 });
 questionSchema.index({ createdBy: 1, status: 1 });
+questionSchema.index({ subject: 1, examOnly: 1, status: 1, bank: 1, topic: 1 });
 questionSchema.index({ status: 1, createdAt: -1 });
 
 // Keep the in-memory caches in step with changes made through this server

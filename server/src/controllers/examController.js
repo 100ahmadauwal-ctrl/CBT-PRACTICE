@@ -4,13 +4,16 @@ const ProctorCapture = require('../models/ProctorCapture');
 const Subject = require('../models/Subject');
 const User = require('../models/User');
 const Class = require('../models/Class');
+const Topic = require('../models/Topic');
+const Question = require('../models/Question');
+const QuestionBank = require('../models/QuestionBank');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 const { getPagination, pageResult, searchRegex } = require('../utils/pagination');
 const { audit } = require('../services/auditService');
 const { notifyUsers } = require('../services/notifyService');
 const { getSettings } = require('../services/settingsService');
-const { examPhase, applyJambCounts, prepareQuestionSets, submitAttempt, toPlainAnswers } = require('../services/examService');
+const { examPhase, applyJambCounts, prepareQuestionSets, submitAttempt, toPlainAnswers, EXAM_POOL } = require('../services/examService');
 const { isReleasedFor, computePositions, releaseResults, unreleaseResults } = require('../services/resultService');
 const { subjectMap, classRef } = require('../services/refData');
 const { resultsWorkbook, resultsPdf, resultSlipPdf } = require('../services/exportService');
@@ -19,6 +22,8 @@ const { idOf, formatDateTime } = require('../utils/time');
 
 const EXAM_POPULATE = [
   { path: 'subjects.subject', select: 'name code isCompulsory' },
+  { path: 'subjects.bank', select: 'name' },
+  { path: 'subjects.topics', select: 'name' },
   { path: 'targets.classes', select: 'name' },
   { path: 'targets.students', select: 'name regNumber' },
   { path: 'releasedClasses', select: 'name' },
@@ -73,8 +78,22 @@ function staffExamFilter(user) {
 
 async function assertSubjectsExist(subjects) {
   const ids = subjects.map((s) => s.subject);
-  const count = await Subject.countDocuments({ _id: { $in: ids } });
+  const banks = [...new Set(subjects.map((s) => s.bank).filter(Boolean).map(String))];
+  const topicIds = subjects.flatMap((s) => s.topics || []);
+  const [count, bankCount, topics] = await Promise.all([
+    Subject.countDocuments({ _id: { $in: ids } }),
+    banks.length ? QuestionBank.countDocuments({ _id: { $in: banks } }) : 0,
+    topicIds.length ? Topic.find({ _id: { $in: topicIds } }).select('subject').lean() : [],
+  ]);
   if (count !== ids.length) throw ApiError.badRequest('One of the chosen subjects does not exist.');
+  if (bankCount !== banks.length) throw ApiError.badRequest('One of the chosen exam banks no longer exists. Choose the banks again.');
+  const topicSubject = new Map(topics.map((t) => [String(t._id), String(t.subject)]));
+  subjects.forEach((s) => {
+    s.topics = [...new Set((s.topics || []).map(String))];
+    if (s.topics.some((t) => topicSubject.get(t) !== String(s.subject))) {
+      throw ApiError.badRequest('A chosen topic does not belong to its subject, or was deleted. Choose the topics again.');
+    }
+  });
 }
 
 /**
@@ -125,6 +144,29 @@ exports.list = asyncHandler(async (req, res) => {
     byExam[k][c._id.status] = c.count;
   });
   res.json(pageResult(items.map((e) => decorate(e, { attempts: byExam[String(e._id)] || { submitted: 0, in_progress: 0 } })), total, p));
+});
+
+/**
+ * Approved exam questions available for random drawing, counted by subject, bank and topic,
+ * so the exam wizard can show what each choice of bank and topics gives.
+ */
+exports.questionPool = asyncHandler(async (req, res) => {
+  const [rows, banks] = await Promise.all([
+    Question.aggregate([
+      { $match: EXAM_POOL },
+      { $group: { _id: { subject: '$subject', bank: '$bank', topic: '$topic' }, count: { $sum: 1 } } },
+    ]),
+    QuestionBank.find().sort({ name: 1 }).select('name').lean(),
+  ]);
+  res.json({
+    banks,
+    rows: rows.map((r) => ({
+      subject: String(r._id.subject),
+      bank: r._id.bank ? String(r._id.bank) : null,
+      topic: r._id.topic ? String(r._id.topic) : null,
+      count: r.count,
+    })),
+  });
 });
 
 exports.get = asyncHandler(async (req, res) => {

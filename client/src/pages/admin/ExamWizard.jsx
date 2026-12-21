@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import { X } from 'lucide-react';
 import { api, qs, errorMessage, fieldErrors } from '../../lib/api';
@@ -42,7 +42,7 @@ function blankForm(defaults) {
   return {
     title: '',
     instructions: '',
-    subjects: {}, // subjectId -> { questionCount, questions: [] }
+    subjects: {}, // subjectId -> { questionCount, questions: [], bank: '' (all exam questions) or a bank id, topics: [] (all) }
     questionSource: 'random',
     durationMinutes: duration,
     startAt: toLocalInput(start),
@@ -67,7 +67,15 @@ function formFromExam(exam) {
     title: exam.title,
     instructions: exam.instructions || '',
     subjects: Object.fromEntries(
-      exam.subjects.map((s) => [s.subject._id, { questionCount: s.questionCount, questions: (s.questions || []).map((q) => q._id || q) }])
+      exam.subjects.map((s) => [
+        s.subject._id,
+        {
+          questionCount: s.questionCount,
+          questions: (s.questions || []).map((q) => q._id || q),
+          bank: s.bank?._id || s.bank || '',
+          topics: (s.topics || []).map((t) => t._id || t),
+        },
+      ])
     ),
     questionSource: exam.questionSource,
     durationMinutes: exam.durationMinutes,
@@ -90,7 +98,7 @@ function formFromExam(exam) {
 
 /* ------------------------------- Validation ------------------------------- */
 
-function validateStep(step, form, subjectList, { checkStart = true } = {}) {
+function validateStep(step, form, subjectList, { checkStart = true, pool } = {}) {
   const e = {};
   if (step === 0) {
     if (form.title.trim().length < 3) e.title = 'Enter a title, e.g. "Second Term Mock UTME".';
@@ -100,9 +108,14 @@ function validateStep(step, form, subjectList, { checkStart = true } = {}) {
       const s = subjectList.find((x) => x._id === id);
       const name = s?.name || 'A subject';
       const need = jambCount(s);
-      const available = s?.questions.exam ?? 0;
+      const available = pool ? poolCount(pool.rows, id, cfg.bank, cfg.topics) : (s?.questions.exam ?? 0);
+      const narrowed = cfg.bank || cfg.topics?.length;
       if (form.questionSource === 'random') {
-        if (s && available < need) e[`count.${id}`] = `${name} has ${available} exam question${available === 1 ? '' : 's'}. Add at least ${need} first.`;
+        if (s && available < need) {
+          e[`count.${id}`] = narrowed
+            ? `Only ${available} exam question${available === 1 ? '' : 's'} match this bank and these topics. Choose more topics or another bank (the exam needs ${need}).`
+            : `${name} has ${available} exam question${available === 1 ? '' : 's'}. Add at least ${need} first.`;
+        }
       } else if (cfg.questions.length !== need) {
         e[`count.${id}`] = `Pick exactly ${need} questions (${cfg.questions.length} picked).`;
       }
@@ -128,16 +141,100 @@ function validateStep(step, form, subjectList, { checkStart = true } = {}) {
   return e;
 }
 
-/* ------------------------------- Question picker ------------------------------- */
+/* ------------------------------- Question sources ------------------------------- */
 
-function QuestionPicker({ subject, selected, need, onChange, onClose }) {
+/** Approved exam questions of a subject for a choice of bank ('' = every bank) and topics ([] = all). */
+function poolCount(rows, subjectId, bank, topics = []) {
+  return (rows || [])
+    .filter((r) => r.subject === subjectId && (!bank || r.bank === bank) && (!topics.length || topics.includes(r.topic)))
+    .reduce((n, r) => n + r.count, 0);
+}
+
+function listNames(names) {
+  if (names.length <= 1) return names[0] || '';
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
+/** "the bank First Term, topics Algebra and Calculus" for messages and the summary. */
+function sourceText(cfg, bankName, topicNames) {
+  const parts = [];
+  if (cfg.bank) parts.push(`the bank "${bankName(cfg.bank)}"`);
+  if (cfg.topics?.length) parts.push(`${cfg.topics.length === 1 ? 'the topic' : 'the topics'} ${listNames(cfg.topics.map(topicNames))}`);
+  return parts.join(', ');
+}
+
+function TopicChooser({ subject, bank, bankLabel, selected, rows, topics, onChange, onClose }) {
+  const [picked, setPicked] = useState(selected);
+  // Topics with questions in this bank first, each group in name order
+  const list = (topics || [])
+    .map((t) => ({ ...t, available: poolCount(rows, subject._id, bank, [t._id]) }))
+    .sort((x, y) => Number(y.available > 0) - Number(x.available > 0) || x.name.localeCompare(y.name));
+  const total = poolCount(rows, subject._id, bank, picked);
+  const need = jambCount(subject);
+  const toggle = (id) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      size="lg"
+      title={`${subject.name}: choose topics`}
+      description={`Questions from ${bankLabel}. Tick the topics this exam should test; the ${need} questions are spread evenly across them. Tick none to use every topic.`}
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button
+            onClick={() => {
+              onChange(picked);
+              onClose();
+            }}
+          >
+            {picked.length ? `Use ${plural(picked.length, 'topic')}` : 'Use all topics'}
+          </Button>
+        </>
+      }
+    >
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
+        <p className={cn('font-semibold', picked.length && total < need ? 'text-danger' : '')}>
+          {picked.length ? `${plural(total, 'question')} in the chosen topics` : `All topics: ${plural(poolCount(rows, subject._id, bank), 'question')}`}
+          {picked.length > 0 && total < need && ` (the exam needs ${need})`}
+        </p>
+        <button type="button" className="font-semibold text-brand-text underline" onClick={() => setPicked(list.filter((t) => t.available > 0).map((t) => t._id))}>
+          Tick all with questions
+        </button>
+        {picked.length > 0 && (
+          <button type="button" className="font-semibold text-brand-text underline" onClick={() => setPicked([])}>
+            Clear
+          </button>
+        )}
+      </div>
+      {list.length === 0 && <p className="text-ink-muted">This subject has no topics yet. Add topics under Subjects and topics.</p>}
+      <ul className="divide-y divide-line border border-line rounded max-h-[55vh] overflow-y-auto">
+        {list.map((t) => (
+          <li key={t._id}>
+            <label className={cn('flex items-center gap-3 px-3 py-2.5 cursor-pointer', picked.includes(t._id) && 'bg-brand-soft', !t.available && 'text-ink-muted')}>
+              <input type="checkbox" className="h-5 w-5 accent-[rgb(var(--brand))]" checked={picked.includes(t._id)} onChange={() => toggle(t._id)} />
+              <span className="flex-1 min-w-0">{t.name}</span>
+              <span className="tabular-nums text-[0.9375rem]">{t.available}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </Modal>
+  );
+}
+
+function QuestionPicker({ subject, bank, topics, sourceLabel, selected, need, onChange, onClose }) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const q = useDebounce(search);
   const [picked, setPicked] = useState(selected);
+  const params = { subject: subject._id, status: 'approved', pool: 'exam', bank: bank || undefined, topics: topics.length ? topics.join(',') : undefined, page, q, limit: 20 };
   const list = useQuery({
-    queryKey: ['questions', 'picker', subject._id, page, q],
-    queryFn: () => api.get(`/questions${qs({ subject: subject._id, status: 'approved', pool: 'exam', page, q, limit: 20 })}`).then((r) => r.data),
+    queryKey: ['questions', 'picker', params],
+    queryFn: () => api.get(`/questions${qs(params)}`).then((r) => r.data),
     placeholderData: keepPreviousData,
   });
   useEffect(() => setPage(1), [q]);
@@ -149,7 +246,7 @@ function QuestionPicker({ subject, selected, need, onChange, onClose }) {
       onClose={onClose}
       size="xl"
       title={`Pick ${subject.name} questions`}
-      description={`${picked.length} of ${need} picked. Only approved exam questions are shown; practice questions are never used in exams.`}
+      description={`${picked.length} of ${need} picked, from ${sourceLabel}. Only approved exam questions are shown; practice questions are never used in exams.`}
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
@@ -169,7 +266,7 @@ function QuestionPicker({ subject, selected, need, onChange, onClose }) {
     >
       <SearchInput value={search} onChange={setSearch} placeholder="Search question text" className="mb-3" />
       {list.isLoading && <SkeletonLines lines={6} />}
-      {list.data && list.data.items.length === 0 && <p className="text-ink-muted">No approved exam questions found. Add questions for live exams in the question bank first.</p>}
+      {list.data && list.data.items.length === 0 && <p className="text-ink-muted">No approved exam questions here. Choose another bank or other topics, or add exam questions first.</p>}
       <ul className="divide-y divide-line border border-line rounded">
         {list.data?.items.map((item) => (
           <li key={item._id}>
@@ -178,7 +275,7 @@ function QuestionPicker({ subject, selected, need, onChange, onClose }) {
               <span className="min-w-0">
                 <span className="block">{plainText(item.text, 160) || '(image question)'}</span>
                 <span className="block text-[0.875rem] text-ink-muted">
-                  {[item.topic?.name, item.year, item.difficulty].filter(Boolean).join(' · ')} · Answer {item.correctAnswer}
+                  {[item.topic?.name, item.bank?.name, item.year, item.difficulty].filter(Boolean).join(' · ')} · Answer {item.correctAnswer}
                 </span>
               </span>
             </label>
@@ -192,18 +289,83 @@ function QuestionPicker({ subject, selected, need, onChange, onClose }) {
 
 /* ------------------------------- Steps ------------------------------- */
 
-function StepSubjects({ form, setForm, subjectList, errors, locked }) {
+function SubjectSource({ subject, cfg, pool, topicsOf, bankName, topicName, error, locked, manual, onChange, onPick }) {
+  const [choosing, setChoosing] = useState(false);
+  const need = jambCount(subject);
+  const rows = pool?.rows;
+  const available = poolCount(rows, subject._id, cfg.bank, cfg.topics);
+  const banksHere = (pool?.banks || []).map((b) => ({ ...b, count: poolCount(rows, subject._id, b._id) }));
+  const bankLabel = cfg.bank ? `the bank "${bankName(cfg.bank)}"` : 'all exam questions';
+  const short = !manual && available < need;
+
+  return (
+    <li className={cn('border rounded p-4', error ? 'border-danger' : 'border-line')}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+        <h3 className="font-semibold text-[1.0625rem]">{subject.name}</h3>
+        <span className="text-[0.9375rem] text-ink-muted">{need} questions</span>
+      </div>
+      <div className="grid sm:grid-cols-2 gap-4">
+        <Field label="Exam bank" filter>
+          <Select value={cfg.bank} disabled={locked} onChange={(e) => onChange({ bank: e.target.value, questions: [] })}>
+            <option value="">All exam questions ({poolCount(rows, subject._id, '')})</option>
+            {banksHere.map((b) => (
+              <option key={b._id} value={b._id}>
+                {b.name} ({b.count})
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <div className="space-y-1.5">
+          <span className="block font-semibold text-[0.9375rem]">Topics</span>
+          <Button variant="secondary" block disabled={locked} onClick={() => setChoosing(true)} className="justify-between text-left">
+            <span className="truncate">{cfg.topics.length ? `${plural(cfg.topics.length, 'topic')}: ${listNames(cfg.topics.map(topicName))}` : 'All topics'}</span>
+          </Button>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 mt-3">
+        <p className={cn('text-[0.9375rem]', short ? 'text-danger font-medium' : 'text-ink-muted')}>
+          {plural(available, 'approved question')} available
+          {cfg.topics.length > 1 && !manual && '; spread evenly over the topics'}
+          {short && `. The exam needs ${need}.`}
+        </p>
+        {manual && (
+          <Button size="sm" variant="secondary" disabled={locked} onClick={onPick}>
+            {cfg.questions.length ? `${cfg.questions.length} of ${need} picked · change` : `Pick ${need} questions`}
+          </Button>
+        )}
+      </div>
+      {error && <p className="text-sm text-danger font-medium mt-1">{error}</p>}
+      {choosing && (
+        <TopicChooser
+          subject={subject}
+          bank={cfg.bank}
+          bankLabel={bankLabel}
+          selected={cfg.topics}
+          rows={rows}
+          topics={topicsOf(subject._id)}
+          onChange={(topics) => onChange({ topics, questions: [] })}
+          onClose={() => setChoosing(false)}
+        />
+      )}
+    </li>
+  );
+}
+
+function StepSubjects({ form, setForm, subjectList, errors, locked, pool, topicsOf, bankName, topicName }) {
   const [picking, setPicking] = useState(null);
   const active = subjectList.filter((s) => s.active !== false || form.subjects[s._id]);
+  const chosen = active.filter((s) => form.subjects[s._id]);
+  const manual = form.questionSource === 'manual';
 
   const toggle = (s) =>
     setForm((f) => {
       const next = { ...f.subjects };
       if (next[s._id]) delete next[s._id];
-      else next[s._id] = { questionCount: jambCount(s), questions: [] };
+      else next[s._id] = { questionCount: jambCount(s), questions: [], bank: '', topics: [] };
       return { ...f, subjects: next };
     });
-  const setPicked = (id, questions) => setForm((f) => ({ ...f, subjects: { ...f.subjects, [id]: { ...f.subjects[id], questions } } }));
+  const patch = (id, changes) => setForm((f) => ({ ...f, subjects: { ...f.subjects, [id]: { ...f.subjects[id], ...changes } } }));
+  const pickingCfg = picking && form.subjects[picking._id];
 
   return (
     <div className="space-y-5">
@@ -220,17 +382,6 @@ function StepSubjects({ form, setForm, subjectList, errors, locked }) {
 
       <Panel title="Subjects" description="Each student only writes the subjects in their own combination. Choose every subject any candidate may need.">
         {locked && <Alert tone="warning" className="mb-4">Students have started this exam, so subjects and questions can no longer change.</Alert>}
-        <RadioGroup
-          name="questionSource"
-          legend="How should questions be chosen?"
-          value={form.questionSource}
-          onChange={(v) => !locked && setForm((f) => ({ ...f, questionSource: v }))}
-          options={[
-            { value: 'random', label: 'Pick at random from the exam questions', description: 'One set is drawn when you publish. Every student gets the same questions in a different order.' },
-            { value: 'manual', label: 'I will choose the questions', description: 'Pick the exact questions for each subject.' },
-          ]}
-          className="mb-5"
-        />
         {errors.subjects && (
           <Alert tone="danger" className="mb-3">
             {errors.subjects}
@@ -240,14 +391,13 @@ function StepSubjects({ form, setForm, subjectList, errors, locked }) {
           <thead>
             <tr>
               <TH>Subject</TH>
-              <TH>Exam questions available</TH>
-              <TH>Questions in exam</TH>
+              <TH>Exam questions</TH>
+              <TH>In the exam</TH>
             </tr>
           </thead>
           <tbody>
             {active.map((s) => {
               const cfg = form.subjects[s._id];
-              const err = errors[`count.${s._id}`];
               return (
                 <tr key={s._id} className={cfg ? 'bg-brand-soft/40' : ''}>
                   <TD>
@@ -257,17 +407,7 @@ function StepSubjects({ form, setForm, subjectList, errors, locked }) {
                     {s.questions.exam ?? 0}
                     {(s.questions.exam ?? 0) < jambCount(s) && <span className="block text-[0.875rem] text-danger">Needs {jambCount(s)}</span>}
                   </TD>
-                  <TD>
-                    {cfg &&
-                      (form.questionSource === 'random' ? (
-                        <span className="font-semibold tabular-nums">{jambCount(s)}</span>
-                      ) : (
-                        <Button size="sm" variant="secondary" disabled={locked} onClick={() => setPicking(s)}>
-                          {cfg.questions.length ? `${cfg.questions.length} of ${jambCount(s)} picked · change` : `Pick ${jambCount(s)} questions`}
-                        </Button>
-                      ))}
-                    {err && <p className="text-sm text-danger font-medium mt-1">{err}</p>}
-                  </TD>
+                  <TD className="tabular-nums font-semibold">{cfg ? jambCount(s) : '—'}</TD>
                 </tr>
               );
             })}
@@ -278,8 +418,62 @@ function StepSubjects({ form, setForm, subjectList, errors, locked }) {
           subjects). Questions come only from the exam questions that staff and the admin add, never from the practice bank.
         </p>
       </Panel>
-      {picking && (
-        <QuestionPicker subject={picking} need={jambCount(picking)} selected={form.subjects[picking._id]?.questions || []} onChange={(qs2) => setPicked(picking._id, qs2)} onClose={() => setPicking(null)} />
+
+      {chosen.length > 0 && (
+        <Panel
+          title="Where the questions come from"
+          description="For each subject, choose the exam bank and the topics this exam covers. Leave them as they are to use every exam question of the subject."
+        >
+          <RadioGroup
+            name="questionSource"
+            legend="How should questions be chosen?"
+            value={form.questionSource}
+            onChange={(v) => !locked && setForm((f) => ({ ...f, questionSource: v }))}
+            options={[
+              { value: 'random', label: 'Pick at random from the chosen bank and topics', description: 'One set is drawn when you publish, spread evenly over the topics. Every student gets the same questions in a different order.' },
+              { value: 'manual', label: 'I will choose the questions', description: 'Pick the exact questions for each subject from the chosen bank and topics.' },
+            ]}
+            className="mb-5"
+          />
+          {!pool && <SkeletonLines lines={4} />}
+          {pool && (
+            <ul className="space-y-3">
+              {chosen.map((s) => (
+                <SubjectSource
+                  key={s._id}
+                  subject={s}
+                  cfg={form.subjects[s._id]}
+                  pool={pool}
+                  topicsOf={topicsOf}
+                  bankName={bankName}
+                  topicName={topicName}
+                  error={errors[`count.${s._id}`]}
+                  locked={locked}
+                  manual={manual}
+                  onChange={(changes) => patch(s._id, changes)}
+                  onPick={() => setPicking(s)}
+                />
+              ))}
+            </ul>
+          )}
+          {pool && pool.banks.length === 0 && (
+            <p className="text-[0.9375rem] text-ink-muted mt-3">
+              You have no exam banks yet. <Link to="/admin/exam-banks">Create exam banks</Link> to keep questions for different exams apart.
+            </p>
+          )}
+        </Panel>
+      )}
+      {picking && pickingCfg && (
+        <QuestionPicker
+          subject={picking}
+          bank={pickingCfg.bank}
+          topics={pickingCfg.topics}
+          sourceLabel={sourceText(pickingCfg, bankName, topicName) || 'all exam questions'}
+          need={jambCount(picking)}
+          selected={pickingCfg.questions || []}
+          onChange={(questions) => patch(picking._id, { questions })}
+          onClose={() => setPicking(null)}
+        />
       )}
     </div>
   );
@@ -489,7 +683,7 @@ function StepRules({ form, setForm, locked }) {
   );
 }
 
-function StepReview({ form, subjectList, classes, problems }) {
+function StepReview({ form, subjectList, classes, problems, nameOf }) {
   const start = new Date(form.startAt);
   const end = new Date(form.endAt);
   const chosen = subjectList.filter((s) => form.subjects[s._id]);
@@ -499,6 +693,7 @@ function StepReview({ form, subjectList, classes, problems }) {
     ['Title', form.title],
     ['Subjects', chosen.map((s) => `${s.name} (${jambCount(s)})`).join(', ')],
     ['Questions', `${total} in all, ${form.questionSource === 'random' ? 'picked at random' : 'chosen by hand'}. Each student answers only their own four subjects.`],
+    ['Drawn from', chosen.map((s) => `${s.name}: ${sourceText(form.subjects[s._id], nameOf, nameOf) || 'all exam questions'}`).join('; ')],
     ['Opens', formatDateTime(start)],
     ['Closes', formatDateTime(end)],
     ['Length', formatDuration(form.durationMinutes)],
@@ -558,6 +753,30 @@ export default function ExamWizard() {
   const subjects = useQuery({ queryKey: ['subjects', 'all'], queryFn: () => api.get('/subjects').then((r) => r.data.items) });
   const classes = useQuery({ queryKey: ['classes', 'all'], queryFn: () => api.get('/classes?limit=200').then((r) => r.data.items) });
   const exam = useQuery({ queryKey: ['exam', id], queryFn: () => api.get(`/exams/${id}`).then((r) => r.data), enabled: editing });
+  // Approved exam questions by subject, bank and topic, and every topic, for the bank and topic choices
+  const pool = useQuery({ queryKey: ['exam-pool'], queryFn: () => api.get('/exams/question-pool').then((r) => r.data) });
+  const allTopics = useQuery({ queryKey: ['topics', 'all'], queryFn: () => api.get('/topics').then((r) => r.data.items) });
+  const topicsBySubject = useMemo(() => {
+    const m = new Map();
+    (allTopics.data || []).forEach((t) => {
+      const sid = t.subject?._id || t.subject;
+      if (!m.has(sid)) m.set(sid, []);
+      m.get(sid).push(t);
+    });
+    return m;
+  }, [allTopics.data]);
+  const names = useMemo(() => {
+    const m = new Map();
+    (exam.data?.subjects || []).forEach((x) => {
+      if (x.bank?._id) m.set(x.bank._id, x.bank.name);
+      (x.topics || []).forEach((t) => t?._id && m.set(t._id, t.name));
+    });
+    (pool.data?.banks || []).forEach((b) => m.set(b._id, b.name));
+    (allTopics.data || []).forEach((t) => m.set(t._id, t.name));
+    return m;
+  }, [exam.data, pool.data, allTopics.data]);
+  const nameOf = (idValue) => names.get(idValue) || 'a deleted item';
+  const topicsOf = (sid) => topicsBySubject.get(sid) || [];
 
   useEffect(() => {
     if (form) return;
@@ -578,7 +797,7 @@ export default function ExamWizard() {
   if (!form || subjects.isLoading || classes.isLoading) return <SkeletonLines lines={10} />;
 
   const next = () => {
-    const e = validateStep(step, form, subjectList, { checkStart });
+    const e = validateStep(step, form, subjectList, { checkStart, pool: pool.data });
     setErrors(e);
     if (Object.keys(e).length) {
       toast.error('Please fix the highlighted items before you continue.');
@@ -590,7 +809,7 @@ export default function ExamWizard() {
 
   const submit = async (publish) => {
     for (let s = 0; s < 2; s += 1) {
-      const e = validateStep(s, form, subjectList, { checkStart });
+      const e = validateStep(s, form, subjectList, { checkStart, pool: pool.data });
       if (Object.keys(e).length) {
         setErrors(e);
         setStep(s);
@@ -610,6 +829,8 @@ export default function ExamWizard() {
           subject,
           questionCount: jambCount(subjectList.find((s) => s._id === subject)),
           questions: form.questionSource === 'manual' ? cfg.questions : [],
+          bank: cfg.bank || null,
+          topics: cfg.topics || [],
         })),
       durationMinutes: form.durationMinutes,
       startAt: new Date(form.startAt).toISOString(),
@@ -674,10 +895,12 @@ export default function ExamWizard() {
       )}
       <Steps steps={STEPS} current={step} onSelect={setStep} />
 
-      {step === 0 && <StepSubjects {...stepProps} subjectList={subjectList} />}
+      {step === 0 && (
+        <StepSubjects {...stepProps} subjectList={subjectList} pool={pool.data} topicsOf={topicsOf} bankName={nameOf} topicName={nameOf} />
+      )}
       {step === 1 && <StepSchedule {...stepProps} classes={classes.data || []} />}
       {step === 2 && <StepRules {...stepProps} />}
-      {step === 3 && <StepReview form={form} subjectList={subjectList} classes={classes.data || []} problems={problems} />}
+      {step === 3 && <StepReview form={form} subjectList={subjectList} classes={classes.data || []} problems={problems} nameOf={nameOf} />}
 
       <div className="flex flex-wrap items-center gap-2 mt-6 pb-6">
         {step > 0 && (
