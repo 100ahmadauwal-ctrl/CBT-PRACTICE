@@ -77,7 +77,7 @@ export default function Practice() {
     <div className="max-w-3xl">
       <PageHeader
         title="Practice questions"
-        description="Practise on the same screen as the real JAMB CBT exam. Each answer is marked straight away, with an explanation."
+        description="Practise on the same screen as the real JAMB CBT exam. When you finish, you see your score and the correction of every question."
       />
       {error && (
         <Alert
@@ -157,8 +157,9 @@ export default function Practice() {
               : `Up to ${total} questions.`}
           </p>
           <p className="mt-2 text-[0.9375rem] text-ink-muted">
-            Practice uses the same screen as the real exam: subject tabs, the question grid, the calculator and the keyboard keys. Each answer is marked at once
-            with its explanation.{form.timed ? ' With JAMB time, your practice is marked automatically when the time runs out.' : ''}
+            Practice uses the same screen as the real exam: subject tabs, the question grid, the calculator and the keyboard keys. You can change your answers
+            until you finish; then your practice is marked and you see your score, the correct answers and their explanations.
+            {form.timed ? ' With JAMB time, it is submitted and marked automatically when the time runs out.' : ''}
           </p>
         </Panel>
         <Button type="submit" size="lg" loading={busy} disabled={!chosen.length}>

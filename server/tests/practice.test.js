@@ -75,22 +75,39 @@ describe('Practice and mock mode', () => {
     expect(res.status).toBe(403);
   });
 
-  test('practice gives instant answers and explanations, but questions come without answers', async () => {
+  test('practice is marked only when it is submitted, then shows the score and every correction', async () => {
     const { agent, subjects, topic } = await setup();
     const start = await agent.post('/api/practice').send({ mode: 'practice', subjectId: String(subjects.mth._id), topicId: String(topic._id), count: 5 });
     expect(start.status).toBe(201);
     expect(start.body.questions).toHaveLength(5);
     expect(JSON.stringify(start.body.questions)).not.toMatch(/correctAnswer/);
+    const id = start.body._id;
+    const [q, q2, q3] = start.body.questions;
 
-    const q = start.body.questions[0];
-    const ans = await agent.post(`/api/practice/${start.body._id}/answer`).send({ questionId: q._id, answer: 'B' });
+    // Answering saves the choice but reveals nothing, and the answer can still be changed
+    const ans = await agent.post(`/api/practice/${id}/answer`).send({ questionId: q._id, answer: 'C' });
     expect(ans.status).toBe(200);
-    expect(ans.body.correct).toBe(true);
-    expect(ans.body.explanation).toMatch(/Because B/);
+    expect(ans.body).toEqual({ questionId: q._id, answer: 'C', answeredCount: 1 });
+    const change = await agent.put(`/api/practice/${id}/answers`).send({ answers: { [q._id]: 'B', [q2._id]: 'A' } });
+    expect(change.status).toBe(200);
+    const during = await agent.get(`/api/practice/${id}`);
+    expect(during.body.answers).toEqual({ [q._id]: 'B', [q2._id]: 'A' });
+    expect(during.body.feedback).toBeUndefined();
+    expect(JSON.stringify(during.body)).not.toMatch(/correctAnswer|explanation|Because B/);
+    const early = await agent.get(`/api/practice/${id}/review`);
+    expect(early.status).toBe(400);
+    expect(JSON.stringify(early.body)).not.toMatch(/Because B/);
 
-    // The first answer counts; it cannot be changed after seeing the solution
-    const change = await agent.post(`/api/practice/${start.body._id}/answer`).send({ questionId: q._id, answer: 'C' });
-    expect(change.body.answer).toBe('B');
+    // Submitting marks everything (answers sent with it count) and returns the corrections at once
+    const done = await agent.post(`/api/practice/${id}/submit`).send({ answers: { [q2._id]: null, [q3._id]: 'B' } });
+    expect(done.status).toBe(200);
+    expect(done.body).toMatchObject({ status: 'submitted', answeredCount: 2, correctCount: 2, score: 40, maxScore: 100 });
+    expect(done.body.questions[0]).toMatchObject({ chosen: 'B', correct: true, correctAnswer: 'B' });
+    expect(done.body.questions[0].explanation).toMatch(/Because B/);
+    expect(done.body.questions[1]).toMatchObject({ chosen: null, correct: false, correctAnswer: 'B' });
+    expect((await agent.get(`/api/practice/${id}/review`)).status).toBe(200);
+    const late = await agent.put(`/api/practice/${id}/answers`).send({ answers: { [q2._id]: 'B' } });
+    expect(late.status).toBe(410);
 
     const bookmark = await agent.post('/api/bookmarks').send({ questionId: q._id });
     expect(bookmark.status).toBe(201);
@@ -125,7 +142,9 @@ describe('Practice and mock mode', () => {
     expect(res.status).toBe(201);
     expect(res.body.durationMinutes).toBe(67); // 100 questions x 40 seconds
     const [first, second] = res.body.questions;
-    expect((await agent.post(`/api/practice/${res.body._id}/answer`).send({ questionId: first._id, answer: 'B' })).body.correct).toBe(true);
+    const saved = await agent.post(`/api/practice/${res.body._id}/answer`).send({ questionId: first._id, answer: 'B' });
+    expect(saved.status).toBe(200);
+    expect(saved.body.correct).toBeUndefined();
 
     await models.PracticeAttempt.updateOne({ _id: res.body._id }, { $set: { expiresAt: new Date(Date.now() - 60000) } });
     const late = await agent.post(`/api/practice/${res.body._id}/answer`).send({ questionId: second._id, answer: 'B' });
@@ -133,6 +152,10 @@ describe('Practice and mock mode', () => {
     expect(late.body.code).toBe('TIME_UP');
     const after = await agent.get(`/api/practice/${res.body._id}`);
     expect(after.body.status).toBe('submitted');
+    // Marked automatically when the time ran out: the saved answer counts, the late one does not
+    const result = await agent.get(`/api/practice/${res.body._id}/review`);
+    expect(result.body).toMatchObject({ answeredCount: 1, correctCount: 1, score: 1 });
+    expect(after.body.feedback[first._id]).toMatchObject({ correct: true, correctAnswer: 'B' });
 
     // Untimed practice has no clock
     const free = await agent.post('/api/practice').send({ mode: 'practice', subjectId: String(subjects.phy._id), count: 10 });

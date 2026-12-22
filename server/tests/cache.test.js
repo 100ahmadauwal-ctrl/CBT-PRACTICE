@@ -86,9 +86,10 @@ describe('in-memory caches', () => {
     const qid = start.body.questions[0]._id;
     // Seeded questions have the answer B; the key is changed to C after the session started
     await Question.updateOne({ _id: qid }, { $set: { correctAnswer: 'C' } });
-    const res = await agent.post(`/api/practice/${start.body._id}/answer`).send({ questionId: qid, answer: 'C' });
+    await agent.post(`/api/practice/${start.body._id}/answer`).send({ questionId: qid, answer: 'C' });
+    const res = await agent.post(`/api/practice/${start.body._id}/submit`);
     expect(res.status).toBe(200);
-    expect(res.body.correct).toBe(true);
+    expect(res.body.questions[0]).toMatchObject({ chosen: 'C', correct: true });
   });
 });
 

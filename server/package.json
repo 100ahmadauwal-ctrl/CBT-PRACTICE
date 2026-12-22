@@ -10,6 +10,7 @@
     "seed": "node src/seed/seed.js",
     "import:physics": "node src/seed/importPhysics.js",
     "import:bank": "node src/seed/importBank.js",
+    "import:exam-set": "node src/seed/importExamSet.js",
     "test": "jest --runInBand"
   },
   "engines": {

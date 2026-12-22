@@ -356,14 +356,24 @@ function StepSubjects({ form, setForm, subjectList, errors, locked, pool, topics
   const active = subjectList.filter((s) => s.active !== false || form.subjects[s._id]);
   const chosen = active.filter((s) => form.subjects[s._id]);
   const manual = form.questionSource === 'manual';
+  // The bank every chosen subject uses ('' = all exam questions), or null when the subjects use different banks
+  const banksInUse = [...new Set(chosen.map((s) => form.subjects[s._id].bank || ''))];
+  const sharedBank = banksInUse.length === 1 ? banksInUse[0] : chosen.length ? null : '';
 
   const toggle = (s) =>
     setForm((f) => {
       const next = { ...f.subjects };
       if (next[s._id]) delete next[s._id];
-      else next[s._id] = { questionCount: jambCount(s), questions: [], bank: '', topics: [] };
+      // A subject added later uses the bank the others share
+      else next[s._id] = { questionCount: jambCount(s), questions: [], bank: sharedBank || '', topics: [] };
       return { ...f, subjects: next };
     });
+  // One bank for every subject of the exam; the topic and question choices start again
+  const applyBankToAll = (bank) =>
+    setForm((f) => ({
+      ...f,
+      subjects: Object.fromEntries(Object.entries(f.subjects).map(([id, cfg]) => [id, { ...cfg, bank, topics: [], questions: [] }])),
+    }));
   const patch = (id, changes) => setForm((f) => ({ ...f, subjects: { ...f.subjects, [id]: { ...f.subjects[id], ...changes } } }));
   const pickingCfg = picking && form.subjects[picking._id];
 
@@ -422,7 +432,7 @@ function StepSubjects({ form, setForm, subjectList, errors, locked, pool, topics
       {chosen.length > 0 && (
         <Panel
           title="Where the questions come from"
-          description="For each subject, choose the exam bank and the topics this exam covers. Leave them as they are to use every exam question of the subject."
+          description="Choose the exam bank for the whole exam (e.g. Week One Examination), or a bank and topics for each subject. Leave them as they are to use every exam question of the subject."
         >
           <RadioGroup
             name="questionSource"
@@ -436,6 +446,25 @@ function StepSubjects({ form, setForm, subjectList, errors, locked, pool, topics
             className="mb-5"
           />
           {!pool && <SkeletonLines lines={4} />}
+          {pool && pool.banks.length > 0 && (
+            <div className="mb-5 max-w-md">
+              <Field label="Exam bank for all subjects" hint="Sets the bank of every subject below. You can still change one subject on its own.">
+                <Select value={sharedBank ?? 'mixed'} disabled={locked} onChange={(e) => e.target.value !== 'mixed' && applyBankToAll(e.target.value)}>
+                  {sharedBank === null && (
+                    <option value="mixed" disabled>
+                      Different banks for different subjects
+                    </option>
+                  )}
+                  <option value="">All exam questions (every bank)</option>
+                  {pool.banks.map((b) => (
+                    <option key={b._id} value={b._id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+            </div>
+          )}
           {pool && (
             <ul className="space-y-3">
               {chosen.map((s) => (

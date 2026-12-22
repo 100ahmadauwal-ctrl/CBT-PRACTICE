@@ -15,7 +15,8 @@ const flagKey = (id) => `cbt:practice-flags:${id}`;
 
 /**
  * Practice on the same screen as a live exam (subject tabs, question grid, timer, calculator,
- * flags, keyboard shortcuts), except that every answer is marked at once with its explanation.
+ * flags, keyboard shortcuts). Answers are saved as they are chosen and can be changed; nothing is
+ * marked until the student finishes or the time runs out. The summary then shows the score and corrections.
  */
 export default function PracticeRoom() {
   const { id } = useParams();
@@ -33,7 +34,6 @@ export default function PracticeRoom() {
   });
 
   const [answers, setAnswers] = useState({});
-  const [feedback, setFeedback] = useState({});
   const [flagged, setFlagged] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(flagKey(id)) || '[]');
@@ -41,22 +41,23 @@ export default function PracticeRoom() {
       return [];
     }
   });
-  const [checking, setChecking] = useState(null);
   const [bookmarked, setBookmarked] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [lastSavedAt, setLastSavedAt] = useState(null);
+  const [saveStatus, setSaveStatus] = useState('idle');
   const loaded = useRef(false);
   const offset = useRef(0);
-  const feedbackRef = useRef({});
+  const answersRef = useRef({});
+  const dirty = useRef(new Set());
+  const saving = useRef(false);
   const finished = useRef(false);
 
   useEffect(() => {
     if (q.data && !loaded.current) {
       loaded.current = true;
       offset.current = new Date(q.data.serverNow).getTime() - Date.now();
-      setAnswers(q.data.answers || {});
-      feedbackRef.current = q.data.feedback || {};
-      setFeedback(feedbackRef.current);
+      answersRef.current = q.data.answers || {};
+      setAnswers(answersRef.current);
     }
   }, [q.data]);
 
@@ -75,36 +76,50 @@ export default function PracticeRoom() {
     navigate(`/student/practice/${id}`, { replace: true });
   }, [id, navigate, qc]);
 
-  const onAnswer = useCallback(
-    async (qid, key) => {
-      // Answers are final once marked; there is nothing to clear
-      if (!key || feedbackRef.current[qid] || checking || finished.current) return;
-      setChecking(qid);
-      setAnswers((a) => ({ ...a, [qid]: key }));
-      try {
-        const { data } = await api.post(`/practice/${id}/answer`, { questionId: qid, answer: key });
-        feedbackRef.current = { ...feedbackRef.current, [qid]: { correct: data.correct, correctAnswer: data.correctAnswer, explanation: data.explanation } };
-        setFeedback(feedbackRef.current);
-        setAnswers((a) => ({ ...a, [qid]: data.answer }));
-        setLastSavedAt(new Date());
-      } catch (err) {
-        setAnswers((a) => {
-          const next = { ...a };
-          delete next[qid];
-          return next;
-        });
-        const code = errorCode(err);
-        if (code === 'TIME_UP' || code === 'ALREADY_SUBMITTED') {
-          toast.info('Time is up. Here is how you did.');
-          goSummary();
-        } else {
-          toast.error(errorMessage(err));
-        }
-      } finally {
-        setChecking(null);
+  // Sends the answers changed since the last save, one request at a time
+  const save = useCallback(async () => {
+    if (saving.current || finished.current || !dirty.current.size) return;
+    saving.current = true;
+    const keys = [...dirty.current];
+    setSaveStatus('saving');
+    try {
+      await api.put(`/practice/${id}/answers`, { answers: Object.fromEntries(keys.map((k) => [k, answersRef.current[k] || null])) });
+      keys.forEach((k) => dirty.current.delete(k));
+      setSaveStatus('saved');
+      setLastSavedAt(new Date());
+    } catch (err) {
+      const code = errorCode(err);
+      if (code === 'TIME_UP' || code === 'ALREADY_SUBMITTED') {
+        toast.info('Time is up. Here is how you did.');
+        goSummary();
+      } else {
+        setSaveStatus(err.response ? 'error' : 'offline');
       }
+    } finally {
+      saving.current = false;
+    }
+    // Answers chosen while this save was on its way go next
+    if (dirty.current.size && !finished.current) setTimeout(save, 300);
+  }, [id, goSummary]);
+
+  // Retry unsaved answers (e.g. after a lost connection)
+  useEffect(() => {
+    const t = setInterval(save, 15000);
+    return () => clearInterval(t);
+  }, [save]);
+
+  const onAnswer = useCallback(
+    (qid, key) => {
+      if (finished.current) return;
+      const next = { ...answersRef.current };
+      if (key) next[qid] = key;
+      else delete next[qid];
+      answersRef.current = next;
+      dirty.current.add(qid);
+      setAnswers(next);
+      save();
     },
-    [id, checking, goSummary]
+    [save]
   );
 
   const onToggleFlag = useCallback(
@@ -126,7 +141,9 @@ export default function PracticeRoom() {
       if (finished.current) return;
       setSubmitting(true);
       try {
-        await api.post(`/practice/${id}/submit`);
+        // Every answer goes with the submission, so none is lost if a save had not gone through yet
+        const nulls = Object.fromEntries([...dirty.current].filter((k) => !answersRef.current[k]).map((k) => [k, null]));
+        await api.post(`/practice/${id}/submit`, { answers: { ...answersRef.current, ...nulls } });
         goSummary();
       } catch (err) {
         toast.error(errorMessage(err));
@@ -187,8 +204,6 @@ export default function PracticeRoom() {
       questions={q.data.questions}
       answers={answers}
       flagged={flagged}
-      feedback={feedback}
-      checking={checking}
       expiresAt={q.data.expiresAt}
       startedAt={q.data.startedAt}
       offsetMs={offset.current}
@@ -198,7 +213,7 @@ export default function PracticeRoom() {
       onSubmit={() => finish()}
       onTimeUp={onTimeUp}
       submitting={submitting}
-      saveStatus={checking ? 'saving' : 'idle'}
+      saveStatus={saveStatus}
       lastSavedAt={lastSavedAt}
       questionTools={questionTools}
       asideExtra={

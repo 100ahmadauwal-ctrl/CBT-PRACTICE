@@ -120,7 +120,7 @@ function malpracticeRules(rules = {}) {
       ? 'Your microphone must stay on. Talking and noise are detected, and a short recording is kept for the exam officer. Do not talk to anyone or read questions aloud.'
       : null,
     rules.requireCamera || rules.monitorNoise
-      ? 'Only the exam officers can see the photos and recordings. They are deleted automatically after 60 days.'
+      ? 'Only the exam officers can see the photos and recordings. They are deleted automatically after two weeks.'
       : null,
   ];
   return list.filter(Boolean);

@@ -19,7 +19,8 @@ module.exports = {
   CAPTURE_TYPES: Object.freeze(['image/jpeg', 'image/webp', 'audio/webm', 'audio/ogg', 'audio/mp4', 'audio/aac', 'audio/mpeg']),
   CAPTURE_MAX_BYTES: 400 * 1024,
   MAX_CAPTURES_PER_ATTEMPT: 400,
-  CAPTURE_RETENTION_DAYS: 60,
+  // Camera photos and microphone clips from live exams are deleted automatically after two weeks
+  CAPTURE_RETENTION_DAYS: 14,
   // Default number of warnings after which an exam is submitted automatically (0 = never)
   DEFAULT_MAX_VIOLATIONS: 5,
   MAX_IMPORT_ROWS: 2000,

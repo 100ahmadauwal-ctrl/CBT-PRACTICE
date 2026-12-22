@@ -181,10 +181,9 @@ async function payload(attempt) {
     papers: attempt.papers || [],
     answers: Object.fromEntries(attempt.questions.filter((q) => q.answer).map((q) => [String(q.question), q.answer])),
   };
-  // Practice mode reveals the answer for each question as soon as it is answered
-  if (attempt.mode === 'practice' || attempt.status === 'submitted') {
-    const answered = attempt.questions.filter((q) => q.answer || attempt.status === 'submitted').map((q) => q.question);
-    const byId = await getQuestions(answered);
+  // Correct answers and explanations are only sent once the session has been submitted (practice and mock alike)
+  if (attempt.status === 'submitted') {
+    const byId = await getQuestions(attempt.questions.map((q) => q.question));
     base.feedback = Object.fromEntries(
       attempt.questions
         .filter((q) => byId.has(String(q.question)))
@@ -206,27 +205,35 @@ async function loadOwn(req) {
 /** True when a timed session's clock (plus the network grace) has run out. */
 const timeIsUp = (attempt) => Boolean(attempt.expiresAt) && Date.now() > attempt.expiresAt.getTime() + SAVE_GRACE_MS;
 
-/** Ends a practice session: unanswered questions count as wrong. */
+/** Ends a practice session and marks it: unanswered questions count as wrong. The score is a percentage. */
 async function finishPractice(attempt) {
   if (attempt.status === 'submitted') return attempt;
+  const answers = Object.fromEntries(attempt.questions.filter((q) => q.answer).map((q) => [String(q.question), q.answer]));
+  const graded = await gradeItems(attempt.questions, answers);
+  attempt.questions.forEach((q) => {
+    q.correct = graded.perQuestion[String(q.question)] || false;
+  });
+  attempt.subjectScores = graded.subjectScores;
+  attempt.answeredCount = Object.keys(answers).length;
+  attempt.correctCount = graded.correctCount;
+  attempt.score = attempt.total ? Math.round((graded.correctCount / attempt.total) * 100) : 0;
+  attempt.maxScore = 100;
   attempt.status = 'submitted';
   attempt.submittedAt = new Date();
-  attempt.score = attempt.total ? Math.round((attempt.correctCount / attempt.total) * 100) : 0;
-  attempt.maxScore = 100;
   await attempt.save();
   return attempt;
 }
+
+const finishAttempt = (attempt) => (attempt.mode === 'mock' ? finishMock(attempt) : finishPractice(attempt));
 exports.finishPractice = finishPractice;
 
 exports.get = asyncHandler(async (req, res) => {
   const attempt = await loadOwn(req);
-  if (attempt.status === 'in_progress' && timeIsUp(attempt)) {
-    if (attempt.mode === 'mock') await finishMock(attempt);
-    else await finishPractice(attempt);
-  }
+  if (attempt.status === 'in_progress' && timeIsUp(attempt)) await finishAttempt(attempt);
   res.json(await payload(attempt));
 });
 
+/** Saves one practice answer (it can be changed until the end). It is not marked until the practice is submitted. */
 exports.answer = asyncHandler(async (req, res) => {
   const attempt = await loadOwn(req);
   if (attempt.mode !== 'practice') throw ApiError.badRequest('Answers in a mock exam are checked when you submit.');
@@ -237,37 +244,24 @@ exports.answer = asyncHandler(async (req, res) => {
   }
   const item = attempt.questions.find((q) => String(q.question) === req.body.questionId);
   if (!item) throw ApiError.badRequest('This question is not part of your practice session.');
-  const full = (await getQuestions([item.question])).get(String(item.question));
-  if (!full) throw ApiError.notFound('This question is no longer available.');
-
-  if (!item.answer) {
-    item.answer = req.body.answer;
-    item.correct = req.body.answer === full.correctAnswer;
-    item.answeredAt = new Date();
-    attempt.answeredCount = attempt.questions.filter((q) => q.answer).length;
-    attempt.correctCount = attempt.questions.filter((q) => q.correct).length;
-    attempt.score = Math.round((attempt.correctCount / attempt.total) * 100);
-    await attempt.save();
-  }
-  res.json({
-    questionId: req.body.questionId,
-    answer: item.answer,
-    correct: item.correct,
-    correctAnswer: full.correctAnswer,
-    explanation: full.explanation,
-    answeredCount: attempt.answeredCount,
-    correctCount: attempt.correctCount,
-  });
+  item.answer = req.body.answer;
+  item.answeredAt = new Date();
+  attempt.answeredCount = attempt.questions.filter((q) => q.answer).length;
+  await attempt.save();
+  res.json({ questionId: req.body.questionId, answer: item.answer, answeredCount: attempt.answeredCount });
 });
 
+/** Saves answers of a mock exam or a practice (changed or cleared ones). Nothing is marked until submission. */
 exports.saveMock = asyncHandler(async (req, res) => {
   const attempt = await loadOwn(req);
-  if (attempt.mode !== 'mock' || attempt.status !== 'in_progress') throw ApiError.gone('This mock exam has ended.', { code: 'ALREADY_SUBMITTED' });
-  if (Date.now() > attempt.expiresAt.getTime() + SAVE_GRACE_MS) {
-    await finishMock(attempt);
-    throw ApiError.gone('Time is up. Your mock exam has been marked.', { code: 'TIME_UP' });
+  const what = attempt.mode === 'mock' ? 'mock exam' : 'practice';
+  if (attempt.status !== 'in_progress') throw ApiError.gone(`This ${what} has ended.`, { code: 'ALREADY_SUBMITTED' });
+  if (timeIsUp(attempt)) {
+    await finishAttempt(attempt);
+    throw ApiError.gone(`Time is up. Your ${what} has been marked.`, { code: 'TIME_UP' });
   }
   applyMockAnswers(attempt, req.body.answers);
+  attempt.answeredCount = attempt.questions.filter((q) => q.answer).length;
   await attempt.save();
   res.json({ savedAt: new Date().toISOString(), serverNow: new Date().toISOString(), expiresAt: attempt.expiresAt });
 });
@@ -304,12 +298,9 @@ exports.finishMock = finishMock;
 exports.submit = asyncHandler(async (req, res) => {
   const attempt = await loadOwn(req);
   if (attempt.status === 'in_progress') {
-    if (attempt.mode === 'mock') {
-      if (Date.now() <= attempt.expiresAt.getTime() + SAVE_GRACE_MS) applyMockAnswers(attempt, req.body?.answers || {});
-      await finishMock(attempt);
-    } else {
-      await finishPractice(attempt);
-    }
+    // Answers sent with the submission count unless the time (plus the network grace) had already run out
+    if (!timeIsUp(attempt)) applyMockAnswers(attempt, req.body?.answers || {});
+    await finishAttempt(attempt);
   }
   res.json(await review(attempt));
 });
@@ -359,7 +350,7 @@ async function review(attempt) {
 exports.review = asyncHandler(async (req, res) => {
   const attempt = await loadOwn(req);
   if (attempt.status !== 'submitted') {
-    if (attempt.mode === 'mock') throw ApiError.badRequest('Submit the mock exam first to see the answers.');
+    throw ApiError.badRequest(attempt.mode === 'mock' ? 'Submit the mock exam first to see the answers.' : 'Finish the practice first to see your result and the answers.');
   }
   res.json(await review(attempt));
 });
