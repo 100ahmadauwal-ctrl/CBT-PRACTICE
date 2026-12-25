@@ -427,8 +427,11 @@ async function buildResultRows(exam, user, { classId, q } = {}) {
       subjectScores: a.subjectScores,
       score: a.score,
       maxScore: a.subjectScores.length * 100,
+      // Position among everyone who sat the exam, and within the student's class
       position: pos.position,
       outOf: pos.outOf,
+      classPosition: pos.classPosition,
+      classOutOf: pos.classOutOf,
       submittedAt: a.submittedAt,
       submitType: a.submitType,
       violations: a.violationCount,
@@ -437,6 +440,7 @@ async function buildResultRows(exam, user, { classId, q } = {}) {
   });
   const rx = searchRegex(q);
   if (rx) rows = rows.filter((r) => rx.test(r.name) || rx.test(r.regNumber));
+  // Highest score first; equal scores share a position and are listed by name
   rows.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
   return { rows, subjects, scope };
 }
@@ -520,6 +524,8 @@ async function slipForAttempt(exam, attempt) {
     maxTotal: attempt.subjectScores.length * 100,
     position: pos.position,
     outOf: pos.outOf,
+    classPosition: pos.classPosition,
+    classOutOf: pos.classOutOf,
     submittedAt: attempt.submittedAt,
   });
 }

@@ -209,8 +209,8 @@ exports.exam = asyncHandler(async (req, res) => {
 /* ----------------------------- Overall (all live exams) ----------------------------- */
 
 /**
- * Every live exam the user may see, combined. Students are ranked by their
- * average percentage over the exams they sat, then by the number of exams.
+ * Every live exam the user may see, combined. Students are ranked by their total score over
+ * those exams, highest first; equal totals share a position.
  */
 async function overallBoard(user, query = {}, finished = null) {
   const exams = finished || (await finishedExams());
@@ -258,8 +258,8 @@ async function overallBoard(user, query = {}, finished = null) {
         isMe,
       };
     })
-    .sort((a, b) => b.percent - a.percent || b.exams - a.exams || b.totalScore - a.totalScore || a.name.localeCompare(b.name));
-  rank(rows, (r) => `${r.percent}|${r.exams}`);
+    .sort((a, b) => b.totalScore - a.totalScore || b.percent - a.percent || a.name.localeCompare(b.name));
+  rank(rows, (r) => r.totalScore);
 
   const shown = query.class ? rows.filter((r) => r.classId === String(query.class)) : rows;
   const p = getPagination(query, { defaultLimit: 50, maxLimit: 200 });
@@ -277,7 +277,10 @@ exports.overall = asyncHandler(async (req, res) => {
 
 /* ----------------------------- Practice ----------------------------- */
 
-/** Correct answers in practice and mock exams over the last 30 days. */
+/**
+ * Practice and mock exams over the last 30 days, ranked by accuracy (share of answered questions that
+ * were right), highest first; equal accuracy is ordered by more correct answers.
+ */
 exports.practice = asyncHandler(async (req, res) => {
   const isStudent = req.user.role === ROLES.STUDENT;
   const scope = isStudent && req.query.scope !== 'school' ? 'class' : 'school';
@@ -292,8 +295,9 @@ exports.practice = asyncHandler(async (req, res) => {
       { $match: { answered: { $gte: PRACTICE_MIN_ANSWERED } } },
       ...withStudent,
       ...(classId ? [{ $match: { 'studentDoc.class': new ObjectId(classId) } }] : []),
-      { $addFields: { accuracy: { $round: [{ $multiply: [{ $divide: ['$correct', '$answered'] }, 100] }, 0] } } },
-      { $sort: { correct: -1, accuracy: -1 } },
+      { $addFields: { exact: { $divide: ['$correct', '$answered'] } } },
+      { $addFields: { accuracy: { $round: [{ $multiply: ['$exact', 100] }, 1] } } },
+      { $sort: { exact: -1, correct: -1, answered: -1 } },
       { $limit: 500 },
     ]),
     classMap(),
@@ -319,7 +323,7 @@ exports.practice = asyncHandler(async (req, res) => {
       isMe,
     };
   });
-  rank(rows, (r) => r.correct);
+  rank(rows, (r) => `${r.accuracy}|${r.correct}`);
   const p = getPagination(req.query, { defaultLimit: 50, maxLimit: 200 });
   res.json({
     ...pageResult(rows.slice(p.skip, p.skip + p.limit), rows.length, p),

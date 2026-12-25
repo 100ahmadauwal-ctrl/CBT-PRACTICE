@@ -108,7 +108,10 @@ export default function ExamResults() {
   );
 
   const columns = [
-    { key: 'position', header: 'Position', className: 'tabular-nums font-semibold', render: (r) => ordinal(r.position) },
+    // One class shown: its own positions. Every class: positions among everyone who sat the exam, plus the class position.
+    state.class
+      ? { key: 'position', header: 'Class position', className: 'tabular-nums font-semibold', render: (r) => ordinal(r.classPosition) }
+      : { key: 'position', header: 'Position', className: 'tabular-nums font-semibold', render: (r) => ordinal(r.position) },
     {
       key: 'name',
       header: 'Student',
@@ -117,7 +120,7 @@ export default function ExamResults() {
           <span className="font-semibold">{r.name}</span>
           <span className="block text-[0.875rem] text-ink-muted">
             {r.regNumber}
-            {!state.class && r.className && ` · ${r.className}`}
+            {!state.class && r.className && ` · ${r.className}${r.classPosition ? ` (${ordinal(r.classPosition)} in class)` : ''}`}
           </span>
         </>
       ),

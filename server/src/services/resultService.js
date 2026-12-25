@@ -30,35 +30,41 @@ function releaseInfo(exam, classId) {
   };
 }
 
+/** Ranks a list highest score first; equal scores share a position (1, 2, 2, 4). Calls set(attempt, position). */
+function rankByScore(list, set) {
+  const sorted = [...list].sort((a, b) => b.score - a.score);
+  let rank = 0;
+  let prev = null;
+  sorted.forEach((a, i) => {
+    if (a.score !== prev) {
+      rank = i + 1;
+      prev = a.score;
+    }
+    set(a, rank);
+  });
+}
+
 /**
- * Class positions from a list of submitted attempts ({ _id, class, score }).
- * Ties share a position (1, 2, 2, 4).
- * @returns {Map<string, {position: number, outOf: number}>}
+ * Positions from a list of submitted attempts ({ _id, class, score }), highest score first; ties share a position.
+ * position / outOf: among everyone who sat the exam. classPosition / classOutOf: within the student's class.
+ * @returns {Map<string, {position: number, outOf: number, classPosition: number, classOutOf: number}>}
  */
 function positionsOf(attempts) {
+  const positions = new Map();
+  rankByScore(attempts, (a, rank) => positions.set(String(a._id), { position: rank, outOf: attempts.length }));
   const groups = new Map();
   attempts.forEach((a) => {
     const key = a.class ? String(a.class) : 'none';
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(a);
   });
-  const positions = new Map();
   groups.forEach((list) => {
-    list.sort((a, b) => b.score - a.score);
-    let rank = 0;
-    let prev = null;
-    list.forEach((a, i) => {
-      if (a.score !== prev) {
-        rank = i + 1;
-        prev = a.score;
-      }
-      positions.set(String(a._id), { position: rank, outOf: list.length });
-    });
+    rankByScore(list, (a, rank) => Object.assign(positions.get(String(a._id)), { classPosition: rank, classOutOf: list.length }));
   });
   return positions;
 }
 
-/** Class positions for every submitted attempt of one exam. */
+/** Exam and class positions for every submitted attempt of one exam. */
 async function computePositions(examId) {
   const attempts = await ExamAttempt.find({ exam: examId, status: 'submitted' }).select('class score').lean();
   return positionsOf(attempts);

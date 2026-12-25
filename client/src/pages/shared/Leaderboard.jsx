@@ -146,15 +146,15 @@ function OverallBoard({ state, update, staffView }) {
   return (
     <>
       <p className="mb-4 text-ink-muted">
-        Every live exam combined{d ? ` (${d.examCount} exam${d.examCount === 1 ? '' : 's'})` : ''}. Students are ranked by their average
-        percentage over the exams they wrote; when that is equal, the student who wrote more exams comes first.
+        Every live exam combined{d ? ` (${d.examCount} exam${d.examCount === 1 ? '' : 's'})` : ''}. Students are ranked by their total
+        score over all the exams, from the highest to the lowest. Equal totals share a position.
       </p>
       <Toolbar>
         <ClassFilter classes={d?.classes} value={state.class} onChange={(c) => update({ class: c, page: 1 })} />
       </Toolbar>
       {d?.me && (
         <Alert tone="success" className="mb-4">
-          You are number <strong>{d.me.position}</strong> overall, with an average of {d.me.percent}% over {d.me.exams} exam
+          You are number <strong>{d.me.position}</strong> overall, with a total score of {d.me.totalScore} over {d.me.exams} exam
           {d.me.exams === 1 ? '' : 's'}.
         </Alert>
       )}
@@ -170,9 +170,9 @@ function OverallBoard({ state, update, staffView }) {
           studentColumn(staffView),
           classColumn,
           { key: 'exams', header: 'Exams', className: 'tabular-nums' },
-          { key: 'averageScore', header: 'Average score', className: 'tabular-nums hidden sm:table-cell', headerClassName: 'hidden sm:table-cell' },
           { key: 'best', header: 'Best score', className: 'tabular-nums hidden md:table-cell', headerClassName: 'hidden md:table-cell' },
-          { key: 'percent', header: 'Average %', className: 'tabular-nums font-semibold', render: (r) => `${r.percent}%` },
+          { key: 'percent', header: 'Average %', className: 'tabular-nums hidden sm:table-cell', headerClassName: 'hidden sm:table-cell', render: (r) => `${r.percent}%` },
+          { key: 'totalScore', header: 'Total score', className: 'tabular-nums font-semibold' },
         ]}
       />
       {d && <Pagination {...d} onChange={(page) => update({ page })} />}
@@ -193,8 +193,9 @@ function PracticeBoard({ state, update, staffView }) {
   return (
     <>
       <p className="mb-4 text-ink-muted">
-        Correct answers in practice and mock exams over the last 30 days. A student needs at least {d?.minAnswered ?? 10} answered
-        questions to appear.
+        Practice and mock exams over the last 30 days, ranked by accuracy (the share of answered questions that were correct), from the
+        highest to the lowest. When accuracy is equal, more correct answers comes first. A student needs at least {d?.minAnswered ?? 10}{' '}
+        answered questions to appear.
       </p>
       {staffView ? (
         <Toolbar>
@@ -216,7 +217,7 @@ function PracticeBoard({ state, update, staffView }) {
         d &&
         (d.me ? (
           <Alert tone="success" className="mb-4">
-            You are number <strong>{d.me.position}</strong> of {d.total} with {d.me.correct} correct answers ({d.me.accuracy}% accuracy).
+            You are number <strong>{d.me.position}</strong> of {d.total} with {d.me.accuracy}% accuracy ({d.me.correct} of {d.me.answered} correct).
           </Alert>
         ) : (
           <Alert tone="info" className="mb-4">
@@ -234,8 +235,8 @@ function PracticeBoard({ state, update, staffView }) {
           positionColumn,
           studentColumn(staffView),
           classColumn,
-          { key: 'correct', header: 'Correct answers', className: 'tabular-nums' },
-          { key: 'accuracy', header: 'Accuracy', className: 'tabular-nums', render: (r) => `${r.accuracy}%` },
+          { key: 'correct', header: 'Correct', className: 'tabular-nums', render: (r) => `${r.correct} of ${r.answered}` },
+          { key: 'accuracy', header: 'Accuracy', className: 'tabular-nums font-semibold', render: (r) => `${r.accuracy}%` },
         ]}
       />
       {d && <Pagination {...d} onChange={(page) => update({ page })} />}

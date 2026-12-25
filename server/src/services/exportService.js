@@ -9,7 +9,8 @@ const BRAND = '#165E3C';
 const LOGO = fs.readFileSync(path.join(__dirname, '../assets/logo.png'));
 
 /**
- * rows: [{ position, outOf, regNumber, name, className, scores: { [subjectId]: number|null }, score, submittedAt }]
+ * rows: [{ position, outOf, classPosition, classOutOf, regNumber, name, className, scores: { [subjectId]: number|null }, score, submittedAt }]
+ * position is among everyone who sat the exam; classPosition is within the student's class.
  */
 async function resultsWorkbook({ schoolName, exam, subjects, rows }) {
   const wb = new ExcelJS.Workbook();
@@ -20,7 +21,7 @@ async function resultsWorkbook({ schoolName, exam, subjects, rows }) {
   ws.addRow([`${exam.title}: results`]).font = { bold: true };
   ws.addRow([`Exported ${formatDateTime(new Date())}`]);
 
-  const header = ['Position', 'Reg. number', 'Name', 'Class', ...subjects.map((s) => s.name), 'Total', 'Submitted'];
+  const header = ['Position', 'Reg. number', 'Name', 'Class', 'Class position', ...subjects.map((s) => s.name), 'Total', 'Submitted'];
   const headerRow = ws.addRow(header);
   headerRow.font = { bold: true, color: { argb: 'FFFFFFFF' } };
   headerRow.eachCell((c) => {
@@ -33,6 +34,7 @@ async function resultsWorkbook({ schoolName, exam, subjects, rows }) {
       r.regNumber,
       r.name,
       r.className,
+      r.classPosition ? `${r.classPosition} of ${r.classOutOf}` : '',
       ...subjects.map((s) => (r.scores[String(s._id)] ?? '-')),
       r.score,
       r.submittedAt ? formatDateTime(r.submittedAt) : '',
@@ -118,7 +120,7 @@ function resultsPdf({ schoolName, exam, subjects, rows }) {
 /**
  * Printable result slip for one candidate.
  */
-function resultSlipPdf({ settings, exam, student, className, subjectRows, total, maxTotal, position, outOf, submittedAt }) {
+function resultSlipPdf({ settings, exam, student, className, subjectRows, total, maxTotal, position, outOf, classPosition, classOutOf, submittedAt }) {
   const doc = new PDFDocument({ size: 'A5', margin: 40 });
   const done = collect(doc);
   const left = doc.page.margins.left;
@@ -168,8 +170,13 @@ function resultSlipPdf({ settings, exam, student, className, subjectRows, total,
   doc.text(`${total} / ${maxTotal}`, left + width * 0.75, y, { width: width * 0.25 });
   y += 18;
   if (position) {
-    doc.text('Position in class', left, y, { width: width * 0.75 });
+    doc.text('Position', left, y, { width: width * 0.75 });
     doc.text(`${position} of ${outOf}`, left + width * 0.75, y, { width: width * 0.25 });
+    y += 18;
+  }
+  if (classPosition) {
+    doc.text('Position in class', left, y, { width: width * 0.75 });
+    doc.text(`${classPosition} of ${classOutOf}`, left + width * 0.75, y, { width: width * 0.25 });
     y += 18;
   }
 

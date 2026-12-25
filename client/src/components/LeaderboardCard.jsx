@@ -92,12 +92,12 @@ export default function LeaderboardCard({ className }) {
           <section aria-label="Overall">
             <h3 className="text-[0.9375rem] font-semibold mb-0.5">Overall</h3>
             <p className="text-[0.875rem] text-ink-muted mb-2">
-              <Link to={`${path}?tab=overall`}>All live exams</Link> · average %
+              <Link to={`${path}?tab=overall`}>All live exams</Link> · total score
             </p>
-            <TopList rows={d.overall.top} render={(r) => `${r.percent}%`} emptyText="No results yet." />
+            <TopList rows={d.overall.top} render={(r) => r.totalScore} emptyText="No results yet." />
             {isStudent && d.overall.me && d.overall.me.position > 5 && (
               <p className="mt-2 text-[0.9375rem]">
-                You are number <strong>{d.overall.me.position}</strong> with {d.overall.me.percent}%.
+                You are number <strong>{d.overall.me.position}</strong> with a total of {d.overall.me.totalScore}.
               </p>
             )}
           </section>

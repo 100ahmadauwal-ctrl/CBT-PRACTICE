@@ -166,7 +166,14 @@ export function ScoreTable({ subjectScores, score, maxScore, position }) {
         <tfoot>
           <tr className="border-t-2 border-line-strong">
             <th className="px-4 py-3 text-left">Total</th>
-            <td className="px-4 py-3 text-ink-muted">{position ? `Position in class: ${position.position} of ${position.outOf}` : ''}</td>
+            <td className="px-4 py-3 text-ink-muted">
+              {position && (
+                <>
+                  Position: {position.position} of {position.outOf}
+                  {position.classPosition && <span className="block">In your class: {position.classPosition} of {position.classOutOf}</span>}
+                </>
+              )}
+            </td>
             <td className="px-4 py-3 text-right text-xl font-bold tabular-nums">
               {score} / {maxScore}
             </td>

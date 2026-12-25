@@ -293,7 +293,7 @@ describe('Set exams', () => {
 
     const shown = await s1.get('/api/student/results');
     expect(shown.body.items[0].score).toBe(400);
-    expect(shown.body.items[0].position).toEqual({ position: 1, outOf: 2 });
+    expect(shown.body.items[0].position).toMatchObject({ position: 1, outOf: 2 });
 
     const detail = await s2.get(`/api/student/results/${shown.body.items[0].attemptId}`);
     expect(detail.status).toBe(404); // cannot read another student's result

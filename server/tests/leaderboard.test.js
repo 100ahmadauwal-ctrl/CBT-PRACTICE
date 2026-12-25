@@ -1,6 +1,6 @@
 const { startDb, stopDb, clearDb, createUser, login, seedAcademics, createStudent, models } = require('./helpers');
 
-const { Exam, ExamAttempt, Class } = models;
+const { Exam, ExamAttempt, Class, PracticeAttempt } = models;
 const MIN = 60000;
 
 beforeAll(startDb);
@@ -112,24 +112,28 @@ describe('Live exam leaderboard', () => {
 });
 
 describe('Overall leaderboard', () => {
-  test('combines every released exam by average percentage', async () => {
+  test('combines every released exam by total score, highest first', async () => {
     await setup();
     const student = await login('S2');
     const res = await student.get('/api/leaderboard/overall');
     expect(res.status).toBe(200);
     expect(res.body.examCount).toBe(2);
-    // Amina 520/800 = 65%, Chidi 460/800 = 57.5%, Tunde (only the released second exam) 200/400 = 50%
-    expect(res.body.items.map((r) => [r.position, r.name, r.exams, r.percent])).toEqual([
-      [1, 'Amina B.', 2, 65],
-      [2, 'Chidi Okafor', 2, 57.5],
-      [3, 'Tunde A.', 1, 50],
+    // Amina 520, Chidi 460, Tunde 200 (only the released second exam counts for students)
+    expect(res.body.items.map((r) => [r.position, r.name, r.exams, r.totalScore])).toEqual([
+      [1, 'Amina B.', 2, 520],
+      [2, 'Chidi Okafor', 2, 460],
+      [3, 'Tunde A.', 1, 200],
     ]);
     expect(res.body.me).toMatchObject({ position: 2, isMe: true });
 
     const admin = await login('ADMIN');
     const all = await admin.get('/api/leaderboard/overall');
-    // The administrator also counts Tunde's unreleased first script: 560/800 = 70%
-    expect(all.body.items[0]).toMatchObject({ name: 'Tunde Ade', percent: 70, exams: 2 });
+    // The administrator also counts Tunde's unreleased first script: 560, the highest total
+    expect(all.body.items.map((r) => [r.position, r.name, r.totalScore])).toEqual([
+      [1, 'Tunde Ade', 560],
+      [2, 'Amina Bello', 520],
+      [3, 'Chidi Okafor', 460],
+    ]);
   });
 
   test('dashboard summary has the latest exam and the overall top five for every role', async () => {
@@ -153,7 +157,42 @@ describe('Overall leaderboard', () => {
   });
 });
 
+describe('Exam results page', () => {
+  test('positions run from the highest score across every class, with the class position beside them', async () => {
+    const { first, clsB } = await setup();
+    const admin = await login('ADMIN');
+    const res = await admin.get(`/api/exams/${first._id}/results`);
+    expect(res.status).toBe(200);
+    expect(res.body.items.map((r) => [r.position, r.outOf, r.name, r.score, r.classPosition, r.classOutOf])).toEqual([
+      [1, 3, 'Tunde Ade', 360, 1, 1],
+      [2, 3, 'Chidi Okafor', 260, 1, 2],
+      [3, 3, 'Amina Bello', 220, 2, 2],
+    ]);
+    // One class on its own keeps both numbers
+    const onlyB = await admin.get(`/api/exams/${first._id}/results?class=${clsB._id}`);
+    expect(onlyB.body.items[0]).toMatchObject({ name: 'Tunde Ade', position: 1, classPosition: 1 });
+  });
+});
+
 describe('Practice leaderboard', () => {
+  test('ranks by accuracy, highest first; equal accuracy goes to more correct answers', async () => {
+    const { amina, chidi, tunde } = await setup();
+    const done = (student, answered, correct) =>
+      PracticeAttempt.create({ student: student._id, mode: 'practice', status: 'submitted', submittedAt: new Date(), total: answered, answeredCount: answered, correctCount: correct });
+    await done(amina, 20, 19); // 95%
+    await done(chidi, 100, 80); // 80%, but the most correct answers
+    await done(tunde, 40, 38); // 95%, more correct than Amina
+    const admin = await login('ADMIN');
+    const res = await admin.get('/api/leaderboard/practice');
+    expect(res.status).toBe(200);
+    expect(res.body.items.map((r) => [r.position, r.name, r.accuracy, r.correct])).toEqual([
+      [1, 'Tunde Ade', 95, 38],
+      [2, 'Amina Bello', 95, 19],
+      [3, 'Chidi Okafor', 80, 80],
+    ]);
+  });
+
+
   test('is open to staff and the administrator', async () => {
     await setup();
     for (const reg of ['S1', 'T1', 'ADMIN']) {
