@@ -3,6 +3,7 @@ const path = require('path');
 const ExcelJS = require('exceljs');
 const PDFDocument = require('pdfkit');
 const { formatDateTime } = require('../utils/time');
+const { buildRemarks, gradeOf } = require('./remarkService');
 
 const BRAND = '#165E3C';
 // The app's logo (same artwork as the web app icons), read once
@@ -281,72 +282,170 @@ function resultsPdf({ schoolName, settings = {}, exam, subjects, rows, className
 }
 
 /**
- * Printable result slip for one candidate.
+ * Printable result slip for one candidate (A4 portrait): letterhead, candidate details, scores with a
+ * grade per subject, positions, and remarks on the areas the candidate should improve.
+ * remarks: from buildRemarks (remarkService); when left out, grades are still shown and the remarks
+ * panel only has the overall comment.
  */
-function resultSlipPdf({ settings, exam, student, className, subjectRows, total, maxTotal, position, outOf, classPosition, classOutOf, submittedAt }) {
-  const doc = new PDFDocument({ size: 'A5', margin: 40 });
+function resultSlipPdf({ settings, exam, student, className, subjectRows, total, maxTotal, position, outOf, classPosition, classOutOf, submittedAt, remarks }) {
+  const school = settings.schoolName || 'School';
+  const doc = new PDFDocument({
+    size: 'A4',
+    margins: { top: 40, bottom: 40, left: 44, right: 44 },
+    info: { Title: `${exam.title}: result slip for ${student.name}`, Author: school, Subject: 'Result slip' },
+  });
   const done = collect(doc);
   const left = doc.page.margins.left;
-  const width = doc.page.width - left * 2;
+  const width = doc.page.width - left - doc.page.margins.right;
+  const bottom = () => doc.page.height - doc.page.margins.bottom - 30;
+  const r = remarks || buildRemarks({ subjects: subjectRows.map((s, i) => ({ id: i, name: s.name, score: s.score })) });
+  const gradeFor = (s) => gradeOf(s.score);
 
-  // The app logo, centred above the school name
-  const logoSize = 34;
-  doc.image(LOGO, left + (width - logoSize) / 2, doc.y, { width: logoSize, height: logoSize });
-  doc.y += logoSize + 6;
-  doc.fontSize(15).fillColor(BRAND).font('Helvetica-Bold').text(settings.schoolName, { align: 'center' });
-  if (settings.motto) doc.fontSize(9).fillColor('#444').font('Helvetica-Oblique').text(settings.motto, { align: 'center' });
-  if (settings.address) doc.fontSize(9).font('Helvetica').text(settings.address, { align: 'center' });
-  doc.moveDown(0.6);
-  doc.moveTo(left, doc.y).lineTo(left + width, doc.y).strokeColor(BRAND).lineWidth(1.5).stroke();
-  doc.moveDown(0.6);
+  /* ---------- Letterhead ---------- */
+  const logo = 50;
+  const top = doc.page.margins.top;
+  doc.image(LOGO, left, top, { width: logo, height: logo });
+  const textX = left + logo + 12;
+  const textW = width - logo - 12 - 150;
+  doc.font('Helvetica-Bold').fontSize(17).fillColor(BRAND).text(school.toUpperCase(), textX, top + 3, { width: textW, lineBreak: false, ellipsis: true });
+  doc.font('Helvetica-Oblique').fontSize(9).fillColor(MUTED);
+  if (settings.motto) doc.text(settings.motto, textX, top + 24, { width: textW, lineBreak: false, ellipsis: true });
+  if (settings.address) doc.font('Helvetica').text(settings.address, textX, top + 36, { width: textW, lineBreak: false, ellipsis: true });
+  doc.font('Helvetica-Bold').fontSize(14).fillColor(INK).text('RESULT SLIP', left + width - 150, top + 3, { width: 150, align: 'right' });
+  doc.font('Helvetica').fontSize(8.5).fillColor(MUTED).text(`Printed ${formatDateTime(new Date())}`, left + width - 150, top + 22, { width: 150, align: 'right' });
+  let y = top + logo + 10;
+  doc.rect(left, y, width, 2.5).fill(BRAND);
+  y += 14;
 
-  doc.fontSize(12).fillColor('#000').font('Helvetica-Bold').text('RESULT SLIP', { align: 'center' });
-  doc.fontSize(10).font('Helvetica').text(exam.title, { align: 'center' });
-  doc.moveDown(0.8);
-
-  const line = (label, value) => {
-    doc.font('Helvetica-Bold').fontSize(10).text(`${label}: `, { continued: true }).font('Helvetica').text(value || '-');
-  };
-  line('Name', student.name);
-  line('Reg. number', student.regNumber);
-  line('Class', className);
-  line('Date written', submittedAt ? formatDateTime(submittedAt) : '-');
-  doc.moveDown(0.8);
-
-  const y0 = doc.y;
-  doc.font('Helvetica-Bold').fontSize(10);
-  doc.text('Subject', left, y0, { width: width * 0.5 });
-  doc.text('Correct', left + width * 0.5, y0, { width: width * 0.25 });
-  doc.text('Score (/100)', left + width * 0.75, y0, { width: width * 0.25 });
-  doc.moveTo(left, y0 + 14).lineTo(left + width, y0 + 14).strokeColor('#999').lineWidth(0.5).stroke();
-  let y = y0 + 20;
-  doc.font('Helvetica');
-  subjectRows.forEach((s) => {
-    doc.text(s.name, left, y, { width: width * 0.5 });
-    doc.text(`${s.correct} of ${s.total}`, left + width * 0.5, y, { width: width * 0.25 });
-    doc.text(String(s.score), left + width * 0.75, y, { width: width * 0.25 });
-    y += 18;
+  /* ---------- Candidate and exam details ---------- */
+  const details = [
+    ['Name', student.name],
+    ['Reg. number', student.regNumber],
+    ['Class', className],
+    ['Examination', exam.title],
+    ['Date written', submittedAt ? formatDateTime(submittedAt) : ''],
+    ['Subjects', String(subjectRows.length)],
+  ];
+  const cell = width / 3;
+  details.forEach(([k, v], i) => {
+    const x = left + (i % 3) * cell;
+    const yy = y + Math.floor(i / 3) * 30;
+    doc.font('Helvetica').fontSize(7.5).fillColor(MUTED).text(k.toUpperCase(), x, yy, { width: cell - 10, characterSpacing: 0.4 });
+    doc.font('Helvetica-Bold').fontSize(10.5).fillColor(INK).text(v || '-', x, yy + 10, { width: cell - 10, lineBreak: false, ellipsis: true });
   });
-  doc.moveTo(left, y).lineTo(left + width, y).strokeColor('#999').stroke();
-  y += 8;
-  doc.font('Helvetica-Bold').text('Total', left, y, { width: width * 0.75 });
-  doc.text(`${total} / ${maxTotal}`, left + width * 0.75, y, { width: width * 0.25 });
-  y += 18;
-  if (position) {
-    doc.text('Position', left, y, { width: width * 0.75 });
-    doc.text(`${position} of ${outOf}`, left + width * 0.75, y, { width: width * 0.25 });
-    y += 18;
-  }
-  if (classPosition) {
-    doc.text('Position in class', left, y, { width: width * 0.75 });
-    doc.text(`${classPosition} of ${classOutOf}`, left + width * 0.75, y, { width: width * 0.25 });
-    y += 18;
-  }
+  y += 64;
 
-  doc.font('Helvetica').fontSize(9).fillColor('#444');
-  doc.text('______________________________', left, y + 40);
-  doc.text('Exam Officer / Principal', left, y + 54);
-  doc.text(`Printed ${formatDateTime(new Date())}`, left, y + 54, { width, align: 'right' });
+  /* ---------- Summary figures ---------- */
+  const figures = [
+    ['Total score', `${total} / ${maxTotal}`],
+    ['Average', `${r.average}%`],
+    ['Position', position ? `${ordinal(position)} of ${outOf}` : '-'],
+    ['Position in class', classPosition ? `${ordinal(classPosition)} of ${classOutOf}` : '-'],
+  ];
+  const gap = 8;
+  const box = (width - gap * (figures.length - 1)) / figures.length;
+  figures.forEach(([k, v], i) => {
+    const x = left + i * (box + gap);
+    doc.roundedRect(x, y, box, 42, 3).fill(BRAND_SOFT);
+    doc.font('Helvetica').fontSize(7.5).fillColor(MUTED).text(k.toUpperCase(), x + 10, y + 8, { width: box - 20, characterSpacing: 0.4 });
+    doc.font('Helvetica-Bold').fontSize(15).fillColor(BRAND).text(v, x + 10, y + 20, { width: box - 20, lineBreak: false, ellipsis: true });
+  });
+  y += 42 + 18;
+
+  /* ---------- Scores table ---------- */
+  const columns = [
+    { label: 'Subject', width: width - 300 },
+    { label: 'Correct answers', width: 110, align: 'center' },
+    { label: 'Score (/100)', width: 90, align: 'center' },
+    { label: 'Grade', width: 100, align: 'center' },
+  ];
+  const headH = 22;
+  const rowH = 20;
+  doc.rect(left, y, width, headH).fill(BRAND);
+  let x = left;
+  doc.font('Helvetica-Bold').fontSize(8).fillColor('#ffffff');
+  columns.forEach((c) => {
+    doc.text(c.label.toUpperCase(), x + 8, y + 7.5, { width: c.width - 16, align: c.align || 'left', characterSpacing: 0.3, lineBreak: false });
+    x += c.width;
+  });
+  y += headH;
+  const row = (values, { fill, bold, color } = {}) => {
+    if (fill) doc.rect(left, y, width, rowH).fill(fill);
+    let cx = left;
+    values.forEach((v, i) => {
+      const c = columns[i];
+      doc
+        .font(bold || i === 0 ? 'Helvetica-Bold' : 'Helvetica')
+        .fontSize(9.5)
+        .fillColor(color || INK)
+        .text(v, cx + 8, y + 6, { width: c.width - 16, height: 11, align: c.align || 'left', ellipsis: true });
+      cx += c.width;
+    });
+    doc.moveTo(left, y + rowH).lineTo(left + width, y + rowH).lineWidth(0.4).strokeColor(RULE).stroke();
+    y += rowH;
+  };
+  subjectRows.forEach((s, i) => {
+    row([s.name, `${s.correct} of ${s.total}`, String(s.score), gradeFor(s)], { fill: i % 2 === 1 ? STRIPE : null });
+  });
+  row(['Total', '', `${total} / ${maxTotal}`, gradeOf(r.average)], { fill: BRAND_SOFT, bold: true, color: BRAND });
+  y += 8;
+  doc.font('Helvetica').fontSize(7.5).fillColor(MUTED).text('Grades: Excellent 70-100 · Very good 60-69 · Good 50-59 · Fair 40-49 · Weak below 40', left, y, { width });
+  y += 22;
+
+  /* ---------- Remarks ---------- */
+  const lines = [];
+  lines.push({ text: r.overall, font: 'Helvetica-Bold', size: 10, color: INK, after: 6 });
+  if (r.strongest) lines.push({ text: `Strongest subject: ${r.strongest.name} (${r.strongest.score}, ${r.strongest.grade}).`, size: 9.5, after: 3 });
+  r.tips.forEach((t) => lines.push({ text: t, size: 9.5, after: 3 }));
+  lines.push({ text: 'AREAS TO IMPROVE', font: 'Helvetica-Bold', size: 8, color: BRAND, before: 8, after: 5, spacing: 0.5 });
+  if (!r.improve.length) {
+    lines.push({ text: 'No weak area was found in this exam. Well done; keep practising to stay at this level.', size: 9.5 });
+  }
+  r.improve.forEach((s) => {
+    let detail;
+    if (s.topics.length) detail = `work on ${s.topics.map((t) => `${t.name} (${t.correct} of ${t.total} correct)`).join('; ')}.`;
+    else if (s.hasTopics) detail = 'no single topic stood out as weak; revise the whole syllabus and practise more past questions.';
+    else detail = 'revise the whole syllabus and practise more past questions.';
+    lines.push({ bullet: true, head: `${s.name} (${s.score}, ${s.grade}): `, text: detail, size: 9.5, after: 4 });
+  });
+
+  const pad = 14;
+  const innerW = width - pad * 2;
+  const measure = (l) => {
+    doc.font(l.font || 'Helvetica').fontSize(l.size);
+    const w = l.bullet ? innerW - 12 : innerW;
+    return (l.before || 0) + doc.heightOfString(l.bullet ? l.head + l.text : l.text, { width: w, characterSpacing: l.spacing || 0 }) + (l.after || 0);
+  };
+  const panelH = 28 + lines.reduce((h, l) => h + measure(l), 0) + pad - 4;
+  if (y + panelH > bottom()) {
+    doc.addPage();
+    y = doc.page.margins.top;
+  }
+  doc.roundedRect(left, y, width, panelH, 4).lineWidth(0.8).strokeColor(RULE).stroke();
+  doc.rect(left, y, 4, panelH).fill(BRAND);
+  doc.font('Helvetica-Bold').fontSize(11).fillColor(BRAND).text('Remarks', left + pad, y + 10);
+  let ly = y + 28;
+  lines.forEach((l) => {
+    ly += l.before || 0;
+    if (l.bullet) {
+      doc.circle(left + pad + 3, ly + 5, 1.8).fill(BRAND);
+      doc.font('Helvetica-Bold').fontSize(l.size).fillColor(INK).text(l.head, left + pad + 12, ly, { width: innerW - 12, continued: true });
+      doc.font('Helvetica').fillColor(INK).text(l.text);
+      ly = doc.y + (l.after || 0);
+    } else {
+      doc.font(l.font || 'Helvetica').fontSize(l.size).fillColor(l.color || INK).text(l.text, left + pad, ly, { width: innerW, characterSpacing: l.spacing || 0 });
+      ly = doc.y + (l.after || 0);
+    }
+  });
+  y += panelH;
+
+  /* ---------- Footer ---------- */
+  const fy = doc.page.height - 34;
+  doc.page.margins.bottom = 0; // writing inside the margin must not start a new page
+  doc.moveTo(left, fy - 6).lineTo(left + width, fy - 6).lineWidth(0.4).strokeColor(RULE).stroke();
+  doc.font('Helvetica').fontSize(7.5).fillColor(MUTED);
+  doc.text(`${school} · ${exam.title} · Result slip`, left, fy, { width: width * 0.65, lineBreak: false, ellipsis: true });
+  doc.text('Computer-generated result slip', left + width * 0.65, fy, { width: width * 0.35, align: 'right', lineBreak: false });
   doc.end();
   return done;
 }

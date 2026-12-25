@@ -17,6 +17,7 @@ const { examPhase, applyJambCounts, prepareQuestionSets, submitAttempt, toPlainA
 const { isReleasedFor, computePositions, releaseResults, unreleaseResults } = require('../services/resultService');
 const { subjectMap, classRef } = require('../services/refData');
 const { resultsWorkbook, resultsPdf, resultSlipPdf } = require('../services/exportService');
+const { buildRemarks } = require('../services/remarkService');
 const { ROLES, START_GRACE_MS } = require('../utils/constants');
 const { idOf, formatDateTime } = require('../utils/time');
 
@@ -555,6 +556,39 @@ exports.exportResults = asyncHandler(async (req, res) => {
   return res.send(Buffer.from(buf));
 });
 
+/** Grades, overall comment and weak topics for one submitted attempt (for the result slip). */
+async function remarksForAttempt(attempt, subjectNames) {
+  const answers = toPlainAnswers(attempt.answers);
+  const questions = await Question.find({ _id: { $in: attempt.questionOrder.map((i) => i.question) } })
+    .select('topic +correctAnswer')
+    .lean();
+  const byId = new Map(questions.map((q) => [String(q._id), q]));
+  const topicIds = [...new Set(questions.map((q) => q.topic && String(q.topic)).filter(Boolean))];
+  const topicNames = new Map((await Topic.find({ _id: { $in: topicIds } }).select('name').lean()).map((t) => [String(t._id), t.name]));
+
+  const perTopic = new Map();
+  let unanswered = 0;
+  attempt.questionOrder.forEach((item) => {
+    const qid = String(item.question);
+    const chosen = answers[qid];
+    if (!chosen) unanswered += 1;
+    const q = byId.get(qid);
+    const topicName = q?.topic && topicNames.get(String(q.topic));
+    if (!topicName) return;
+    const key = `${idOf(item.subject)}|${topicName}`;
+    if (!perTopic.has(key)) perTopic.set(key, { subjectId: idOf(item.subject), name: topicName, correct: 0, total: 0 });
+    const t = perTopic.get(key);
+    t.total += 1;
+    if (chosen && chosen === q.correctAnswer) t.correct += 1;
+  });
+
+  return buildRemarks({
+    subjects: attempt.subjectScores.map((s) => ({ id: idOf(s.subject), name: subjectNames.get(String(s.subject)) || 'Subject', score: s.score, correct: s.correct, total: s.total })),
+    topics: [...perTopic.values()],
+    unanswered,
+  });
+}
+
 /** Builds a result slip PDF for one attempt. Shared with the student controller. */
 async function slipForAttempt(exam, attempt) {
   const [settings, positions, subjectTable, student, cls] = await Promise.all([
@@ -566,7 +600,9 @@ async function slipForAttempt(exam, attempt) {
   ]);
   const names = new Map([...subjectTable].map(([id, s]) => [id, s.name]));
   const pos = positions.get(String(attempt._id)) || {};
+  const remarks = await remarksForAttempt(attempt, names);
   return resultSlipPdf({
+    remarks,
     settings,
     exam,
     student: student || { name: 'Deleted student', regNumber: '' },
@@ -582,6 +618,7 @@ async function slipForAttempt(exam, attempt) {
   });
 }
 exports.slipForAttempt = slipForAttempt;
+exports.remarksForAttempt = remarksForAttempt;
 
 exports.resultSlip = asyncHandler(async (req, res) => {
   const exam = await loadExam(req.params.id);

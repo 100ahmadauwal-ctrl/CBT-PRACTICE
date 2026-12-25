@@ -382,4 +382,34 @@ describe('Set exams', () => {
     expect(pdf.status).toBe(200);
     expect(pdf.headers['content-type']).toMatch(/pdf/);
   });
+
+  test("a student's result slip carries remarks on the topics to improve", async () => {
+    const { exam, admin, subjects, topic } = await setup();
+    const { Question } = require('./helpers').models;
+    const { remarksForAttempt } = require('../src/controllers/examController');
+    // The exam's Mathematics questions are all on Algebra
+    await Question.updateMany({ subject: subjects.mth._id, examOnly: true }, { $set: { topic: topic._id } });
+    const agent = await login('S1');
+    const start = await agent.post(`/api/student/exams/${exam._id}/start`);
+    const { attemptId, sessionId, questions } = start.body;
+    // English and Physics right, Mathematics wrong, Chemistry left blank
+    const answer = { ENG: 'B', PHY: 'B', MTH: 'A' };
+    const codeOf = new Map(Object.values(subjects).map((s) => [String(s._id), s.code]));
+    const answers = Object.fromEntries(questions.filter((q) => answer[codeOf.get(String(q.subject))]).map((q) => [q._id, answer[codeOf.get(String(q.subject))]]));
+    expect((await agent.post(`/api/student/attempts/${attemptId}/submit`).send({ sessionId, answers })).status).toBe(200);
+
+    const attempt = await ExamAttempt.findById(attemptId).lean();
+    const names = new Map(Object.values(subjects).map((s) => [String(s._id), s.name]));
+    const remarks = await remarksForAttempt(attempt, names);
+    expect(remarks.average).toBe(50);
+    expect(remarks.overall).toMatch(/^Good result/);
+    expect(remarks.tips[0]).toMatch(/You left 40 questions unanswered/);
+    expect(remarks.improve.map((s) => s.name)).toEqual(['Mathematics', 'Chemistry']);
+    expect(remarks.improve[0].topics).toEqual([{ name: 'Algebra', correct: 0, total: 40 }]);
+    expect(remarks.improve[1]).toMatchObject({ grade: 'Weak', topics: [], hasTopics: false });
+
+    const slip = await admin.get(`/api/exams/${exam._id}/attempts/${attemptId}/slip`);
+    expect(slip.status).toBe(200);
+    expect(slip.headers['content-type']).toMatch(/pdf/);
+  });
 });
