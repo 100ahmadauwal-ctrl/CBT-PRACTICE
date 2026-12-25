@@ -209,6 +209,42 @@ describe('Set exams', () => {
     expect((await admin.post(`/api/exams/${exam._id}/attempts/${st.body.attemptId}/submit`)).status).toBe(400);
   });
 
+  test('the administrator can turn the camera and recording off for the exam or one student, even while students write', async () => {
+    const { exam, admin } = await setup();
+    const agent = await login('S1');
+    const peer = await login('S2');
+    const st = await agent.post(`/api/student/exams/${exam._id}/start`);
+    const st2 = await peer.post(`/api/student/exams/${exam._id}/start`);
+    const url = `/api/student/attempts/${st.body.attemptId}`;
+    const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4, 0xff, 0xd9]);
+    const sendPhoto = () => agent.post(`${url}/captures`).field('sessionId', st.body.sessionId).field('reason', 'random').attach('file', jpeg, { filename: 'p.jpg', contentType: 'image/jpeg' });
+    expect((await agent.get(`${url}/rules`)).body.rules).toMatchObject({ requireCamera: true, monitorNoise: true });
+
+    // One student only: the camera is off for S1, while S2 keeps it
+    const one = await admin.patch(`/api/exams/${exam._id}/attempts/${st.body.attemptId}/supervision`).send({ camera: false });
+    expect(one.body).toEqual({ cameraOff: true, microphoneOff: false });
+    expect((await agent.get(`${url}/rules`)).body.rules).toMatchObject({ requireCamera: false, monitorNoise: true });
+    expect((await peer.get(`/api/student/attempts/${st2.body.attemptId}/rules`)).body.rules.requireCamera).toBe(true);
+    expect((await sendPhoto()).body).toMatchObject({ stored: false });
+    const row = (await admin.get(`/api/exams/${exam._id}/monitor`)).body.items.find((i) => i.regNumber === 'S1');
+    expect(row).toMatchObject({ cameraOff: true, microphoneOff: false });
+    // A resume also follows it
+    expect((await agent.post(`/api/student/exams/${exam._id}/start`)).body.rules.requireCamera).toBe(false);
+    await admin.patch(`/api/exams/${exam._id}/attempts/${st.body.attemptId}/supervision`).send({ camera: true });
+
+    // The whole exam, while students write: noise recording off for everyone
+    const all = await admin.patch(`/api/exams/${exam._id}/supervision`).send({ monitorNoise: false });
+    expect(all.body).toEqual({ requireCamera: true, monitorNoise: false });
+    expect((await peer.get(`/api/student/attempts/${st2.body.attemptId}/rules`)).body.rules).toMatchObject({ requireCamera: true, monitorNoise: false });
+    const fresh = await login('S1');
+    const resumed = await fresh.post(`/api/student/exams/${exam._id}/start`);
+    const clip = await fresh.post(`/api/student/attempts/${resumed.body.attemptId}/captures`).field('sessionId', resumed.body.sessionId).field('reason', 'noise').attach('file', Buffer.from('abc'), { filename: 'n.webm', contentType: 'audio/webm' });
+    expect(clip.body).toMatchObject({ stored: false });
+    expect((await admin.patch(`/api/exams/${exam._id}/supervision`).send({})).status).toBe(400);
+    // Only the administrator
+    expect((await peer.patch(`/api/exams/${exam._id}/supervision`).send({ requireCamera: false })).status).toBe(403);
+  });
+
   test('camera photos and noise recordings are kept as evidence; noise is flagged but never counted as a warning', async () => {
     const { exam, admin } = await setup({ rules: { maxViolations: 2 } });
     const agent = await login('S1');

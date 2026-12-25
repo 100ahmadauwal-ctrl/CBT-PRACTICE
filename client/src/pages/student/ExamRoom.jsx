@@ -12,6 +12,8 @@ import { Button, Alert } from '../../components/ui';
 import { FullPageLoader } from '../../routes/guards';
 
 const SAVE_EVERY_MS = 8000;
+// How often the exam room checks whether the administrator turned the camera or the recording on or off
+const RULES_EVERY_MS = 15000;
 // The same kind of warning within this time counts once (e.g. a window switch also hides the tab)
 const EVENT_GAP_MS = 2000;
 
@@ -248,6 +250,52 @@ export default function ExamRoom() {
     [persist, goSubmitted]
   );
 
+  // The administrator can turn the camera or the noise recording on or off while students write:
+  // follow the change, stopping (or starting) the camera and microphone to match.
+  const applyRules = useCallback((next) => {
+    const s = sessionRef.current;
+    if (!s || finished.current) return;
+    const before = mediaWanted(s.rules);
+    const after = mediaWanted(next);
+    sessionRef.current = { ...s, rules: { ...s.rules, ...next } };
+    setSession((cur) => (cur ? { ...cur, rules: { ...cur.rules, ...next } } : cur));
+    if (before.video === after.video && before.audio === after.audio) return;
+    const turnedOff = [before.video && !after.video && 'camera', before.audio && !after.audio && 'noise recording'].filter(Boolean);
+    if (turnedOff.length) toast.info(`The exam officer has turned off the ${turnedOff.join(' and the ')} for your exam.`);
+    // A stopped stream does not count as a camera switch-off: only the student unplugging or blocking it does
+    stopMedia();
+    setMedia(null);
+    if (!after.video && !after.audio) {
+      setMediaError('');
+      setShield((cur) => (cur === 'camera' ? null : cur));
+      return;
+    }
+    if (!mediaSupported()) return;
+    startMedia(after)
+      .then((stream) => {
+        setMedia(stream);
+        setMediaError('');
+      })
+      .catch((e) => {
+        setMediaError(mediaErrorMessage(e, after));
+        setShield((cur) => (cur === 'start' ? cur : 'camera'));
+      });
+  }, []);
+
+  useEffect(() => {
+    if (phase !== 'ready') return undefined;
+    const check = () => {
+      const s = sessionRef.current;
+      if (!s || finished.current || document.visibilityState !== 'visible') return;
+      api
+        .get(`/student/attempts/${s.attemptId}/rules`)
+        .then(({ data }) => data?.rules && applyRules(data.rules))
+        .catch(() => {});
+    };
+    const t = setInterval(check, RULES_EVERY_MS);
+    return () => clearInterval(t);
+  }, [phase, applyRules]);
+
   // Autosave on a timer and as soon as the connection returns
   useEffect(() => {
     if (phase !== 'ready') return undefined;
@@ -314,8 +362,9 @@ export default function ExamRoom() {
   // screenshots and developer tools, and report each event.
   useEffect(() => {
     if (phase !== 'ready') return undefined;
-    const rules = sessionRef.current?.rules || {};
-    const needFullscreen = rules.requireFullscreen && fullscreenSupported();
+    // Read when needed: the camera and recording rules can change during the exam
+    const rulesNow = () => sessionRef.current?.rules || {};
+    const needFullscreen = rulesNow().requireFullscreen && fullscreenSupported();
     document.body.classList.add('exam-protected');
 
     let blurTimer;
@@ -324,9 +373,9 @@ export default function ExamRoom() {
         clearTimeout(blurTimer);
         save({ beacon: true });
         logEvent('tab_hidden', 'away');
-      } else if (document.visibilityState === 'visible' && needsMedia(rules) && !currentMedia() && mediaSupported()) {
+      } else if (document.visibilityState === 'visible' && needsMedia(rulesNow()) && !currentMedia() && mediaSupported()) {
         // Phones may stop the camera while the exam is in the background: turn it back on
-        const want = mediaWanted(rules);
+        const want = mediaWanted(rulesNow());
         startMedia(want)
           .then(setMedia)
           .catch((e) => {

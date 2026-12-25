@@ -81,4 +81,14 @@ const releaseBody = z.object({ classId: optionalId });
 
 const attemptParams = z.object({ id: objectId, attemptId: objectId });
 
-module.exports = { examBody, listExams, resultsQuery, releaseBody, attemptParams };
+/** Camera and noise recording for the whole exam: true = on. */
+const supervisionBody = z
+  .object({ requireCamera: z.boolean().optional(), monitorNoise: z.boolean().optional() })
+  .refine((d) => d.requireCamera !== undefined || d.monitorNoise !== undefined, 'Choose the camera or the noise recording.');
+
+/** Camera and noise recording for one student: true = on (as the exam is set), false = off for this student. */
+const attemptSupervisionBody = z
+  .object({ camera: z.boolean().optional(), microphone: z.boolean().optional() })
+  .refine((d) => d.camera !== undefined || d.microphone !== undefined, 'Choose the camera or the noise recording.');
+
+module.exports = { examBody, listExams, resultsQuery, releaseBody, attemptParams, supervisionBody, attemptSupervisionBody };

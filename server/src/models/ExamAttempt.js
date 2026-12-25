@@ -47,6 +47,11 @@ const attemptSchema = new mongoose.Schema(
     flagCount: { type: Number, default: 0 },
     // Times the exam was resumed from a different browser/device or network (recorded, not counted as warnings)
     deviceChanges: { type: Number, default: 0 },
+    // The administrator turned the camera or the noise recording off for this student only (e.g. a broken webcam)
+    supervisionOff: {
+      camera: { type: Boolean, default: false },
+      microphone: { type: Boolean, default: false },
+    },
     ip: String,
     userAgent: String,
   },

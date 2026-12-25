@@ -124,6 +124,8 @@ router.post('/exams/:id/publish', ADMIN, validate({ params: idParam }), exams.pu
 router.post('/exams/:id/unpublish', ADMIN, validate({ params: idParam }), exams.unpublish);
 router.post('/exams/:id/close', ADMIN, validate({ params: idParam }), exams.close);
 router.get('/exams/:id/monitor', ADMIN, validate({ params: idParam }), exams.monitor);
+router.patch('/exams/:id/supervision', ADMIN, validate({ params: idParam, body: ev.supervisionBody }), exams.supervision);
+router.patch('/exams/:id/attempts/:attemptId/supervision', ADMIN, validate({ params: ev.attemptParams, body: ev.attemptSupervisionBody }), exams.attemptSupervision);
 router.get('/exams/:id/results', STAFF_OR_ADMIN, validate({ params: idParam, query: ev.resultsQuery }), exams.results);
 router.get('/exams/:id/results/export', STAFF_OR_ADMIN, validate({ params: idParam, query: ev.resultsQuery }), exams.exportResults);
 router.post('/exams/:id/release', ADMIN, validate({ params: idParam, body: ev.releaseBody }), exams.release);
@@ -150,6 +152,7 @@ router.post(
   validate({ params: attemptParam, body: sv.examCapture }),
   student.uploadCapture
 );
+router.get('/student/attempts/:attemptId/rules', STUDENT, validate({ params: attemptParam }), student.attemptRules);
 router.post('/student/attempts/:attemptId/events', STUDENT, validate({ params: attemptParam, body: sv.examEvent }), student.logEvent);
 router.post('/student/attempts/:attemptId/submit', STUDENT, validate({ params: attemptParam, body: sv.saveAnswers }), student.submitExam);
 router.get('/student/results', STUDENT, student.listResults);

@@ -76,4 +76,15 @@ test('result slips and result lists are printed with their content', async () =>
     rows: [{ position: 1, outOf: 1, regNumber: 'S1', name: 'Amina Bello', className: 'SS3 A', scores: { eng: 67 }, score: 67, submittedAt: new Date() }],
   });
   expect(pageText(list)).toMatch(/T[jJ]/);
+
+  // Many subjects written (two combinations): landscape A4 so every column fits; 40 students run onto a second page
+  const subjects = ['ENG', 'MTH', 'PHY', 'CHM', 'BIO', 'ECO', 'GOV', 'IRS', 'LIT'].map((code) => ({ _id: code, code, name: code }));
+  const rows = Array.from({ length: 40 }, (_, i) => ({ position: i + 1, outOf: 40, classPosition: i + 1, classOutOf: 40, regNumber: `S${i}`, name: `Student ${i}`, className: i % 2 ? 'SS3 A' : 'SS3 B', scores: i % 2 ? { ENG: 60, MTH: 50, PHY: 40, CHM: 30, BIO: 45 } : { ENG: 60, ECO: 50, GOV: 40, IRS: 30, LIT: 45 }, score: 180, maxScore: 400 }));
+  const sheet = (await resultsPdf({ settings: { schoolName: 'Test School', motto: 'Learn' }, exam: { title: 'Week One', startAt: new Date() }, subjects, rows })).toString('latin1');
+  expect(sheet).toMatch(/\/MediaBox \[0 0 841\.89 595\.28\]/);
+  expect((sheet.match(/\/Type \/Page\b/g) || []).length).toBe(2);
+  // Few subjects for one class: portrait A4 on one page
+  const few = (await resultsPdf({ schoolName: 'Test School', exam: { title: 'Week One' }, subjects: subjects.slice(0, 4), rows: rows.slice(0, 10), className: 'SS3 A' })).toString('latin1');
+  expect(few).toMatch(/\/MediaBox \[0 0 595\.28 841\.89\]/);
+  expect((few.match(/\/Type \/Page\b/g) || []).length).toBe(1);
 });

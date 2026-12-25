@@ -35,13 +35,17 @@ async function loadTargetedExam(student, examId, { withCode = false } = {}) {
   return exam;
 }
 
-/** Malpractice rules of an exam, with defaults for exams created before the rules existed. */
-function rulesOf(exam) {
+/**
+ * Malpractice rules of an exam, with defaults for exams created before the rules existed.
+ * With an attempt, the camera and noise recording the administrator turned off for this student are left out.
+ */
+function rulesOf(exam, attempt) {
+  const off = attempt?.supervisionOff || {};
   return {
     maxViolations: exam.maxViolations ?? DEFAULT_MAX_VIOLATIONS,
     requireFullscreen: exam.requireFullscreen ?? true,
-    requireCamera: exam.requireCamera ?? true,
-    monitorNoise: exam.monitorNoise ?? true,
+    requireCamera: (exam.requireCamera ?? true) && !off.camera,
+    monitorNoise: (exam.monitorNoise ?? true) && !off.microphone,
     needsAccessCode: Boolean(exam.accessCode),
   };
 }
@@ -217,7 +221,7 @@ exports.startExam = asyncHandler(async (req, res) => {
   // A brand-new attempt already has a fresh session id, so no second write is needed
   if (!resuming && attempt.sessionId) {
     const payload = await buildAttemptPayload(attempt, exam, { sessionId: attempt.sessionId });
-    return res.json({ ...payload, rules: rulesOf(exam), violations: attempt.violationCount || 0 });
+    return res.json({ ...payload, rules: rulesOf(exam, attempt), violations: attempt.violationCount || 0 });
   }
   const sessionId = newSessionId();
   const update = { $set: { sessionId } };
@@ -235,7 +239,7 @@ exports.startExam = asyncHandler(async (req, res) => {
     ExamAttempt.updateOne({ _id: attempt._id }, update),
     buildAttemptPayload(attempt, exam, { sessionId }),
   ]);
-  return res.json({ ...payload, rules: rulesOf(exam), violations: attempt.violationCount || 0 });
+  return res.json({ ...payload, rules: rulesOf(exam, attempt), violations: attempt.violationCount || 0 });
 });
 
 async function loadOwnAttempt(req) {
@@ -320,12 +324,29 @@ exports.logEvent = asyncHandler(async (req, res) => {
 });
 
 /** A camera photo or short noise recording sent by the exam page. */
+/**
+ * The camera and noise rules as they are now, so a student already writing follows a change the
+ * administrator makes (the exam room asks every few seconds).
+ */
+exports.attemptRules = asyncHandler(async (req, res) => {
+  const attempt = await loadOwnAttempt(req);
+  const exam = await Exam.findById(attempt.exam).select('maxViolations requireFullscreen requireCamera monitorNoise +accessCode').lean();
+  if (!exam) throw ApiError.notFound('This exam was not found.');
+  res.json({ rules: rulesOf(exam, attempt), status: attempt.status });
+});
+
 exports.uploadCapture = asyncHandler(async (req, res) => {
   if (!req.file) throw ApiError.badRequest('No photo or recording was sent.');
   const attempt = await loadOwnAttempt(req);
   if (attempt.status !== 'in_progress') return res.json({ ok: true, submitted: true });
   assertSession(attempt, req.body.sessionId);
   const kind = req.file.mimetype.startsWith('image/') ? 'photo' : 'audio';
+  // Nothing is kept once the administrator has turned the camera or the recording off (exam-wide or for this student)
+  const exam = await Exam.findById(attempt.exam).select('requireCamera monitorNoise').lean();
+  const rules = rulesOf(exam || {}, attempt);
+  if ((kind === 'photo' && !rules.requireCamera) || (kind === 'audio' && !rules.monitorNoise)) {
+    return res.status(202).json({ ok: true, stored: false });
+  }
   if (await ProctorCapture.countDocuments({ attempt: attempt._id }) >= MAX_CAPTURES_PER_ATTEMPT) {
     return res.status(202).json({ ok: true, stored: false });
   }

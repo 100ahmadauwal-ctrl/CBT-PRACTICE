@@ -307,13 +307,62 @@ exports.close = asyncHandler(async (req, res) => {
   res.json({ ...decorate(exam.toObject()), autoSubmitted: open.length });
 });
 
+/**
+ * Turns the camera and the noise recording on or off for the whole exam, at any time. Students
+ * already writing follow the change within seconds.
+ */
+exports.supervision = asyncHandler(async (req, res) => {
+  const exam = await Exam.findById(req.params.id);
+  if (!exam) throw ApiError.notFound('This exam was not found.');
+  const changes = [];
+  ['requireCamera', 'monitorNoise'].forEach((key) => {
+    if (typeof req.body[key] === 'boolean' && req.body[key] !== (exam[key] ?? true)) {
+      exam[key] = req.body[key];
+      changes.push(`${key === 'requireCamera' ? 'camera' : 'noise recording'} ${req.body[key] ? 'on' : 'off'}`);
+    }
+  });
+  if (changes.length) {
+    await exam.save();
+    await audit(req, { action: 'exam.supervision', entity: 'Exam', entityId: exam._id, summary: `Turned the ${changes.join(' and the ')} for "${exam.title}"` });
+  }
+  res.json({ requireCamera: exam.requireCamera ?? true, monitorNoise: exam.monitorNoise ?? true });
+});
+
+/** Turns the camera or the noise recording off (or back on) for one student of the exam. */
+exports.attemptSupervision = asyncHandler(async (req, res) => {
+  const exam = await Exam.findById(req.params.id).select('title').lean();
+  if (!exam) throw ApiError.notFound('This exam was not found.');
+  const attempt = await ExamAttempt.findOne({ _id: req.params.attemptId, exam: exam._id }).populate('student', 'name regNumber');
+  if (!attempt) throw ApiError.notFound('This student has not started the exam.');
+  const changes = [];
+  [['camera', 'camera'], ['microphone', 'noise recording']].forEach(([key, label]) => {
+    if (typeof req.body[key] !== 'boolean') return;
+    const off = !req.body[key];
+    if (Boolean(attempt.supervisionOff?.[key]) === off) return;
+    attempt.set(`supervisionOff.${key}`, off);
+    changes.push(`${label} ${off ? 'off' : 'on'}`);
+  });
+  if (changes.length) {
+    attempt.events.push({ type: 'supervision', at: new Date(), detail: `The administrator turned the ${changes.join(' and the ')}` });
+    if (attempt.events.length > 200) attempt.events.splice(0, attempt.events.length - 200);
+    await attempt.save();
+    await audit(req, {
+      action: 'exam.supervision',
+      entity: 'ExamAttempt',
+      entityId: attempt._id,
+      summary: `Turned the ${changes.join(' and the ')} for ${attempt.student?.name || 'a student'} in "${exam.title}"`,
+    });
+  }
+  res.json({ cameraOff: Boolean(attempt.supervisionOff?.camera), microphoneOff: Boolean(attempt.supervisionOff?.microphone) });
+});
+
 exports.monitor = asyncHandler(async (req, res) => {
   const exam = await loadExam(req.params.id);
   const now = Date.now();
   const [students, attempts] = await Promise.all([
     User.find(eligibleFilter(exam)).select('name regNumber class status').populate('class', 'name').lean(),
     ExamAttempt.find({ exam: exam._id })
-      .select('student status startedAt lastSavedAt submittedAt expiresAt violationCount deviceChanges flagCount answers questionOrder.question submitType score events')
+      .select('student status startedAt lastSavedAt submittedAt expiresAt violationCount deviceChanges flagCount supervisionOff answers questionOrder.question submitType score events')
       .populate('student', 'name regNumber class')
       .lean(),
   ]);
@@ -356,6 +405,8 @@ exports.monitor = asyncHandler(async (req, res) => {
       lastPhotoId: attempt ? lastPhoto.get(String(attempt._id))?.id : undefined,
       lastPhotoAt: attempt ? lastPhoto.get(String(attempt._id))?.at : undefined,
       lastEvents: (attempt?.events || []).slice(-3),
+      cameraOff: Boolean(attempt?.supervisionOff?.camera),
+      microphoneOff: Boolean(attempt?.supervisionOff?.microphone),
     };
   });
 
@@ -492,7 +543,8 @@ exports.exportResults = asyncHandler(async (req, res) => {
   const safeTitle = exam.title.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
   await audit(req, { action: 'exam.export', entity: 'Exam', entityId: exam._id, summary: `Exported results for "${exam.title}" as ${req.query.format === 'pdf' ? 'PDF' : 'Excel'}` });
   if (req.query.format === 'pdf') {
-    const pdf = await resultsPdf({ schoolName: settings.schoolName, exam, subjects, rows });
+    const className = req.query.class ? (await Class.findById(req.query.class).select('name').lean())?.name || '' : '';
+    const pdf = await resultsPdf({ settings, exam, subjects, rows, className });
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `attachment; filename="${safeTitle}-results.pdf"`);
     return res.send(pdf);

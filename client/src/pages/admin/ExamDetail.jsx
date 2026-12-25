@@ -5,7 +5,7 @@ import { Pencil, BarChart3 } from 'lucide-react';
 import { api, qs, errorMessage } from '../../lib/api';
 import {
   PageHeader, Button, ButtonLink, Panel, Figures, DataTable, Pagination, Tabs, Toolbar, SearchInput, Badge, Alert,
-  ConfirmDialog, ErrorState, SkeletonLines, EmptyState, Modal,
+  ConfirmDialog, ErrorState, SkeletonLines, EmptyState, Modal, Checkbox,
 } from '../../components/ui';
 import { useTableState, useSearchBox } from '../../hooks/useCommon';
 import { formatDateTime, formatDuration, formatClock, timeAgo, plural } from '../../lib/format';
@@ -35,6 +35,7 @@ const EVENT_LABELS = {
   microphone_off: 'Turned the microphone off',
   noise: 'Talking or noise heard (flag)',
   camera_covered: 'Camera covered or too dark (flag)',
+  supervision: 'Camera or recording changed by the administrator',
 };
 
 const CAPTURE_REASONS = {
@@ -159,7 +160,55 @@ function EventLog({ examId, row, onClose }) {
   );
 }
 
-function Monitor({ examId, live, camera }) {
+/**
+ * Camera and noise recording for the whole exam. They can be turned on or off at any time:
+ * students already writing follow the change within about 15 seconds.
+ */
+function Supervision({ exam }) {
+  const qc = useQueryClient();
+  const [busy, setBusy] = useState(null);
+  const camera = exam.requireCamera ?? true;
+  const noise = exam.monitorNoise ?? true;
+  const change = async (key, value) => {
+    setBusy(key);
+    try {
+      await api.patch(`/exams/${exam._id}/supervision`, { [key]: value });
+      const what = key === 'requireCamera' ? 'Camera' : 'Noise recording';
+      toast.success(`${what} turned ${value ? 'on' : 'off'} for this exam${exam.phase === 'live' ? '. Students writing now follow within a few seconds.' : '.'}`);
+      await qc.invalidateQueries({ queryKey: ['exam', String(exam._id)] });
+      qc.invalidateQueries({ queryKey: ['exam-monitor', String(exam._id)] });
+    } catch (err) {
+      toast.error(errorMessage(err));
+    } finally {
+      setBusy(null);
+    }
+  };
+  return (
+    <Panel
+      title="Camera and recording"
+      description="Turn the camera or the noise recording on or off for every student in this exam, at any time, including while students are writing. To change one student only, use the list of students below."
+    >
+      <div className="space-y-4">
+        <Checkbox
+          label="Camera"
+          description={camera ? 'On: photos are taken at random times and after warnings.' : 'Off: students write without a camera and no photos are taken.'}
+          checked={camera}
+          disabled={Boolean(busy)}
+          onChange={(e) => change('requireCamera', e.target.checked)}
+        />
+        <Checkbox
+          label="Noise recording (microphone)"
+          description={noise ? 'On: talking and noise are flagged with a short recording.' : 'Off: the microphone is not used and nothing is recorded.'}
+          checked={noise}
+          disabled={Boolean(busy)}
+          onChange={(e) => change('monitorNoise', e.target.checked)}
+        />
+      </div>
+    </Panel>
+  );
+}
+
+function Monitor({ examId, live, camera, noise }) {
   const qc = useQueryClient();
   const [state, update] = useTableState({ status: '' });
   const [search, setSearch] = useSearchBox(state.q, update);
@@ -193,6 +242,17 @@ function Monitor({ examId, live, camera }) {
     } catch (err) {
       toast.error(errorMessage(err));
       throw err;
+    }
+  };
+
+  // The camera or the noise recording on or off for one student (e.g. a broken webcam)
+  const toggleFor = async (r, key, on) => {
+    try {
+      await api.patch(`/exams/${examId}/attempts/${r.attemptId}/supervision`, { [key]: on });
+      toast.success(`${key === 'camera' ? 'Camera' : 'Noise recording'} turned ${on ? 'back on' : 'off'} for ${r.name}.`);
+      qc.invalidateQueries({ queryKey: ['exam-monitor', examId] });
+    } catch (err) {
+      toast.error(errorMessage(err));
     }
   };
 
@@ -331,6 +391,21 @@ function Monitor({ examId, live, camera }) {
                     <button type="button" className="font-semibold text-danger underline whitespace-nowrap" onClick={() => setForcing(r)}>
                       Submit now
                     </button>
+                  )}
+                  {r.status === 'writing' && camera && (
+                    <button type="button" className="font-semibold text-brand-text underline whitespace-nowrap" onClick={() => toggleFor(r, 'camera', r.cameraOff)}>
+                      {r.cameraOff ? 'Camera back on' : 'Camera off for student'}
+                    </button>
+                  )}
+                  {r.status === 'writing' && noise && (
+                    <button type="button" className="font-semibold text-brand-text underline whitespace-nowrap" onClick={() => toggleFor(r, 'microphone', r.microphoneOff)}>
+                      {r.microphoneOff ? 'Recording back on' : 'Recording off for student'}
+                    </button>
+                  )}
+                  {(r.cameraOff || r.microphoneOff) && (
+                    <span className="text-[0.8125rem] text-ink-muted">
+                      {[r.cameraOff && camera && 'No camera', r.microphoneOff && noise && 'no recording'].filter(Boolean).join(', ')} for this student
+                    </span>
                   )}
                   <button type="button" className="font-semibold text-ink-muted underline whitespace-nowrap" onClick={() => setRetake(r)}>
                     Allow retake
@@ -524,7 +599,9 @@ export default function ExamDetail() {
         )}
       </Panel>
 
-      {!isDraft && <Monitor examId={id} live={exam.phase === 'live'} camera={exam.requireCamera ?? true} />}
+      {exam.phase !== 'ended' && <Supervision exam={exam} />}
+
+      {!isDraft && <Monitor examId={id} live={exam.phase === 'live'} camera={exam.requireCamera ?? true} noise={exam.monitorNoise ?? true} />}
 
       <ConfirmDialog open={Boolean(confirm)} onClose={() => setConfirm(null)} onConfirm={run} title={c?.title} confirmLabel={c?.label} danger={c?.danger}>
         <p>{c?.body}</p>
